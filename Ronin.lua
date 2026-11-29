@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.0-beta8"
+local ADDON_VERSION = "4.4.0-beta9"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -93,7 +93,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.3.6",
+        key = "retail", world = "retail", name = "Retail", version = "7.3.7",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -108,7 +108,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.1.3",
+        key = "forever", world = "forever", name = "Forever", version = "4.1.4",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -309,9 +309,50 @@ local function Settle(rec, cur)
     end
 end
 
+-- 4.4.0-beta9: Ronin's WoW: Forever packs before Forever 4.1.4 used wrong SpecIDs, so GSE filed some of them under another
+-- class (Hunter under Druid, Mage under Hunter ...). Now they carry the spec id GSE knows; a copy that still sits in a wrong
+-- class is reported "old" (Update replaces it) and is removed from that class before the new copy is imported.
+local SPEC_CLASS = { [62]=8, [63]=8, [64]=8, [65]=2, [66]=2, [70]=2, [71]=1, [72]=1, [73]=1, [102]=11, [103]=11, [104]=11, [105]=11,
+    [253]=3, [254]=3, [255]=3, [256]=5, [257]=5, [258]=5, [262]=7, [263]=7, [264]=7, [265]=9, [266]=9, [267]=9 }
+local function MisfiledCopies(key)
+    local src = Ronin.Sequences[key]
+    if type(key) ~= "string" or not key:find("^RoninF") or type(src) ~= "table" or type(GSE) ~= "table" then return nil end
+    local want = SPEC_CLASS[tonumber(src.MetaData and src.MetaData.SpecID) or -1]
+    if not want then return nil end
+    local out = {}
+    for c = 1, 13 do
+        if c ~= want then
+            if type(GSE.FindSequenceId) == "function" then
+                local ok, id, cid = pcall(GSE.FindSequenceId, key, c)
+                if ok and id ~= nil and (cid == nil or cid == c) then out[#out + 1] = { c, id } end
+            elseif type(GSE.Library) == "table" and type(GSE.Library[c]) == "table" and GSE.Library[c][key] ~= nil then
+                out[#out + 1] = { c, key }
+            end
+        end
+    end
+    if #out > 0 then return out end
+    return nil
+end
+Ronin.MisfiledCopies = MisfiledCopies
+
+local function RemoveMisfiled(key)
+    local list = MisfiledCopies(key)
+    if not list or type(GSE.DeleteSequence) ~= "function" then return 0 end
+    if type(InCombatLockdown) == "function" and InCombatLockdown() then return 0 end
+    local n = 0
+    for _, e in ipairs(list) do
+        if pcall(GSE.DeleteSequence, e[1], e[2]) then n = n + 1 end
+    end
+    return n
+end
+
 -- "none" | "current" | "present" | "old" | "modified" | "mineold" | "other"
 local function StatusOf(key)
     local found, lib = Lookup(key)
+    if found ~= false and MisfiledCopies(key) then
+        local rec = DB.imported and DB.imported[key]
+        return "old", rec and rec.v
+    end
     if found == false then return "none" end
     local pkg = Fingerprint(Ronin.Sequences[key])
     local rec = DB.imported and DB.imported[key]
@@ -407,6 +448,7 @@ function Ronin.InstallBatch(keys, overwrite, regkey)
     if #names == 0 then
         return false, "no matching sequences"
     end
+    for _, key in ipairs(names) do RemoveMisfiled(key) end
 
     local collection = { type = "COLLECTION", payload = { Sequences = members } }
 

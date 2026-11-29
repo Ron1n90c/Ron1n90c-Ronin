@@ -1,3 +1,25 @@
+RONIN - GSE SUITE 4.4.0-beta9 - 2026-11-29   (Retail pack 7.3.7, Forever pack 4.1.4)
+ * WoW: Forever: the DPS / Heal / Tank macros carried wrong SpecIDs, so GSE showed some under another class
+   (Hunter under Druid, every Mage under Hunter). Every Forever macro now has the spec id GSE knows. A copy that
+   still sits in a wrong class shows "Update available"; Update removes it there and imports it in the right class.
+ * Retail macros have no [buff] / [nobuff] condition (Blizzard's macro list has none), so those lines never worked:
+   - Mage: Pyroblast / Flamestrike, Fire Blast, Flurry, Ice Lance, Arcane Missiles and Blizzard are placed by how often
+     their proc comes, without conditions;
+   - Healers: Riptide and Renewing Mist on cooldown, Rejuvenation and Enveloping Mist in fewer steps, Lifebloom once
+     every 15 seconds.
+ * Vengeance: Fracture comes before Soul Cleave in every step (Soul Cleave spent every 35 Fury before, so Fracture
+   hardly ever fired). Order now: cooldown > Spirit Bomb > Fracture > Soul Cleave.
+ * Devourer: Soul Immolation was only the Delve "defensive"; it is in the rotation now, with Voidblade, and Blur is
+   the Delve defensive. Reap / Cull on cooldown, Void Ray before Consume.
+ * Havoc: Demon Blades is not in the game any more, so Demon's Bite (the Fury builder) is back in every step.
+ * Brewmaster: Keg Smash leads most steps and Tiger Palm is only in some, so Energy is there for Keg Smash;
+   Purifying Brew and Touch of Death added.
+ * Missing cooldowns added: Blood Dancing Rune Weapon, Guardian Berserk (Incarnation), Colossus Ravager,
+   Arcane Explosion in the Arcane AoE macro. Unholy summons its ghoul, Affliction its Felhunter and Destruction
+   its Imp (out of combat) when you have no pet.
+ * Strict filler check: spenders and procs (Chaos Strike, Starsurge, Chaos Bolt ...) no longer count as an
+   always-ready spell; steps with only those get the spec filler.
+
 RONIN - GSE SUITE 4.4.0-beta8 - 2026-11-28   (Retail pack 7.3.6)
  * Frost Mage: Icy Veins is gone from the game; the cooldown step now uses Ray of Frost (Spellslinger) or
    Comet Storm (Frostfire) with Frozen Orb.

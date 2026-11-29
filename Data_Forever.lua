@@ -1,4 +1,4 @@
--- Ronin Forever V4.1.3 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.1.4 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -55,7 +55,7 @@ local PSEQ1 = "/castsequence [nomod] reset=combat/28 20154, null"
 local PSEQ  = "/castsequence [nomod] reset=combat/28 1311649, null"
 local function P(m, ...) return { TGT, m, ... } end
 
-local PALADIN = Flat("RoninForever_Paladin", 1486, 1, {
+local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
     { "Level 1-10", {
         P(PM1, PSEQ1, "/cast 20271", "/cast 679"),
         P(PM1, "/cast 20271", "/cast 679"),
@@ -87,7 +87,7 @@ local DEMO = "/castsequence [nomod] reset=combat/28 1160, null"
 local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
 local function W(...) return { TGT, STANCE, WM, ... } end
 
-local WARRIOR = Flat("RoninForever_Warrior", 1491, 1, {
+local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     -- below 10 there is no Defensive Stance: Battle Stance fighting
     { "Level 1-10", {
         { TGT, WM, "/cast [nomod] 78" },

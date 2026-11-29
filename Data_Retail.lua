@@ -1,4 +1,4 @@
--- Ronin Retail V7.3.6 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.3.7 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -185,20 +185,23 @@ local PAL_TEMPLAR = {
 -- BREWMASTER (6 steps, Method Midnight): Blackout Kick first, Chi Burst, Keg Smash, Breath of Fire,
 -- Niuzao + Exploding Keg in the cooldown step, Tiger Palm as the filler everywhere.
 -- Mythic / Raid: NO Purifying Brew / Celestial Brew (you press them).
+-- BREWMASTER. 4.4.0-beta9: Tiger Palm (25 Energy) as the filler of every step ate the Energy Keg Smash (40) needs: in the
+-- sim Keg Smash fell to under 1 cast a minute. Now Keg Smash leads most steps and Tiger Palm is only in steps 3, 5, 6,
+-- so the Energy pools for Keg Smash (Blackout Kick / Breath of Fire / Chi Burst cover the other steps).
 local BREW_HARMONY = {
-    { S("Blackout Kick"), S("Keg Smash"), S("Tiger Palm") },
-    { S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },
-    { S("Chi Burst"), S("Blackout Kick"), S("Tiger Palm") },
-    { S("Breath of Fire"), S("Keg Smash"), S("Tiger Palm") },
-    { S("Celestial Infusion", "c"), S("Blackout Kick"), S("Tiger Palm") },
+    { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
+    { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
+    { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },   -- beta9: Purifying Brew was missing (off GCD)
+    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick") },
+    { S("Celestial Infusion", "c"), S("Keg Smash"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
 }
 local BREW_SHADOPAN = {
+    { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
+    { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
+    { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },
+    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick") },
     { S("Blackout Kick"), S("Keg Smash"), S("Tiger Palm") },
-    { S("Breath of Fire"), S("Keg Smash"), S("Tiger Palm") },
-    { S("Chi Burst"), S("Blackout Kick"), S("Tiger Palm") },
-    { S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },
-    { S("Blackout Kick"), S("Breath of Fire"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
 }
 -- 4.3.0 talents-first: the Mythic+ builds have no Exploding Keg (Raid builds do), so the Mythic+ / Delve /
@@ -242,7 +245,7 @@ local DRU_ELUNE = {
     { S("Ironfur"), S("Mangle"), S("Thrash"), S("Moonfire") },
     { S("Thrash"), S("Mangle"), S("Moonfire") },
     { S("Maul"), S("Mangle"), S("Moonfire") },
-    { S("Lunar Beam", "c"), S("Red Moon", "c"), S("Moonfire") },   -- 4.4: Fury of Elune is a Balance talent, not in the Guardian tree
+    { S("Berserk", "c"), S("Lunar Beam", "c"), S("Red Moon", "c"), S("Moonfire") },   -- beta9: Berserk (Incarnation through the override) was missing   -- 4.4: Fury of Elune is a Balance talent, not in the Guardian tree
     { S("Moonfire", "s"), S("Thrash"), S("Moonfire") },
 }
 local DRU_CLAW = {
@@ -251,7 +254,7 @@ local DRU_CLAW = {
     { S("Ironfur"), S("Mangle"), S("Thrash"), S("Swipe") },
     { S("Ravage"), S("Thrash"), S("Swipe") },
     { S("Maul"), S("Mangle"), S("Swipe") },
-    { S("Lunar Beam", "c"), S("Ravage"), S("Raze"), S("Red Moon"), S("Swipe") },
+    { S("Berserk", "c"), S("Lunar Beam", "c"), S("Ravage"), S("Raze"), S("Red Moon"), S("Swipe") },
     { S("Moonfire", "s"), S("Swipe") },
 }
 
@@ -285,7 +288,7 @@ local DK_SANLAYN_AIO = {
     { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart  Strike, Heart  Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
     { S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },
-    { S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },
+    { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- beta9: Dancing Rune Weapon was missing
     { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
 }
@@ -299,31 +302,32 @@ local DK_DEATHBRINGER_CS = {
     { S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },
     { S("Reaper's Mark"), S("Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Heart Strike, Heart Strike, Blood Boil"), S("Death Strike") },
-    { S("Raise Dead"), S("Marrowrend"), S("Heart Strike") },
+    { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Marrowrend"), S("Heart Strike") },
 }
 
--- VENGEANCE (Method Midnight priority as plain ladders, no castsequences: they stalled on
--- Spirit Bomb / Fracture charges). Spenders BEFORE Fracture (they only fire with Fury / souls),
--- cooldowns first in their step, Fracture as the builder (4.2.4: Fracture first starved them).
+-- VENGEANCE (Method Midnight + Blizzard assistant priority as plain ladders, no castsequences: they
+-- stalled on Spirit Bomb / Fracture charges). Order in every step: cooldown > Spirit Bomb > FRACTURE >
+-- Soul Cleave (4.4.0-beta9: Soul Cleave before Fracture spent every 35 Fury, so in game Fracture
+-- almost never fired; Fracture first only uses its 2 charges, Soul Cleave takes every other GCD).
 -- Spirit Bomb (40 Fury + Soul Fragments) ALWAYS before Soul Cleave (30 Fury, eats 2 fragments), or it never fires.
 -- Midnight: Fracture overrides Demon's Bite for Vengeance (Shear is gone). /cast Demon's Bite after Fracture casts
 -- Fracture through the override when /cast Fracture does not resolve. Spirit Bomb has a 25 s cooldown, Soul Cleave 35 Fury.
 -- Fiery Brand + Fel Devastation + Soul Carver together in the cooldown step (Brand first).
 -- Fel Devastation is protected by the /stopmacro [channeling:Fel Devastation] line.
 local DH_CS_ALDRACHI = {
-    { S("Fel Devastation"), S("Reaver's Glaive"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") },
-    { S("Sigil of Spite", "p"), S("Soul Carver"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") },
-    { S("Immolation Aura"), S("Felblade"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Felblade"), S("Throw Glaive") },
+    { S("Fel Devastation"), S("Reaver's Glaive"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
+    { S("Sigil of Spite", "p"), S("Soul Carver"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
+    { S("Immolation Aura"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
     { S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Soul Carver", "c"), S("Felblade"), S("Throw Glaive") },
 }
 local DH_CS_ANNIHILATOR = {
-    { S("Fel Devastation"), S("Immolation Aura"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") },
-    { S("Soul Carver"), S("Sigil of Spite", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Felblade"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
+    { S("Fel Devastation"), S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
+    { S("Soul Carver"), S("Sigil of Spite", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Felblade"), S("Throw Glaive") },
 }
 -- 4.3.0 talents-first: Soul Carver is in the Raid builds only (top Mythic+ players skip it).
@@ -350,9 +354,9 @@ end
 local DEF_PAL  = { S("Ardent Defender", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") }
 local DEF_DRU  = { S("Barkskin", "c"), S("Mangle"), S("Thrash"), S("Swipe") }
 local DEF_WAR  = { S("Shield Wall", "c"), S("Shield Slam"), S("Thunder Clap"), S("Revenge") }
-local DEF_DH   = { S("Fiery Brand", "c"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") }      -- Leveling only
-local DEF_DH_ALD = { S("Metamorphosis", "c"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") }
-local DEF_DH_ANN = { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") }
+local DEF_DH   = { S("Fiery Brand", "c"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") }      -- Leveling only
+local DEF_DH_ALD = { S("Metamorphosis", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") }
+local DEF_DH_ANN = { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") }
 local DEF_BREW = { S("Celestial Brew", "c"), S("Celestial Infusion", "c"), S("Blackout Kick"), S("Breath of Fire"), S("Tiger Palm") }
 local DEF_DK   = { S("Vampiric Blood", "c"), S("Heart Strike"), S("Blood Boil") }
 
@@ -398,10 +402,10 @@ local LV_BREW = {
     { S("Chi Burst"), S("Spinning Crane Kick"), S("Tiger Palm") },
 }
 local LV_DH = {
-    { S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Fracture"), S("Demon's Bite") },
-    { S("Fel Devastation"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") },
-    { S("Fel Devastation", "c"), S("Felblade"), S("Fracture"), S("Demon's Bite") },
+    { S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
+    { S("Fel Devastation"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
+    { S("Fel Devastation", "c"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
 }
 local LV_DK = {
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },

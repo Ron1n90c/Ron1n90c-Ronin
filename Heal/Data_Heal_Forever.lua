@@ -32,7 +32,7 @@ local FHSB = "/cast [mod:shift,@mouseover,help][mod:shift,@player]8004;[mod:ctrl
 local FHRA = "/cast [mod:shift,@mouseover,help][mod:shift,@player]2050;[mod:ctrl]8122;[mod:alt,@mouseover,help][mod:alt,@player]527"
 local FHRB = "/cast [mod:shift,@mouseover,help][mod:shift,@player]2061;[mod:ctrl]8122;[mod:alt,@mouseover,help][mod:alt,@player]527"
 
-local FH_PALADIN = Flat("RoninFHeal_Paladin", 1486,
+local FH_PALADIN = Flat("RoninFHeal_Paladin", 65,
     "Holy Paladin for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Cleanse / Purify on the friend under the mouse. Flash of Light is the main heal (best healing per mana), Holy Light comes now and then. Holy Shock and Light's Vigil are yours to press (Light's Vigil before big damage, Holy Shock right after). For damage (solo, leveling) use RoninFDPS_Paladin_Ret from the DPS page. Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Pick your level range in GSE.",
     {
     { "Level 1-10", {
@@ -49,7 +49,7 @@ local FH_PALADIN = Flat("RoninFHeal_Paladin", 1486,
     } },
 })
 
-local FH_DRUID = Flat("RoninFHeal_Druid", 103,
+local FH_DRUID = Flat("RoninFHeal_Druid", 105,
     "Restoration Druid for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Touch (Regrowth from 10), Ctrl = Entangling Roots, Alt = Remove Curse on the friend under the mouse. Regrowth is the main heal, Rejuvenation now and then, Lifebloom and Swiftmend when you have them, Healing Touch only before you learn Regrowth. Wild Growth and Tranquility are yours to press. For damage (solo, leveling) use RoninFDPS_Druid_Cat from the DPS page. Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Pick your level range in GSE.",
     {
     { "Level 1-10", {
@@ -69,7 +69,7 @@ local FH_DRUID = Flat("RoninFHeal_Druid", 103,
     } },
 })
 
-local FH_SHAMAN = Flat("RoninFHeal_Shaman", 1489,
+local FH_SHAMAN = Flat("RoninFHeal_Shaman", 264,
     "Restoration Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Wave (Lesser Healing Wave from 40), Ctrl = Earth Shock, Alt = Healing Stream Totem. Riptide first when it is ready, Healing Wave is the main heal, Chain Heal for groups (from 40). Nature's Swiftness and Mana Tide Totem are yours to press. For damage (solo, leveling) use RoninFDPS_Shaman_Ele or RoninFDPS_Shaman_Enh from the DPS page. Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Pick your level range in GSE.",
     {
     { "Level 1-10", {
@@ -88,7 +88,7 @@ local FH_SHAMAN = Flat("RoninFHeal_Shaman", 1489,
     } },
 })
 
-local FH_PRIEST = Flat("RoninFHeal_Priest", 1487,
+local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
     "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Lesser Heal (Flash Heal from 20), Ctrl = Psychic Scream, Alt = Dispel Magic on the friend under the mouse. Heal and Greater Heal are the main heals, Flash Heal only on Shift (it costs a lot of mana). Power Word: Shield, Renew, Prayer of Mending and Circle of Healing when you have them. Prayer of Healing is yours to press for group damage. For damage (solo, leveling) use RoninFDPS_Priest from the DPS page. Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Pick your level range in GSE.",
     {
     { "Level 1-10", {
