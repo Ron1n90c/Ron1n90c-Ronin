@@ -1,93 +1,32 @@
-RONIN - GSE SUITE 4.4.0-beta9 - 2026-11-29   (Retail pack 7.3.7, Forever pack 4.1.4)
- * WoW: Forever: the DPS / Heal / Tank macros carried wrong SpecIDs, so GSE showed some under another class
-   (Hunter under Druid, every Mage under Hunter). Every Forever macro now has the spec id GSE knows. A copy that
-   still sits in a wrong class shows "Update available"; Update removes it there and imports it in the right class.
+RONIN - GSE SUITE 4.4.0 - 2026-11-29   (Retail pack 7.3.7, WoW: Forever pack 4.1.4)
+Weekend release: normally Ronin ships on Thursday, but the WoW: Forever macros had wrong spec IDs (GSE showed
+Hunter under Druid and every Mage under Hunter), and many of you play Forever on the weekend. So I decided to
+upload this release now instead of waiting for Thursday. Thank you for the reports!
+
+ * WoW: Forever: every macro now carries the spec ID GSE knows. A copy that still sits in a wrong class shows
+   "Update available"; Update in /ronin removes it there and imports it in the right class.
+ * New tools in /ronin:
+   - /ronin check: your spec, hero tree and talents, which Ronin macro fits you and which key spells you miss
+     (every client language; WoW: Forever picks your talent tree and level range).
+   - Talents button + /ronin talents: copy box with the talent strings of every macro (Mythic+, Delve, Raid,
+     Leveling), your hero tree first. The strings live only here, not in the GSE Notes.
+   - "For you": gold border, bar and glow on the macro that fits you, and the page scrolls to it.
+   - /ronin report: version, spec, hero tree, talents and macro status for a CurseForge comment. /ronin help.
  * Retail macros have no [buff] / [nobuff] condition (Blizzard's macro list has none), so those lines never worked:
-   - Mage: Pyroblast / Flamestrike, Fire Blast, Flurry, Ice Lance, Arcane Missiles and Blizzard are placed by how often
-     their proc comes, without conditions;
-   - Healers: Riptide and Renewing Mist on cooldown, Rejuvenation and Enveloping Mist in fewer steps, Lifebloom once
-     every 15 seconds.
- * Vengeance: Fracture comes before Soul Cleave in every step (Soul Cleave spent every 35 Fury before, so Fracture
-   hardly ever fired). Order now: cooldown > Spirit Bomb > Fracture > Soul Cleave.
- * Devourer: Soul Immolation was only the Delve "defensive"; it is in the rotation now, with Voidblade, and Blur is
-   the Delve defensive. Reap / Cull on cooldown, Void Ray before Consume.
- * Havoc: Demon Blades is not in the game any more, so Demon's Bite (the Fury builder) is back in every step.
- * Brewmaster: Keg Smash leads most steps and Tiger Palm is only in some, so Energy is there for Keg Smash;
-   Purifying Brew and Touch of Death added.
- * Missing cooldowns added: Blood Dancing Rune Weapon, Guardian Berserk (Incarnation), Colossus Ravager,
-   Arcane Explosion in the Arcane AoE macro. Unholy summons its ghoul, Affliction its Felhunter and Destruction
-   its Imp (out of combat) when you have no pet.
- * Strict filler check: spenders and procs (Chaos Strike, Starsurge, Chaos Bolt ...) no longer count as an
-   always-ready spell; steps with only those get the spec filler.
-
-RONIN - GSE SUITE 4.4.0-beta8 - 2026-11-28   (Retail pack 7.3.6)
- * Frost Mage: Icy Veins is gone from the game; the cooldown step now uses Ray of Frost (Spellslinger) or
-   Comet Storm (Frostfire) with Frozen Orb.
- * Survival Hunter: Flamefang Pitch was removed in 12.1; its places use Raptor Swipe, Kill Command and Wildfire Bomb.
- * GSE Notes: no talent strings any more, they live in the Talents button in /ronin. The Notes keep the
-   description, keys and versions.
- * Full check of every Retail spell name against the current game data and every talent string (450, all valid).
-
-RONIN - GSE SUITE 4.4.0-beta7 - 2026-11-28
- * "For you" is easy to see now: gold border (thicker), gold bar on the left and a soft gold glow on the row
-   of your spec. "For you: <hero tree>" comes first in the line, so it is never cut off on narrow rows.
- * Fix: moving the mouse over the "For you" row took the gold border away.
- * WoW: Forever: "For you: <tree> - <level range>" (for example "For you: Protection - Level 10-40").
-
-RONIN - GSE SUITE 4.4.0-beta6 - 2026-11-27   (Forever pack 4.1.3)
- * /ronin check in WoW: Forever:
-   - finds your talent tree (the tree with the most points) and checks only that macro: a Protection Paladin
-     sees the tank macro, no Retribution or Heal spells any more. Before your first talent point it checks all.
-   - spells are sorted: talent and rune spells you do not have are only listed (the macro skips them),
-     spells not learned yet are yellow (class trainer or a later level), red only at level 60.
-   - the header shows class, tree, points and level range.
-   - "For you" in /ronin marks the macro of your talent tree in WoW: Forever too.
- * Fix: WoW: Forever Arcane Mage 40-60 had a broken spell name ("Arcane Wrath" was written wrong); it casts again.
-
-RONIN - GSE SUITE 4.4.0-beta5 - 2026-11-27
- * /ronin check below max level: talents that are not there yet show a yellow "still to come with levels"
-   instead of a red cross. The red cross stays for max level characters with a different build.
-
-RONIN - GSE SUITE 4.4.0-beta4 - 2026-11-27   (Retail pack 7.3.5)
- * Talents for every hero tree, every content: each Retail macro with talents now has Mythic+, Delve, Raid and
-   Leveling. A hero tree without its own build for one content uses its closest own build.
- * New builds: Templar (Mythic+ and Delve), Keeper of the Grove (Mythic+ and Delve), Sentinel (Raid and Delve),
-   Slayer (Mythic+), Farseer Restoration (Delve), Lightsmith Holy (its own Mythic+ build).
- * Holy Paladin Lightsmith spends with Word of Glory (Eternal Flame is not in the Lightsmith builds).
- * Talents window: bigger, one row per hero tree (yours first) with Mythic+ / Delve / Raid / Leveling buttons,
-   the chosen one in gold.
- * /ronin check names every content of the build you have (for example Mythic+ / Delve).
-
-RONIN - GSE SUITE 4.4.0-beta3 - 2026-11-27
- * /ronin check is clean now: one panel with a green check or a red cross per line.
-   Spells: all known, or which ones are missing in which macro.
-   Talents: compares your talents with the Ronin strings of your macro (Mythic+ / Delve, Raid, Leveling) and
-   says which build you have, or how many talents are different.
- * The "below max level" line only shows when you are below max level.
-
-RONIN - GSE SUITE 4.4.0-beta2 - 2026-11-27   (Retail pack 7.3.4)
- * Leveling talents: every Retail macro now has a Leveling talent string (Talents button and GSE Notes).
-   18 specs use the leveling build of their guide; the others use their Delve build (made for solo play).
-   Tip: a talent loadout helper shows each talent of the string as you level.
- * Leveling versions built on the leveling build: Arms adds Avatar next to Bladestorm (AoE adds Whirlwind),
-   Windwalker adds Whirling Dragon Punch next to Strike of the Windlord.
- * Brewmaster: Celestial Infusion next to Celestial Brew (talent choice) in Delve, Beginner and Leveling.
-
-RONIN - GSE SUITE 4.4.0-beta1 - 2026-11-27   (Retail pack 7.3.3)
- * /ronin check: looks at your spec, hero tree and talents and tells you which Ronin macro fits you and which
-   key spells of that macro you have not learned. Works in every client language (spell IDs).
- * Talents button: every macro with a talent string has a "Talents" button in /ronin. It opens a copy box with
-   the strings (your hero tree first): Ctrl+C, then import in the talent window. Also: /ronin talents.
- * "For you": /ronin marks the macro that fits your spec and hero tree with a gold border and scrolls to it.
-   WoW: Forever picks the level range for your level.
- * /ronin report: one box with your Ronin version, spec, hero tree, talent string and macro status.
-   Copy it into a CurseForge comment when something feels wrong.
- * /ronin help lists all commands. A short hint is printed once after an update.
- * Fixes found by the new check:
-   - Fire and Frost Mage: Shift is now Blazing Barrier / Ice Barrier (Prismatic Barrier is Arcane only).
-   - Devourer Demon Hunter: Alt is Sigil of Misery (Chaos Nova is not in the Devourer tree).
-   - Guardian Druid Elune: Fury of Elune removed (Balance talent); Lunar Beam and Red Moon stay.
- * Every macro tested again: 629 of 636 versions keep the GCD busy 90% or more.
+   Mage proc spells and healer HoTs are now placed without conditions (Riptide / Renewing Mist on cooldown,
+   Lifebloom once every 15 seconds, Rejuvenation and Enveloping Mist in fewer steps).
+ * Vengeance: Fracture before Soul Cleave in every step (Fracture hardly ever fired before).
+ * Devourer: Soul Immolation and Voidblade in the rotation, Blur as the Delve defensive.
+ * Havoc: Demon's Bite (the Fury builder) back in every step - Demon Blades is gone in Midnight.
+ * Brewmaster: Keg Smash gets its Energy again; Purifying Brew and Touch of Death added.
+ * Missing cooldowns added: Dancing Rune Weapon, Guardian Berserk, Colossus Ravager, Arcane Explosion (Arcane AoE).
+   Unholy summons its ghoul, Affliction its Felhunter, Destruction its Imp (out of combat) when you have no pet.
+ * Frost Mage without Icy Veins (removed from the game), Survival without Flamefang Pitch (removed in 12.1).
+ * New talent builds: Templar, Keeper of the Grove, Sentinel, Slayer, Farseer Restoration, Lightsmith Holy;
+   every Retail macro has a Leveling talent string.
+ * Fire / Frost Mage Shift = Blazing Barrier / Ice Barrier, Devourer Alt = Sigil of Misery, Guardian without Fury of Elune,
+   WoW: Forever Arcane Mage 40-60 casts again.
+ * Every spell name and all 450 talent strings checked against the current game data; every sequence simulated.
 
 RONIN - GSE SUITE 4.3.3 - 2026-11-27   (WoW: Forever pack 4.1.2)
  * Forever Balance Druid (10-40 and 40-60): every step with the Wrath, Starfire, Starfire chain now has Wrath as

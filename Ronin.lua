@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.0-beta9"
+local ADDON_VERSION = "4.4.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -309,7 +309,7 @@ local function Settle(rec, cur)
     end
 end
 
--- 4.4.0-beta9: Ronin's WoW: Forever packs before Forever 4.1.4 used wrong SpecIDs, so GSE filed some of them under another
+-- 4.4.0: Ronin's WoW: Forever packs before Forever 4.1.4 used wrong SpecIDs, so GSE filed some of them under another
 -- class (Hunter under Druid, Mage under Hunter ...). Now they carry the spec id GSE knows; a copy that still sits in a wrong
 -- class is reported "old" (Update replaces it) and is removed from that class before the new copy is imported.
 local SPEC_CLASS = { [62]=8, [63]=8, [64]=8, [65]=2, [66]=2, [70]=2, [71]=1, [72]=1, [73]=1, [102]=11, [103]=11, [104]=11, [105]=11,

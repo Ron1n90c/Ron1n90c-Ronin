@@ -185,13 +185,13 @@ local PAL_TEMPLAR = {
 -- BREWMASTER (6 steps, Method Midnight): Blackout Kick first, Chi Burst, Keg Smash, Breath of Fire,
 -- Niuzao + Exploding Keg in the cooldown step, Tiger Palm as the filler everywhere.
 -- Mythic / Raid: NO Purifying Brew / Celestial Brew (you press them).
--- BREWMASTER. 4.4.0-beta9: Tiger Palm (25 Energy) as the filler of every step ate the Energy Keg Smash (40) needs: in the
+-- BREWMASTER. 4.4.0: Tiger Palm (25 Energy) as the filler of every step ate the Energy Keg Smash (40) needs: in the
 -- sim Keg Smash fell to under 1 cast a minute. Now Keg Smash leads most steps and Tiger Palm is only in steps 3, 5, 6,
 -- so the Energy pools for Keg Smash (Blackout Kick / Breath of Fire / Chi Burst cover the other steps).
 local BREW_HARMONY = {
     { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
     { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
-    { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },   -- beta9: Purifying Brew was missing (off GCD)
+    { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },   -- 4.4.0: Purifying Brew was missing (off GCD)
     { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick") },
     { S("Celestial Infusion", "c"), S("Keg Smash"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
@@ -245,7 +245,7 @@ local DRU_ELUNE = {
     { S("Ironfur"), S("Mangle"), S("Thrash"), S("Moonfire") },
     { S("Thrash"), S("Mangle"), S("Moonfire") },
     { S("Maul"), S("Mangle"), S("Moonfire") },
-    { S("Berserk", "c"), S("Lunar Beam", "c"), S("Red Moon", "c"), S("Moonfire") },   -- beta9: Berserk (Incarnation through the override) was missing   -- 4.4: Fury of Elune is a Balance talent, not in the Guardian tree
+    { S("Berserk", "c"), S("Lunar Beam", "c"), S("Red Moon", "c"), S("Moonfire") },   -- 4.4.0: Berserk (Incarnation through the override) was missing   -- 4.4: Fury of Elune is a Balance talent, not in the Guardian tree
     { S("Moonfire", "s"), S("Thrash"), S("Moonfire") },
 }
 local DRU_CLAW = {
@@ -288,7 +288,7 @@ local DK_SANLAYN_AIO = {
     { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart  Strike, Heart  Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
     { S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },
-    { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- beta9: Dancing Rune Weapon was missing
+    { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- 4.4.0: Dancing Rune Weapon was missing
     { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
 }
@@ -307,7 +307,7 @@ local DK_DEATHBRINGER_CS = {
 
 -- VENGEANCE (Method Midnight + Blizzard assistant priority as plain ladders, no castsequences: they
 -- stalled on Spirit Bomb / Fracture charges). Order in every step: cooldown > Spirit Bomb > FRACTURE >
--- Soul Cleave (4.4.0-beta9: Soul Cleave before Fracture spent every 35 Fury, so in game Fracture
+-- Soul Cleave (4.4.0: Soul Cleave before Fracture spent every 35 Fury, so in game Fracture
 -- almost never fired; Fracture first only uses its 2 charges, Soul Cleave takes every other GCD).
 -- Spirit Bomb (40 Fury + Soul Fragments) ALWAYS before Soul Cleave (30 Fury, eats 2 fragments), or it never fires.
 -- Midnight: Fracture overrides Demon's Bite for Vengeance (Shear is gone). /cast Demon's Bite after Fracture casts
