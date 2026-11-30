@@ -1,3 +1,19 @@
+RONIN - GSE SUITE 4.4.1-beta3 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.6)   BETA
+After many talks with you on the forums: WoW: Forever now has a separate AoE macro, like Retail.
+ * Tanks: Protection Warrior, Protection Paladin and Bear each get an AoE macro (Thunder Clap / Cleave,
+   Consecration, Swipe) next to the single-target one.
+ * DPS: AoE macro for Retribution, Arms, Fury, Enhancement, Elemental, Balance, Hunter, all three Warlocks and
+   all three Mages (Consecration, Sweeping Strikes, Whirlwind, Magma Totem, Fire Nova, Chain Lightning, Multi-Shot,
+   Explosive Trap, Volley, Hellfire, Blizzard, Flamestrike, Blast Wave, Arcane Explosion, Hurricane).
+   Blizzard, Flamestrike, Volley and Hurricane go to your mouse cursor; the macro never breaks a channel.
+   Feral Cat and Shadow Priest have no AoE spell in Forever, so they keep one macro.
+ * Heal: like Retail, every healer has a Damage macro (solo, leveling); Druid, Shaman and Priest also get an AoE
+   heal macro (Wild Growth, Chain Heal, Prayer of Healing). Holy Paladin has no group heal in Forever.
+ * The new macros sit in the same row as the old one, so Import / Update installs them together.
+ * Bear and Cat: Faerie Fire (Feral) now uses its own spell (it pointed to the caster Faerie Fire before).
+ * Every step keeps a spell that is always ready (Bear: Maul behind Roar / Faerie Fire, Warrior: Heroic Strike behind
+   Battle Shout at 1-10).
+
 RONIN - GSE SUITE 4.4.1-beta2 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.5)   BETA
  * WoW: Forever Bear tank: hold Alt for Swipe on packs (Swipe replaces Lacerate on several targets, like Consecration
    on the Paladin). Ctrl is now Bash (interrupt in melee); Feral Charge (8-25 yards) goes on its own key.

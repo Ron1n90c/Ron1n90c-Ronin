@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.1-beta2"
+local ADDON_VERSION = "4.4.1-beta3"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -108,15 +108,15 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.1.5",
+        key = "forever", world = "forever", name = "Forever", version = "4.1.6",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
         art = "infinity",
         groups = {
-            { name = "Protection Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninForever_Warrior" }, icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
-            { name = "Protection Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninForever_Paladin" }, icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
-            { name = "Feral Druid (Bear)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninForever_Druid" }, icon = "Interface\\Icons\\Ability_Racial_BearForm" },
+            { name = "Protection Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninForever_Warrior", "RoninForever_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
+            { name = "Protection Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninForever_Paladin", "RoninForever_Paladin_AoE" }, icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
+            { name = "Feral Druid (Bear)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninForever_Druid", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Racial_BearForm" },
         },
     },
 }
@@ -163,26 +163,26 @@ SubPack(PACKS.retail, "heal", "Heal", Ronin.RetailHealSequences, {
 })
 SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Druid_Cat" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
-            { name = "Balance Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Druid_Balance" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
-            { name = "Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Hunter" }, icon = "Interface\\Icons\\INV_Weapon_Bow_07" },
-            { name = "Arcane Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Mage_Arcane" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
-            { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Mage_Fire" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
-            { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Mage_Frost" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
-            { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Paladin_Ret" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
+            { name = "Balance Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Druid_Balance", "RoninFDPS_Druid_Balance_AoE" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
+            { name = "Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter", "RoninFDPS_Hunter_AoE" }, icon = "Interface\\Icons\\INV_Weapon_Bow_07" },
+            { name = "Arcane Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Arcane", "RoninFDPS_Mage_Arcane_AoE" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
+            { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
+            { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
+            { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
             { name = "Priest (Damage)", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
-            { name = "Enhancement Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Shaman_Enh" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
-            { name = "Elemental Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Shaman_Ele" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
-            { name = "Affliction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Warlock_Aff" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
-            { name = "Demonology Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Warlock_Demo" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
-            { name = "Destruction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Warlock_Destro" }, icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
-            { name = "Arms Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Warrior" }, icon = "Interface\\Icons\\Ability_Warrior_OffensiveStance" },
-            { name = "Fury Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Warrior_Fury" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
+            { name = "Enhancement Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Enh", "RoninFDPS_Shaman_Enh_AoE" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
+            { name = "Elemental Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Ele", "RoninFDPS_Shaman_Ele_AoE" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
+            { name = "Affliction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Aff", "RoninFDPS_Warlock_Aff_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
+            { name = "Demonology Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Demo", "RoninFDPS_Warlock_Demo_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
+            { name = "Destruction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Destro", "RoninFDPS_Warlock_Destro_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
+            { name = "Arms Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior", "RoninFDPS_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_OffensiveStance" },
+            { name = "Fury Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior_Fury", "RoninFDPS_Warrior_Fury_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
 })
 SubPack(PACKS.forever, "heal", "Heal", Ronin.ForeverHealSequences, {
-            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFHeal_Druid" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
-            { name = "Holy Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFHeal_Paladin" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
-            { name = "Holy Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFHeal_Priest" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
-            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFHeal_Shaman" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
+            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE + Damage)", seqs = { "RoninFHeal_Druid", "RoninFHeal_Druid_AoE", "RoninFHeal_Druid_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
+            { name = "Holy Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Paladin", "RoninFHeal_Paladin_Damage" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
+            { name = "Holy Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE + Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_AoE", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
+            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE + Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_AoE", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
 })
 
 Ronin.Sequences = {}
@@ -1713,7 +1713,10 @@ local function MySequences()
             if spec and seq.MetaData and tonumber(seq.MetaData.SpecID) == spec then list[#list + 1] = name end
         elseif not retail and not isRetail then
             local cls = FOREVER_CLASS[classTag or ""]
-            if cls and name:find(cls, 1, true) then list[#list + 1] = name end
+            -- 4.4.1: the AoE / Damage macros of a row use the same spells, so check reads the main macro only
+            if cls and name:find(cls, 1, true) and not name:find("_AoE$") and not name:find("_Damage$") then
+                list[#list + 1] = name
+            end
         end
     end
     if not retail then

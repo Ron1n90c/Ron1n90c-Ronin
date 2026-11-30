@@ -1333,20 +1333,20 @@ local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
     "Feral Cat for WoW: Forever. Levels 1-10 (caster: Moonfire, Wrath), 10-40, 40-60. Cat Form comes at 20: until then the macro keeps casting Moonfire and Wrath. Keys: Shift = Healing Touch, Ctrl = Feral Charge (Alt = Entangling Roots as a caster).",
     {
     { "Level 1-10", {
-        { TGT, CMA, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176" },
+        { TGT, CMA, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
         { TGT, CMA, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
         { TGT, CAT, CM, "/cast [form,nomod] 1082", "/castsequence [noform,nomod] reset=target 8921, 5176, 5176, 5176" },
         { CAT, CM, "/castsequence [form,nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 22568", "/cast [noform,nomod] 5176" },
         { TGT, CAT, CM, "/cast [form,nomod] Shifting Power", "/cast [form,nomod] 1082", "/cast [noform,nomod] 5176" },
-        { TGT, CAT, CM, "/castsequence [form,nomod] reset=target/30 770, null", "/cast [noform,nomod] 5176" },
+        { TGT, CAT, CM, "/castsequence [form,nomod] reset=target/30 16857, null", "/cast [noform,nomod] 5176" },
     } },
     { "Level 40-60", {
         { TGT, CAT, CM, "/cast [nomod] 5221", "/cast [nomod] 1082" },
         { TGT, CAT, CM, "/castsequence [nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 22568", "/cast [nomod] 1082" },
         { TGT, CAT, CM, "/cast [nomod] Shifting Power", "/cast [nomod] 1082" },
-        { TGT, CAT, CM, "/castsequence [nomod] reset=target/30 770, null", "/cast [nomod] 1082" },
+        { TGT, CAT, CM, "/castsequence [nomod] reset=target/30 16857, null", "/cast [nomod] 1082" },
     } },
 })
 
@@ -1598,8 +1598,8 @@ local FPRI = Flat("RoninFDPS_Priest", 258,
 -- ===== Balance Druid (WoW: Forever). Icy Veins Forever guide: keep Moonfire and Insect Swarm up, then Wrath + 2x Starfire (Eclipse),
 -- Hurricane for big packs. Moonkin Form from 40 (talent), the macro keeps it up and never toggles it off.
 -- Shift = heal on yourself (leaves Moonkin Form, the next press goes back in), Ctrl = Entangling Roots, Alt = Faerie Fire / Hurricane at the cursor.
-local BMA = "/cast [mod:shift,@player]5185;[mod:ctrl]339;[mod:alt]Faerie Fire"
-local BMB = "/cast [mod:shift,@player]8936;[mod:ctrl]339;[mod:alt]Faerie Fire"
+local BMA = "/cast [mod:shift,@player]5185;[mod:ctrl]339;[mod:alt]770"
+local BMB = "/cast [mod:shift,@player]8936;[mod:ctrl]339;[mod:alt]770"
 local BMC = "/cast [mod:shift,@player]8936;[mod:ctrl]339;[mod:alt,@cursor]16914"
 local UNMK = "/cancelform [mod:shift]"
 local MKF = "/cast [noform:5,nomod]24858"
@@ -1615,7 +1615,7 @@ local FBAL = Flat("RoninFDPS_Druid_Balance", 102,
     } },
     { "Level 10-40", {
         { TGT, BMB, "/castsequence [nomod] reset=target/12 8921, null", "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
-        { TGT, BMB, "/castsequence [nomod] reset=target/40 Faerie Fire, null", "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target/40 770, null", "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
         { TGT, BMB, "/castsequence [nomod] reset=target/12 5570, null", "/cast [nomod] 5176" },
         { TGT, BMB, "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
     } },
@@ -1623,11 +1623,284 @@ local FBAL = Flat("RoninFDPS_Druid_Balance", 102,
         { UNMK, BMC, "/castsequence [nomod] reset=target/12 5570, null", WSS, WRF },
         { UNMK, BMC, "/castsequence [nomod] reset=target/12 8921, null", WSS, WRF },
         { TGT, UNMK, MKF, BMC, WRF },
-        { UNMK, BMC, "/castsequence [nomod] reset=target/40 Faerie Fire, null", WSS, WRF },
+        { UNMK, BMC, "/castsequence [nomod] reset=target/40 770, null", WSS, WRF },
+    } },
+})
+
+-- ===========================================================================
+-- AoE DPS MACROS (4.4.1): one more macro per spec for packs, same keys as the single-target macro.
+-- Written from the Forever guides (Icy Veins / Warcraft Tavern). Level 1-10 plays like the single-target macro.
+-- Channels (Blizzard, Hellfire, Hurricane, Volley) are protected: a press without a modifier does nothing while you
+-- channel; Shift / Ctrl / Alt still work. Ground spells go to your mouse cursor.
+-- ===========================================================================
+local CHN   = "/stopmacro [channeling,nomod]"
+local CONSA = "/cast [nomod]26573"
+local CLV   = "/cast [nomod] 845"
+local TCL   = "/cast [nomod] 6343"
+local AOE_NOTE = " AoE macro: use it on packs, the single-target macro on one enemy."
+
+local FPAL_AOE = Flat("RoninFDPS_Paladin_Ret_AoE", 70,
+    "Retribution Paladin AoE for WoW: Forever. Consecration on cooldown, Judgement, Holy Strike, Hammer of Wrath on low targets. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Consecration is expensive: on long fights watch your mana." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, PMA, "/cast 20271", CONSA, "/cast 679" },
+        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
+    } },
+    { "Level 10-40", {
+        { TGT, PMA, "/cast 20271", CONSA, "/cast 679" },
+        { TGT, PMA, "/cast 20271", CONSA, "/cast [nomod]24275", "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast 679", "/cast [nomod]879" },
+        { TGT, PMA, PSQ, "/cast 20271", "/cast 679" },
+    } },
+    { "Level 40-60", {
+        { TGT, PM, "/cast 20271", CONSA, "/cast 679" },
+        { TGT, PM, "/cast 20271", CONSA, "/cast [nomod]24275", "/cast 679" },
+        { TGT, PM, "/cast 20271", "/cast 679", "/cast [nomod]879" },
+        { TGT, PM, PSQ, "/cast 20271", "/cast 679" },
+    } },
+})
+
+local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
+    "Arms Warrior AoE for WoW: Forever, Battle Stance. Sweeping Strikes, Thunder Clap, Cleave as the rage dump, Mortal Strike, Overpower, Execute, Rend on your target. Cleave comes at 20 (before that the macro uses Thunder Clap and Heroic Strike only at 1-10). Keys: Shift = Victory Rush, Ctrl = Pummel, Alt = Intimidating Shout." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, WM, TCL, "/cast [nomod] 78" },
+        { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
+        { TGT, WM, "/cast [nomod] 78" },
+    } },
+    { "Level 10-40", {
+        { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL, CLV },
+        { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384", CLV },
+        { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308", CLV },
+        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
+        { BATTLE, WM, BSH, CLV },
+    } },
+    { "Level 40-60", {
+        { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL, CLV },
+        { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384", CLV },
+        { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308", CLV },
+        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
+        { BATTLE, WM, BSH, CLV },
+    } },
+})
+
+local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
+    "Fury Warrior AoE for WoW: Forever. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Keys: Shift = Victory Rush, Ctrl = Pummel, Alt = Intimidating Shout." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, WM, TCL, "/cast [nomod] 78" },
+        { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
+        { TGT, WM, "/cast [nomod] 78" },
+    } },
+    { "Level 10-40", {
+        { TGT, BATTLE, WM, TCL, "/cast [nomod] 7384", CLV },
+        { TGT, BATTLE, WM, "/cast [nomod] 5308", TCL, CLV },
+        { TGT, BATTLE, WM, BSH, CLV },
+    } },
+    { "Level 40-60", {
+        { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881", CLV },
+        { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 5308", CLV },
+        { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 1680", CLV },
+        { TGT, BERS, WM, BSH, CLV },
+    } },
+})
+
+local MAGMA = "/castsequence [nomod] reset=20 8190, null"
+local FSHK  = "/castsequence [nomod] reset=target/12 8050, null"
+-- AoE macros: Alt = one totem (Magma Totem is in the steps), so the steps stay short.
+local SMX  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8075"
+local SMW  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8512"
+local FNV  = "/cast [nomod] Fire Nova"
+local SST  = "/cast [nomod] 17364"
+local ESH  = "/cast [nomod] 8042"
+local CHL  = "/cast [nomod] 421"
+local LBT  = "/cast [nomod] 403"
+local FENH_AOE = Flat("RoninFDPS_Shaman_Enh_AoE", 263,
+    "Enhancement Shaman AoE for WoW: Forever. Magma Totem (again every 20 seconds), Fire Nova, Flame Shock on your target, Stormstrike, Earth Shock; Rage of the Farseer from 40. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = Strength of Earth Totem (from 40: Windfury Totem). Lightning Bolt at 5 Maelstrom Weapon stacks stays yours to press." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, SMA, "/cast [nomod] 403" },
+        { TGT, SMA, "/cast [nomod] 8042", "/cast [nomod] 403" },
+    } },
+    { "Level 10-40", {
+        { TGT, SMX, SST, FNV, ESH },
+        { TGT, SMX, MAGMA, SST, FNV },
+        { TGT, SMX, FSHK, SST, FNV },
+    } },
+    { "Level 40-60", {
+        { TGT, SMW, SST, FNV, ESH },
+        { TGT, SMW, MAGMA, SST, FNV },
+        { TGT, SMW, FSHK, SST, FNV },
+        { TGT, SMW, "/cast [combat,nomod] Rage of the Farseer", SST, FNV },
+    } },
+})
+
+local FELE_AOE = Flat("RoninFDPS_Shaman_Ele_AoE", 262,
+    "Elemental Shaman AoE for WoW: Forever. Magma Totem (again every 20 seconds), Fire Nova, Flame Shock on your target, Chain Lightning on cooldown, Lightning Bolt to fill; Lightning Mastery from 40. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = Strength of Earth Totem." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, SMA, "/cast [nomod] 403" },
+        { TGT, SMA, "/castsequence [nomod] reset=target 8050, 403, 403", "/cast [nomod] 403" },
+    } },
+    { "Level 10-40", {
+        { TGT, SMX, MAGMA, CHL, LBT },
+        { TGT, SMX, FSHK, FNV, LBT },
+        { TGT, SMX, CHL, FNV, LBT },
+    } },
+    { "Level 40-60", {
+        { TGT, SMX, MAGMA, CHL, LBT },
+        { TGT, SMX, FSHK, FNV, LBT },
+        { TGT, SMX, "/cast [combat,nomod] Lightning Mastery", CHL, LBT },
+        { TGT, SMX, CHL, FNV, LBT },
+    } },
+})
+
+local VOLLEY = "/cast [nomod,@cursor] 1510"
+local MSH = "/cast [nomod] 2643"
+local FHUN_AOE = Flat("RoninFDPS_Hunter_AoE", 253,
+    "Hunter AoE for WoW: Forever. Multi-Shot on cooldown, Explosive Trap, Hunter's Mark and pet on your target, Summon Hawk; from 40 Volley at your mouse cursor (point the mouse at the pack). The macro never breaks Volley while it channels. Keys: Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [nomod] 3044" },
+        { TGT, HUM, HAUTO, "/cast [nomod] 2973", "/cast [nomod] 3044" },
+    } },
+    { "Level 10-40", {
+        { TGT, HUM, PETH, PATK, HAUTO, MSH, "/cast [nomod] 3044" },
+        { TGT, HUM, HAUTO, "/cast [nomod] 13813", MSH, "/cast [nomod] 3044" },
+        { TGT, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", MSH },
+        { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", MSH },
+    } },
+    { "Level 40-60", {
+        { CHN, TGT, HUM, HAUTO, MSH, VOLLEY },
+        { CHN, HUM, "/cast [nomod] 13813", "/cast [combat,nomod] Summon Hawk", VOLLEY },
+        { CHN, HUM, PETH, PATK, VOLLEY },
+        { CHN, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", VOLLEY },
+        { CHN, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", VOLLEY },
+    } },
+})
+
+local HELL = "/cast [nomod] 1949"
+local WLK_AOE_NOTE = " Hellfire (from 30) is channelled while you stand in the pack and it also burns you: watch your health (Shift = Drain Life). If standing in the pack is too dangerous, hold Alt for Rain of Fire at your mouse cursor." .. AOE_NOTE
+local function WLK_AOE(name, spec, head, dot1, dot2)
+    return Flat(name, spec, head .. " Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor)." .. WLK_AOE_NOTE, {
+    { "Level 1-10", {
+        { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
+        { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
+        { TGT, WLM, PETA, PATK, "/cast [nomod] 686" },
+    } },
+    { "Level 10-40", {
+        { CHN, TGT, WLM, HELL, "/cast [nomod] 686" },
+        { CHN, WLM, dot1, HELL, "/cast [nomod] 686" },
+        { CHN, WLM, dot2, HELL, "/cast [nomod] 686" },
+        { CHN, WLM, PETB, PATK, HELL, "/cast [nomod] 686" },
+    } },
+    { "Level 40-60", {
+        { CHN, TGT, WLM, HELL, "/cast [nomod] 686" },
+        { CHN, WLM, dot1, HELL, "/cast [nomod] 686" },
+        { CHN, WLM, dot2, HELL, "/cast [nomod] 686" },
+        { CHN, WLM, PETB, PATK, HELL, "/cast [nomod] 686" },
+    } },
+    })
+end
+local DOT_COR = "/castsequence [nomod] reset=target/18 Corruption, null"
+local DOT_BOA = "/castsequence [nomod] reset=target/24 Bane of Agony, null"
+local DOT_IMM = "/castsequence [nomod] reset=target/15 Immolate, null"
+local FAFF_AOE = WLK_AOE("RoninFDPS_Warlock_Aff_AoE", 265, "Affliction Warlock AoE for WoW: Forever. Corruption and Bane of Agony on your target, then Hellfire; Shadow Bolt before you learn Hellfire.", DOT_COR, DOT_BOA)
+local FDEM_AOE = WLK_AOE("RoninFDPS_Warlock_Demo_AoE", 266, "Demonology Warlock AoE for WoW: Forever. Corruption and Immolate on your target, your demon on it, then Hellfire; Shadow Bolt before you learn Hellfire.", DOT_COR, DOT_IMM)
+local FDES_AOE = WLK_AOE("RoninFDPS_Warlock_Destro_AoE", 267, "Destruction Warlock AoE for WoW: Forever. Immolate and Corruption on your target, then Hellfire; Shadow Bolt before you learn Hellfire.", DOT_IMM, DOT_COR)
+
+local BLIZ = "/cast [nomod,@cursor] 10"
+local AEX  = "/cast [nomod] 1449"
+local FST  = "/cast [nomod,@cursor] 2120"
+local FFRO_AOE = Flat("RoninFDPS_Mage_Frost_AoE", 64,
+    "Frost Mage AoE for WoW: Forever. Cone of Cold on cooldown, Blizzard at your mouse cursor as the filler (point the mouse at the pack); Arcane Explosion before you learn Blizzard. The macro never breaks Blizzard while it channels. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, MGM, "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116" },
+    } },
+    { "Level 10-40", {
+        { CHN, TGT, MGM, "/cast [nomod] 120", BLIZ, "/cast [nomod] 116" },
+        { CHN, TGT, MGM, BLIZ, AEX, "/cast [nomod] 116" },
+    } },
+    { "Level 40-60", {
+        { CHN, TGT, MGM, "/cast [nomod] 120", BLIZ, "/cast [nomod] 116" },
+        { CHN, TGT, MGM, BLIZ, "/cast [nomod] 116" },
+        { CHN, TGT, MGM, "/cast [combat,nomod] 11426", BLIZ, "/cast [nomod] 116" },
+    } },
+})
+local FFIR_AOE = Flat("RoninFDPS_Mage_Fire_AoE", 63,
+    "Fire Mage AoE for WoW: Forever. Flamestrike at your mouse cursor (point the mouse at the pack), Blast Wave on cooldown, Cone of Cold, Arcane Explosion; Fireball before you learn them. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, MGM, "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 133" },
+    } },
+    { "Level 10-40", {
+        { TGT, MGM, "/cast [nomod] 11113", FST, "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] 133" },
+        { TGT, MGM, FST, AEX, "/cast [nomod] 133" },
+    } },
+    { "Level 40-60", {
+        { TGT, MGM, "/cast [nomod] 11113", FST, "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 120", AEX, FST },
+        { TGT, MGM, FST, AEX, "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [combat,nomod] 11129", FST, "/cast [nomod] 133" },
+    } },
+})
+local FARC_AOE = Flat("RoninFDPS_Mage_Arcane_AoE", 62,
+    "Arcane Mage AoE for WoW: Forever. Arcane Explosion on the pack around you (stand in it, Frost Nova on Alt to hold them), Cone of Cold on cooldown, Arcane Power from 40; Frostbolt before you learn Arcane Explosion. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 116" },
+    } },
+    { "Level 10-40", {
+        { TGT, MGM, AEX, "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] 116" },
+    } },
+    { "Level 40-60", {
+        { TGT, MGM, AEX, "/cast [nomod] Arcane Blast" },
+        { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] Arcane Blast" },
+        { TGT, MGM, "/cast [combat,nomod] 12042", AEX, "/cast [nomod] Arcane Blast" },
+    } },
+})
+
+local HURR = "/cast [nomod,@cursor] 16914"
+local FBAL_AOE = Flat("RoninFDPS_Druid_Balance_AoE", 102,
+    "Balance Druid AoE for WoW: Forever. Hurricane at your mouse cursor from 40 (point the mouse at the pack), Moonfire and Insect Swarm on your target, Wrath to fill; below 40 it plays like the single-target macro. The macro never breaks Hurricane while it channels. Keys: Shift = heal on yourself, Ctrl = Entangling Roots, Alt = Faerie Fire." .. AOE_NOTE,
+    {
+    { "Level 1-10", {
+        { TGT, BMA, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
+        { TGT, BMA, "/cast [nomod] 5176" },
+    } },
+    { "Level 10-40", {
+        { TGT, BMB, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target/12 5570, null", "/cast [nomod] 5176" },
+        { TGT, BMB, "/cast [nomod] 5176" },
+    } },
+    { "Level 40-60", {
+        { CHN, TGT, UNMK, BMB, HURR, WRF },
+        { CHN, UNMK, BMB, "/castsequence [nomod] reset=target/12 8921, null", WRF },
+        { CHN, UNMK, BMB, "/castsequence [nomod] reset=target/12 5570, null", WRF },
+        { CHN, TGT, UNMK, MKF, BMB, WRF },
     } },
 })
 
 Ronin.ForeverDPSSequences = {
+    RoninFDPS_Paladin_Ret_AoE = FPAL_AOE,
+    RoninFDPS_Warrior_AoE = FWAR_AOE,
+    RoninFDPS_Warrior_Fury_AoE = FFUR_AOE,
+    RoninFDPS_Shaman_Enh_AoE = FENH_AOE,
+    RoninFDPS_Shaman_Ele_AoE = FELE_AOE,
+    RoninFDPS_Hunter_AoE = FHUN_AOE,
+    RoninFDPS_Warlock_Aff_AoE = FAFF_AOE,
+    RoninFDPS_Warlock_Demo_AoE = FDEM_AOE,
+    RoninFDPS_Warlock_Destro_AoE = FDES_AOE,
+    RoninFDPS_Mage_Frost_AoE = FFRO_AOE,
+    RoninFDPS_Mage_Fire_AoE = FFIR_AOE,
+    RoninFDPS_Mage_Arcane_AoE = FARC_AOE,
+    RoninFDPS_Druid_Balance_AoE = FBAL_AOE,
     RoninFDPS_Paladin_Ret = FPAL,
     RoninFDPS_Warrior     = FWAR,
     RoninFDPS_Warrior_Fury = FFUR,
