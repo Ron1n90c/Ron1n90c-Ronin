@@ -1,3 +1,18 @@
+RONIN - GSE SUITE 4.4.2-beta1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.2.0)   BETA
+You asked for it: Rogue for WoW: Forever. Please test it and tell us in the CurseForge comments!
+ * Three macros, one per talent tree (Ronin marks the one for your tree "For you"):
+   - Combat: Sinister Strike, Slice and Dice, Eviscerate, Shank, Riposte, Blade Flurry, Adrenaline Rush.
+   - Assassination: Sinister Strike until 40, then Mutilate (needs the talent and two daggers), Slice and Dice,
+     Rupture, Eviscerate, Shank.
+   - Subtlety: Sinister Strike + Ghostly Strike until 40, then Hemorrhage, Slice and Dice, Rupture, Death Mark,
+     Shank, Ghostly Strike.
+ * Level ranges 1-10, 10-40, 40-60 like every Forever macro; every spell is a WoW: Forever spell ID.
+ * Rogues have no AoE spell in WoW: Forever (Combat: Blade Flurry hits a second target), so each tree has one macro.
+ * Keys: Shift = opener from Stealth (Backstab at 1-10, Garrote, Subtlety 40-60: Ambush), Ctrl = Kick (Gouge at
+   1-10), Alt = Evasion. Hold the key: it fires within a few presses.
+ * Combo points: the macro plays a fixed chain (Slice and Dice at 2 points, Eviscerate at 3) that starts again on
+   every new target. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot, Cold Blood and the poisons stay in your hands.
+
 RONIN - GSE SUITE 4.4.1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.6)
 A big WoW: Forever update, made after many talks with you on the forums. It ships today instead of Thursday
 because there is a lot in it. Thank you for every report!

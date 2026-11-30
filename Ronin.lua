@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.1"
+local ADDON_VERSION = "4.4.2-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -65,9 +65,9 @@ local KEYS_RETAIL = "|cff00e5ccYour keys (Retail)|r\n"
     .. "Leveling: every macro has a |cffffd100Leveling|r version for the way to 90 (pick it in GSE).\n\n"
     .. "Hold the button: the Priority list picks the spell."
 local KEYS_FOREVER = "|cff00e5ccYour keys (WoW: Forever)|r\n"
-    .. "|cffffd100Shift|r  heal\n"
-    .. "|cffffd100Ctrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash)\n"
-    .. "|cffffd100Alt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova)\n"
+    .. "|cffffd100Shift|r  heal (Rogue: opener from Stealth)\n"
+    .. "|cffffd100Ctrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash, Rogue: Kick)\n"
+    .. "|cffffd100Alt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova, Rogue: Evasion)\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
     .. "Ronin picks the level range (1-10, 10-40, 40-60) for your level when you import. At level 10 and 40 press Update."
 local BLESS = "|cffffd100From one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"
@@ -108,7 +108,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.1.6",
+        key = "forever", world = "forever", name = "Forever", version = "4.2.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -170,6 +170,9 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
             { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
             { name = "Priest (Damage)", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
+            { name = "Assassination Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Assassin" }, icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
+            { name = "Combat Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Combat" }, icon = "Interface\\Icons\\Ability_BackStab" },
+            { name = "Subtlety Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Subtlety" }, icon = "Interface\\Icons\\Ability_Stealth" },
             { name = "Enhancement Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Enh", "RoninFDPS_Shaman_Enh_AoE" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
             { name = "Elemental Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Ele", "RoninFDPS_Shaman_Ele_AoE" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
             { name = "Affliction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Aff", "RoninFDPS_Warlock_Aff_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
@@ -313,7 +316,8 @@ end
 -- class (Hunter under Druid, Mage under Hunter ...). Now they carry the spec id GSE knows; a copy that still sits in a wrong
 -- class is reported "old" (Update replaces it) and is removed from that class before the new copy is imported.
 local SPEC_CLASS = { [62]=8, [63]=8, [64]=8, [65]=2, [66]=2, [70]=2, [71]=1, [72]=1, [73]=1, [102]=11, [103]=11, [104]=11, [105]=11,
-    [253]=3, [254]=3, [255]=3, [256]=5, [257]=5, [258]=5, [262]=7, [263]=7, [264]=7, [265]=9, [266]=9, [267]=9 }
+    [253]=3, [254]=3, [255]=3, [256]=5, [257]=5, [258]=5, [259]=4, [260]=4, [261]=4, [262]=7, [263]=7, [264]=7,
+    [265]=9, [266]=9, [267]=9 }
 local function MisfiledCopies(key)
     local src = Ronin.Sequences[key]
     if type(key) ~= "string" or not key:find("^RoninF") or type(src) ~= "table" or type(GSE) ~= "table" then return nil end
@@ -1624,7 +1628,7 @@ end
 Ronin.MacroSpells = MacroSpells
 
 local FOREVER_CLASS = { WARRIOR = "Warrior", PALADIN = "Paladin", DRUID = "Druid", SHAMAN = "Shaman", WARLOCK = "Warlock",
-    MAGE = "Mage", HUNTER = "Hunter", PRIEST = "Priest" }
+    MAGE = "Mage", HUNTER = "Hunter", PRIEST = "Priest", ROGUE = "Rogue" }
 
 -- WoW: Forever: your talent tree decides the macro (tab order of the talent window)
 local FOREVER_TREES = {
@@ -1636,6 +1640,7 @@ local FOREVER_TREES = {
     MAGE    = { { "Arcane", "RoninFDPS_Mage_Arcane" }, { "Fire", "RoninFDPS_Mage_Fire" }, { "Frost", "RoninFDPS_Mage_Frost" } },
     WARLOCK = { { "Affliction", "RoninFDPS_Warlock_Aff" }, { "Demonology", "RoninFDPS_Warlock_Demo" }, { "Destruction", "RoninFDPS_Warlock_Destro" } },
     HUNTER  = { { "Beast Mastery", "RoninFDPS_Hunter" }, { "Marksmanship", "RoninFDPS_Hunter" }, { "Survival", "RoninFDPS_Hunter" } },
+    ROGUE   = { { "Assassination", "RoninFDPS_Rogue_Assassin" }, { "Combat", "RoninFDPS_Rogue_Combat" }, { "Subtlety", "RoninFDPS_Rogue_Subtlety" } },
 }
 -- WoW: Forever: spells our macros use as runes / Forever spells (the macro skips them when you do not have them).
 -- Talents are found in the game itself (your talent window), so this list stays short.

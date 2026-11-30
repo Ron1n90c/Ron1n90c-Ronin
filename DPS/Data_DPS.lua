@@ -1892,6 +1892,81 @@ local FBAL_AOE = Flat("RoninFDPS_Druid_Balance_AoE", 102,
     } },
 })
 
+
+-- ===== ROGUE (WoW: Forever, 4.4.2). Guides: Icy Veins wow-forever (Combat / Assassination / Subtlety), Warcraft Tavern leveling.
+-- Rogues have no real AoE (only Blade Flurry, Combat): one macro per talent tree, Blade Flurry is in the Combat macro.
+-- Combo points: no macro condition can read them, so builder -> finisher is ONE fixed castsequence (same text in every step =
+-- one shared state, every press moves it on). It resets on a new target. A plain builder line after it never lets a step stall.
+-- Keys: Shift = opener from Stealth, Ctrl = Kick (Gouge at 1-10), Alt = Evasion. The 255-letter limit keeps the keys in step 1
+-- only for 10-40 / 40-60: hold the key, step 1 comes every second or third press.
+local RTM1 = "/cast [mod:shift]53;[mod:ctrl]1776;[mod:alt]5277"
+local RTMG = "/cast [mod:shift]703;[mod:ctrl]1766;[mod:alt]5277"
+local RTMA = "/cast [mod:shift]8676;[mod:ctrl]1766;[mod:alt]5277"
+local RCH1 = "/castsequence [nomod] reset=target 1752, 1752, 1752, 2098"
+local RCH2 = "/castsequence [nomod] reset=target 1752, 1752, 5171, 1752, 1752, 1752, 2098"
+local RCHM = "/castsequence [nomod] reset=target 399956, 5171, 399956, 399956, 1943, 399956, 399956, 2098"
+local RCHH = "/castsequence [nomod] reset=target 16511, 5171, 16511, 16511, 16511, 1943, 16511, 16511, 16511, 1316709"
+local RSS  = "/cast [nomod] 1752"
+local RMU  = "/cast [nomod] 399956"
+local RHE  = "/cast [nomod] 16511"
+local RSH  = "/cast [nomod] 1329283"
+local RRIP = "/cast [nomod] 14251"
+local RBF  = "/cast [nomod] 13877"
+local RAR  = "/cast [combat,nomod] 13750"
+local RGS  = "/cast [nomod] 14278"
+local RLV1 = { "Level 1-10", {
+        { TGT, RTM1, RCH1, RSS },
+        { RTM1, RCH1, RSS },
+    } }
+local function RLV2(extra)
+    return { "Level 10-40", {
+        { RTMG, RCH2, RSS },
+        { TGT, RSH, RCH2, RSS },
+        { TGT, extra, RCH2, RSS },
+    } }
+end
+local RNOTE = " No AoE: rogues hit one target (Combat: Blade Flurry hits a second one). Keys: Shift = opener from Stealth, Ctrl = Kick (Gouge at 1-10), Alt = Evasion; hold the key, it fires within a few presses. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot and the poisons stay in your hands. Below 10: Sinister Strike x3, Eviscerate; from 10: Slice and Dice at 2 combo points, Eviscerate at 3. The combo chain starts again on every new target."
+local FROG_C = Flat("RoninFDPS_Rogue_Combat", 260,
+    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). Levels 1-10, 10-40, 40-60. Sinister Strike builds, Slice and Dice at 2 combo points, Eviscerate at 3 (a fixed chain keeps Slice and Dice up more often than waiting for 5), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Garrote from Stealth (behind the target)." .. RNOTE,
+    {
+    RLV1,
+    { "Level 10-40", {
+        { RTMG, RCH2, RSS },
+        { TGT, RSH, RCH2, RSS },
+        { TGT, RRIP, RCH2, RSS },
+        { RBF, RCH2, RSS },
+    } },
+    { "Level 40-60", {
+        { RTMG, RCH2, RSS },
+        { TGT, RSH, RCH2, RSS },
+        { TGT, RRIP, RCH2, RSS },
+        { RBF, RCH2, RSS },
+        { RAR, RCH2, RSS },
+    } },
+})
+local FROG_A = Flat("RoninFDPS_Rogue_Assassin", 259,
+    "Assassination Rogue for WoW: Forever. Levels 1-10, 10-40 (Sinister Strike), 40-60 (Mutilate: needs the talent and a dagger in both hands; without them use the Combat macro). 40-60: Mutilate, Slice and Dice, Mutilate x2, Rupture, Mutilate x2, Eviscerate, Shank on cooldown. Cold Blood and Expose Armor by hand. Shift = Garrote from Stealth (behind the target)." .. RNOTE,
+    {
+    RLV1,
+    RLV2(RSH),
+    { "Level 40-60", {
+        { RTMG, RCHM, RMU },
+        { TGT, RSH, RCHM, RMU },
+        { TGT, RCHM, RMU },
+    } },
+})
+local FROG_S = Flat("RoninFDPS_Rogue_Subtlety", 261,
+    "Subtlety Rogue for WoW: Forever (daggers are best). Levels 1-10, 10-40 (Sinister Strike, Ghostly Strike), 40-60 (Hemorrhage, Slice and Dice, Hemorrhage x3, Rupture, Hemorrhage x3, Death Mark; needs the talents; Shank with Boot Knife and Ghostly Strike add combo points). Shank and Ghostly Strike on cooldown. Premeditation, Preparation and Vanish by hand. Shift = Garrote from Stealth (40-60: Ambush, needs a dagger, behind the target)." .. RNOTE,
+    {
+    RLV1,
+    RLV2(RGS),
+    { "Level 40-60", {
+        { RTMA, RCHH, RHE },
+        { TGT, RSH, RCHH, RHE },
+        { TGT, RGS, RCHH, RHE },
+    } },
+})
+
 Ronin.ForeverDPSSequences = {
     RoninFDPS_Paladin_Ret_AoE = FPAL_AOE,
     RoninFDPS_Warrior_AoE = FWAR_AOE,
@@ -1921,4 +1996,7 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Mage_Arcane = FARC,
     RoninFDPS_Mage_Fire   = FFIR,
     RoninFDPS_Mage_Frost  = FFRO,
+    RoninFDPS_Rogue_Combat = FROG_C,
+    RoninFDPS_Rogue_Assassin = FROG_A,
+    RoninFDPS_Rogue_Subtlety = FROG_S,
 }
