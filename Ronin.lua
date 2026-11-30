@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.0"
+local ADDON_VERSION = "4.4.1-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -69,7 +69,7 @@ local KEYS_FOREVER = "|cff00e5ccYour keys (WoW: Forever)|r\n"
     .. "|cffffd100Ctrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel)\n"
     .. "|cffffd100Alt|r  class extra (Consecration, totems, Concussion Blow, Bash, Rain of Fire, Frost Nova)\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
-    .. "Pick your level range in GSE: 1-10, 10-40 or 40-60."
+    .. "Ronin picks the level range (1-10, 10-40, 40-60) for your level when you import. At level 10 and 40 press Update."
 local BLESS = "|cffffd100From one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"
 local THANKS_BY = {
     retail  = BLESS .. KEYS_RETAIL,
@@ -108,7 +108,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.1.4",
+        key = "forever", world = "forever", name = "Forever", version = "4.1.5",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -346,8 +346,56 @@ local function RemoveMisfiled(key)
     return n
 end
 
--- "none" | "current" | "present" | "old" | "modified" | "mineold" | "other"
+-- 4.4.1: WoW: Forever versions are level ranges ("Level 10-40"). Ronin sets GSE's Default to the range of your level at
+-- import, so nobody has to edit it in GSE (GSE greys out Save when a step is over 255 letters in the client language,
+-- e.g. German names), and no context value (Dungeon, Raid ...) keeps level 1-10 in a dungeon.
+local LEVEL_CTX = { "MythicPlus", "Heroic", "Dungeon", "Timewalking", "Mythic", "PVP", "Raid", "Scenario", "Arena", "Party" }
+local function LevelVersion(seq)
+    if type(seq) ~= "table" or type(seq.Versions) ~= "table" then return nil end
+    local lvl = (type(UnitLevel) == "function" and UnitLevel("player")) or 60
+    local best, bestLo
+    for i, v in pairs(seq.Versions) do
+        if type(i) == "number" and type(v) == "table" then
+            local lo = tonumber(tostring(v.Label or ""):match("(%d+)%s*%-%s*%d+"))
+            if lo and lvl >= lo and (bestLo == nil or lo > bestLo) then best, bestLo = i, lo end
+        end
+    end
+    return best
+end
+Ronin.LevelVersion = LevelVersion
+
+local function LevelLabel(seq, i)
+    local v = type(seq) == "table" and type(seq.Versions) == "table" and seq.Versions[i]
+    return type(v) == "table" and tostring(v.Label or i) or tostring(i)
+end
+
+-- true when the copy GSE has plays the version of your level everywhere
+local function LevelOK(lib, want)
+    local m = type(lib) == "table" and lib.MetaData
+    if type(m) ~= "table" then return true end            -- cannot see it: never nag
+    if tonumber(m.Default or 1) ~= want then return false end
+    for _, k in ipairs(LEVEL_CTX) do
+        if m[k] ~= nil and tonumber(m[k]) ~= want then return false end
+    end
+    return true
+end
+
+-- "none" | "current" | "present" | "old" | "modified" | "mineold" | "other" | "level"
+local StatusCore
 local function StatusOf(key)
+    local st, v = StatusCore(key)
+    if st == "current" and type(key) == "string" and key:find("^RoninF") then
+        local want = LevelVersion(Ronin.Sequences[key])
+        local rec = DB.imported and DB.imported[key]
+        if want and not (rec and rec.def == want) then
+            local _, lib = Lookup(key)
+            if not LevelOK(lib, want) then return "level", want end
+        end
+    end
+    return st, v
+end
+
+StatusCore = function(key)
     local found, lib = Lookup(key)
     if found ~= false and MisfiledCopies(key) then
         local rec = DB.imported and DB.imported[key]
@@ -394,6 +442,7 @@ local function RecordImport(keys, before)
             fp = Fingerprint(Ronin.Sequences[key]),
             old = before and before[key] or "none",
             pending = true, t = now, s = REC_SCHEMA,
+            def = key:find("^RoninF") and LevelVersion(Ronin.Sequences[key]) or nil,
         }
         local _, lib = Lookup(key)
         Settle(rec, Fingerprint(lib))   -- GSE may already have stored it
@@ -431,6 +480,13 @@ function Ronin.InstallBatch(keys, overwrite, regkey)
         local src = Ronin.Sequences[key]
         if src then
             local seq = DeepCopy(src)
+            if key:find("^RoninF") then
+                local d = LevelVersion(seq)
+                if d then
+                    seq.MetaData.Default = d
+                    for _, k in ipairs(LEVEL_CTX) do seq.MetaData[k] = nil end
+                end
+            end
             seq.MetaData.GSEVersion = gseVersion
             seq.MetaData.TOC = toc
             -- authorship mark (invisible in game, does not change the macro)
@@ -601,7 +657,7 @@ local function UpdatableKeys(keys)
     local out = {}
     for _, key in ipairs(keys) do
         local st = StatusOf(key)
-        if st == "old" or st == "other" or st == "present" then out[#out + 1] = key end
+        if st == "old" or st == "other" or st == "present" or st == "level" then out[#out + 1] = key end
     end
     return out
 end
@@ -613,7 +669,7 @@ local function RefreshStatus(page)
     page.updKeys = {}
     for _, r in ipairs(page.rows) do
         local n = #r.group.seqs
-        local cur, present, upd, none, old, mine, mineold = 0, 0, 0, 0, nil, 0, 0
+        local cur, present, upd, none, old, mine, mineold, lvl, lvlName = 0, 0, 0, 0, nil, 0, 0, 0, nil
         for _, key in ipairs(r.group.seqs) do
             local st, v = StatusOf(key)
             if st == "current" then cur = cur + 1
@@ -621,6 +677,9 @@ local function RefreshStatus(page)
             elseif st == "none" then none = none + 1
             elseif st == "modified" then mine = mine + 1
             elseif st == "mineold" then mineold = mineold + 1
+            elseif st == "level" then
+                upd = upd + 1; lvl = lvl + 1; page.updKeys[#page.updKeys + 1] = key
+                lvlName = lvlName or LevelLabel(Ronin.Sequences[key], v)
             else upd = upd + 1; old = old or v; page.updKeys[#page.updKeys + 1] = key end
         end
         if cur == n then
@@ -629,6 +688,9 @@ local function RefreshStatus(page)
             r.status:SetText(ACCENT .. "Edited by you|r" .. DIM .. "\nnew Ronin version: Overwrite ON + Import|r")
         elseif upd == 0 and none == 0 and mine > 0 then
             r.status:SetText(ACCENT .. "Edited by you|r" .. DIM .. "\nUpdate keeps your changes|r")
+        elseif upd > 0 and upd == lvl then
+            needs = needs + 1
+            r.status:SetText(GOLD .. "New level range|r" .. DIM .. "\nUpdate switches to " .. tostring(lvlName) .. "|r")
         elseif upd > 0 then
             needs = needs + 1
             r.status:SetText(GOLD .. "Update available|r" .. (old and (DIM .. "\nyou have V" .. tostring(old) .. "|r") or (DIM .. "\ndifferent version|r")))
@@ -2196,6 +2258,21 @@ loginCheck:SetScript("OnEvent", function()
         if DB.toolsHint ~= ADDON_VERSION then
             DB.toolsHint = ADDON_VERSION
             Print("New: |cffffffff/ronin check|r (spells you miss), |cffffffff/ronin talents|r (copy the build), |cffffffff/ronin report|r (bug report text).")
+        end
+    end)
+end)
+
+-- WoW: Forever: at level 10 and 40 the macros get the next level range (Update sets it)
+local levelCheck = CreateFrame("Frame")
+levelCheck:RegisterEvent("PLAYER_LEVEL_UP")
+levelCheck:SetScript("OnEvent", function(_, _, newLevel)
+    if newLevel ~= 10 and newLevel ~= 40 then return end
+    if type(C_Timer) ~= "table" or not C_Timer.After then return end
+    C_Timer.After(3, function()
+        if not EnsureGSE() then return end
+        local ok, keys = pcall(AllUpdatable)
+        if ok and #keys > 0 then
+            Print(GOLD .. "Level " .. newLevel .. ": your WoW: Forever macros have a new level range.|r Type |cffffffff/ronin update|r (out of combat).")
         end
     end)
 end)

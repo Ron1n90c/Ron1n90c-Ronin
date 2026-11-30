@@ -1,4 +1,4 @@
--- Ronin Forever V4.1.4 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.1.5 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -31,10 +31,10 @@ local function Flat(name, specID, default, versions)
         v[i] = { Label = x[1], Actions = { loop }, InbuiltVariables = { Combat = true } }
     end
     return {
+        -- Only Default (4.4.1): a context value (Dungeon, Raid ...) wins over Default in GSE, so it would keep level 1-10
+        -- in every dungeon. The installer sets Default to the level range of the player at import.
         MetaData = {
             Name = name, Author = "Ronin", SpecID = specID, Default = default,
-            MythicPlus = default, Heroic = default, Dungeon = default, Timewalking = default,
-            Mythic = default, PVP = default, Raid = default, Scenario = default,
         },
         Versions = v,
     }

@@ -1245,7 +1245,6 @@ local function Flat(name, specID, notes, versions)
     end
     return {
         MetaData = { Name = name, Author = "Ronin", SpecID = specID, Default = 1,
-            MythicPlus = 1, Heroic = 1, Dungeon = 1, Timewalking = 1, Mythic = 1, PVP = 1, Raid = 1, Scenario = 1,
             Notes = notes, Help = notes },
         Versions = v,
     }

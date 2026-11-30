@@ -1,3 +1,11 @@
+RONIN - GSE SUITE 4.4.1-beta1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.5)   BETA
+ * WoW: Forever: Ronin now picks the level range of your macros (1-10, 10-40, 40-60) for your level when you import,
+   so you no longer edit the version in GSE. GSE greys out Save when a step is longer than 255 letters in your game
+   language (German spell names are longer), so some players could not switch to 40-60. Thank you for the report!
+ * WoW: Forever: in dungeons and raids the macros used the 1-10 version even after you changed it in GSE (the
+   Dungeon / Raid values in the macro stayed on 1-10). Now there is only one version setting: your level range.
+ * At level 10 and 40 Ronin tells you in chat; the row shows "New level range" and Update switches it.
+
 RONIN - GSE SUITE 4.4.0 - 2026-11-29   (Retail pack 7.3.7, WoW: Forever pack 4.1.4)
 Weekend release: normally Ronin ships on Thursday, but the WoW: Forever macros had wrong spec IDs (GSE showed
 Hunter under Druid and every Mage under Hunter), and many of you play Forever on the weekend. So I decided to
