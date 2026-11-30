@@ -1,3 +1,7 @@
+RONIN - GSE SUITE 4.4.1-beta2 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.5)   BETA
+ * WoW: Forever Bear tank: hold Alt for Swipe on packs (Swipe replaces Lacerate on several targets, like Consecration
+   on the Paladin). Ctrl is now Bash (interrupt in melee); Feral Charge (8-25 yards) goes on its own key.
+
 RONIN - GSE SUITE 4.4.1-beta1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.5)   BETA
  * WoW: Forever: Ronin now picks the level range of your macros (1-10, 10-40, 40-60) for your level when you import,
    so you no longer edit the version in GSE. GSE greys out Save when a step is longer than 255 letters in your game

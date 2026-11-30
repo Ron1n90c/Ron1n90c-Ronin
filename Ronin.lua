@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.1-beta1"
+local ADDON_VERSION = "4.4.1-beta2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -66,8 +66,8 @@ local KEYS_RETAIL = "|cff00e5ccYour keys (Retail)|r\n"
     .. "Hold the button: the Priority list picks the spell."
 local KEYS_FOREVER = "|cff00e5ccYour keys (WoW: Forever)|r\n"
     .. "|cffffd100Shift|r  heal\n"
-    .. "|cffffd100Ctrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel)\n"
-    .. "|cffffd100Alt|r  class extra (Consecration, totems, Concussion Blow, Bash, Rain of Fire, Frost Nova)\n"
+    .. "|cffffd100Ctrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash)\n"
+    .. "|cffffd100Alt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova)\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
     .. "Ronin picks the level range (1-10, 10-40, 40-60) for your level when you import. At level 10 and 40 press Update."
 local BLESS = "|cffffd100From one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"

@@ -114,17 +114,19 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
 })
 
 -- ---------------------------------------------------------------------------
--- FERAL DRUID TANK (no AoE, no Swipe)
+-- FERAL DRUID TANK (single target; hold Alt for Swipe on packs)
 --   1-10   caster (Bear Form is a level 10 quest): Moonfire once per target, then Wrath.
 --   10-40  Bear Form; ONE step holds Primal Bite, Lacerate, Maul - the first ready one is cast.
 --   40-60  Dire Bear Form + Frenzied Regeneration (Shift).
 -- Roar / Faerie Fire re-apply on a new target and every 25/30 s (no [debuff] in Forever).
--- Shift = heal, Ctrl = Feral Charge (interrupt), Alt = Bash (CC) - Entangling Roots as a caster.
+-- Shift = heal, Ctrl = Bash (melee interrupt / stun), Alt = Swipe (AoE, like Consecration on the Paladin) -
+-- Entangling Roots as a caster. 4.4.1: Swipe replaces Lacerate on packs (Forever guides); Feral Charge needs 8-25 yd, so
+-- it is useless from melee and goes on its own key.
 -- Travel form: put it on a separate key (casting your own form again takes it OFF).
 -- ---------------------------------------------------------------------------
 local DM1  = "/cast [mod:shift,@player]5185;[mod:alt]339"
-local DM   = "/cast [mod:shift,@player]5185;[mod:ctrl]1238122;[mod:alt]5211"
-local DM4  = "/cast [mod:shift]22842;[mod:ctrl]1238122;[mod:alt]5211"
+local DM   = "/cast [mod:shift,@player]5185;[mod:ctrl]5211;[mod:alt]779"
+local DM4  = "/cast [mod:shift]22842;[mod:ctrl]5211;[mod:alt]779"
 local BEAR = "/cast [noform:1] 5487"
 local DIRE = "/cast [noform:1] 9634"
 local ROAR   = "/castsequence [nomod] reset=target/25 99, null"
