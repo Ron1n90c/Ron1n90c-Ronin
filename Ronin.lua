@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.1-beta3"
+local ADDON_VERSION = "4.4.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -162,7 +162,7 @@ SubPack(PACKS.retail, "heal", "Heal", Ronin.RetailHealSequences, {
             { name = "Restoration Shaman", color = "|cff0070dd", sub = "Farseer  |  Totemic  (+ AoE, + Damage)", seqs = { "RoninHeal_RShaman_Farseer", "RoninHeal_RSham_Far_AoE", "RoninHeal_RShaman_Totemic", "RoninHeal_RSham_Tot_AoE", "RoninHeal_RShaman_Damage" }, specID = 264 },
 })
 SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
-            { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Druid_Cat" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
+            { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE in Bear)", seqs = { "RoninFDPS_Druid_Cat", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
             { name = "Balance Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Druid_Balance", "RoninFDPS_Druid_Balance_AoE" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
             { name = "Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter", "RoninFDPS_Hunter_AoE" }, icon = "Interface\\Icons\\INV_Weapon_Bow_07" },
             { name = "Arcane Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Arcane", "RoninFDPS_Mage_Arcane_AoE" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
@@ -179,10 +179,10 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Fury Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior_Fury", "RoninFDPS_Warrior_Fury_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
 })
 SubPack(PACKS.forever, "heal", "Heal", Ronin.ForeverHealSequences, {
-            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE + Damage)", seqs = { "RoninFHeal_Druid", "RoninFHeal_Druid_AoE", "RoninFHeal_Druid_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
+            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Druid", "RoninFHeal_Druid_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
             { name = "Holy Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Paladin", "RoninFHeal_Paladin_Damage" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
-            { name = "Holy Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE + Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_AoE", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
-            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE + Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_AoE", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
+            { name = "Holy Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
+            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
 })
 
 Ronin.Sequences = {}
@@ -1640,7 +1640,9 @@ local FOREVER_TREES = {
 -- WoW: Forever: spells our macros use as runes / Forever spells (the macro skips them when you do not have them).
 -- Talents are found in the game itself (your talent window), so this list stays short.
 local FOREVER_RUNE = {
-    [402927] = true, [407995] = true,
+    [402927] = true, [407995] = true, [1316697] = true, [412758] = true, [400574] = true, [1326079] = true,
+    [401502] = true, [402174] = true, [401859] = true, [408120] = true, [1322605] = true, [1293241] = true, [408521] = true,
+    [425336] = true, [16166] = true, [408341] = true, [1328617] = true, [1311606] = true,
     ["Arcane Blast"] = true, ["Frostfire Bolt"] = true, ["Penance"] = true, ["Circle of Healing"] = true,
     ["Prayer of Mending"] = true, ["Riptide"] = true, ["Lifebloom"] = true, ["Incinerate"] = true, ["Fire Nova"] = true,
     ["Bane of Agony"] = true, ["Wrack"] = true, ["Lightning Mastery"] = true, ["Rage of the Farseer"] = true,

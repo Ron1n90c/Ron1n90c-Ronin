@@ -1,4 +1,4 @@
-RONIN - GSE SUITE                                                    V4.4.0
+RONIN - GSE SUITE                                                    V4.4.1
 Tank, DPS and Heal macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
 Website: https://ron1n.cc   |   CurseForge: https://www.curseforge.com/wow/addons/ronin
 Ko-fi: https://ko-fi.com/ron1n90c   |   Patreon: https://www.patreon.com/RON1N90C
@@ -26,11 +26,15 @@ RETAIL V7.3.7 (Midnight)
            Delve (solo: cooldowns early + one defensive), Beginner (one defensive), Leveling (basic spells).
  Keys: Shift = heal, Alt = crowd control, interrupt on its own key.
 
-FOREVER V4.1.4 (WoW: Forever)
- TANK : Paladin, Warrior, Druid (Bear).
- DPS  : Paladin, Warrior (Arms, Fury), Druid (Cat, Balance), Hunter, Shaman (Enhancement, Elemental), Warlock, Mage, Priest (damage).
- HEAL : Paladin, Druid, Shaman, Priest (mouseover healing).
- Level ranges 1-10, 10-40, 40-60. Keys: Shift = heal, Ctrl = interrupt / stun, Alt = class extra.
+FOREVER V4.1.6 (WoW: Forever)
+ TANK : Paladin, Warrior, Druid (Bear). One single target and one AoE macro each.
+ DPS  : Paladin, Warrior (Arms, Fury), Druid (Cat, Balance), Hunter, Shaman (Enhancement, Elemental), Warlock, Mage,
+        Priest (damage). One single target and one AoE macro (Cat: the Bear AoE macro; Shadow Priest: one macro).
+ HEAL : Paladin, Druid, Shaman, Priest. A HEAL macro (one friend and the group) and a DAMAGE macro.
+        Hover a frame and hold the key: it heals the friend under your mouse, otherwise you.
+ Level ranges 1-10, 10-40, 40-60: Ronin picks the one for your level when you import (Update at 10 and 40).
+ Keys: Shift = heal, Ctrl = interrupt / stun, Alt = class extra (Heal macros: Shift = big heal, Alt = dispel).
+ Every spell is a spell ID: the macros work in every client language.
 
 WHY RONIN
  I'm Ron1n, a father and a working man. I made Ronin so everyone, casual or hardcore, can learn the rotation

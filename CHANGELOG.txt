@@ -1,30 +1,34 @@
-RONIN - GSE SUITE 4.4.1-beta3 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.6)   BETA
-After many talks with you on the forums: WoW: Forever now has a separate AoE macro, like Retail.
- * Tanks: Protection Warrior, Protection Paladin and Bear each get an AoE macro (Thunder Clap / Cleave,
-   Consecration, Swipe) next to the single-target one.
- * DPS: AoE macro for Retribution, Arms, Fury, Enhancement, Elemental, Balance, Hunter, all three Warlocks and
-   all three Mages (Consecration, Sweeping Strikes, Whirlwind, Magma Totem, Fire Nova, Chain Lightning, Multi-Shot,
-   Explosive Trap, Volley, Hellfire, Blizzard, Flamestrike, Blast Wave, Arcane Explosion, Hurricane).
-   Blizzard, Flamestrike, Volley and Hurricane go to your mouse cursor; the macro never breaks a channel.
-   Feral Cat and Shadow Priest have no AoE spell in Forever, so they keep one macro.
- * Heal: like Retail, every healer has a Damage macro (solo, leveling); Druid, Shaman and Priest also get an AoE
-   heal macro (Wild Growth, Chain Heal, Prayer of Healing). Holy Paladin has no group heal in Forever.
- * The new macros sit in the same row as the old one, so Import / Update installs them together.
- * Bear and Cat: Faerie Fire (Feral) now uses its own spell (it pointed to the caster Faerie Fire before).
- * Every step keeps a spell that is always ready (Bear: Maul behind Roar / Faerie Fire, Warrior: Heroic Strike behind
-   Battle Shout at 1-10).
+RONIN - GSE SUITE 4.4.1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.6)
+A big WoW: Forever update, made after many talks with you on the forums. It ships today instead of Thursday
+because there is a lot in it. Thank you for every report!
 
-RONIN - GSE SUITE 4.4.1-beta2 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.5)   BETA
- * WoW: Forever Bear tank: hold Alt for Swipe on packs (Swipe replaces Lacerate on several targets, like Consecration
-   on the Paladin). Ctrl is now Bash (interrupt in melee); Feral Charge (8-25 yards) goes on its own key.
-
-RONIN - GSE SUITE 4.4.1-beta1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.5)   BETA
- * WoW: Forever: Ronin now picks the level range of your macros (1-10, 10-40, 40-60) for your level when you import,
-   so you no longer edit the version in GSE. GSE greys out Save when a step is longer than 255 letters in your game
-   language (German spell names are longer), so some players could not switch to 40-60. Thank you for the report!
- * WoW: Forever: in dungeons and raids the macros used the 1-10 version even after you changed it in GSE (the
-   Dungeon / Raid values in the macro stayed on 1-10). Now there is only one version setting: your level range.
- * At level 10 and 40 Ronin tells you in chat; the row shows "New level range" and Update switches it.
+ * Single target + AoE: every WoW: Forever tank and DPS now has an AoE macro next to the single-target one, in the
+   same row (Import / Update installs both):
+   - Tanks: Protection Warrior (Thunder Clap, Cleave), Protection Paladin (Consecration), Bear (Swipe, Maul).
+   - DPS: Retribution, Arms, Fury, Enhancement, Elemental, Balance, Hunter, all three Warlocks, all three Mages
+     (Sweeping Strikes, Whirlwind, Magma Totem, Fire Nova, Chain Lightning, Multi-Shot, Explosive Trap, Volley,
+     Hellfire, Blizzard, Flamestrike, Blast Wave, Arcane Explosion, Hurricane).
+     Blizzard, Flamestrike, Volley and Hurricane go to your mouse cursor; the macro never breaks a channel.
+   - Feral Cat: fights packs in Bear Form, so its row also has the Bear AoE macro. Shadow Priest has no AoE spell
+     in WoW: Forever and keeps one macro.
+ * Healers: two macros each, Heal + Damage. The Heal macro heals one friend and the group (Wild Growth, Chain Heal,
+   Prayer of Mending, Prayer of Healing at most every 15 seconds); the Damage macro is for solo and leveling.
+   Shift = big heal and Alt = dispel on the friend under your mouse; the Ctrl crowd control of Paladin, Druid and
+   Priest moved to their Damage macro.
+ * Level range: Ronin now picks 1-10, 10-40 or 40-60 for your level when you import, so you never edit the macro in
+   GSE again (GSE greys out Save when a step is too long in your game language). In dungeons and raids the macros
+   used the 1-10 version before; now your level range counts everywhere. At level 10 and 40 Ronin tells you in chat
+   and Update switches the range.
+ * Every language: every spell in the WoW: Forever macros is now a spell ID from the WoW: Forever spell lists, so the
+   macros work in German, French and every other client language (Auto Shot, wand Shoot, Heal, Pyroblast and the new
+   Forever spells were English names before). Corrected IDs: Holy Shock, Slam, Ferocious Bite, Conflagrate, Curse of
+   the Elements. Every step is checked with the longer German spell names and stays under GSE's 255 letters.
+ * Removed spells that are not in WoW: Forever: Hammer of the Righteous, Lifebloom, Circle of Healing.
+ * Bear: Alt = Swipe, Ctrl = Bash (interrupt in melee), Feral Charge on its own key.
+ * Every step has a spell that is always ready (Protection Warrior Sunder Armor, Bear Lacerate behind Roar /
+   Faerie Fire, Elemental and Druid 1-10 castsequence with a fallback). Bear, Cat and Holy Priest 1-10 / 10-40
+   and Elemental 1-10 now keep the global cooldown busy 96% of the time in the simulation (83-92% before).
+ * Notes for the WoW: Forever tank macros (keys, versions, the AoE macro of the row).
 
 RONIN - GSE SUITE 4.4.0 - 2026-11-29   (Retail pack 7.3.7, WoW: Forever pack 4.1.4)
 Weekend release: normally Ronin ships on Thursday, but the WoW: Forever macros had wrong spec IDs (GSE showed

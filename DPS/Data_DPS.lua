@@ -1266,13 +1266,13 @@ local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
     { "Level 10-40", {
         { TGT, PMA, PSQ, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679", "/cast [nomod]879" },
-        { TGT, PMA, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]20473", "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
         { TGT, PMA, PSQ, "/cast 20271", "/cast 679" },
     } },
     { "Level 40-60", {
         { TGT, PM, PSQ, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast 679", "/cast [nomod]879" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]20473", "/cast 679" },
+        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
         { TGT, PM, PSQ, "/cast 20271", "/cast 679" },
     } },
 })
@@ -1295,9 +1295,9 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
         { TGT, BATTLE, WM, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
-        { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 12294", "/cast [nomod] 5308", "/cast [nomod] 1464" },
-        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1464" },
-        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 1464" },
+        { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 12294", "/cast [nomod] 5308", "/cast [nomod] 1240193" },
+        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
+        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 1240193" },
         { BATTLE, WM, BSH, "/cast [nomod] 7384", "/cast [nomod] 78" },
     } },
 })
@@ -1329,6 +1329,8 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
 local CM  = "/cast [mod:shift,@player]5185;[mod:ctrl]1238122"
 local CAT = "/cast [noform:3] 768"
 local CMA = "/cast [mod:shift,@player]5185;[mod:alt]339"
+-- Claw in Cat Form, Wrath before you have it (one line, so a press never does nothing)
+local CLAWW = "/cast [form,nomod] 1082; [nomod] 5176"
 local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
     "Feral Cat for WoW: Forever. Levels 1-10 (caster: Moonfire, Wrath), 10-40, 40-60. Cat Form comes at 20: until then the macro keeps casting Moonfire and Wrath. Keys: Shift = Healing Touch, Ctrl = Feral Charge (Alt = Entangling Roots as a caster).",
     {
@@ -1337,16 +1339,16 @@ local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
         { TGT, CMA, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        { TGT, CAT, CM, "/cast [form,nomod] 1082", "/castsequence [noform,nomod] reset=target 8921, 5176, 5176, 5176" },
-        { CAT, CM, "/castsequence [form,nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 22568", "/cast [noform,nomod] 5176" },
-        { TGT, CAT, CM, "/cast [form,nomod] Shifting Power", "/cast [form,nomod] 1082", "/cast [noform,nomod] 5176" },
-        { TGT, CAT, CM, "/castsequence [form,nomod] reset=target/30 16857, null", "/cast [noform,nomod] 5176" },
+        { TGT, CAT, CM, "/castsequence [noform,nomod] reset=target 8921, 5176, 5176, 5176", CLAWW },
+        { CM, "/castsequence [form,nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 1328618", CLAWW },
+        { TGT, CAT, CM, "/cast [form,nomod] 1322605", CLAWW },
+        { CAT, CM, "/castsequence [form,nomod] reset=target/30 770, null", CLAWW },
     } },
     { "Level 40-60", {
         { TGT, CAT, CM, "/cast [nomod] 5221", "/cast [nomod] 1082" },
-        { TGT, CAT, CM, "/castsequence [nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 22568", "/cast [nomod] 1082" },
-        { TGT, CAT, CM, "/cast [nomod] Shifting Power", "/cast [nomod] 1082" },
-        { TGT, CAT, CM, "/castsequence [nomod] reset=target/30 16857, null", "/cast [nomod] 1082" },
+        { CAT, CM, "/castsequence [nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 1328618", "/cast [nomod] 1082" },
+        { TGT, CAT, CM, "/cast [nomod] 1322605", "/cast [nomod] 1082" },
+        { CAT, CM, "/castsequence [nomod] reset=target/30 770, null", "/cast [nomod] 1082" },
     } },
 })
 
@@ -1355,9 +1357,9 @@ local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
 local SMA  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8071"
 local SM   = "/cast [mod:shift,@player]331;[mod:ctrl]8042"
 local TOTA = "/castsequence [mod:alt] reset=5 8075, 3599, null"
-local TOTB = "/castsequence [mod:alt] reset=5 8075, 8512, 8190, null"
+local TOTB = "/castsequence [mod:alt] reset=5 8075, 8512, null"
 local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
-    "Enhancement Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (press again for the next totem). Put the weapon imbue (Windfury Weapon) and Lightning Shield on by hand. From 10 the macro does not cast Lightning Bolt in melee (it resets your swing below 5 Maelstrom Weapon stacks): press it yourself at 5 stacks.",
+    "Enhancement Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (Strength of Earth, then Searing / Windfury Totem; press again for the next one). Put the weapon imbue (Windfury Weapon) and Lightning Shield on by hand. From 10 the macro does not cast Lightning Bolt in melee (it resets your swing below 5 Maelstrom Weapon stacks): press it yourself at 5 stacks.",
     {
     { "Level 1-10", {
         { TGT, SMA, "/cast [nomod] 403" },
@@ -1371,8 +1373,8 @@ local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
     { "Level 40-60", {
         { TGT, SM, TOTB, "/cast [nomod] 17364", "/cast [nomod] 8042" },
         { SM, TOTB, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
-        { SM, TOTB, "/cast [combat,nomod] Rage of the Farseer", "/cast [nomod] 17364", "/cast [nomod] Fire Nova" },
-        { TGT, SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] Fire Nova" },
+        { SM, TOTB, "/cast [combat,nomod] 425336", "/cast [nomod] 17364", "/cast [nomod] 408341" },
+        { TGT, SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] 408341" },
     } },
 })
 local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
@@ -1380,7 +1382,7 @@ local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
     {
     { "Level 1-10", {
         { TGT, SMA, "/cast [nomod] 403" },
-        { TGT, SMA, "/castsequence [nomod] reset=target 8050, 403, 403" },
+        { TGT, SMA, "/castsequence [nomod] reset=target 8050, 403, 403", "/cast [nomod] 403" },
     } },
     { "Level 10-40", {
         { TGT, SM, TOTA, "/cast [nomod] 421", "/cast [nomod] 403" },
@@ -1389,7 +1391,7 @@ local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
     } },
     { "Level 40-60", {
         { SM, TOTB, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 403" },
-        { SM, TOTB, "/cast [combat,nomod] Lightning Mastery", "/cast [nomod] 403" },
+        { SM, TOTB, "/cast [combat,nomod] 16166", "/cast [nomod] 403" },
         { TGT, SM, TOTB, "/cast [nomod] 421", "/cast [nomod] 403" },
         { TGT, SM, TOTB, "/cast [nomod] 403" },
     } },
@@ -1400,7 +1402,7 @@ local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
 -- Mage keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. No wand lines (Shoot is a toggle): use your wand by hand.
 -- DoTs are single-spell castsequences with a fallback cast, so they never stall on a spell you have not learned yet.
 local WLM  = "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740"
-local WRK  = "/cast [nomod] Wrack"
+local WRK  = "/cast [nomod] 1316697"
 local LCH  = "/stopmacro [channeling]"
 local PETA = "/cast [nopet,nodead]688"
 local PETB = "/cast [nopet,nodead]697"
@@ -1412,22 +1414,22 @@ local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/24 Bane of Agony, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
         { TGT, WLM, PETA, PATK, "/cast [nomod] 686" },
     } },
     { "Level 10-40", {
         { LCH, TGT, WLM, "/castsequence [nomod] reset=target/18 172, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/24 Bane of Agony, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/24 980, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, WLM, "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, WLM, "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, WLM, PETB, PATK, WRK, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
         { LCH, TGT, WLM, "/castsequence [nomod] reset=target/18 172, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/24 Bane of Agony, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/24 980, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, WLM, "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, WLM, "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/60 1490, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/60 440892, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, WLM, PETB, PATK, WRK, "/cast [nomod] 686" },
     } },
 })
@@ -1437,22 +1439,22 @@ local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/24 Bane of Agony, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
         { TGT, WLM, PETA, PATK, "/cast [nomod] 686" },
     } },
     { "Level 10-40", {
         { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/24 Bane of Agony, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
+        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
         { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/24 Bane of Agony, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
+        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
     } },
 })
 local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
@@ -1465,17 +1467,17 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
     } },
     { "Level 10-40", {
         { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/cast [nomod] 17962", "/cast [nomod] 17877", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 686" },
         { WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
         { TGT, WLM, PETB, PATK, "/cast [nomod] 5676", "/cast [nomod] 686" },
         { TGT, WLM, PETB, PATK, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] Incinerate", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/cast [nomod] 17962", "/cast [nomod] 17877", "/cast [nomod] Incinerate" },
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] Incinerate", "/cast [nomod] 686" },
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/24 Bane of Agony, null", "/cast [nomod] Incinerate", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/cast [nomod] Incinerate", "/cast [nomod] 686" },
+        { WLM, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 412758" },
+        { WLM, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { TGT, WLM, PETB, PATK, "/cast [nomod] 412758", "/cast [nomod] 686" },
     } },
 })
 local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
@@ -1487,15 +1489,15 @@ local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
         { TGT, MGM, "/cast [nomod] 116" },
     } },
     { "Level 10-40", {
-        { TGT, MGM, "/cast [nomod] Arcane Blast", "/cast [nomod] 5143", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] Arcane Blast", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] Arcane Blast", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 400574", "/cast [nomod] 5143", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 400574", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 400574", "/cast [nomod] 116" },
     } },
     { "Level 40-60", {
-        { TGT, MGM, "/cast [nomod] Arcane Blast", "/cast [nomod] 5143" },
-        { TGT, MGM, "/castsequence [nomod] reset=30 2136, 2136, 2136, Pyroblast", "/cast [nomod] Arcane Blast" },
-        { TGT, MGM, "/cast [nomod] Arcane Wrath", "/cast [nomod] Arcane Blast" },
-        { TGT, MGM, "/cast [combat,nomod] 12042", "/cast [nomod] Arcane Blast" },
+        { TGT, MGM, "/cast [nomod] 400574", "/cast [nomod] 5143" },
+        { TGT, MGM, "/castsequence [nomod] reset=30 2136, 2136, 2136, 11366", "/cast [nomod] 400574" },
+        { TGT, MGM, "/cast [nomod] 1326079", "/cast [nomod] 400574" },
+        { TGT, MGM, "/cast [combat,nomod] 12042", "/cast [nomod] 400574" },
     } },
 })
 local FFIR = Flat("RoninFDPS_Mage_Fire", 63,
@@ -1511,10 +1513,10 @@ local FFIR = Flat("RoninFDPS_Mage_Fire", 63,
         { TGT, MGM, "/cast [nomod] 11129", "/cast [nomod] 2948", "/cast [nomod] 133" },
     } },
     { "Level 40-60", {
-        { TGT, MGM, "/cast [nomod] Frostfire Bolt", "/cast [nomod] 133" },
-        { TGT, MGM, "/castsequence [nomod] reset=30 2136, 2136, 2136, Pyroblast", "/cast [nomod] Frostfire Bolt", "/cast [nomod] 133" },
-        { TGT, MGM, "/castsequence [nomod] reset=target/25 2948, null", "/cast [nomod] Frostfire Bolt", "/cast [nomod] 133" },
-        { TGT, MGM, "/cast [combat,nomod] 11129", "/cast [nomod] Frostfire Bolt", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 401502", "/cast [nomod] 133" },
+        { TGT, MGM, "/castsequence [nomod] reset=30 2136, 2136, 2136, 11366", "/cast [nomod] 401502", "/cast [nomod] 133" },
+        { TGT, MGM, "/castsequence [nomod] reset=target/25 2948, null", "/cast [nomod] 401502", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [combat,nomod] 11129", "/cast [nomod] 401502", "/cast [nomod] 133" },
     } },
 })
 local FFRO = Flat("RoninFDPS_Mage_Frost", 64,
@@ -1539,9 +1541,9 @@ local FFRO = Flat("RoninFDPS_Mage_Frost", 64,
 -- Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap. The macro calls / revives your pet (from level 10),
 -- keeps Auto Shot running (the "!" never turns it off), Serpent Sting and Hunter's Mark once per target.
 local HUM = "/cast [mod:shift]136;[mod:ctrl]5116;[mod:alt]1499"
-local PETH = "/cast [@pet,dead]Revive Pet;[nopet]Call Pet"
-local HAUTO = "/cast [nomod]!Auto Shot"
-local ASP = "/cast [nomod]!Aspect of the Hawk"
+local PETH = "/cast [@pet,dead]982;[nopet]883"
+local HAUTO = "/cast [nomod]!75"
+local ASP = "/cast [nomod]!13165"
 local FHUN = Flat("RoninFDPS_Hunter", 253,
     "Hunter for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap. The macro calls or revives your pet (from level 10) and sends it in, keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark go once on each target. Raptor Strike and Mongoose Bite when the mob reaches you. Aimed Shot, Bestial Wrath and the runes (Chimera Shot, Explosive Shot, Kill Command, Steady Shot) are used when you have them.",
     {
@@ -1551,17 +1553,18 @@ local FHUN = Flat("RoninFDPS_Hunter", 253,
         { TGT, HUM, "/castsequence [nomod] reset=target/120 1130, null", "/cast [nomod] 2973" },
     } },
     { "Level 10-40", {
-        { TGT, HUM, PETH, PATK, HAUTO, "/cast [nomod] 3044" },
+        { TGT, HUM, PETH, PATK, "/cast [nomod] 3044" },
         { TGT, HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [nomod] 3044" },
         { TGT, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", "/cast [nomod] 2973" },
         { TGT, HUM, PATK, "/cast [nomod] 19434", "/cast [nomod] 2643", "/cast [nomod] 3044" },
         { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", "/cast [nomod] 3044" },
     } },
     { "Level 40-60", {
-        { TGT, HUM, PETH, PATK, HAUTO, "/cast [nomod] 19434", "/cast [nomod] 3044" },
-        { HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [combat,nomod] Summon Hawk", "/cast [nomod] 3044" },
-        { HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", "/cast [combat,nomod] Summon Hawk", "/cast [nomod] 2643" },
-        { TGT, HUM, PATK, "/cast [nomod,combat] 3045", "/cast [nomod,combat] 19574", "/cast [nomod] 19434" },
+        { TGT, HUM, HAUTO, "/cast [nomod] 19434", "/cast [nomod] 3044" },
+        { HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [combat,nomod] 1293241", "/cast [nomod] 3044" },
+        { HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", "/cast [combat,nomod] 1293241", "/cast [nomod] 2643" },
+        { HUM, "/cast [nomod,combat] 3045", "/cast [nomod,combat] 19574", "/cast [nomod] 19434" },
+        { TGT, HUM, PETH, PATK, "/cast [nomod] 3044" },
         { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", "/cast [nomod] 2643" },
     } },
 })
@@ -1571,7 +1574,7 @@ local FHUN = Flat("RoninFDPS_Hunter", 253,
 -- Shift = heal on yourself, Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. The wand is used only if you have one.
 local PRA = "/cast [mod:shift,@player]2050;[mod:ctrl]8122;[mod:alt,@player]17"
 local PRB = "/cast [mod:shift,@player]2061;[mod:ctrl]8122;[mod:alt,@player]17"
-local WAND = "/cast [nomod,equipped:Wands]!Shoot;[nomod]585"
+local WAND = "/cast [nomod,equipped:Wands]!5019;[nomod]585"
 local CHAN = "/stopmacro [channeling]"
 local FPRI = Flat("RoninFDPS_Priest", 258,
     "Priest DAMAGE for WoW: Forever (leveling, solo). Levels 1-10, 10-40, 40-60. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay and Shadow Word: Death from 40. The macro waits while Mind Flay channels.",
@@ -1581,17 +1584,17 @@ local FPRI = Flat("RoninFDPS_Priest", 258,
         { TGT, PRA, "/cast [nomod] 585" },
     } },
     { "Level 10-40", {
-        { TGT, PRA, "/castsequence [nomod] reset=target/18 589, null", WAND },
-        { TGT, PRA, "/cast [nomod] 8092", "/cast [nomod] 14914", WAND },
-        { TGT, PRA, "/cast [nomod] Penance", WAND },
+        { PRA, "/castsequence [nomod] reset=target/18 589, null", WAND },
+        { PRA, "/cast [nomod] 8092", "/cast [nomod] 14914", WAND },
+        { TGT, PRA, "/cast [nomod] 402174", WAND },
         { TGT, PRA, WAND },
     } },
     { "Level 40-60", {
-        { CHAN, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 8092", "/cast [nomod] 15407" },
+        { CHAN, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
         { CHAN, TGT, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407" },
-        { CHAN, TGT, PRB, "/castsequence [nomod] reset=target/24 Devouring Plague, null", "/cast [nomod] 15407" },
-        { CHAN, TGT, PRB, "/castsequence [nomod] reset=target/60 Vampiric Embrace, null", "/cast [nomod] 15407" },
-        { CHAN, TGT, PRB, "/cast [nomod] 15407", WAND },
+        { CHAN, PRB, "/castsequence [nomod] reset=target/24 2944, null", "/cast [nomod] 15407" },
+        { CHAN, PRB, "/castsequence [nomod] reset=target/60 15286, null", "/cast [nomod] 15407" },
+        { CHAN, PRB, "/cast [nomod] 15407", WAND },
     } },
 })
 
@@ -1614,16 +1617,17 @@ local FBAL = Flat("RoninFDPS_Druid_Balance", 102,
         { TGT, BMA, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        { TGT, BMB, "/castsequence [nomod] reset=target/12 8921, null", "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
-        { TGT, BMB, "/castsequence [nomod] reset=target/40 770, null", "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target/40 770, null", "/cast [nomod] 5176" },
         { TGT, BMB, "/castsequence [nomod] reset=target/12 5570, null", "/cast [nomod] 5176" },
         { TGT, BMB, "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
     } },
     { "Level 40-60", {
-        { UNMK, BMC, "/castsequence [nomod] reset=target/12 5570, null", WSS, WRF },
-        { UNMK, BMC, "/castsequence [nomod] reset=target/12 8921, null", WSS, WRF },
+        { UNMK, BMC, "/castsequence [nomod] reset=target/12 5570, null", WRF },
+        { UNMK, BMC, "/castsequence [nomod] reset=target/12 8921, null", WRF },
+        { TGT, UNMK, BMC, WSS, WRF },
         { TGT, UNMK, MKF, BMC, WRF },
-        { UNMK, BMC, "/castsequence [nomod] reset=target/40 770, null", WSS, WRF },
+        { UNMK, BMC, "/castsequence [nomod] reset=target/40 770, null", WRF },
     } },
 })
 
@@ -1710,7 +1714,7 @@ local FSHK  = "/castsequence [nomod] reset=target/12 8050, null"
 -- AoE macros: Alt = one totem (Magma Totem is in the steps), so the steps stay short.
 local SMX  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8075"
 local SMW  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8512"
-local FNV  = "/cast [nomod] Fire Nova"
+local FNV  = "/cast [nomod] 408341"
 local SST  = "/cast [nomod] 17364"
 local ESH  = "/cast [nomod] 8042"
 local CHL  = "/cast [nomod] 421"
@@ -1731,7 +1735,7 @@ local FENH_AOE = Flat("RoninFDPS_Shaman_Enh_AoE", 263,
         { TGT, SMW, SST, FNV, ESH },
         { TGT, SMW, MAGMA, SST, FNV },
         { TGT, SMW, FSHK, SST, FNV },
-        { TGT, SMW, "/cast [combat,nomod] Rage of the Farseer", SST, FNV },
+        { TGT, SMW, "/cast [combat,nomod] 425336", SST, FNV },
     } },
 })
 
@@ -1750,7 +1754,7 @@ local FELE_AOE = Flat("RoninFDPS_Shaman_Ele_AoE", 262,
     { "Level 40-60", {
         { TGT, SMX, MAGMA, CHL, LBT },
         { TGT, SMX, FSHK, FNV, LBT },
-        { TGT, SMX, "/cast [combat,nomod] Lightning Mastery", CHL, LBT },
+        { TGT, SMX, "/cast [combat,nomod] 16166", CHL, LBT },
         { TGT, SMX, CHL, FNV, LBT },
     } },
 })
@@ -1765,14 +1769,15 @@ local FHUN_AOE = Flat("RoninFDPS_Hunter_AoE", 253,
         { TGT, HUM, HAUTO, "/cast [nomod] 2973", "/cast [nomod] 3044" },
     } },
     { "Level 10-40", {
-        { TGT, HUM, PETH, PATK, HAUTO, MSH, "/cast [nomod] 3044" },
+        { TGT, HUM, HAUTO, MSH, "/cast [nomod] 3044" },
+        { TGT, HUM, PETH, PATK, MSH, "/cast [nomod] 3044" },
         { TGT, HUM, HAUTO, "/cast [nomod] 13813", MSH, "/cast [nomod] 3044" },
         { TGT, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", MSH },
         { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", MSH },
     } },
     { "Level 40-60", {
         { CHN, TGT, HUM, HAUTO, MSH, VOLLEY },
-        { CHN, HUM, "/cast [nomod] 13813", "/cast [combat,nomod] Summon Hawk", VOLLEY },
+        { CHN, HUM, "/cast [nomod] 13813", "/cast [combat,nomod] 1293241", VOLLEY },
         { CHN, HUM, PETH, PATK, VOLLEY },
         { CHN, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", VOLLEY },
         { CHN, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", VOLLEY },
@@ -1802,9 +1807,9 @@ local function WLK_AOE(name, spec, head, dot1, dot2)
     } },
     })
 end
-local DOT_COR = "/castsequence [nomod] reset=target/18 Corruption, null"
-local DOT_BOA = "/castsequence [nomod] reset=target/24 Bane of Agony, null"
-local DOT_IMM = "/castsequence [nomod] reset=target/15 Immolate, null"
+local DOT_COR = "/castsequence [nomod] reset=target/18 172, null"
+local DOT_BOA = "/castsequence [nomod] reset=target/24 980, null"
+local DOT_IMM = "/castsequence [nomod] reset=target/15 348, null"
 local FAFF_AOE = WLK_AOE("RoninFDPS_Warlock_Aff_AoE", 265, "Affliction Warlock AoE for WoW: Forever. Corruption and Bane of Agony on your target, then Hellfire; Shadow Bolt before you learn Hellfire.", DOT_COR, DOT_BOA)
 local FDEM_AOE = WLK_AOE("RoninFDPS_Warlock_Demo_AoE", 266, "Demonology Warlock AoE for WoW: Forever. Corruption and Immolate on your target, your demon on it, then Hellfire; Shadow Bolt before you learn Hellfire.", DOT_COR, DOT_IMM)
 local FDES_AOE = WLK_AOE("RoninFDPS_Warlock_Destro_AoE", 267, "Destruction Warlock AoE for WoW: Forever. Immolate and Corruption on your target, then Hellfire; Shadow Bolt before you learn Hellfire.", DOT_IMM, DOT_COR)
@@ -1860,9 +1865,9 @@ local FARC_AOE = Flat("RoninFDPS_Mage_Arcane_AoE", 62,
         { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] 116" },
     } },
     { "Level 40-60", {
-        { TGT, MGM, AEX, "/cast [nomod] Arcane Blast" },
-        { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] Arcane Blast" },
-        { TGT, MGM, "/cast [combat,nomod] 12042", AEX, "/cast [nomod] Arcane Blast" },
+        { TGT, MGM, AEX, "/cast [nomod] 400574" },
+        { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] 400574" },
+        { TGT, MGM, "/cast [combat,nomod] 12042", AEX, "/cast [nomod] 400574" },
     } },
 })
 

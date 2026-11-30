@@ -15,7 +15,7 @@ local _, Ronin = ...
 local TGT = "/targetenemy [noexists][dead]"
 
 -- steps: list of macros (list of lines). Sequential, like the originals.
-local function Flat(name, specID, default, versions)
+local function Flat(name, specID, default, versions, notes)
     local v = {}
     for i, x in ipairs(versions) do
         local acts = {}
@@ -34,7 +34,7 @@ local function Flat(name, specID, default, versions)
         -- Only Default (4.4.1): a context value (Dungeon, Raid ...) wins over Default in GSE, so it would keep level 1-10
         -- in every dungeon. The installer sets Default to the level range of the player at import.
         MetaData = {
-            Name = name, Author = "Ronin", SpecID = specID, Default = default,
+            Name = name, Author = "Ronin", SpecID = specID, Default = default, Notes = notes, Help = notes,
         },
         Versions = v,
     }
@@ -55,25 +55,26 @@ local PSEQ1 = "/castsequence [nomod] reset=combat/28 20154, null"
 local PSEQ  = "/castsequence [nomod] reset=combat/28 1311649, null"
 local function P(m, ...) return { TGT, m, ... } end
 
+local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal once a fight, Judgement in every step, Holy Strike, Holy Shield and Holy Shock when you have them. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
     { "Level 1-10", {
         P(PM1, PSEQ1, "/cast 20271", "/cast 679"),
         P(PM1, "/cast 20271", "/cast 679"),
     } },
     { "Level 10-40", {
-        P(PM1, PSEQ, "/cast 20271", "/cast 679", "/cast [nomod]20925"),
+        P(PM1, PSEQ, "/cast 20271", "/cast 679"),
         P(PM1, "/cast 20271", "/cast [nomod]20925", "/cast 679"),
-        P(PM1, "/cast 20271", "/cast 679", "/cast [nomod]20473"),
+        P(PM1, "/cast 20271", "/cast 679", "/cast [nomod]1311606"),
         P(PM1, PSEQ, "/cast 20271", "/cast 679"),
     } },
     { "Level 40-60", {
-        P(PM, PSEQ, "/cast 20271", "/cast 679", "/cast [nomod]20925"),
+        P(PM, PSEQ, "/cast 20271", "/cast 679"),
         P(PM, "/cast 20271", "/cast [nomod]20925", "/cast 679"),
-        P(PM, "/cast 20271", "/cast [nomod]Hammer of the Righteous", "/cast [nomod]20473", "/cast 679"),
+        P(PM, "/cast 20271", "/cast [nomod]1311606", "/cast 679"),
         P(PM, "/cast 20271", "/cast 679", "/cast [nomod]20925"),
         P(PM, PSEQ, "/cast 20271", "/cast 679"),
     } },
-})
+}, NOTE_PAL)
 
 -- ---------------------------------------------------------------------------
 -- PROTECTION WARRIOR (Defensive Stance from level 10; no Devastate in Forever)
@@ -87,31 +88,32 @@ local DEMO = "/castsequence [nomod] reset=combat/28 1160, null"
 local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
 local function W(...) return { TGT, STANCE, WM, ... } end
 
+local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     -- below 10 there is no Defensive Stance: Battle Stance fighting
     { "Level 1-10", {
         { TGT, WM, "/cast [nomod] 78" },
         { TGT, WM, "/cast [nomod] 6343", "/cast [nomod] 78" },
         { TGT, WM, "/castsequence [nomod] reset=combat 6673, null", "/cast [nomod] 78" },
-        { TGT, WM, "/castsequence [nomod] reset=target 772, null" },
+        { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
-        W("/cast [nomod] 23922", "/cast [combat,nomod] 6572"),
-        W("/cast [combat,nomod] 2565", "/cast [nomod] 23922", "/cast [combat,nomod] 6572"),
-        W("/cast [combat,nomod] 6572", "/cast [nomod] 23922", "/cast [nomod] 6343"),
-        W(DEMO, "/cast [combat,nomod] 7386"),
+        W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
+        W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
+        W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
+        { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
         W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
         { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
     } },
     { "Level 40-60", {
-        W("/cast [nomod] 23922", "/cast [combat,nomod] 6572"),
-        W("/cast [combat,nomod] 2565", "/cast [nomod] 23922", "/cast [combat,nomod] 6572"),
-        W("/cast [combat,nomod] 6572", "/cast [nomod] 23922", "/cast [nomod] 6343"),
-        W(DEMO, "/cast [combat,nomod] 7386"),
+        W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
+        W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
+        W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
+        { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
         W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
         { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
     } },
-})
+}, NOTE_WAR)
 
 -- ---------------------------------------------------------------------------
 -- FERAL DRUID TANK (single target; hold Alt for Swipe on packs)
@@ -130,10 +132,11 @@ local DM4  = "/cast [mod:shift]22842;[mod:ctrl]5211;[mod:alt]779"
 local BEAR = "/cast [noform:1] 5487"
 local DIRE = "/cast [noform:1] 9634"
 local ROAR   = "/castsequence [nomod] reset=target/25 99, null"
-local FAERIE = "/castsequence [nomod] reset=target/30 16857, null"
+local FAERIE = "/castsequence [nomod] reset=target/30 770, null"
 local function B(...) return { TGT, BEAR, DM, ... } end
 local function D(...) return { TGT, DIRE, DM4, ... } end
 
+local NOTE_DRU = "Bear tank for WoW: Forever, single target. Caster until Bear Form (level 10), then Primal Bite, Lacerate, Maul, Faerie Fire and Demoralizing Roar; Dire Bear Form from 40. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Feral Charge goes on its own key. Packs: RoninForever_Druid_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local DRUID = Flat("RoninForever_Druid", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
@@ -142,29 +145,29 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
     { "Level 10-40", {
         B("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
         B("/cast [nomod] 1328617", "/cast [nomod] 6807"),
-        B(FAERIE, "/cast [nomod] 6807"),
+        B(FAERIE, "/cast [nomod] 1328617"),
         B("/cast [nomod] 6807"),
-        B(ROAR, "/cast [nomod] 6807"),
+        B(ROAR, "/cast [nomod] 1328617"),
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
         D("/cast [nomod] 1328617", "/cast [nomod] 6807"),
-        D(FAERIE, "/cast [nomod] 6807"),
+        D(FAERIE, "/cast [nomod] 1328617"),
         D("/cast [nomod] 6807"),
-        D(ROAR, "/cast [nomod] 6807"),
+        D(ROAR, "/cast [nomod] 1328617"),
     } },
-})
+}, NOTE_DRU)
 
 -- ===========================================================================
 -- AoE TANK MACROS (4.4.1): one more macro per tank for packs, same keys as the single-target macro.
 -- Forever guides: Warrior Thunder Clap > Shield Slam > Revenge > Sunder Armor > Cleave (Cleave only with spare rage);
--- Paladin keeps Consecration up on packs; Bear: Swipe replaces Lacerate, Maul with spare rage.
+-- Paladin keeps Consecration up on packs (Hammer of the Righteous is not in WoW: Forever); Bear: Swipe replaces Lacerate, Maul with spare rage.
 -- Level 1-10 plays like the single-target macro (no AoE spells yet).
 -- ===========================================================================
 local HS = "/cast 679"
 local J  = "/cast 20271"
 local CONS = "/cast [nomod]26573"
-local HOTR = "/cast [nomod]Hammer of the Righteous"
+local NOTE_PAL_AOE = "Protection Paladin AoE for WoW: Forever, for packs. Consecration on cooldown, Judgement, Holy Shield, Holy Strike, Holy Shock (30). Consecration costs a lot of mana. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     { "Level 1-10", {
         P(PM1, J, CONS, HS),
@@ -179,16 +182,17 @@ local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     { "Level 40-60", {
         P(PM, J, CONS, HS),
         P(PM, J, "/cast [nomod]20925", CONS, HS),
-        P(PM, J, HOTR, CONS, HS),
+        P(PM, J, "/cast [nomod]1311606", CONS, HS),
         P(PM, J, CONS, "/cast [nomod]20925", HS),
         P(PM, PSEQ, J, HS),
     } },
-})
+}, NOTE_PAL_AOE)
 
 local TC = "/cast [nomod] 6343"
 local SUN = "/cast [nomod] 7386"
 local SSL = "/cast [nomod] 23922"
 local REV = "/cast [nomod] 6572"
+local NOTE_WAR_AOE = "Protection Warrior AoE for WoW: Forever, for packs. Thunder Clap, Shield Slam, Revenge, Shield Block, Sunder Armor, Cleave with spare rage, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
     { "Level 1-10", {
         { TGT, WM, TC, "/cast [nomod] 78" },
@@ -199,7 +203,7 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
         W(TC, SSL, SUN),
         W("/cast [combat,nomod] 2565", REV, SUN),
         W(REV, TC, SUN),
-        W(DEMO, SUN),
+        { STANCE, WM, DEMO, SUN },
         W("/cast [nomod] 845", SUN),
         { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
     } },
@@ -208,15 +212,16 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
         W("/cast [combat,nomod] 2565", REV, SUN),
         W(REV, TC, SUN),
         W(SSL, REV, SUN),
-        W(DEMO, SUN),
+        { STANCE, WM, DEMO, SUN },
         W("/cast [nomod] 845", SUN),
         { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
     } },
-})
+}, NOTE_WAR_AOE)
 
 local SWIPE = "/cast [nomod] 779"
 -- Maul (next swing, off the global cooldown) behind Swipe: Swipe comes at 16, and spare rage goes into Maul.
 local MAUL = "/cast [nomod] 6807"
+local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). Swipe (from 16; until then use the single-target macro) with Maul for spare rage, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
@@ -224,17 +229,19 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
     } },
     { "Level 10-40", {
         B("/cast [nomod] 407995", SWIPE, MAUL),
-        B(ROAR, SWIPE, MAUL),
-        B(FAERIE, SWIPE, MAUL),
-        B(SWIPE, MAUL),
+        { BEAR, DM, ROAR, SWIPE, MAUL },
+        B(SWIPE, "/cast [nomod] 1328617"),
+        B("/cast [nomod] 1328617", SWIPE),
+        { BEAR, DM, FAERIE, SWIPE, MAUL },
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", SWIPE, MAUL),
-        D(ROAR, SWIPE, MAUL),
-        D(FAERIE, SWIPE, MAUL),
-        D(SWIPE, MAUL),
+        { DIRE, DM4, ROAR, SWIPE, MAUL },
+        D(SWIPE, "/cast [nomod] 1328617"),
+        D("/cast [nomod] 1328617", SWIPE),
+        { DIRE, DM4, FAERIE, SWIPE, MAUL },
     } },
-})
+}, NOTE_DRU_AOE)
 
 Ronin.ForeverSequences = {
     RoninForever_Paladin = PALADIN,
