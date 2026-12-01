@@ -175,12 +175,12 @@ Retail.RoninHeal_Mist_Harm_AoE = Heal("RoninHeal_Mist_Harm_AoE", 270, C_MW, {
 })
 
 Retail.RoninHeal_Holy_Herald = Heal("RoninHeal_Holy_Herald", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Eternal Flame") },
+    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { S("Divine Toll", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory") },
+    { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Judgment") },
+    { S("Avenging Wrath", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
 }, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Herald of the Sun. Herald of the Sun hero tree (Dawnlight, Eternal Flame, Sun's Avatar with Avenging Wrath). Hover a frame and hold the key: Holy Shock on cooldown, Holy Shock and Judgment build Holy Power, Eternal Flame is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Flash of Light spends Infusion of Light. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
     { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
@@ -188,25 +188,25 @@ Retail.RoninHeal_Holy_Herald = Heal("RoninHeal_Holy_Herald", 65, C_HP, {
 })
 
 Retail.RoninHeal_Holy_Herald_AoE = Heal("RoninHeal_Holy_Herald_AoE", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Light of Dawn") },
-    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn") },
+    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
+    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Eternal Flame") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Judgment") },
+    { S("Avenging Wrath", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
 }, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Herald of the Sun. Herald of the Sun hero tree (Dawnlight, Eternal Flame, Sun's Avatar with Avenging Wrath). Hover a frame and hold the key: Holy Shock on cooldown, Holy Shock and Judgment build Holy Power, Eternal Flame is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Flash of Light spends Infusion of Light. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), S("Light of Dawn") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory") },
+    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
 })
 
 Retail.RoninHeal_Holy_Lightsmith = Heal("RoninHeal_Holy_Lightsmith", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Word of Glory") },
+    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { S("Divine Toll", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment") },
+    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
 }, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Lightsmith. Lightsmith hero tree (Holy Armaments, Hammer and Anvil from Judgment, Blessing of the Forge). Hover a frame and hold the key: Holy Shock and Judgment build Holy Power, Word of Glory is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Holy Armaments with Avenging Wrath. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
     { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
@@ -214,21 +214,21 @@ Retail.RoninHeal_Holy_Lightsmith = Heal("RoninHeal_Holy_Lightsmith", 65, C_HP, {
 })
 
 Retail.RoninHeal_Holy_Light_AoE = Heal("RoninHeal_Holy_Light_AoE", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Light of Dawn") },
-    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn") },
+    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
+    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment") },
+    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
 }, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Lightsmith. Lightsmith hero tree (Holy Armaments, Hammer and Anvil from Judgment, Blessing of the Forge). Hover a frame and hold the key: Holy Shock and Judgment build Holy Power, Word of Glory is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Holy Armaments with Avenging Wrath. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), S("Light of Dawn") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory") },
+    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
     { S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
 })
 
 Retail.RoninHeal_Resto_Keeper = Heal("RoninHeal_Resto_Keeper", 105, C_RD, {
     { R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend") },
+    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@mouseover,help][@player]Regrowth"), R("/cast [@mouseover,help][@player]Rejuvenation") },
@@ -243,7 +243,7 @@ Retail.RoninHeal_Resto_Keeper = Heal("RoninHeal_Resto_Keeper", 105, C_RD, {
 Retail.RoninHeal_Resto_Keeper_AoE = Heal("RoninHeal_Resto_Keeper_AoE", 105, C_RD, {
     { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Swiftmend") },
     { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend") },
+    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@player]Efflorescence"), R("/cast [@mouseover,help][@player]Wild Growth") },
     { R("/cast [@mouseover,help][@player]Regrowth"), R("/cast [@mouseover,help][@player]Rejuvenation") },
     { S("Convoke the Spirits", "c"), S("Nature's Swiftness", "c"), R("/cast [@mouseover,help][@player]Regrowth") },
@@ -256,7 +256,7 @@ Retail.RoninHeal_Resto_Keeper_AoE = Heal("RoninHeal_Resto_Keeper_AoE", 105, C_RD
 
 Retail.RoninHeal_Resto_Wildstalk = Heal("RoninHeal_Resto_Wildstalk", 105, C_RD, {
     { R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend") },
+    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Regrowth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
@@ -271,7 +271,7 @@ Retail.RoninHeal_Resto_Wildstalk = Heal("RoninHeal_Resto_Wildstalk", 105, C_RD, 
 Retail.RoninHeal_Resto_Wild_AoE = Heal("RoninHeal_Resto_Wild_AoE", 105, C_RD, {
     { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Swiftmend") },
     { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend") },
+    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
     { R("/cast [@player]Efflorescence"), R("/cast [@mouseover,help][@player]Wild Growth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
     { S("Convoke the Spirits", "c"), S("Nature's Swiftness", "c"), R("/cast [@mouseover,help][@player]Regrowth") },
@@ -283,7 +283,7 @@ Retail.RoninHeal_Resto_Wild_AoE = Heal("RoninHeal_Resto_Wild_AoE", 105, C_RD, {
 })
 
 Retail.RoninHeal_RShaman_Farseer = Heal("RoninHeal_RShaman_Farseer", 264, C_RS, {
-    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem") },
+    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { R("/cast [@mouseover,help][@player]Unleash Life"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { R("/cast [@mouseover,help][@player]Healing Wave"), S("Lava Burst") },
@@ -292,11 +292,11 @@ Retail.RoninHeal_RShaman_Farseer = Heal("RoninHeal_RShaman_Farseer", 264, C_RS, 
 }, { S("Astral Shift", "c"), R("/cast [@mouseover,help][@player]Healing Wave") }, "Restoration Shaman, Farseer. Farseer hero tree (Ancestral Swiftness calls your Ancestors). Hover a frame and hold the key: Riptide on cooldown on the friend under your mouse, Healing Stream Totem and Unleash Life on cooldown, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Lava Burst"), S("Flame Shock", "s") },
+    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
 })
 
 Retail.RoninHeal_RSham_Far_AoE = Heal("RoninHeal_RSham_Far_AoE", 264, C_RS, {
-    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem") },
+    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { R("/cast [@mouseover,help][@player]Unleash Life"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
@@ -309,22 +309,22 @@ Retail.RoninHeal_RSham_Far_AoE = Heal("RoninHeal_RSham_Far_AoE", 264, C_RS, {
 })
 
 Retail.RoninHeal_RShaman_Totemic = Heal("RoninHeal_RShaman_Totemic", 264, C_RS, {
-    { R("/cast [@player]Surging Totem"), R("/cast [@mouseover,help][@player]Riptide") },
+    { R("/cast [@player]Surging Totem"), R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Lava Burst"), S("Flame Shock", "s") },
+    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
 }, { S("Astral Shift", "c"), R("/cast [@mouseover,help][@player]Healing Wave") }, "Restoration Shaman, Totemic. Totemic hero tree (Surging Totem at your feet). Hover a frame and hold the key: Surging Totem and Riptide on cooldown, Healing Stream Totem, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Earth Shield on the tank stays yours. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
     { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Lava Burst"), S("Flame Shock", "s") },
+    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
 })
 
 Retail.RoninHeal_RSham_Tot_AoE = Heal("RoninHeal_RSham_Tot_AoE", 264, C_RS, {
     { R("/cast [@player]Surging Totem"), R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem") },
+    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
     { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
@@ -335,29 +335,29 @@ Retail.RoninHeal_RSham_Tot_AoE = Heal("RoninHeal_RSham_Tot_AoE", 264, C_RS, {
 })
 
 Retail.RoninHeal_Mist_Damage = Dmg("RoninHeal_Mist_Damage", 270, C_MWD, {
-    { S("Rising Sun Kick"), S("Rushing Wind Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
-    { S("Touch of Death"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
-    { S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
-    { S("Spinning Crane Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
+    { S("Rising Sun Kick"), S("Rushing Wind Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
+    { S("Touch of Death"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
+    { S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
+    { S("Spinning Crane Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
     { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Blackout Kick") },
-    { S("Thunder Focus Tea", "c"), S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
+    { S("Thunder Focus Tea", "c"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
 }, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, DAMAGE macro (Delves, solo, leveling, or when nobody needs healing). Rising Sun Kick / Rushing Wind Kick on cooldown, Tiger Palm three times then Blackout Kick (Teachings of the Monastery), Touch of Death when it lights up, Thunder Focus Tea whenever it is ready, Spinning Crane Kick now and then for packs, Renewing Mist kept rolling. Talents: your healing build (Talents button in /ronin). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target), Delve (cooldowns early + one defensive), Beginner (one defensive, cooldowns later), Leveling (basic spells).", {
-    { S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
-    { S("Touch of Death"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
-    { S("Spinning Crane Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick") },
+    { S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
+    { S("Touch of Death"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
+    { S("Spinning Crane Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
 })
 
 Retail.RoninHeal_Holy_Damage = Dmg("RoninHeal_Holy_Damage", 65, C_HPD, {
-    { S("Shield of the Righteous"), S("Holy Shock"), S("Judgment") },
+    { S("Shield of the Righteous"), S("Holy Shock"), S("Judgment"), S("Crusader Strike") },
     { S("Judgment"), S("Holy Shock"), S("Crusader Strike"), S("Consecration") },
-    { S("Holy Shock"), S("Judgment"), S("Consecration") },
-    { S("Shield of the Righteous"), S("Judgment"), S("Holy Shock") },
+    { S("Holy Shock"), S("Judgment"), S("Consecration"), S("Crusader Strike") },
+    { S("Shield of the Righteous"), S("Judgment"), S("Holy Shock"), S("Crusader Strike") },
     { S("Holy Shock"), S("Judgment"), S("Crusader Strike") },
-    { S("Avenging Wrath", "c"), S("Divine Toll", "c"), S("Holy Shock") },
+    { S("Avenging Wrath", "c"), S("Divine Toll", "c"), S("Holy Shock"), S("Crusader Strike") },
 }, { S("Divine Protection", "c"), S("Crusader Strike") }, "Holy Paladin, DAMAGE macro (Delves, solo, leveling, or when nobody needs healing). Holy Shock and Judgment on the enemy build Holy Power, Shield of the Righteous spends it, Consecration at your feet, Avenging Wrath with Divine Toll (Judgment turns into Hammer of Wrath, Crusader Strike comes back with Avenging Crusader). Talents: your healing build (Talents button in /ronin). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target), Delve (cooldowns early + one defensive), Beginner (one defensive, cooldowns later), Leveling (basic spells).", {
-    { S("Holy Shock"), S("Judgment"), S("Consecration") },
-    { S("Shield of the Righteous"), S("Judgment"), S("Holy Shock") },
-    { S("Holy Shock"), S("Judgment") },
+    { S("Holy Shock"), S("Judgment"), S("Consecration"), S("Crusader Strike") },
+    { S("Shield of the Righteous"), S("Judgment"), S("Holy Shock"), S("Crusader Strike") },
+    { S("Holy Shock"), S("Judgment"), S("Crusader Strike") },
 })
 
 Retail.RoninHeal_Resto_Damage = Dmg("RoninHeal_Resto_Damage", 105, C_RDD, {

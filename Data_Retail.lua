@@ -1,4 +1,4 @@
--- Ronin Retail V7.3.7 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.3.8 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -320,7 +320,7 @@ local DH_CS_ALDRACHI = {
     { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
     { S("Immolation Aura"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
-    { S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Soul Carver", "c"), S("Felblade"), S("Throw Glaive") },
+    { S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Soul Carver", "c"), S("Felblade"), S("Throw Glaive"), S("Fracture") },
 }
 local DH_CS_ANNIHILATOR = {
     { S("Fel Devastation"), S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
@@ -328,7 +328,7 @@ local DH_CS_ANNIHILATOR = {
     { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
-    { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Felblade"), S("Throw Glaive") },
+    { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Felblade"), S("Throw Glaive"), S("Fracture") },
 }
 -- 4.3.0 talents-first: Soul Carver is in the Raid builds only (top Mythic+ players skip it).
 local function Without(list, spell)

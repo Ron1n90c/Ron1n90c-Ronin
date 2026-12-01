@@ -1,3 +1,15 @@
+RONIN - GSE SUITE 4.4.2-beta2 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
+Full Retail check (patch 12.1.7 goes live today without class changes; every talent string still VALID).
+ * No more "empty" presses: every step now ends with the spec's always-ready spell when everything else is on cooldown
+   (it only fires when nothing better is ready, the order of the other spells is unchanged):
+   - Retribution Paladin Templar (single target + AoE): Blade of Justice after Hammer of Light / Wake of Ashes.
+   - Holy Paladin Damage: Crusader Strike. Holy Paladin Heal: Flash of Light on the friend under the mouse.
+   - Restoration Druid Heal: Regrowth after Lifebloom / Swiftmend. Restoration Shaman Heal: Healing Wave after
+     Riptide / Healing Stream Totem / Lava Burst.
+   - Vengeance Demon Hunter: Fracture in the cooldown step.
+ * Mistweaver Damage: Tiger Palm after the Tiger Palm x3 > Blackout Kick chain (Blackout Kick has a cooldown, the chain
+   no longer waits on it). SIM: 92-94% -> 96%, Leveling 89/83% -> 96/96%.
+
 RONIN - GSE SUITE 4.4.2-beta1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.2.0)   BETA
 You asked for it: Rogue for WoW: Forever. Please test it and tell us in the CurseForge comments!
  * Three macros, one per talent tree (Ronin marks the one for your tree "For you"):

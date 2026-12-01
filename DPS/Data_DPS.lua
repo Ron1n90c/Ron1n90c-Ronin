@@ -642,12 +642,12 @@ Retail.RoninDPS_Pal_Ret_Herald_AoE = DPS("RoninDPS_Pal_Ret_Herald_AoE", 70, C_PA
 })
 
 Retail.RoninDPS_Paladin_Ret_Templar = DPS("RoninDPS_Paladin_Ret_Templar", 70, C_PAL, {
-    { S("Hammer of Light"), S("Wake of Ashes"), S("Divine Toll", "c") },
+    { S("Hammer of Light"), S("Wake of Ashes"), S("Divine Toll", "c"), S("Blade of Justice") },
     { S("Execution Sentence"), S("Hammer of Wrath"), S("Final Verdict"), S("Blade of Justice") },
     { S("Final Verdict"), S("Judgment"), S("Blade of Justice") },
     { S("Judgment"), S("Blade of Justice"), S("Final Verdict") },
     { S("Final Verdict"), S("Templar Slash"), S("Templar Strike"), S("Blade of Justice") },
-    { S("Avenging Wrath", "c"), S("Hammer of Light"), S("Wake of Ashes") },
+    { S("Avenging Wrath", "c"), S("Hammer of Light"), S("Wake of Ashes"), S("Blade of Justice") },
 }, { S("Shield of Vengeance", "c"), S("Blade of Justice") }, "Retribution Paladin, Templar. Delve: Templar (Hammer of Light, Templar Strikes, Final Verdict / Divine Storm). Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Crusader Strike"), S("Judgment"), S("Hammer of Wrath") },
     { S("Blade of Justice"), S("Templar Strike"), S("Judgment") },
@@ -655,12 +655,12 @@ Retail.RoninDPS_Paladin_Ret_Templar = DPS("RoninDPS_Paladin_Ret_Templar", 70, C_
 })
 
 Retail.RoninDPS_Pal_Ret_Templar_AoE = DPS("RoninDPS_Pal_Ret_Templar_AoE", 70, C_PAL, {
-    { S("Hammer of Light"), S("Wake of Ashes"), S("Divine Toll", "c") },
+    { S("Hammer of Light"), S("Wake of Ashes"), S("Divine Toll", "c"), S("Blade of Justice") },
     { S("Execution Sentence"), S("Hammer of Wrath"), S("Divine Storm"), S("Blade of Justice") },
     { S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
     { S("Judgment"), S("Blade of Justice"), S("Divine Storm") },
     { S("Divine Storm"), S("Templar Slash"), S("Templar Strike"), S("Blade of Justice") },
-    { S("Avenging Wrath", "c"), S("Hammer of Light"), S("Wake of Ashes") },
+    { S("Avenging Wrath", "c"), S("Hammer of Light"), S("Wake of Ashes"), S("Blade of Justice") },
 }, { S("Shield of Vengeance", "c"), S("Blade of Justice") }, "Retribution Paladin, Templar. Delve: Templar (Hammer of Light, Templar Strikes, Final Verdict / Divine Storm). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Paladin_Ret_Templar (Talents button in /ronin). Keys: Shift = Word of Glory, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Divine Storm"), S("Judgment"), S("Hammer of Wrath"), S("Blade of Justice") },
     { S("Blade of Justice"), S("Crusader Strike"), S("Judgment") },

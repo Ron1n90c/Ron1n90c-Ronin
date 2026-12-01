@@ -1,4 +1,4 @@
-RONIN - GSE SUITE                                              V4.4.2-beta1
+RONIN - GSE SUITE                                              V4.4.2-beta2
 Tank, DPS and Heal macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
 Website: https://ron1n.cc   |   CurseForge: https://www.curseforge.com/wow/addons/ronin
 Ko-fi: https://ko-fi.com/ron1n90c   |   Patreon: https://www.patreon.com/RON1N90C
@@ -16,7 +16,7 @@ COMMANDS
  /ronin check (does your build fit the macro?)  /ronin talents (copy the talent strings)  /ronin report  /ronin help
  Update: the installer shows which sequences have a newer Ronin version; press Update (or type /ronin update) to replace only those.
 
-RETAIL V7.3.7 (Midnight)
+RETAIL V7.3.8 (Midnight)
  TANK : every tank spec, both hero trees.
  DPS  : Death Knight, Demon Hunter (Havoc, Devourer), Druid, Hunter, Mage, Monk, Paladin, Shaman, Warlock, Warrior.
         One single target and one AoE macro per hero tree.
