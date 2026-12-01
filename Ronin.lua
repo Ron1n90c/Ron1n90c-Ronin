@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta8"
+local ADDON_VERSION = "4.4.2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -136,7 +136,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.2.0",
+        key = "forever", world = "forever", name = "Forever", version = "4.2.1",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -192,7 +192,9 @@ SubPack(PACKS.retail, "heal", "Heal", Ronin.RetailHealSequences, {
 SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE in Bear)", seqs = { "RoninFDPS_Druid_Cat", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
             { name = "Balance Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Druid_Balance", "RoninFDPS_Druid_Balance_AoE" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
-            { name = "Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter", "RoninFDPS_Hunter_AoE" }, icon = "Interface\\Icons\\INV_Weapon_Bow_07" },
+            { name = "Beast Mastery Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter", "RoninFDPS_Hunter_AoE" }, icon = "Interface\\Icons\\Ability_Hunter_BeastTaming" },
+            { name = "Marksmanship Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter_MM", "RoninFDPS_Hunter_MM_AoE" }, icon = "Interface\\Icons\\Ability_Marksmanship" },
+            { name = "Survival Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter_Surv", "RoninFDPS_Hunter_Surv_AoE" }, icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike" },
             { name = "Arcane Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Arcane", "RoninFDPS_Mage_Arcane_AoE" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
             { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
             { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
@@ -1667,7 +1669,7 @@ local FOREVER_TREES = {
     PRIEST  = { { "Discipline", "RoninFHeal_Priest" }, { "Holy", "RoninFHeal_Priest" }, { "Shadow", "RoninFDPS_Priest" } },
     MAGE    = { { "Arcane", "RoninFDPS_Mage_Arcane" }, { "Fire", "RoninFDPS_Mage_Fire" }, { "Frost", "RoninFDPS_Mage_Frost" } },
     WARLOCK = { { "Affliction", "RoninFDPS_Warlock_Aff" }, { "Demonology", "RoninFDPS_Warlock_Demo" }, { "Destruction", "RoninFDPS_Warlock_Destro" } },
-    HUNTER  = { { "Beast Mastery", "RoninFDPS_Hunter" }, { "Marksmanship", "RoninFDPS_Hunter" }, { "Survival", "RoninFDPS_Hunter" } },
+    HUNTER  = { { "Beast Mastery", "RoninFDPS_Hunter" }, { "Marksmanship", "RoninFDPS_Hunter_MM" }, { "Survival", "RoninFDPS_Hunter_Surv" } },
     ROGUE   = { { "Assassination", "RoninFDPS_Rogue_Assassin" }, { "Combat", "RoninFDPS_Rogue_Combat" }, { "Subtlety", "RoninFDPS_Rogue_Subtlety" } },
 }
 -- WoW: Forever: spells our macros use as runes / Forever spells (the macro skips them when you do not have them).
@@ -2030,8 +2032,15 @@ local function CopyBox()
     copyBox = f
     return f
 end
+-- the info panels (/ronin check, /ronin log) fit their text: small for a short text, capped for a long one
+local function FitInfo(f, extra)
+    local h = tonumber(f.info and f.info:GetStringHeight()) or 0
+    f:SetHeight(math.max(190, math.min(560, math.floor(h + 96 + (extra or 0)))))
+end
+Ronin.FitInfo = FitInfo
 local function ShowCopy(title, hint, text, choices)
     local f = CopyBox()
+    f:SetHeight(420)
     f.title:SetText(GOLD .. title .. "|r")
     f.hint:SetText(DIM .. hint .. "|r")
     for _, b in ipairs(f.tabs) do b:Hide() end
@@ -2157,6 +2166,7 @@ function Ronin.ShowCheck()
         f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
     end
     f.info:SetText(text); f.info:Show()
+    FitInfo(f, 0)
 end
 
 function Ronin.ReportText()
@@ -2502,6 +2512,7 @@ function Ronin.ShowLog()
         end)
     end
     f.info:SetText(Ronin.LogRich(5, 6)); f.info:Show()
+    FitInfo(f, 36)
     f.logCopy:Show()
 end
 local logFrame = CreateFrame("Frame")
@@ -2638,5 +2649,5 @@ end)
 
 local seqCount = 0
 for _ in pairs(Ronin.Sequences) do seqCount = seqCount + 1 end
-Print(ACCENT .. "Ronin V" .. ADDON_VERSION .. "|r loaded (" .. seqCount .. " sequences: Retail V" .. PACKS.retail.version ..
+print(ACCENT .. "Ronin V" .. ADDON_VERSION .. "|r loaded (" .. seqCount .. " sequences: Retail V" .. PACKS.retail.version ..
     ", Forever V" .. PACKS.forever.version .. "). Type |cffffffff/ronin|r")

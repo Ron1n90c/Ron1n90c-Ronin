@@ -1,61 +1,23 @@
-RONIN - GSE SUITE 4.4.2-beta8 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
- * New look everywhere in /ronin: Ronin's own modern style (deep violet panels, warm gold, teal), Ronin fonts
-   (Poppins, free font licence; Russian, Chinese and Korean clients keep the game font) and new Ronin check icons.
- * /ronin log is now a clean panel: each macro in white, a red mark per refusal, the spell in teal, the count in gold.
-   "Copy text" opens the plain text for a CurseForge comment.
-
-RONIN - GSE SUITE 4.4.2-beta7 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
- * Ronin log works in game (first real log: Brewmaster Harmony at a dummy). Fights now count at the first press, so
-   /ronin log is right even while you are still in combat (it said "0 fights").
-
-RONIN - GSE SUITE 4.4.2-beta6 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
- * Ronin log fix (3), checked against GSE 3.3.40: GSE now keeps its functions private (the global GSE is only a small
-   public part), so the log could not reach them. It now finds each macro's GSE button through GSE's saved sequence store
-   and listens to the button's own icon update that GSE runs on every press.
-
-RONIN - GSE SUITE 4.4.2-beta5 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
- * Ronin log fix (2): the log now listens to GSE itself (every GSE press refreshes the macro icon and counts a click),
-   so presses from a keybind, an action bar or the GSE button are all seen, each one counted once.
- * /ronin log debug: shows which GSE button Ronin found for each of your macros (send it if /ronin log stays empty).
-
-RONIN - GSE SUITE 4.4.2-beta4 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
- * Ronin log fix: newer GSE versions name their macro button by the sequence ID, not by its name, so the log did not
-   see your presses ("No Ronin sequence pressed in combat yet"). It now finds the button both ways.
-
-RONIN - GSE SUITE 4.4.2-beta3 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
-NEW: the Ronin log. Help us make the macros better with what really happens in YOUR game:
- * While a Ronin sequence runs in combat, Ronin counts the game's own error messages with the spell that failed
-   ("Not enough rage", "You can't do that yet", "Out of range" ...). Cooldown / "not ready yet" messages are ignored.
- * /ronin log shows it (copy box), /ronin report includes it: paste it in a CurseForge comment.
- * After a fight with a repeated problem you get ONE short chat line per macro and session, nothing more.
- * Stored only in your own SavedVariables, nothing is sent anywhere. /ronin log off stops it, /ronin log reset clears it.
-
-RONIN - GSE SUITE 4.4.2-beta2 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
-Full Retail check (patch 12.1.7 goes live today without class changes; every talent string still VALID).
- * No more "empty" presses: every step now ends with the spec's always-ready spell when everything else is on cooldown
-   (it only fires when nothing better is ready, the order of the other spells is unchanged):
-   - Retribution Paladin Templar (single target + AoE): Blade of Justice after Hammer of Light / Wake of Ashes.
-   - Holy Paladin Damage: Crusader Strike. Holy Paladin Heal: Flash of Light on the friend under the mouse.
-   - Restoration Druid Heal: Regrowth after Lifebloom / Swiftmend. Restoration Shaman Heal: Healing Wave after
-     Riptide / Healing Stream Totem / Lava Burst.
-   - Vengeance Demon Hunter: Fracture in the cooldown step.
- * Mistweaver Damage: Tiger Palm after the Tiger Palm x3 > Blackout Kick chain (Blackout Kick has a cooldown, the chain
-   no longer waits on it). SIM: 92-94% -> 96%, Leveling 89/83% -> 96/96%.
-
-RONIN - GSE SUITE 4.4.2-beta1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.2.0)   BETA
-You asked for it: Rogue for WoW: Forever. Please test it and tell us in the CurseForge comments!
- * Three macros, one per talent tree (Ronin marks the one for your tree "For you"):
-   - Combat: Sinister Strike, Slice and Dice, Eviscerate, Shank, Riposte, Blade Flurry, Adrenaline Rush.
-   - Assassination: Sinister Strike until 40, then Mutilate (needs the talent and two daggers), Slice and Dice,
-     Rupture, Eviscerate, Shank.
-   - Subtlety: Sinister Strike + Ghostly Strike until 40, then Hemorrhage, Slice and Dice, Rupture, Death Mark,
-     Shank, Ghostly Strike.
- * Level ranges 1-10, 10-40, 40-60 like every Forever macro; every spell is a WoW: Forever spell ID.
- * Rogues have no AoE spell in WoW: Forever (Combat: Blade Flurry hits a second target), so each tree has one macro.
- * Keys: Shift = opener from Stealth (Backstab at 1-10, Garrote, Subtlety 40-60: Ambush), Ctrl = Kick (Gouge at
-   1-10), Alt = Evasion. Hold the key: it fires within a few presses.
- * Combo points: the macro plays a fixed chain (Slice and Dice at 2 points, Eviscerate at 3) that starts again on
-   every new target. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot, Cold Blood and the poisons stay in your hands.
+RONIN - GSE SUITE 4.4.2 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.1)
+A big one, released early so you can enjoy it today.
+NEW: Hunter for WoW: Forever, one row per talent tree (Ronin marks the one for your tree "For you"):
+ * Beast Mastery: pet, two Hawks (Summon Hawk on cooldown), Aimed Shot, Arcane Shot, Rapid Fire, Bestial Wrath.
+ * Marksmanship: Sniper Shot on cooldown from 40 (talent, 4 s cast), Aimed Shot, Arcane Shot, Rapid Fire. 40-60 does not
+   call your pet (Lone Wolf); call it by hand if you play with one.
+ * Survival (melee): Raptor Strike, Mongoose Bite, Counterattack, Strider Kick, Immolation Trap, Aspect of the Beast.
+ * Each tree has a single-target and an AoE macro, levels 1-10, 10-40, 40-60, every spell a WoW: Forever spell ID.
+   The old "Hunter" macro is now the Beast Mastery one (your Update replaces it).
+NEW: Rogue for WoW: Forever: Assassination, Combat and Subtlety, one macro each (rogues have no AoE spell).
+   Keys: Shift = opener from Stealth, Ctrl = Kick, Alt = Evasion.
+NEW: the Ronin log. While a Ronin macro runs in combat, Ronin notes what the game refuses and which spell it was
+   ("Not enough rage", "Out of range", "You can't do that yet"). /ronin log shows it, /ronin report includes it.
+   It stays on your computer, nothing is sent anywhere. /ronin log off turns it off, /ronin log reset clears it.
+NEW look: Ronin's own modern style in all of /ronin (deep violet, warm gold, teal), Ronin fonts (Poppins; Russian,
+   Chinese and Korean clients keep the game font), new check icons. /ronin check and /ronin log are clean panels that
+   fit their text; "Copy text" gives the plain log for a comment. The login line says "Ronin" only once.
+Retail: full check of every spec (patch 12.1.7, every talent string still valid). Every step now ends with the spec's
+   always-ready spell when everything else is on cooldown (Retribution Templar, Holy Paladin, Restoration Druid and
+   Shaman, Vengeance); Mistweaver Damage no longer waits on Blackout Kick.
 
 RONIN - GSE SUITE 4.4.1 - 2026-11-30   (Retail pack 7.3.7, WoW: Forever pack 4.1.6)
 A big WoW: Forever update, made after many talks with you on the forums. It ships today instead of Thursday

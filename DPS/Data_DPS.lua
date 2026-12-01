@@ -1544,28 +1544,84 @@ local HUM = "/cast [mod:shift]136;[mod:ctrl]5116;[mod:alt]1499"
 local PETH = "/cast [@pet,dead]982;[nopet]883"
 local HAUTO = "/cast [nomod]!75"
 local ASP = "/cast [nomod]!13165"
+-- 4.4.2: one row per Hunter spec (Ron1n, 1 Dec 2026). Guides: Warcraft Tavern forever BM/MM, Icy Veins + Mobalytics
+-- forever Survival. BM = pet, two Hawks (Summon Hawk on cooldown), Aimed Shot, Bestial Wrath. MM = Sniper Shot (talent,
+-- 4 s cast) on cooldown, Aimed Shot, Arcane Shot, Rapid Fire, no automatic pet call at 40-60 (Lone Wolf).
+-- Survival = melee: Raptor Strike, Mongoose Bite, Counterattack after a parry, Strider Kick, Immolation Trap at your feet.
+-- Kill Command, Steady Shot, Chimera Shot and Explosive Shot do not exist in WoW: Forever (Method all-class-spells).
+local HAWK = "/cast [combat,nomod] 1293241"
+local HSS  = "/castsequence [nomod] reset=target/15 1978, null"
+local HMK  = "/castsequence [nomod] reset=target/120 1130, null"
+local ARC  = "/cast [nomod] 3044"
+local AIM  = "/cast [nomod] 19434"
+local SNI  = "/cast [nomod] 1310687"
+local RAP  = "/cast [nomod] 2973"
+local HTRAP = "/cast [nomod] 13813"
+local FTRAP = "/cast [nomod] 13795"
+local ASPB = "/cast [nomod]!13161"
+local HLV1 = { "Level 1-10", {
+        { TGT, HUM, HAUTO, HSS, ARC },
+        { TGT, HUM, HAUTO, RAP, ARC },
+        { TGT, HUM, HMK, RAP },
+    } }
+local HKEYS = " Keys: Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap."
 local FHUN = Flat("RoninFDPS_Hunter", 253,
-    "Hunter for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap. The macro calls or revives your pet (from level 10) and sends it in, keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark go once on each target. Raptor Strike and Mongoose Bite when the mob reaches you. Aimed Shot, Bestial Wrath and the runes (Chimera Shot, Explosive Shot, Kill Command, Steady Shot) are used when you have them.",
+    "Beast Mastery Hunter for WoW: Forever. Levels 1-10, 10-40, 40-60." .. HKEYS .. " The macro calls or revives your pet (from level 10) and sends it in, keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark once on each target. Summon Hawk on cooldown (talent, keeps two Hawks up), Aimed Shot on cooldown, Arcane Shot, Rapid Fire and Bestial Wrath when ready. Raptor Strike when a mob reaches you.",
     {
-    { "Level 1-10", {
-        { TGT, HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [nomod] 3044" },
-        { TGT, HUM, HAUTO, "/cast [nomod] 2973", "/cast [nomod] 3044" },
-        { TGT, HUM, "/castsequence [nomod] reset=target/120 1130, null", "/cast [nomod] 2973" },
-    } },
+    HLV1,
     { "Level 10-40", {
-        { TGT, HUM, PETH, PATK, "/cast [nomod] 3044" },
-        { TGT, HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [nomod] 3044" },
-        { TGT, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", "/cast [nomod] 2973" },
-        { TGT, HUM, PATK, "/cast [nomod] 19434", "/cast [nomod] 2643", "/cast [nomod] 3044" },
-        { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", "/cast [nomod] 3044" },
+        { HUM, PETH, PATK, HAWK, ARC },
+        { TGT, HUM, HSS, AIM, ARC },
+        { HUM, ASP, HMK, HAWK, ARC },
+        { TGT, HUM, HAUTO, AIM, ARC, RAP },
+        { TGT, HUM, "/cast [combat,nomod] 3045", HAWK, ARC },
     } },
     { "Level 40-60", {
-        { TGT, HUM, HAUTO, "/cast [nomod] 19434", "/cast [nomod] 3044" },
-        { HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [combat,nomod] 1293241", "/cast [nomod] 3044" },
-        { HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", "/cast [combat,nomod] 1293241", "/cast [nomod] 2643" },
-        { HUM, "/cast [nomod,combat] 3045", "/cast [nomod,combat] 19574", "/cast [nomod] 19434" },
-        { TGT, HUM, PETH, PATK, "/cast [nomod] 3044" },
-        { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", "/cast [nomod] 2643" },
+        { HUM, PETH, PATK, HAWK, ARC },
+        { HUM, HAUTO, HSS, HAWK, AIM },
+        { TGT, HUM, HAUTO, AIM, ARC },
+        { HUM, ASP, HMK, HAWK, ARC },
+        { HUM, "/cast [nomod,combat] 19574", "/cast [nomod,combat] 3045", AIM, ARC },
+    } },
+})
+local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
+    "Marksmanship Hunter for WoW: Forever. Levels 1-10, 10-40, 40-60." .. HKEYS .. " Keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark once on each target. Aimed Shot on cooldown, Arcane Shot, Rapid Fire; from 40 Sniper Shot on cooldown (talent, 4 s cast: stand still). 10-40 calls and sends your pet; 40-60 does NOT call a pet (Lone Wolf): call it by hand if you play with one.",
+    {
+    HLV1,
+    { "Level 10-40", {
+        { TGT, HUM, PETH, PATK, AIM, ARC },
+        { TGT, HUM, HSS, AIM, ARC },
+        { HUM, ASP, HMK, ARC, RAP },
+        { TGT, HUM, HAUTO, AIM, ARC, RAP },
+        { TGT, HUM, "/cast [combat,nomod] 3045", AIM, ARC },
+    } },
+    { "Level 40-60", {
+        { TGT, HUM, HAUTO, SNI, AIM, ARC },
+        { HUM, HAUTO, HSS, AIM, ARC },
+        { TGT, HUM, PATK, SNI, ARC },
+        { HUM, ASP, HMK, AIM, ARC },
+        { HUM, "/cast [nomod,combat] 3045", SNI, AIM, ARC },
+    } },
+})
+local FHUN_SV = Flat("RoninFDPS_Hunter_Surv", 255,
+    "Survival Hunter for WoW: Forever (melee). Levels 1-10, 10-40, 40-60." .. HKEYS .. " The macro calls or revives your pet and sends it in, Hunter's Mark and Serpent Sting once on each target, then fights in melee: Raptor Strike, Mongoose Bite (after a dodge), Counterattack (talent, after a parry), Strider Kick (talent, from 30), Immolation Trap at your feet. 40-60: Aspect of the Beast and Rapid Fire. Auto Shot and Aspect of the Hawk stay in your hands (Aspect of the Beast before 40 too).",
+    {
+    HLV1,
+    { "Level 10-40", {
+        { HUM, PETH, PATK, HMK, RAP },
+        { TGT, HUM, HSS, RAP },
+        { TGT, HUM, "/cast [nomod] 19306", "/cast [nomod] 1495", RAP },
+        { TGT, HUM, "/cast [nomod] 1317257", RAP },
+        { TGT, HUM, FTRAP, RAP },
+        { TGT, HUM, "/cast [combat,nomod] 3045", "/cast [nomod] 1495", RAP },
+    } },
+    { "Level 40-60", {
+        { HUM, PETH, PATK, HMK, RAP },
+        { TGT, HUM, HSS, "/cast [nomod] 1317257", RAP },
+        { TGT, HUM, "/cast [nomod] 19306", "/cast [nomod] 1495", RAP },
+        { TGT, HUM, ASPB, "/cast [nomod] 1317257", RAP },
+        { TGT, HUM, FTRAP, RAP },
+        { TGT, HUM, "/cast [combat,nomod] 3045", "/cast [nomod] 1495", RAP },
     } },
 })
 
@@ -1762,25 +1818,61 @@ local FELE_AOE = Flat("RoninFDPS_Shaman_Ele_AoE", 262,
 local VOLLEY = "/cast [nomod,@cursor] 1510"
 local MSH = "/cast [nomod] 2643"
 local FHUN_AOE = Flat("RoninFDPS_Hunter_AoE", 253,
-    "Hunter AoE for WoW: Forever. Multi-Shot on cooldown, Explosive Trap, Hunter's Mark and pet on your target, Summon Hawk; from 40 Volley at your mouse cursor (point the mouse at the pack). The macro never breaks Volley while it channels. Keys: Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap." .. AOE_NOTE,
+    "Beast Mastery Hunter AoE for WoW: Forever. Multi-Shot on cooldown, Serpent Sting, Summon Hawk, Explosive Trap, pet and Hunter's Mark on your target, Rapid Fire and Bestial Wrath; from 40 Volley at your mouse cursor (point the mouse at the pack). The macro never breaks Volley while it channels." .. HKEYS .. AOE_NOTE,
     {
-    { "Level 1-10", {
-        { TGT, HUM, HAUTO, "/castsequence [nomod] reset=target/15 1978, null", "/cast [nomod] 3044" },
-        { TGT, HUM, HAUTO, "/cast [nomod] 2973", "/cast [nomod] 3044" },
-    } },
+    HLV1,
     { "Level 10-40", {
-        { TGT, HUM, HAUTO, MSH, "/cast [nomod] 3044" },
-        { TGT, HUM, PETH, PATK, MSH, "/cast [nomod] 3044" },
-        { TGT, HUM, HAUTO, "/cast [nomod] 13813", MSH, "/cast [nomod] 3044" },
-        { TGT, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", MSH },
-        { TGT, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", MSH },
+        { TGT, HUM, HAUTO, MSH, ARC },
+        { HUM, PETH, PATK, HAWK, MSH, ARC },
+        { TGT, HUM, HAUTO, HTRAP, MSH, ARC },
+        { HUM, ASP, HMK, MSH, ARC },
+        { TGT, HUM, "/cast [nomod] 1495", RAP, MSH },
     } },
     { "Level 40-60", {
         { CHN, TGT, HUM, HAUTO, MSH, VOLLEY },
-        { CHN, HUM, "/cast [nomod] 13813", "/cast [combat,nomod] 1293241", VOLLEY },
+        { CHN, HUM, HTRAP, HAWK, VOLLEY },
         { CHN, HUM, PETH, PATK, VOLLEY },
-        { CHN, HUM, ASP, "/castsequence [nomod] reset=target/120 1130, null", VOLLEY },
-        { CHN, HUM, "/cast [nomod] 1495", "/cast [nomod] 2973", VOLLEY },
+        { CHN, HUM, ASP, HMK, VOLLEY },
+        { CHN, HUM, "/cast [nomod] 1495", RAP, VOLLEY },
+        { CHN, HUM, "/cast [nomod,combat] 19574", "/cast [nomod,combat] 3045", VOLLEY },
+    } },
+})
+local FHUN_MM_AOE = Flat("RoninFDPS_Hunter_MM_AoE", 254,
+    "Marksmanship Hunter AoE for WoW: Forever. Multi-Shot on cooldown, Serpent Sting, Explosive Trap, Hunter's Mark, Rapid Fire; from 40 Sniper Shot and Volley at your mouse cursor (point the mouse at the pack). The macro never breaks Volley while it channels. 40-60 does not call a pet (Lone Wolf)." .. HKEYS .. AOE_NOTE,
+    {
+    HLV1,
+    { "Level 10-40", {
+        { TGT, HUM, HAUTO, MSH, ARC },
+        { TGT, HUM, PETH, PATK, MSH, ARC },
+        { TGT, HUM, HAUTO, HTRAP, MSH, ARC },
+        { HUM, ASP, HMK, MSH, ARC },
+        { TGT, HUM, "/cast [combat,nomod] 3045", MSH, ARC },
+    } },
+    { "Level 40-60", {
+        { CHN, TGT, HUM, HAUTO, MSH, VOLLEY },
+        { CHN, HUM, HTRAP, SNI, VOLLEY },
+        { CHN, HUM, PATK, HSS, VOLLEY },
+        { CHN, HUM, ASP, HMK, VOLLEY },
+        { CHN, HUM, "/cast [nomod,combat] 3045", MSH, VOLLEY },
+    } },
+})
+local FHUN_SV_AOE = Flat("RoninFDPS_Hunter_Surv_AoE", 255,
+    "Survival Hunter AoE for WoW: Forever (melee). Explosive Trap (from 34, Immolation Trap before) at your feet in the pack, Raptor Strike, Mongoose Bite, Counterattack, Strider Kick, pet and Hunter's Mark on your target; 40-60 Aspect of the Beast and Rapid Fire. Hunters have little melee AoE in WoW: Forever: the traps do the work." .. HKEYS .. AOE_NOTE,
+    {
+    HLV1,
+    { "Level 10-40", {
+        { TGT, HUM, HTRAP, FTRAP, RAP },
+        { HUM, PETH, PATK, HMK, RAP },
+        { TGT, HUM, "/cast [nomod] 19306", "/cast [nomod] 1495", RAP },
+        { TGT, HUM, "/cast [nomod] 1317257", RAP },
+        { TGT, HUM, "/cast [combat,nomod] 3045", "/cast [nomod] 1495", RAP },
+    } },
+    { "Level 40-60", {
+        { TGT, HUM, HTRAP, FTRAP, RAP },
+        { HUM, PETH, PATK, HMK, RAP },
+        { TGT, HUM, "/cast [nomod] 19306", "/cast [nomod] 1495", RAP },
+        { TGT, HUM, ASPB, "/cast [nomod] 1317257", RAP },
+        { TGT, HUM, "/cast [combat,nomod] 3045", "/cast [nomod] 1495", RAP },
     } },
 })
 
@@ -1974,6 +2066,8 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Shaman_Enh_AoE = FENH_AOE,
     RoninFDPS_Shaman_Ele_AoE = FELE_AOE,
     RoninFDPS_Hunter_AoE = FHUN_AOE,
+    RoninFDPS_Hunter_MM_AoE = FHUN_MM_AOE,
+    RoninFDPS_Hunter_Surv_AoE = FHUN_SV_AOE,
     RoninFDPS_Warlock_Aff_AoE = FAFF_AOE,
     RoninFDPS_Warlock_Demo_AoE = FDEM_AOE,
     RoninFDPS_Warlock_Destro_AoE = FDES_AOE,
@@ -1988,6 +2082,8 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Shaman_Enh  = FENH,
     RoninFDPS_Shaman_Ele  = FELE,
     RoninFDPS_Hunter = FHUN,
+    RoninFDPS_Hunter_MM = FHUN_MM,
+    RoninFDPS_Hunter_Surv = FHUN_SV,
     RoninFDPS_Druid_Balance = FBAL,
     RoninFDPS_Priest = FPRI,
     RoninFDPS_Warlock_Aff = FAFF,
