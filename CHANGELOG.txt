@@ -1,3 +1,11 @@
+RONIN - GSE SUITE 4.4.2-beta3 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
+NEW: the Ronin log. Help us make the macros better with what really happens in YOUR game:
+ * While a Ronin sequence runs in combat, Ronin counts the game's own error messages with the spell that failed
+   ("Not enough rage", "You can't do that yet", "Out of range" ...). Cooldown / "not ready yet" messages are ignored.
+ * /ronin log shows it (copy box), /ronin report includes it: paste it in a CurseForge comment.
+ * After a fight with a repeated problem you get ONE short chat line per macro and session, nothing more.
+ * Stored only in your own SavedVariables, nothing is sent anywhere. /ronin log off stops it, /ronin log reset clears it.
+
 RONIN - GSE SUITE 4.4.2-beta2 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
 Full Retail check (patch 12.1.7 goes live today without class changes; every talent string still VALID).
  * No more "empty" presses: every step now ends with the spec's always-ready spell when everything else is on cooldown

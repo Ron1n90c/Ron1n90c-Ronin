@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta2"
+local ADDON_VERSION = "4.4.2-beta3"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2146,6 +2146,7 @@ function Ronin.ReportText()
     lines[#lines + 1] = "Ronin sequences: " .. (#st > 0 and table.concat(st, ", ") or "-")
     local text = CheckText(true)
     lines[#lines + 1] = "Check: " .. text:gsub("\n+", " | ")
+    lines[#lines + 1] = "Log (what the game refused in combat): " .. (Ronin.LogText and Ronin.LogText(3) or "-"):gsub("\n", " | ")
     lines[#lines + 1] = "Which version (Mythic+ / Raid / Delve / Beginner / Leveling): "
     lines[#lines + 1] = "What happens: "
     return table.concat(lines, "\n")
@@ -2204,6 +2205,165 @@ end
 Ronin.MarkForYou = MarkForYou
 MarkForYouRef = MarkForYou
 
+
+-- 4.4.2: Ronin log (combat journal). While a Ronin sequence is pressed in combat it counts the game's OWN error
+-- messages ("Not enough rage", "You can't do that yet", out of range ...) with the spell that failed, so players can
+-- tell us what really goes wrong in game (/ronin log, /ronin report). Stored only in RoninDB; nothing is sent anywhere.
+-- The GSE executor button is named like the sequence (GSE Storage: CreateFrame("Button", name, ...)): we only HOOK its
+-- OnClick (no attribute is touched, so no taint) and only out of combat.
+local LOG_IGNORE = {}
+for _, g in ipairs({ "ERR_SPELL_COOLDOWN", "ERR_ABILITY_COOLDOWN", "SPELL_FAILED_NOT_READY", "SPELL_FAILED_SPELL_IN_PROGRESS",
+    "ERR_SPELL_FAILED_ANOTHER_IN_PROGRESS", "SPELL_FAILED_ITEM_NOT_READY", "ERR_ITEM_COOLDOWN", "ERR_GENERIC_THROTTLE" }) do
+    if type(_G[g]) == "string" then LOG_IGNORE[_G[g]] = true end
+end
+local logLast = { key = nil, t = -10 }      -- the Ronin sequence pressed last (and when)
+local logFight = {}                          -- issues of the current fight: key -> { [issue] = n }
+local logHinted = {}                         -- one chat hint per sequence and session
+local logHooked = {}
+local function LogOn() return not DB.logOff end
+local function Now() return type(GetTime) == "function" and GetTime() or 0 end
+local function LogBucket(key)
+    if type(DB.log) ~= "table" then DB.log = {} end
+    local b = DB.log[key]
+    if type(b) ~= "table" then b = { presses = 0, fights = 0, issues = {} }; DB.log[key] = b end
+    if type(b.issues) ~= "table" then b.issues = {} end
+    return b
+end
+local function LogSpellName(id)
+    id = tonumber(id)
+    if not id then return nil end
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellName) == "function" then
+        local ok, n = pcall(C_Spell.GetSpellName, id); if ok and n then return n end
+    end
+    if type(GetSpellInfo) == "function" then
+        local ok, n = pcall(GetSpellInfo, id); if ok and n then return n end
+    end
+    return "#" .. id
+end
+local function LogIssue(msg, spellID)
+    local key = logLast.key
+    if not key or Now() - logLast.t > 0.5 then return end
+    local b = LogBucket(key)
+    local issue = (spellID and (LogSpellName(spellID) .. ": ") or "") .. tostring(msg)
+    if b.issues[issue] == nil then
+        local n = 0
+        for _ in pairs(b.issues) do n = n + 1 end
+        if n >= 40 then return end
+    end
+    b.issues[issue] = (b.issues[issue] or 0) + 1
+    logFight[key] = logFight[key] or {}
+    logFight[key][issue] = (logFight[key][issue] or 0) + 1
+end
+-- UNIT_SPELLCAST_FAILED (spell) and UI_ERROR_MESSAGE (text) of one cast arrive in the same frame: pair them there.
+local logPend, logFlushing = {}, false
+local function LogFlush()
+    logFlushing = false
+    for _, e in ipairs(logPend) do if e.msg then LogIssue(e.msg, e.id) end end
+    for i = #logPend, 1, -1 do logPend[i] = nil end
+end
+local function LogPend(msg, id)
+    local now = Now()
+    for i = #logPend, 1, -1 do
+        local e = logPend[i]
+        if e.t == now and ((msg and not e.msg) or (id and not e.id)) then
+            e.msg = e.msg or msg; e.id = e.id or id; return
+        end
+    end
+    logPend[#logPend + 1] = { t = now, msg = msg, id = id }
+    if not logFlushing then
+        logFlushing = true
+        if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(0, LogFlush) else LogFlush() end
+    end
+end
+local function LogHookButtons()
+    if not LogOn() or InCombatLockdown() then return end
+    for key in pairs(Ronin.Sequences) do
+        local b = not logHooked[key] and _G[key]
+        if type(b) == "table" and type(b.HookScript) == "function" and type(b.GetAttribute) == "function" then
+            logHooked[key] = true
+            b:HookScript("OnClick", function()
+                if not LogOn() or not InCombatLockdown() then return end
+                logLast.key, logLast.t = key, Now()
+                local bk = LogBucket(key)
+                bk.presses = (bk.presses or 0) + 1
+                logFight[key] = logFight[key] or {}
+            end)
+        end
+    end
+end
+Ronin.LogHookButtons = LogHookButtons
+local function LogTop(issues, n)
+    local list = {}
+    for k, v in pairs(issues or {}) do list[#list + 1] = { k, v } end
+    table.sort(list, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
+    local out = {}
+    for i = 1, math.min(n, #list) do out[#out + 1] = list[i][1] .. " x" .. list[i][2] end
+    return out, #list
+end
+function Ronin.LogText(maxIssues)
+    local keys = {}
+    for k, b in pairs(type(DB.log) == "table" and DB.log or {}) do
+        if type(b) == "table" and (b.presses or 0) > 0 then keys[#keys + 1] = k end
+    end
+    table.sort(keys, function(a, b) return (DB.log[a].presses or 0) > (DB.log[b].presses or 0) end)
+    if #keys == 0 then return "No Ronin sequence pressed in combat yet" .. (DB.logOff and " (the log is OFF: /ronin log on)" or "") .. "." end
+    local lines = {}
+    for _, k in ipairs(keys) do
+        local b = DB.log[k]
+        local top, total = LogTop(b.issues, maxIssues or 6)
+        lines[#lines + 1] = k .. ": " .. (b.presses or 0) .. " presses in " .. (b.fights or 0) .. " fights" ..
+            (total == 0 and ", no game errors" or (", game errors: " .. table.concat(top, "; ") .. (total > #top and " ..." or "")))
+    end
+    return table.concat(lines, "\n")
+end
+function Ronin.ShowLog()
+    ShowCopy("Ronin log", "What the game refused while your Ronin macros ran (your client language). Ctrl+C and paste it in a CurseForge comment. /ronin log reset clears it, /ronin log off stops it.", Ronin.LogText(8))
+end
+local logFrame = CreateFrame("Frame")
+for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do
+    logFrame:RegisterEvent(ev)
+end
+if not pcall(logFrame.RegisterUnitEvent, logFrame, "UNIT_SPELLCAST_FAILED", "player") then
+    pcall(logFrame.RegisterEvent, logFrame, "UNIT_SPELLCAST_FAILED")
+end
+local function LogEvent(_, event, a1, a2, a3)
+    if event == "PLAYER_ENTERING_WORLD" then
+        if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(8, LogHookButtons) else LogHookButtons() end
+        return
+    end
+    if event == "PLAYER_REGEN_DISABLED" then LogHookButtons(); logFight = {}; return end
+    if not LogOn() then return end
+    if event == "PLAYER_REGEN_ENABLED" then
+        LogFlush()
+        for key, issues in pairs(logFight) do
+            local b = LogBucket(key); b.fights = (b.fights or 0) + 1
+            local top, total = LogTop(issues, 1)
+            local _, cnt = next(issues)
+            if total > 0 and not logHinted[key] then
+                local worst = 0
+                for _, v in pairs(issues) do if v > worst then worst = v end end
+                if worst >= 3 then
+                    logHinted[key] = true
+                    Print(GOLD .. "Ronin log|r " .. key .. ": " .. top[1] .. ". Type |cffffffff/ronin log|r (copy it for a CurseForge comment).")
+                end
+            end
+        end
+        logFight = {}
+        LogHookButtons()
+        return
+    end
+    if not InCombatLockdown() then return end
+    if event == "UI_ERROR_MESSAGE" then
+        local msg = type(a2) == "string" and a2 or (type(a1) == "string" and a1) or nil
+        if msg and not LOG_IGNORE[msg] then LogPend(msg, nil) end
+    elseif event == "UNIT_SPELLCAST_FAILED" then
+        if a1 == "player" then LogPend(nil, a3) end
+    end
+end
+logFrame:SetScript("OnEvent", LogEvent)
+Ronin.LogEvent = function(event, ...) LogEvent(logFrame, event, ...) end
+Ronin.LogFlush = LogFlush
+
 SLASH_RONIN1 = "/ronin"
 SLASH_RONIN2 = "/roninforever"
 SLASH_RONIN3 = "/roninretail"
@@ -2214,13 +2374,17 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "retail" or msg == "forever" then Toggle("roles_" .. msg); return end
     if msg == "check" then Ronin.ShowCheck(); return end
     if msg == "report" then Ronin.ShowReport(); return end
+    if msg == "log" then Ronin.ShowLog(); return end
+    if msg == "log reset" then DB.log = {}; Print(GREEN .. "Ronin log cleared.|r"); return end
+    if msg == "log off" then DB.logOff = true; Print("Ronin log " .. RED .. "OFF|r (/ronin log on starts it again)."); return end
+    if msg == "log on" then DB.logOff = nil; Ronin.LogHookButtons(); Print("Ronin log " .. GREEN .. "ON|r: it counts what the game refuses while your Ronin macros run (/ronin log)."); return end
     if msg == "talents" then
         local keys = MySequences()
         if #keys == 0 then Print(DIM .. "No Ronin sequence for your spec.|r") else Ronin.ShowTalents(keys, "Talents for your spec") end
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused in combat (log on / off / reset)  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)
@@ -2267,7 +2431,7 @@ loginCheck:SetScript("OnEvent", function()
         end
         if DB.toolsHint ~= ADDON_VERSION then
             DB.toolsHint = ADDON_VERSION
-            Print("New: |cffffffff/ronin check|r (spells you miss), |cffffffff/ronin talents|r (copy the build), |cffffffff/ronin report|r (bug report text).")
+            Print("New: |cffffffff/ronin log|r counts what the game refuses while your Ronin macros run in combat (|cffffffff/ronin log off|r stops it), |cffffffff/ronin report|r includes it.")
         end
     end)
 end)
