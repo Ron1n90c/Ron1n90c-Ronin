@@ -27,22 +27,50 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta7"
+local ADDON_VERSION = "4.4.2-beta8"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
+-- 4.4.2 Ronin style (same as the reels and the site): deep violet panels, warm gold, teal, soft green / red.
 local ACCENT = "|cff00e5cc"
-local GOLD   = "|cffe0b84a"
-local GREEN  = "|cff7cfc00"
-local RED    = "|cffff5555"
-local DIM    = "|cff9aa5b8"
-local VIOLET = "|cffb48cff"
+local GOLD   = "|cfff0bb5c"
+local GREEN  = "|cff62dc8c"
+local RED    = "|cffff7a6b"
+local DIM    = "|cffa9a4c2"
+local VIOLET = "|cff9a7cf6"
+local WHITE_T = "|cffece9f6"
+
+-- Ronin fonts: Poppins (SIL Open Font License, Media\Fonts\OFL.txt) for Latin-script clients; Russian, Chinese and
+-- Korean clients keep the game font (Poppins has no glyphs for them).
+local FONT_DIR = MEDIA .. "Fonts\\"
+local LATIN = { enUS = true, enGB = true, deDE = true, frFR = true, esES = true, esMX = true, itIT = true, ptBR = true, ptPT = true }
+local USE_RONIN_FONT = LATIN[(type(GetLocale) == "function" and GetLocale()) or "enUS"] and true or false
+local GAME_FONT = type(STANDARD_TEXT_FONT) == "string" and STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF"
+local F_BOLD = USE_RONIN_FONT and (FONT_DIR .. "Poppins-Bold.ttf") or GAME_FONT
+local F_MED  = USE_RONIN_FONT and (FONT_DIR .. "Poppins-Medium.ttf") or GAME_FONT
+local function RoninFont(name, file, size, r, g, b)
+    if type(CreateFont) ~= "function" then return "GameFontNormal" end
+    local fo = _G[name] or CreateFont(name)
+    fo:SetFont(file, size, "")
+    if r then fo:SetTextColor(r, g, b) end
+    return name
+end
+local FONT_TITLE   = RoninFont("RoninFontTitle", F_BOLD, 15, 0.94, 0.73, 0.36)
+local FONT_NORMAL  = RoninFont("RoninFontNormal", F_MED, USE_RONIN_FONT and 11 or 12, 0.94, 0.73, 0.36)
+local FONT_TEXT    = RoninFont("RoninFontText", F_MED, USE_RONIN_FONT and 11 or 12, 0.93, 0.91, 0.96)
+local FONT_SMALL   = RoninFont("RoninFontSmall", F_MED, 10, 0.94, 0.73, 0.36)
+local FONT_SMALLTX = RoninFont("RoninFontSmallText", F_MED, 10, 0.93, 0.91, 0.96)
+local FONT_EDIT    = RoninFont("RoninFontEdit", F_MED, 12, 1, 1, 1)
+local function IconTex(name, size) return "|T" .. MEDIA .. name .. ".tga:" .. (size or 16) .. "|t " end
+-- a short coloured bar in front of a log line (texture escape with vertex colour)
+local LOG_BAR = "|T" .. WHITE .. ":14:3:0:0:8:8:0:8:0:8:255:122:107|t  "
 
 local C = {
-    bg     = { 0.035, 0.050, 0.095, 0.985 },
-    row    = { 0.050, 0.070, 0.120, 0.95 },
-    gold   = { 0.82, 0.65, 0.24, 1 },
-    cyanDim= { 0.00, 0.45, 0.50, 0.55 },
+    bg     = { 0.043, 0.035, 0.086, 0.985 },
+    row    = { 0.086, 0.071, 0.149, 0.95 },
+    gold   = { 0.94, 0.73, 0.36, 1 },
+    cyanDim= { 0.00, 0.55, 0.50, 0.60 },
+    edge   = { 0.24, 0.21, 0.36, 1 },
 }
 
 local LINKS = {
@@ -52,25 +80,25 @@ local LINKS = {
     { "Patreon", "https://www.patreon.com/RON1N90C" },
 }
 
-local THANKS = "|cffffd100Hi, I'm Ron1n. I really hope U enjoy my Macros :)|r\nI hope I could help you get a little closer to enjoying Azeroth, whether you play solo, with family or push hard content. See U in Azeroth!\n\n|cffffd100Made by a tank, for every tank.|r\nNo macro plays the game for you: mechanics and positioning are still yours.\nMay your cooldowns be ready and every pull end with the whole group standing.\n\n"
+local THANKS = "|cfff0bb5cHi, I'm Ron1n. I really hope U enjoy my Macros :)|r\nI hope I could help you get a little closer to enjoying Azeroth, whether you play solo, with family or push hard content. See U in Azeroth!\n\n|cfff0bb5cMade by a tank, for every tank.|r\nNo macro plays the game for you: mechanics and positioning are still yours.\nMay your cooldowns be ready and every pull end with the whole group standing.\n\n"
     .. "These macros are free. A coffee, a follow or a share keeps the updates coming. Thank you."
 
 local KEYS_RETAIL = "|cff00e5ccYour keys (Retail)|r\n"
-    .. "|cffffd100Shift|r  heal / self-sustain\n"
-    .. "|cffffd100Alt|r  crowd control (stun)\n"
+    .. "|cfff0bb5cShift|r  heal / self-sustain\n"
+    .. "|cfff0bb5cAlt|r  crowd control (stun)\n"
     .. "Interrupt: bind it on a separate key.\n"
     .. "DPS and Heal: every spec also has a separate AoE macro.\n"
     .. "Versions: Mythic+ = cooldowns at the pull, Raid = keeps your target (Heal: big cooldowns are yours), Delve = solo + one defensive, Beginner = one defensive + calmer cooldowns, Leveling = basic spells.\n"
     .. "Heal: hover a frame and hold the key, it heals the friend under your mouse, otherwise you. Emergency cooldowns stay in your hands.\n"
-    .. "Leveling: every macro has a |cffffd100Leveling|r version for the way to 90 (pick it in GSE).\n\n"
+    .. "Leveling: every macro has a |cfff0bb5cLeveling|r version for the way to 90 (pick it in GSE).\n\n"
     .. "Hold the button: the Priority list picks the spell."
 local KEYS_FOREVER = "|cff00e5ccYour keys (WoW: Forever)|r\n"
-    .. "|cffffd100Shift|r  heal (Rogue: opener from Stealth)\n"
-    .. "|cffffd100Ctrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash, Rogue: Kick)\n"
-    .. "|cffffd100Alt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova, Rogue: Evasion)\n"
+    .. "|cfff0bb5cShift|r  heal (Rogue: opener from Stealth)\n"
+    .. "|cfff0bb5cCtrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash, Rogue: Kick)\n"
+    .. "|cfff0bb5cAlt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova, Rogue: Evasion)\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
     .. "Ronin picks the level range (1-10, 10-40, 40-60) for your level when you import. At level 10 and 40 press Update."
-local BLESS = "|cffffd100From one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"
+local BLESS = "|cfff0bb5cFrom one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"
 local THANKS_BY = {
     retail  = BLESS .. KEYS_RETAIL,
     forever = BLESS .. KEYS_FOREVER,
@@ -590,19 +618,19 @@ local function MakeButton(parent, text, w, h, primary)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     b:SetSize(w, h)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    local base  = primary and { 0.46, 0.34, 0.08, 1 } or { 0.07, 0.11, 0.19, 1 }
-    local hover = primary and { 0.62, 0.47, 0.12, 1 } or { 0.10, 0.17, 0.28, 1 }
+    local base  = primary and { 0.94, 0.73, 0.36, 1 } or { 0.11, 0.09, 0.19, 1 }
+    local hover = primary and { 1.00, 0.82, 0.48, 1 } or { 0.16, 0.13, 0.27, 1 }
     local edge  = primary and C.gold or C.cyanDim
     b:SetBackdropColor(unpack(base))
     b:SetBackdropBorderColor(unpack(edge))
-    local fs = b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local fs = b:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
     fs:SetPoint("CENTER", 0, 0)
     fs:SetText(text)
-    fs:SetTextColor(primary and 1 or 0.78, primary and 0.92 or 0.95, primary and 0.70 or 1)
+    fs:SetTextColor(primary and 0.043 or 0.93, primary and 0.035 or 0.91, primary and 0.086 or 0.96)
     b.label = fs
     b:SetScript("OnEnter", function(self)
         self:SetBackdropColor(unpack(hover))
-        self:SetBackdropBorderColor(0.0, 0.9, 0.85, 1)
+        self:SetBackdropBorderColor(0.0, 0.90, 0.80, 1)
     end)
     b:SetScript("OnLeave", function(self)
         self:SetBackdropColor(unpack(base))
@@ -639,7 +667,7 @@ local function MakeHalo(parent, pack)
     local h = parent:CreateTexture(nil, "BACKGROUND")
     h:SetTexture(MEDIA .. "Spark.tga")
     h:SetBlendMode("ADD")
-    if pack.art == "W" then h:SetVertexColor(0.55, 0.30, 1.0, 0.55) else h:SetVertexColor(0.20, 0.60, 1.0, 0.50) end
+    if pack.art == "W" then h:SetVertexColor(0.60, 0.49, 0.96, 0.55) else h:SetVertexColor(0.00, 0.90, 0.80, 0.45) end
     return h
 end
 
@@ -756,7 +784,7 @@ local function BuildLogo(parent)
     local halo = box:CreateTexture(nil, "BACKGROUND", nil, 0)
     halo:SetTexture(MEDIA .. "Spark.tga")
     halo:SetBlendMode("ADD")
-    halo:SetVertexColor(0.25, 0.55, 1.0, 0.55)
+    halo:SetVertexColor(0.94, 0.73, 0.36, 0.50)
     halo:SetPoint("CENTER")
     box.halo = halo
     Pulse(halo, 0.35, 0.9, 2.4)
@@ -791,7 +819,7 @@ local function MakeWorldCard(parent, pack)
     b:SetSize(230, 104)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     b:SetBackdropColor(unpack(C.row))
-    b:SetBackdropBorderColor(0.10, 0.25, 0.35, 1)
+    b:SetBackdropBorderColor(0.30, 0.27, 0.45, 1)
 
     local halo = MakeHalo(b, pack)
     halo:SetSize(130, 130)
@@ -808,22 +836,22 @@ local function MakeWorldCard(parent, pack)
     end
     Pulse(art, 0.65, 1.0, 1.8)
 
-    local name = b:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local name = b:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     name:SetPoint("LEFT", b, "LEFT", 112, 10)
     name:SetText((pack.art == "W" and VIOLET or ACCENT) .. pack.name .. "|r")
-    local sub = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local sub = b:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     sub:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 0, -3)
     sub:SetText(DIM .. pack.sub .. "|r")
-    local ver = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local ver = b:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     ver:SetPoint("TOPLEFT", sub, "BOTTOMLEFT", 0, -2)
     ver:SetText(DIM .. "V" .. pack.version .. "|r")
 
     b:SetScript("OnEnter", function(self)
-        self:SetBackdropBorderColor(0.0, 0.9, 0.85, 1)
-        self:SetBackdropColor(0.07, 0.11, 0.20, 1)
+        self:SetBackdropBorderColor(0.0, 0.90, 0.80, 1)
+        self:SetBackdropColor(0.11, 0.09, 0.19, 1)
     end)
     b:SetScript("OnLeave", function(self)
-        self:SetBackdropBorderColor(0.10, 0.25, 0.35, 1)
+        self:SetBackdropBorderColor(0.30, 0.27, 0.45, 1)
         self:SetBackdropColor(unpack(C.row))
     end)
     b:SetScript("OnClick", function() ShowPage("roles_" .. pack.key) end)
@@ -838,9 +866,9 @@ end
 local ROLES = {
     { key = "tank", name = "Tank", role = "TANK",    color = { 0.25, 0.60, 1.00 }, hex = "|cff4da6ff",
       icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance", coords = { 0.0, 0.296875, 0.296875, 0.59375 } },
-    { key = "dps",  name = "DPS",  role = "DAMAGER", color = { 1.00, 0.35, 0.30 }, hex = "|cffff5a4d",
+    { key = "dps",  name = "DPS",  role = "DAMAGER", color = { 1.00, 0.35, 0.30 }, hex = "|cffff7a6b",
       icon = "Interface\\Icons\\Ability_DualWield", coords = { 0.296875, 0.59375, 0.296875, 0.59375 } },
-    { key = "heal", name = "Heal", role = "HEALER",  color = { 0.30, 1.00, 0.55 }, hex = "|cff4dff8c",
+    { key = "heal", name = "Heal", role = "HEALER",  color = { 0.30, 1.00, 0.55 }, hex = "|cff62dc8c",
       icon = "Interface\\Icons\\Spell_Holy_FlashHeal", coords = { 0.296875, 0.59375, 0.0, 0.296875 } },
 }
 
@@ -895,10 +923,10 @@ local function MakeRoleCard(parent, pack, role, page)
         Pulse(icon, 0.80, 1.0, 2.0)
     end
 
-    local name = b:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local name = b:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     name:SetPoint("TOP", b, "TOP", 0, -150)
     name:SetText((ready and role.hex or DIM) .. role.name .. "|r")
-    local sub = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local sub = b:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     sub:SetPoint("TOP", name, "BOTTOM", 0, -6)
     if ready then
         sub:SetText(DIM .. (role.key == "tank" and "Ready  -  Priority macros" or "Ready") .. "|r")
@@ -908,7 +936,7 @@ local function MakeRoleCard(parent, pack, role, page)
 
     b:SetScript("OnEnter", function(self)
         self:SetBackdropBorderColor(r, g, bl, ready and 1 or 0.5)
-        if ready then self:SetBackdropColor(0.07, 0.11, 0.20, 1) end
+        if ready then self:SetBackdropColor(0.11, 0.09, 0.19, 1) end
     end)
     b:SetScript("OnLeave", function(self)
         self:SetBackdropBorderColor(unpack(self.baseBorder))
@@ -941,10 +969,10 @@ local function BuildRolePage(inner, pack)
     art:SetPoint("TOP", page, "TOP", 0, -26)
     Pulse(art, 0.70, 1.0, 2.0)
 
-    local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local title = page:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     title:SetPoint("TOP", art, "BOTTOM", 0, -16)
     title:SetText(GOLD .. "Choose your role|r")
-    local sub = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local sub = page:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     sub:SetPoint("TOP", title, "BOTTOM", 0, -4)
     sub:SetText(DIM .. "Ronin " .. pack.name .. "  -  " .. pack.sub .. "|r")
 
@@ -956,7 +984,7 @@ local function BuildRolePage(inner, pack)
     back:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
     back:SetScript("OnClick", function() ShowPage("welcome") end)
 
-    page.msg = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    page.msg = page:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
     page.msg:SetPoint("BOTTOM", page, "BOTTOM", 0, 62)
     page.msg:SetText("")
 
@@ -965,7 +993,7 @@ local function BuildRolePage(inner, pack)
         page.cards[#page.cards + 1] = MakeRoleCard(page, pack, role, page)
     end
 
-    local more = page:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local more = page:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     more:SetPoint("BOTTOMRIGHT", page, "BOTTOMRIGHT", -34, 26)
     more:SetText(DIM .. "More to come...|r")
     Pulse(more, 0.45, 1.0, 2.4)
@@ -990,7 +1018,7 @@ local function BuildThanks()
     t:SetPoint("BOTTOMRIGHT", -14, 14)
     t:SetFrameLevel(frame:GetFrameLevel() + 30)
     t:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    t:SetBackdropColor(0.03, 0.045, 0.09, 0.985)
+    t:SetBackdropColor(0.043, 0.035, 0.086, 0.985)
     t:SetBackdropBorderColor(unpack(C.gold))
     t:EnableMouse(true)
     t:Hide()
@@ -1001,11 +1029,11 @@ local function BuildThanks()
     mini:SetSize(64, 64)
     mini:SetPoint("TOP", 0, -18)
 
-    local title = t:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local title = t:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     title:SetPoint("TOP", mini, "BOTTOM", 0, -8)
     title:SetText(GOLD .. "Ronin - GSE SUITE|r")
 
-    local body = t:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    local body = t:CreateFontString(nil, "OVERLAY", FONT_TEXT)
     body:SetPoint("TOP", title, "BOTTOM", 0, -12)
     body:SetPoint("LEFT", 36, 0); body:SetPoint("RIGHT", -36, 0)
     body:SetJustifyH("CENTER")
@@ -1013,23 +1041,23 @@ local function BuildThanks()
     body:SetSpacing(2)
     t.body = body
 
-    local hint = t:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    hint:SetTextColor(0.6, 0.67, 0.78)
+    local hint = t:CreateFontString(nil, "OVERLAY", FONT_SMALL)
+    hint:SetTextColor(0.66, 0.64, 0.76)
     hint:SetText("Click a box, press Ctrl+C, then paste it in your browser.")
 
     local prev
     for _, l in ipairs(LINKS) do
-        local lab = t:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        local lab = t:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
         lab:SetText(ACCENT .. l[1] .. "|r")
         lab:SetWidth(64); lab:SetJustifyH("LEFT")
 
         local eb = CreateFrame("EditBox", nil, t, "BackdropTemplate")
         eb:SetAutoFocus(false)
-        eb:SetFontObject("GameFontHighlightSmall")
+        eb:SetFontObject(FONT_SMALLTX)
         eb:SetHeight(26)
         eb:SetTextInsets(8, 8, 0, 0)
         eb:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-        eb:SetBackdropColor(0.02, 0.03, 0.06, 1)
+        eb:SetBackdropColor(0.035, 0.03, 0.07, 1)
         eb:SetBackdropBorderColor(unpack(C.cyanDim))
         eb:SetText(l[2]); eb:SetCursorPosition(0)
         eb:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
@@ -1082,7 +1110,7 @@ local function BuildInstallPage(inner, pack)
     Pulse(page.art, 0.70, 1.0, 2.0)
     Float(page.art, 5, 2.8)
 
-    local ver = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local ver = header:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     ver:SetPoint("BOTTOMLEFT", 16, 8)
     ver:SetText(DIM .. "Ronin " .. pack.name .. "  V" .. pack.version .. "|r")
 
@@ -1095,7 +1123,7 @@ local function BuildInstallPage(inner, pack)
     back:SetScript("OnClick", function() ShowPage("roles_" .. (pack.world or pack.key)) end)
 
     local sep = page:CreateTexture(nil, "ARTWORK")
-    sep:SetColorTexture(0.82, 0.65, 0.24, 0.35)
+    sep:SetColorTexture(0.94, 0.73, 0.36, 0.35)
     sep:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 22, 0)
     sep:SetPoint("TOPRIGHT", header, "BOTTOMRIGHT", -22, 0)
     sep:SetHeight(1)
@@ -1109,9 +1137,9 @@ local function BuildInstallPage(inner, pack)
     scroll:EnableMouseWheel(true)
     page.scroll, page.content, page.maxScroll = scroll, content, 0
     local track = page:CreateTexture(nil, "ARTWORK")
-    track:SetColorTexture(0.10, 0.20, 0.30, 0.6)
+    track:SetColorTexture(0.24, 0.21, 0.36, 0.6)
     local thumb = page:CreateTexture(nil, "OVERLAY")
-    thumb:SetColorTexture(0.0, 0.8, 0.78, 0.85)
+    thumb:SetColorTexture(0.0, 0.90, 0.80, 0.85)
     page.track, page.thumb = track, thumb
     local function SetScroll(v)
         v = math.max(0, math.min(page.maxScroll or 0, v or 0))
@@ -1131,7 +1159,7 @@ local function BuildInstallPage(inner, pack)
         local row = CreateFrame("Button", nil, content, "BackdropTemplate")
         row:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
         row:SetBackdropColor(unpack(C.row))
-        row:SetBackdropBorderColor(0.10, 0.20, 0.30, 1)
+        row:SetBackdropBorderColor(unpack(C.edge))
         row.group = g
 
         local cb = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
@@ -1147,20 +1175,20 @@ local function BuildInstallPage(inner, pack)
         icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
         row.icon = icon
 
-        local name = row:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+        local name = row:CreateFontString(nil, "OVERLAY", FONT_TITLE)
         name:SetPoint("LEFT", icon, "RIGHT", 12, 5)
         name:SetJustifyH("LEFT")
         pcall(name.SetWordWrap, name, false)
         name:SetText(g.color .. g.name .. "|r")
         row.name = name
-        local sub = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        local sub = row:CreateFontString(nil, "OVERLAY", FONT_SMALL)
         sub:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 0, -2)
         sub:SetJustifyH("LEFT")
         pcall(sub.SetWordWrap, sub, false)
         sub:SetText(DIM .. (g.sub or "") .. "|r")
         row.sub = sub
 
-        local status = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        local status = row:CreateFontString(nil, "OVERLAY", FONT_SMALL)
         status:SetPoint("RIGHT", -14, 0)
         status:SetJustifyH("RIGHT")
         row.status = status
@@ -1186,7 +1214,7 @@ local function BuildInstallPage(inner, pack)
         row.fyGlow = fyGlow
         row:SetScript("OnEnter", function(self) self:SetBackdropBorderColor(0.0, 0.8, 0.78, 0.9) end)
         row:SetScript("OnLeave", function(self)
-            if self.forYou then self:SetBackdropBorderColor(unpack(C.gold)) else self:SetBackdropBorderColor(0.10, 0.20, 0.30, 1) end
+            if self.forYou then self:SetBackdropBorderColor(unpack(C.gold)) else self:SetBackdropBorderColor(unpack(C.edge)) end
         end)
         page.rows[#page.rows + 1] = row
     end
@@ -1197,7 +1225,7 @@ local function BuildInstallPage(inner, pack)
     bar:SetPoint("BOTTOMRIGHT", 0, 0)
     bar:SetHeight(92)
 
-    page.msg = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    page.msg = bar:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     page.msg:SetPoint("BOTTOM", bar, "TOP", 0, 2)
 
     local importBtn = MakeButton(bar, "Import Selected", 170, 38, true)
@@ -1341,7 +1369,7 @@ local function LayoutInstall(page, w, h)
     page.thumb:SetWidth(4)
     if page.maxScroll > 0 then page.track:Show(); page.thumb:Show() else page.track:Hide(); page.thumb:Hide() end
 
-    local nameFont = (cols == 2) and "GameFontNormal" or "GameFontNormalLarge"
+    local nameFont = (cols == 2) and FONT_NORMAL or FONT_TITLE
     for i, r in ipairs(rows) do
         local c = (i - 1) % cols                       -- row by row: left, right, then the next line (reads well with the scroll)
         local k = math.floor((i - 1) / cols)
@@ -1404,7 +1432,7 @@ local function CreateFrameUI()
     inner:SetPoint("TOPLEFT", 6, -6)
     inner:SetPoint("BOTTOMRIGHT", -6, 6)
     inner:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    inner:SetBackdropColor(0.02, 0.03, 0.07, 0.55)
+    inner:SetBackdropColor(0.03, 0.025, 0.06, 0.55)
     inner:SetBackdropBorderColor(0.0, 0.55, 0.60, 0.40)
 
     local close = MakeButton(frame, "X", 24, 24, false)
@@ -1421,10 +1449,10 @@ local function CreateFrameUI()
 
     UI.wlogo = BuildLogo(welcome)
 
-    local wtitle = welcome:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local wtitle = welcome:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     wtitle:SetPoint("BOTTOM", welcome, "BOTTOM", -125, 78)
     wtitle:SetText(ACCENT .. "Welcome|r")
-    local wsub = welcome:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    local wsub = welcome:CreateFontString(nil, "OVERLAY", FONT_TEXT)
     wsub:SetPoint("TOP", wtitle, "BOTTOM", 0, -6)
     wsub:SetText(DIM .. "GSE SUITE  -  Tank, DPS + Heal, both worlds  -  V" .. ADDON_VERSION .. "|r")
 
@@ -1433,7 +1461,7 @@ local function CreateFrameUI()
     cardRetail:SetPoint("RIGHT", welcome, "RIGHT", -30, -62)
     cardForever:SetPoint("RIGHT", welcome, "RIGHT", -30, 62)
 
-    local pick = welcome:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local pick = welcome:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
     pick:SetPoint("BOTTOM", cardForever, "TOP", 0, 10)
     pick:SetText(GOLD .. "Choose your world|r")
 
@@ -1442,9 +1470,9 @@ local function CreateFrameUI()
     skip:SetPoint("BOTTOMLEFT", 20, 18)
     skip:SetChecked(DB.skipWelcome and true or false)
     skip:SetScript("OnClick", function(self) DB.skipWelcome = self:GetChecked() and true or false end)
-    local skipTxt = welcome:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local skipTxt = welcome:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     skipTxt:SetPoint("LEFT", skip, "RIGHT", 4, 1)
-    skipTxt:SetTextColor(0.6, 0.67, 0.78)
+    skipTxt:SetTextColor(0.66, 0.64, 0.76)
     skipTxt:SetText("Skip this screen next time")
 
     local wthanks = MakeButton(welcome, "Thank you", 120, 34, false)
@@ -1868,9 +1896,9 @@ function Ronin.Check()
     return res, hero
 end
 
-local OK_ICON = "|TInterface\\RaidFrame\\ReadyCheck-Ready:16|t "
-local NO_ICON = "|TInterface\\RaidFrame\\ReadyCheck-NotReady:16|t "
-local WAIT_ICON = "|TInterface\\RaidFrame\\ReadyCheck-Waiting:16|t "
+local OK_ICON = IconTex("IconOK", 16)
+local NO_ICON = IconTex("IconNo", 16)
+local WAIT_ICON = IconTex("IconWait", 16)
 local function MaxLevel()
     if type(GetMaxLevelForPlayerExpansion) == "function" then
         local ok, v = pcall(GetMaxLevelForPlayerExpansion); if ok and tonumber(v) then return tonumber(v) end
@@ -1979,9 +2007,9 @@ local function CopyBox()
     f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 2 })
     f:SetBackdropColor(unpack(C.bg)); f:SetBackdropBorderColor(unpack(C.gold))
     tinsert(UISpecialFrames, "RoninCopyBox")
-    f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    f.title = f:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     f.title:SetPoint("TOPLEFT", 16, -14)
-    f.hint = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    f.hint = f:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     f.hint:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -4)
     f.hint:SetJustifyH("LEFT")
     local close = MakeButton(f, "X", 24, 24, false)
@@ -1992,7 +2020,7 @@ local function CopyBox()
     sf:SetPoint("TOPLEFT", 16, -96)
     sf:SetPoint("BOTTOMRIGHT", -34, 16)
     local eb = CreateFrame("EditBox", nil, sf)
-    eb:SetMultiLine(true); eb:SetAutoFocus(false); eb:SetFontObject("ChatFontNormal")
+    eb:SetMultiLine(true); eb:SetAutoFocus(false); eb:SetFontObject(FONT_EDIT)
     eb:SetWidth(700)
     eb:SetScript("OnEscapePressed", function() f:Hide() end)
     eb:SetScript("OnTextChanged", function(self, user) if user and f.text then self:SetText(f.text); self:HighlightText() end end)
@@ -2010,6 +2038,7 @@ local function ShowCopy(title, hint, text, choices)
     f.groups = f.groups or {}
     for _, g in ipairs(f.groups) do g:Hide() end
     if f.info then f.info:Hide() end
+    if f.logCopy then f.logCopy:Hide() end
     f.sf:Show()
     local function put(t, btn)
         f.text = t
@@ -2019,7 +2048,7 @@ local function ShowCopy(title, hint, text, choices)
                 local on = (b == btn)
                 b.sel = on
                 b:SetBackdropBorderColor(unpack(on and C.gold or C.cyanDim))
-                b.label:SetTextColor(on and 1 or 0.78, on and 0.82 or 0.95, on and 0.30 or 1)
+                b.label:SetTextColor(on and 0.94 or 0.93, on and 0.73 or 0.91, on and 0.36 or 0.96)
             end
         end
     end
@@ -2036,7 +2065,7 @@ local function ShowCopy(title, hint, text, choices)
         for ri, g in ipairs(order) do
             local y = -(top + (ri - 1) * 34)
             local gl = f.groups[ri]
-            if not gl then gl = f:CreateFontString(nil, "OVERLAY", "GameFontNormal"); f.groups[ri] = gl end
+            if not gl then gl = f:CreateFontString(nil, "OVERLAY", FONT_NORMAL); f.groups[ri] = gl end
             gl:ClearAllPoints(); gl:SetPoint("TOPLEFT", 16, y - 6); gl:SetWidth(190); gl:SetJustifyH("LEFT")
             gl:SetText(g ~= "" and (GOLD .. g .. "|r") or ""); gl:Show()
             local x = (g ~= "" and 210) or 16
@@ -2048,7 +2077,7 @@ local function ShowCopy(title, hint, text, choices)
                 b.label:SetText(c.label)
                 b:SetScript("OnClick", function(self) put(c.text, self) end)
                 b:SetScript("OnLeave", function(self)
-                    self:SetBackdropColor(0.07, 0.11, 0.19, 1)
+                    self:SetBackdropColor(0.11, 0.09, 0.19, 1)
                     self:SetBackdropBorderColor(unpack(self.sel and C.gold or C.cyanDim))
                 end)
                 b:Show()
@@ -2123,7 +2152,7 @@ function Ronin.ShowCheck()
     f.text = nil; f.eb:ClearFocus()
     f.sf:Hide()
     if not f.info then
-        f.info = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        f.info = f:CreateFontString(nil, "OVERLAY", FONT_TEXT)
         f.info:SetPoint("TOPLEFT", 20, -70); f.info:SetPoint("RIGHT", -20, 0)
         f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
     end
@@ -2195,7 +2224,7 @@ local function MarkForYou(page)
             r.sub:SetText(DIM .. (g.sub or "") .. "|r"); r.forYou = nil
             r:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
             r:SetBackdropColor(unpack(C.row))
-            r:SetBackdropBorderColor(0.10, 0.20, 0.30, 1)
+            r:SetBackdropBorderColor(unpack(C.edge))
             if r.fyBar then r.fyBar:Hide() end
             if r.fyGlow then r.fyGlow:Hide() end
         end
@@ -2426,8 +2455,54 @@ function Ronin.LogText(maxIssues)
     end
     return table.concat(lines, "\n")
 end
+-- the styled log (same look as the 4.4.2 reel): white sequence, muted counts, a red bar per refusal, teal spell, gold count
+function Ronin.LogRich(maxIssues, maxSeq)
+    local keys = {}
+    for k, b in pairs(type(DB.log) == "table" and DB.log or {}) do
+        if type(b) == "table" and (b.presses or 0) > 0 then keys[#keys + 1] = k end
+    end
+    table.sort(keys, function(a, b) return (DB.log[a].presses or 0) > (DB.log[b].presses or 0) end)
+    if #keys == 0 then
+        return DIM .. "No Ronin sequence pressed in combat yet" .. (DB.logOff and " (the log is OFF: /ronin log on)" or "") .. ".|r"
+    end
+    local lines = {}
+    for i, k in ipairs(keys) do
+        if maxSeq and i > maxSeq then lines[#lines + 1] = DIM .. "... " .. (#keys - maxSeq) .. " more: press Copy text|r"; break end
+        local b = DB.log[k]
+        lines[#lines + 1] = WHITE_T .. k .. "|r   " .. DIM .. (b.presses or 0) .. " presses in " .. (b.fights or 0) .. " fights|r"
+        local list = {}
+        for issue, n in pairs(b.issues or {}) do list[#list + 1] = { issue, n } end
+        table.sort(list, function(x, y) if x[2] ~= y[2] then return x[2] > y[2] end return x[1] < y[1] end)
+        if #list == 0 then lines[#lines + 1] = "      " .. OK_ICON .. GREEN .. "no game errors|r" end
+        for j = 1, math.min(maxIssues or 6, #list) do
+            local issue, n = list[j][1], list[j][2]
+            local sp, msg = issue:match("^(.-): (.+)$")
+            lines[#lines + 1] = "      " .. LOG_BAR .. (sp and (ACCENT .. sp .. ":|r " .. WHITE_T .. msg) or (WHITE_T .. issue)) ..
+                "|r  " .. GOLD .. "x" .. n .. "|r"
+        end
+        if #list > (maxIssues or 6) then lines[#lines + 1] = "      " .. DIM .. "+" .. (#list - (maxIssues or 6)) .. " more|r" end
+        lines[#lines + 1] = " "
+    end
+    return table.concat(lines, "\n")
+end
 function Ronin.ShowLog()
-    ShowCopy("Ronin log", "What the game refused while your Ronin macros ran (your client language). Ctrl+C and paste it in a CurseForge comment. /ronin log reset clears it, /ronin log off stops it.", Ronin.LogText(8))
+    local f = ShowCopy("Ronin log", "What the game refused while your Ronin macros ran, in your client language. /ronin log reset clears it, /ronin log off stops it.", "")
+    f.text = nil; f.eb:ClearFocus()
+    f.sf:Hide()
+    if not f.info then
+        f.info = f:CreateFontString(nil, "OVERLAY", FONT_TEXT)
+        f.info:SetPoint("TOPLEFT", 20, -70); f.info:SetPoint("RIGHT", -20, 0)
+        f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
+    end
+    if not f.logCopy then
+        f.logCopy = MakeButton(f, "Copy text", 110, 24, true)
+        f.logCopy:SetPoint("BOTTOMRIGHT", -14, 14)
+        f.logCopy:SetScript("OnClick", function()
+            ShowCopy("Ronin log", "Ctrl+C and paste it in a CurseForge comment.", Ronin.LogText(8))
+        end)
+    end
+    f.info:SetText(Ronin.LogRich(5, 6)); f.info:Show()
+    f.logCopy:Show()
 end
 local logFrame = CreateFrame("Frame")
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do

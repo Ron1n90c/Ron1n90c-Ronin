@@ -1,9 +1,15 @@
+RONIN - GSE SUITE 4.4.2-beta8 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
+ * New look everywhere in /ronin: Ronin's own modern style (deep violet panels, warm gold, teal), Ronin fonts
+   (Poppins, free font licence; Russian, Chinese and Korean clients keep the game font) and new Ronin check icons.
+ * /ronin log is now a clean panel: each macro in white, a red mark per refusal, the spell in teal, the count in gold.
+   "Copy text" opens the plain text for a CurseForge comment.
+
 RONIN - GSE SUITE 4.4.2-beta7 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
  * Ronin log works in game (first real log: Brewmaster Harmony at a dummy). Fights now count at the first press, so
    /ronin log is right even while you are still in combat (it said "0 fights").
 
 RONIN - GSE SUITE 4.4.2-beta6 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
- * Ronin log fix (3), found with GSE 3.3.40 itself: GSE now keeps its functions private (the global GSE is only a small
+ * Ronin log fix (3), checked against GSE 3.3.40: GSE now keeps its functions private (the global GSE is only a small
    public part), so the log could not reach them. It now finds each macro's GSE button through GSE's saved sequence store
    and listens to the button's own icon update that GSE runs on every press.
 
