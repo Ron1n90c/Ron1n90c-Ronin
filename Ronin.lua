@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta4"
+local ADDON_VERSION = "4.4.2-beta5"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2292,24 +2292,80 @@ local function LogButtonFor(key)
     end
     return nil
 end
+-- One press = one count. Newer GSE raises the button attribute "gseclickserial" on every click and then refreshes
+-- the icon through GSE.GetCurrentButtonIconInfo(button) (GSE Storage, UpdateIcon): we hook that GSE function, so
+-- every way of pressing (keybind, action bar override, the GSE button) is seen; the serial stops double counts.
+-- Older GSE (no serial): the OnClick hook of the button counts.
+local logSerial = {}
+local logGSEHooked = false
+local function LogKeyOf(btn)
+    if logHooked[btn] then return logHooked[btn] end
+    local name = type(btn) == "table" and type(btn.GetName) == "function" and btn:GetName() or nil
+    if not name then return nil end
+    if Ronin.Sequences[name] then return name end
+    if type(GSE) == "table" and type(GSE.SequenceName) == "function" then
+        local ok, label = pcall(GSE.SequenceName, name)
+        if ok and type(label) == "string" and Ronin.Sequences[label] then return label end
+    end
+    return nil
+end
+local function LogPress(btn, fromHook)
+    if not LogOn() or not InCombatLockdown() then return end
+    local key = LogKeyOf(btn)
+    if not key then return end
+    local raw = nil
+    if type(btn.GetAttribute) == "function" then raw = btn:GetAttribute("gseclickserial") end
+    local serial = raw ~= nil and tonumber(raw) or nil
+    if serial then
+        if logSerial[btn] == serial then return end
+        logSerial[btn] = serial
+    elseif fromHook == "icon" then
+        return   -- old GSE: icon refreshes are not presses, the OnClick hook counts
+    end
+    logLast.key, logLast.t = key, Now()
+    local bk = LogBucket(key)
+    bk.presses = (bk.presses or 0) + 1
+    logFight[key] = logFight[key] or {}
+end
+local function LogHookGSE()
+    if logGSEHooked or type(GSE) ~= "table" or type(hooksecurefunc) ~= "function" then return end
+    if type(GSE.GetCurrentButtonIconInfo) == "function" then
+        hooksecurefunc(GSE, "GetCurrentButtonIconInfo", function(btn, reseticon)
+            if not reseticon and type(btn) == "table" then LogPress(btn, "icon") end
+        end)
+        logGSEHooked = true
+    end
+end
 local function LogHookButtons()
     if not LogOn() or InCombatLockdown() then return end
+    LogHookGSE()
     for key in pairs(Ronin.Sequences) do
         local b = LogButtonFor(key)
-        if b and not logHooked[b] then
+        if b and logHooked[b] == nil then
             logHooked[b] = key
-            b:HookScript("OnClick", function(self)
-                local k = logHooked[self] or key
-                if not LogOn() or not InCombatLockdown() then return end
-                logLast.key, logLast.t = k, Now()
-                local bk = LogBucket(k)
-                bk.presses = (bk.presses or 0) + 1
-                logFight[k] = logFight[k] or {}
-            end)
+            b:HookScript("OnClick", function(self) LogPress(self, "click") end)
         elseif b then
             logHooked[b] = key   -- the same button now runs this sequence (GSE reuses buttons)
         end
     end
+end
+function Ronin.LogDebug()
+    local out = {}
+    local gv = type(GSE) == "table" and tostring(GSE.VersionString or GSE.VersionNumber) or "not loaded"
+    out[#out + 1] = "Ronin " .. ADDON_VERSION .. " | GSE " .. gv .. " | log " .. (LogOn() and "ON" or "OFF") ..
+        " | GSE icon hook: " .. (logGSEHooked and "yes" or "no") .. " | in combat: " .. tostring(InCombatLockdown())
+    local mine, keys = {}, {}
+    for _, k in ipairs(MySequences()) do mine[k] = true end
+    for k in pairs(Ronin.Sequences) do if mine[k] or LogButtonFor(k) then keys[#keys + 1] = k end end
+    table.sort(keys)
+    for _, k in ipairs(keys) do
+        local b = LogButtonFor(k)
+        local bn = b and type(b.GetName) == "function" and b:GetName() or nil
+        out[#out + 1] = k .. ": button " .. (bn or "NOT FOUND") .. (b and (" | hooked " .. (logHooked[b] and "yes" or "no") ..
+            " | clicks so far " .. tostring(b.GetAttribute and b:GetAttribute("gseclickserial") or "?")) or "") ..
+            " | presses counted " .. tostring(type(DB.log) == "table" and DB.log[k] and DB.log[k].presses or 0)
+    end
+    return table.concat(out, "\n")
 end
 Ronin.LogHookButtons = LogHookButtons
 local function LogTop(issues, n)
@@ -2395,6 +2451,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "check" then Ronin.ShowCheck(); return end
     if msg == "report" then Ronin.ShowReport(); return end
     if msg == "log" then Ronin.ShowLog(); return end
+    if msg == "log debug" then Ronin.LogHookButtons(); ShowCopy("Ronin log debug", "Send this to Ron1n if /ronin log stays empty.", Ronin.LogDebug()); return end
     if msg == "log reset" then DB.log = {}; Print(GREEN .. "Ronin log cleared.|r"); return end
     if msg == "log off" then DB.logOff = true; Print("Ronin log " .. RED .. "OFF|r (/ronin log on starts it again)."); return end
     if msg == "log on" then DB.logOff = nil; Ronin.LogHookButtons(); Print("Ronin log " .. GREEN .. "ON|r: it counts what the game refuses while your Ronin macros run (/ronin log)."); return end

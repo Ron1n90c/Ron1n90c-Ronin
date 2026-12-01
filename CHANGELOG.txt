@@ -1,3 +1,8 @@
+RONIN - GSE SUITE 4.4.2-beta5 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
+ * Ronin log fix (2): the log now listens to GSE itself (every GSE press refreshes the macro icon and counts a click),
+   so presses from a keybind, an action bar or the GSE button are all seen, each one counted once.
+ * /ronin log debug: shows which GSE button Ronin found for each of your macros (send it if /ronin log stays empty).
+
 RONIN - GSE SUITE 4.4.2-beta4 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
  * Ronin log fix: newer GSE versions name their macro button by the sequence ID, not by its name, so the log did not
    see your presses ("No Ronin sequence pressed in combat yet"). It now finds the button both ways.
