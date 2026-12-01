@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta5"
+local ADDON_VERSION = "4.4.2-beta6"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2275,19 +2275,44 @@ local function LogPend(msg, id)
         if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(0, LogFlush) else LogFlush() end
     end
 end
--- The GSE executor button: older GSE names it like the sequence, newer GSE names it by the sequence ID
--- (GSE Storage: "The secure button is named by the id"; GSE.FindSequenceId(name) -> id, GSE.ResolveSequenceId).
+-- The GSE executor button. Older GSE names it like the sequence; GSE 3.3.x names it by the sequence ID and the global
+-- "GSE" is only a small public proxy (RegisterAddon, isEmpty: GSE Plugins.lua), so the ID comes from the saved store
+-- GSEStore.sequence[classid][id] = { Name = ... } (+ GSEStore.alias), like the installer's Lookup does.
+local function LogFrame(name)
+    local b = type(name) == "string" and _G[name] or nil
+    if type(b) == "table" and type(b.HookScript) == "function" and type(b.GetAttribute) == "function" then return b end
+    return nil
+end
+local function LogResolve(id)
+    local alias = type(GSEStore) == "table" and type(GSEStore.alias) == "table" and GSEStore.alias or {}
+    local n = 0
+    while type(id) == "string" and alias[id] and n < 8 do id, n = alias[id], n + 1 end
+    return id
+end
 local function LogButtonFor(key)
-    local b = _G[key]
-    if type(b) == "table" and type(b.HookScript) == "function" then return b end
+    local b = LogFrame(key)
+    if b then return b, key end
     if type(GSE) == "table" and type(GSE.FindSequenceId) == "function" then
         local ok, id = pcall(GSE.FindSequenceId, key)
         if ok and type(id) == "string" then
             if type(GSE.ResolveSequenceId) == "function" then
                 local ok2, rid = pcall(GSE.ResolveSequenceId, id); if ok2 and type(rid) == "string" then id = rid end
             end
-            b = _G[id]
-            if type(b) == "table" and type(b.HookScript) == "function" then return b end
+            b = LogFrame(id)
+            if b then return b, id end
+        end
+    end
+    if type(GSEStore) == "table" and type(GSEStore.sequence) == "table" then
+        for _, envs in pairs(GSEStore.sequence) do
+            if type(envs) == "table" then
+                for id, env in pairs(envs) do
+                    if type(env) == "table" and env.Name == key then
+                        local rid = LogResolve(id)
+                        b = LogFrame(rid) or LogFrame(id)
+                        if b then return b, rid end
+                    end
+                end
+            end
         end
     end
     return nil
@@ -2343,6 +2368,11 @@ local function LogHookButtons()
         local b = LogButtonFor(key)
         if b and logHooked[b] == nil then
             logHooked[b] = key
+            -- GSE runs self:CallMethod("UpdateIcon") on every click (after raising gseclickserial): hook the BUTTON's
+            -- own method, which needs nothing from GSE's private namespace.
+            if type(b.UpdateIcon) == "function" and type(hooksecurefunc) == "function" then
+                hooksecurefunc(b, "UpdateIcon", function(self, reseticon) if not reseticon then LogPress(self, "icon") end end)
+            end
             b:HookScript("OnClick", function(self) LogPress(self, "click") end)
         elseif b then
             logHooked[b] = key   -- the same button now runs this sequence (GSE reuses buttons)
@@ -2352,7 +2382,7 @@ end
 function Ronin.LogDebug()
     local out = {}
     local gv = type(GSE) == "table" and tostring(GSE.VersionString or GSE.VersionNumber) or "not loaded"
-    out[#out + 1] = "Ronin " .. ADDON_VERSION .. " | GSE " .. gv .. " | log " .. (LogOn() and "ON" or "OFF") ..
+    out[#out + 1] = "Ronin " .. ADDON_VERSION .. " | GSE " .. gv .. " | GSEStore " .. (type(GSEStore) == "table" and "yes" or "no") .. " | log " .. (LogOn() and "ON" or "OFF") ..
         " | GSE icon hook: " .. (logGSEHooked and "yes" or "no") .. " | in combat: " .. tostring(InCombatLockdown())
     local mine, keys = {}, {}
     for _, k in ipairs(MySequences()) do mine[k] = true end
@@ -2362,6 +2392,7 @@ function Ronin.LogDebug()
         local b = LogButtonFor(k)
         local bn = b and type(b.GetName) == "function" and b:GetName() or nil
         out[#out + 1] = k .. ": button " .. (bn or "NOT FOUND") .. (b and (" | hooked " .. (logHooked[b] and "yes" or "no") ..
+            " | icon method " .. (type(b.UpdateIcon) == "function" and "yes" or "no") ..
             " | clicks so far " .. tostring(b.GetAttribute and b:GetAttribute("gseclickserial") or "?")) or "") ..
             " | presses counted " .. tostring(type(DB.log) == "table" and DB.log[k] and DB.log[k].presses or 0)
     end

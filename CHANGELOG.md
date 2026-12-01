@@ -1,3 +1,8 @@
+RONIN - GSE SUITE 4.4.2-beta6 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
+ * Ronin log fix (3), found with GSE 3.3.40 itself: GSE now keeps its functions private (the global GSE is only a small
+   public part), so the log could not reach them. It now finds each macro's GSE button through GSE's saved sequence store
+   and listens to the button's own icon update that GSE runs on every press.
+
 RONIN - GSE SUITE 4.4.2-beta5 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
  * Ronin log fix (2): the log now listens to GSE itself (every GSE press refreshes the macro icon and counts a click),
    so presses from a keybind, an action bar or the GSE button are all seen, each one counted once.
