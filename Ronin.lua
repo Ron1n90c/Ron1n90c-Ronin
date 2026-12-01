@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta6"
+local ADDON_VERSION = "4.4.2-beta7"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2350,7 +2350,10 @@ local function LogPress(btn, fromHook)
     logLast.key, logLast.t = key, Now()
     local bk = LogBucket(key)
     bk.presses = (bk.presses or 0) + 1
-    logFight[key] = logFight[key] or {}
+    if not logFight[key] then             -- first press of this macro in this fight: count the fight now, so
+        logFight[key] = {}                -- /ronin log is right even while you are still in combat
+        bk.fights = (bk.fights or 0) + 1
+    end
 end
 local function LogHookGSE()
     if logGSEHooked or type(GSE) ~= "table" or type(hooksecurefunc) ~= "function" then return end
@@ -2443,7 +2446,6 @@ local function LogEvent(_, event, a1, a2, a3)
     if event == "PLAYER_REGEN_ENABLED" then
         LogFlush()
         for key, issues in pairs(logFight) do
-            local b = LogBucket(key); b.fights = (b.fights or 0) + 1
             local top, total = LogTop(issues, 1)
             local _, cnt = next(issues)
             if total > 0 and not logHinted[key] then
