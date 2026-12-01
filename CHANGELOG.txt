@@ -1,3 +1,7 @@
+RONIN - GSE SUITE 4.4.2-beta4 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
+ * Ronin log fix: newer GSE versions name their macro button by the sequence ID, not by its name, so the log did not
+   see your presses ("No Ronin sequence pressed in combat yet"). It now finds the button both ways.
+
 RONIN - GSE SUITE 4.4.2-beta3 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.0)   BETA
 NEW: the Ronin log. Help us make the macros better with what really happens in YOUR game:
  * While a Ronin sequence runs in combat, Ronin counts the game's own error messages with the spell that failed

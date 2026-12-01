@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2-beta3"
+local ADDON_VERSION = "4.4.2-beta4"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2275,19 +2275,39 @@ local function LogPend(msg, id)
         if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(0, LogFlush) else LogFlush() end
     end
 end
+-- The GSE executor button: older GSE names it like the sequence, newer GSE names it by the sequence ID
+-- (GSE Storage: "The secure button is named by the id"; GSE.FindSequenceId(name) -> id, GSE.ResolveSequenceId).
+local function LogButtonFor(key)
+    local b = _G[key]
+    if type(b) == "table" and type(b.HookScript) == "function" then return b end
+    if type(GSE) == "table" and type(GSE.FindSequenceId) == "function" then
+        local ok, id = pcall(GSE.FindSequenceId, key)
+        if ok and type(id) == "string" then
+            if type(GSE.ResolveSequenceId) == "function" then
+                local ok2, rid = pcall(GSE.ResolveSequenceId, id); if ok2 and type(rid) == "string" then id = rid end
+            end
+            b = _G[id]
+            if type(b) == "table" and type(b.HookScript) == "function" then return b end
+        end
+    end
+    return nil
+end
 local function LogHookButtons()
     if not LogOn() or InCombatLockdown() then return end
     for key in pairs(Ronin.Sequences) do
-        local b = not logHooked[key] and _G[key]
-        if type(b) == "table" and type(b.HookScript) == "function" and type(b.GetAttribute) == "function" then
-            logHooked[key] = true
-            b:HookScript("OnClick", function()
+        local b = LogButtonFor(key)
+        if b and not logHooked[b] then
+            logHooked[b] = key
+            b:HookScript("OnClick", function(self)
+                local k = logHooked[self] or key
                 if not LogOn() or not InCombatLockdown() then return end
-                logLast.key, logLast.t = key, Now()
-                local bk = LogBucket(key)
+                logLast.key, logLast.t = k, Now()
+                local bk = LogBucket(k)
                 bk.presses = (bk.presses or 0) + 1
-                logFight[key] = logFight[key] or {}
+                logFight[k] = logFight[k] or {}
             end)
+        elseif b then
+            logHooked[b] = key   -- the same button now runs this sequence (GSE reuses buttons)
         end
     end
 end
