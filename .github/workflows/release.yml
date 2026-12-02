@@ -18,6 +18,10 @@ on:
         description: "Tag to create for a real release (for example v2.1.0)"
         type: string
         default: ""
+      discord_test:
+        description: "Only send a TEST post to the Discord channel (nothing else runs)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,6 +37,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Discord test post
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_test }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 .github/discord_post.py test
       - name: Create release tag
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.tag != '' }}
         run: |
@@ -53,7 +62,7 @@ jobs:
           gh workflow run release.yml --ref main -f dry_run=false -f tag="v$VER"
           echo "Started the release run for v$VER"
       - uses: BigWigsMods/packager@v2
-        if: ${{ steps.auto.outputs.release != 'no' }}
+        if: ${{ steps.auto.outputs.release != 'no' && !(github.event_name == 'workflow_dispatch' && inputs.discord_test) }}
         with:
           args: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '-d' || '' }} -p ${{ vars.CF_PROJECT_ID }}
       - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
@@ -61,3 +70,9 @@ jobs:
         with:
           name: Ronin-dry-run
           path: .release/*.zip
+      # Full releases only (no "-beta" tag): one post in Ron1n's creator channel after the CurseForge upload.
+      - name: Announce on Discord
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && !inputs.dry_run && !inputs.discord_test && inputs.tag != '' && !contains(inputs.tag, '-beta') }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 .github/discord_post.py "${{ inputs.tag }}"
