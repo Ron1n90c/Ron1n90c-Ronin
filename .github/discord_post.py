@@ -35,6 +35,21 @@ payload = {
     }],
     'allowed_mentions': {'parse': []},
 }
-req = urllib.request.Request(hook, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json', 'User-Agent': 'Ronin-release'})
-with urllib.request.urlopen(req) as r:
-    print('Discord:', r.status)
+import urllib.error
+
+def send(p):
+    req = urllib.request.Request(hook, data=json.dumps(p).encode(), headers={'Content-Type': 'application/json', 'User-Agent': 'Ronin-release'})
+    with urllib.request.urlopen(req) as r:
+        print('Discord:', r.status)
+
+try:
+    send(payload)
+except urllib.error.HTTPError as e:
+    body = e.read().decode('utf-8', 'replace')
+    print('Discord said:', e.code, body[:500])
+    # a webhook of a FORUM channel needs a thread: every release becomes its own forum post
+    if e.code == 400 and ('thread_name' in body or 'thread_id' in body or '220001' in body):
+        payload['thread_name'] = title[:100]
+        send(payload)
+    else:
+        raise
