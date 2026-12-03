@@ -1,3 +1,12 @@
+RONIN - GSE SUITE 4.4.4-beta1 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.2)
+FIX WoW: Forever level range follows YOUR class only: a level 10 druid's Update also switched the Warrior and
+   Paladin macros to 10-40. Now only the macros of the class you are logged in with change; the others get their
+   range when you log in with that character (press Update there once if a range is wrong).
+NEW Retail Feral Druid: Druid of the Claw (single target + AoE), the most played Mythic+ tree; Talents button with
+   the Mythic+ and Raid builds. Ravage replaces Ferocious Bite by itself when it procs.
+WoW: Forever: Ronin now reads your talent tree from the new talent system ("For you" and /ronin check pick the macro
+   of the tree with the most points). Please send /ronin report if it picks the wrong tree.
+
 RONIN - GSE SUITE 4.4.3 - 2026-12-03   (Retail pack 7.3.9, WoW: Forever pack 4.2.2)
 The weekly Thursday update. Thank you for the reports from the game!
 FIX WoW: Forever level range: a macro imported before (another character of the same class, an older Ronin or a

@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.3"
+local ADDON_VERSION = "4.4.4-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -121,7 +121,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.3.9",
+        key = "retail", world = "retail", name = "Retail", version = "7.4.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -165,7 +165,7 @@ SubPack(PACKS.retail, "dps", "DPS", Ronin.RetailDPSSequences, {
             { name = "Frost Death Knight", color = "|cffc41e3a", sub = "Deathbringer  |  Rider  (+ AoE)", seqs = { "RoninDPS_DK_Frost_Deathbr", "RoninDPS_DK_Frost_Dbr_AoE", "RoninDPS_DK_Frost_Rider", "RoninDPS_DK_Frost_Rider_AoE" }, specID = 251 },
             { name = "Havoc Demon Hunter", color = "|cffa330c9", sub = "Aldrachi Reaver  |  Fel-Scarred  (+ AoE)", seqs = { "RoninDPS_DH_Havoc_Aldrachi", "RoninDPS_DH_Hav_Aldr_AoE", "RoninDPS_DH_Havoc_FelScarred", "RoninDPS_DH_Hav_Fel_AoE" }, specID = 577 },
             { name = "Devourer Demon Hunter", color = "|cffa330c9", sub = "Annihilator  |  Void-Scarred  (+ AoE)", seqs = { "RoninDPS_DH_Devourer_Annih", "RoninDPS_DH_Dev_Annih_AoE", "RoninDPS_DH_Dev_VoidScar", "RoninDPS_DH_Dev_VScar_AoE" }, specID = 1480 },
-            { name = "Feral Druid", color = "|cffff7c0a", sub = "Wildstalker  (+ AoE)", seqs = { "RoninDPS_Feral_Wildstalker", "RoninDPS_Feral_Wild_AoE" }, specID = 103 },
+            { name = "Feral Druid", color = "|cffff7c0a", sub = "Druid of the Claw  |  Wildstalker  (+ AoE)", seqs = { "RoninDPS_Feral_Claw", "RoninDPS_Feral_Claw_AoE", "RoninDPS_Feral_Wildstalker", "RoninDPS_Feral_Wild_AoE" }, specID = 103 },
             { name = "Balance Druid", color = "|cffff7c0a", sub = "Keeper of the Grove  |  Elune's Chosen  (+ AoE)", seqs = { "RoninDPS_Balance_Keeper", "RoninDPS_Bal_Keeper_AoE", "RoninDPS_Balance_Elune", "RoninDPS_Bal_Elune_AoE" }, specID = 102 },
             { name = "Beast Mastery Hunter", color = "|cffaad372", sub = "Pack Leader  |  Dark Ranger  (+ AoE)", seqs = { "RoninDPS_BM_PackLeader", "RoninDPS_BM_PackLeader_AoE", "RoninDPS_BM_DarkRanger", "RoninDPS_BM_DarkRanger_AoE" }, specID = 253 },
             { name = "Marksmanship Hunter", color = "|cffaad372", sub = "Dark Ranger  |  Sentinel  (+ AoE)", seqs = { "RoninDPS_MM_DarkRanger", "RoninDPS_MM_DarkRanger_AoE", "RoninDPS_MM_Sentinel", "RoninDPS_MM_Sentinel_AoE" }, specID = 254 },
@@ -403,6 +403,19 @@ end
 -- import, so nobody has to edit it in GSE (GSE greys out Save when a step is over 255 letters in the client language,
 -- e.g. German names), and no context value (Dungeon, Raid ...) keeps level 1-10 in a dungeon.
 local LEVEL_CTX = { "MythicPlus", "Heroic", "Dungeon", "Timewalking", "Mythic", "PVP", "Raid", "Scenario", "Arena", "Party" }
+-- 4.4.4: the level range belongs to the character that is logged in. GSE keeps sequences per CLASS for the whole
+-- account, so only the WoW: Forever macros of YOUR class follow your level (Ron1n, 3 Dec: a level 10 druid's Update
+-- switched the Warrior and Paladin macros to 10-40 too).
+local LEVEL_CLASS_WORD = { WARRIOR = "Warrior", PALADIN = "Paladin", DRUID = "Druid", SHAMAN = "Shaman", WARLOCK = "Warlock",
+    MAGE = "Mage", HUNTER = "Hunter", PRIEST = "Priest", ROGUE = "Rogue" }
+local function MyLevelSeq(key)
+    if type(key) ~= "string" or not key:find("^RoninF") then return false end
+    local tag = type(UnitClass) == "function" and select(2, UnitClass("player"))
+    local word = LEVEL_CLASS_WORD[tag or ""]
+    return word ~= nil and key:find("_" .. word, 1, true) ~= nil
+end
+Ronin.MyLevelSeq = MyLevelSeq
+
 local function LevelVersion(seq)
     if type(seq) ~= "table" or type(seq.Versions) ~= "table" then return nil end
     local lvl = (type(UnitLevel) == "function" and UnitLevel("player")) or 60
@@ -474,7 +487,7 @@ Ronin.StoredMeta = StoredMeta
 local StatusCore
 local function StatusOf(key)
     local st, v = StatusCore(key)
-    if st == "current" and type(key) == "string" and key:find("^RoninF") then
+    if st == "current" and MyLevelSeq(key) then
         local want = LevelVersion(Ronin.Sequences[key])
         local rec = DB.imported and DB.imported[key]
         if want then
@@ -499,7 +512,7 @@ function Ronin.FixLevel(keys)
     local fixed, rest = 0, {}
     if type(InCombatLockdown) == "function" and InCombatLockdown() then return 0, keys end
     for _, key in ipairs(keys or {}) do
-        local want = key:find("^RoninF") and LevelVersion(Ronin.Sequences[key])
+        local want = MyLevelSeq(key) and LevelVersion(Ronin.Sequences[key])
         local meta, seq, env, t = StoredMeta(key)
         local body
         if want and meta then
@@ -528,7 +541,7 @@ end
 function Ronin.VerifyLevelAfterImport(keys)
     local list = {}
     for _, key in ipairs(keys or {}) do
-        if key:find("^RoninF") then
+        if MyLevelSeq(key) then
             local want = LevelVersion(Ronin.Sequences[key])
             local meta = StoredMeta(key)
             local rec = DB.imported and DB.imported[key]
@@ -599,7 +612,7 @@ local function RecordImport(keys, before)
             fp = Fingerprint(Ronin.Sequences[key]),
             old = before and before[key] or "none",
             pending = true, t = now, s = REC_SCHEMA,
-            def = key:find("^RoninF") and LevelVersion(Ronin.Sequences[key]) or nil,
+            def = MyLevelSeq(key) and LevelVersion(Ronin.Sequences[key]) or nil,
         }
         local _, lib = Lookup(key)
         Settle(rec, Fingerprint(lib))   -- GSE may already have stored it
@@ -637,7 +650,7 @@ function Ronin.InstallBatch(keys, overwrite, regkey)
         local src = Ronin.Sequences[key]
         if src then
             local seq = DeepCopy(src)
-            if key:find("^RoninF") then
+            if MyLevelSeq(key) then   -- 4.4.4: another class keeps the shipped Default (its own login sets it)
                 local d = LevelVersion(seq)
                 if d then
                     seq.MetaData.Default = d
@@ -1872,7 +1885,17 @@ local function ForeverTree()
             if pts > bestPts then best, bestPts = i, pts end
         end
     end
-    if not best then return nil end
+    if not best then
+        -- 4.4.4: WoW: Forever keeps talents in C_Traits (the old tab API returns nothing): column of the most points
+        local ForeverTraits = Ronin.ForeverTraits
+        local pts, tree
+        if type(ForeverTraits) == "function" then
+            local p, _, t = ForeverTraits()
+            pts, tree = p, t
+        end
+        if tree and trees[tree] and pts and pts > 0 then return tree, trees[tree][1], pts, trees[tree] end
+        return nil
+    end
     return best, trees[best][1], bestPts, trees[best]
 end
 Ronin.ForeverTree = ForeverTree
@@ -1888,16 +1911,20 @@ local function ForeverTraits()
     local ok2, ci = pcall(C_Traits.GetConfigInfo, cfg)
     local trees = ok2 and type(ci) == "table" and type(ci.treeIDs) == "table" and ci.treeIDs or {}
     local nodesN, points, groups, names = 0, 0, {}, {}
+    local all, bought = {}, {}
     for _, tid in ipairs(trees) do
         local ok3, nodes = pcall(C_Traits.GetTreeNodes, tid)
         for _, nid in ipairs(ok3 and type(nodes) == "table" and nodes or {}) do
             local ok4, ni = pcall(C_Traits.GetNodeInfo, cfg, nid)
             if ok4 and type(ni) == "table" then
                 nodesN = nodesN + 1
+                local x = tonumber(ni.posX)
+                if x then all[#all + 1] = x end
                 local r = tonumber(ni.ranksPurchased) or 0
                 if r > 0 then
                     points = points + r
-                    local g = ni.subTreeID and ("sub" .. tostring(ni.subTreeID)) or ("x" .. tostring(math.floor((tonumber(ni.posX) or 0) / 100)))
+                    bought[#bought + 1] = { x = x, r = r }
+                    local g = ni.subTreeID and ("sub" .. tostring(ni.subTreeID)) or ("x" .. tostring(math.floor((x or 0) / 100)))
                     groups[g] = (groups[g] or 0) + r
                     local eid = type(ni.activeEntry) == "table" and ni.activeEntry.entryID or (type(ni.entryIDs) == "table" and ni.entryIDs[1])
                     local ok5, ei = pcall(C_Traits.GetEntryInfo, cfg, eid)
@@ -1909,11 +1936,32 @@ local function ForeverTraits()
             end
         end
     end
+    -- 4.4.4: the three classic trees sit side by side in ONE trait tree (Ron1n's report: 1 tree, 52 nodes). Split the
+    -- node columns at the two biggest gaps; only when those gaps are clearly bigger than every other gap.
+    local cols, tree, cuts = nil, nil, nil
+    table.sort(all)
+    local gaps = {}
+    for k = 2, #all do if all[k] > all[k - 1] then gaps[#gaps + 1] = { d = all[k] - all[k - 1], at = (all[k] + all[k - 1]) / 2 } end end
+    table.sort(gaps, function(a, b) return a.d > b.d end)
+    if #gaps >= 3 and gaps[2].d >= 2 * gaps[3].d then
+        cuts = { math.min(gaps[1].at, gaps[2].at), math.max(gaps[1].at, gaps[2].at) }
+        cols = { 0, 0, 0 }
+        for _, b in ipairs(bought) do
+            if b.x then
+                local c = b.x < cuts[1] and 1 or (b.x < cuts[2] and 2 or 3)
+                cols[c] = cols[c] + b.r
+            end
+        end
+        local best = 0
+        for c = 1, 3 do if cols[c] > best then best, tree = cols[c], c end end
+    end
     local gl = {}
     for g, n in pairs(groups) do gl[#gl + 1] = g .. "=" .. n end
     table.sort(gl)
-    return points, "config " .. tostring(cfg) .. ", trees " .. #trees .. ", nodes " .. nodesN .. ", points " .. points ..
-        (#gl > 0 and (", groups " .. table.concat(gl, " ")) or "") .. (#names > 0 and (", talents " .. table.concat(names, ", ")) or "")
+    local txt = "config " .. tostring(cfg) .. ", trees " .. #trees .. ", nodes " .. nodesN .. ", points " .. points ..
+        (#gl > 0 and (", groups " .. table.concat(gl, " ")) or "") .. (#names > 0 and (", talents " .. table.concat(names, ", ")) or "") ..
+        (cuts and (", columns x<" .. math.floor(cuts[1]) .. " / <" .. math.floor(cuts[2]) .. " / rest = " .. table.concat(cols, "/") .. " -> tree " .. tostring(tree)) or ", columns: not clear")
+    return points, txt, tree
 end
 Ronin.ForeverTraits = ForeverTraits
 

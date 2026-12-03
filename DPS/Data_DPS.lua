@@ -849,6 +849,32 @@ Retail.RoninDPS_Feral_Wild_AoE = DPS("RoninDPS_Feral_Wild_AoE", 103, C_FERAL, {
     { S("Tiger's Fury", "c"), S("Berserk", "c"), S("Swipe") },
 })
 
+Retail.RoninDPS_Feral_Claw = DPS("RoninDPS_Feral_Claw", 103, C_FERAL, {
+    { S("Tiger's Fury", "c"), S("Rake", "s"), S("Shred") },
+    { S("Feral Frenzy", "c"), S("Frantic Frenzy", "c"), S("Shred") },
+    { R("/castsequence reset=6 Shred, Shred, Shred, Rip"), S("Ferocious Bite"), S("Shred") },
+    { S("Ferocious Bite"), S("Shred") },
+    { S("Rake", "s"), S("Shred") },
+    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), S("Convoke the Spirits", "c"), S("Tiger's Fury", "c"), S("Shred") },
+}, { S("Barkskin", "c"), S("Shred") }, "Feral Druid, Druid of the Claw. Mythic+ and Raid: Druid of the Claw (Ravage replaces Ferocious Bite when it procs, Frantic Frenzy, Primal Wrath on packs). The macro shifts into Cat Form by itself. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Rake", "s"), S("Shred") },
+    { R("/castsequence reset=8 Shred, Shred, Shred, Rip, Shred, Shred, Shred, Ferocious Bite"), S("Shred") },
+    { S("Tiger's Fury", "c"), S("Berserk", "c"), S("Shred") },
+})
+
+Retail.RoninDPS_Feral_Claw_AoE = DPS("RoninDPS_Feral_Claw_AoE", 103, C_FERAL, {
+    { S("Tiger's Fury", "c"), S("Primal Wrath"), S("Swipe") },
+    { S("Rake", "s"), S("Frantic Frenzy", "c"), S("Swipe") },
+    { R("/castsequence reset=6 Swipe, Swipe, Primal Wrath"), S("Ferocious Bite"), S("Swipe") },
+    { S("Ferocious Bite"), S("Swipe") },
+    { S("Primal Wrath"), S("Swipe") },
+    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), S("Convoke the Spirits", "c"), S("Tiger's Fury", "c"), S("Swipe") },
+}, { S("Barkskin", "c"), S("Swipe") }, "Feral Druid, Druid of the Claw. Mythic+ and Raid: Druid of the Claw (Ravage replaces Ferocious Bite when it procs, Frantic Frenzy, Primal Wrath on packs). The macro shifts into Cat Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Feral_Claw (Talents button in /ronin). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Rake", "s"), S("Swipe") },
+    { R("/castsequence reset=8 Swipe, Swipe, Swipe, Primal Wrath"), S("Swipe") },
+    { S("Tiger's Fury", "c"), S("Berserk", "c"), S("Swipe") },
+})
+
 Retail.RoninDPS_Balance_Keeper = DPS("RoninDPS_Balance_Keeper", 102, C_BAL, {
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
     { S("Force of Nature", "c"), S("Fury of Elune", "c"), S("Starsurge"), S("Wrath") },
