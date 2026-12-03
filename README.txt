@@ -34,7 +34,7 @@ FOREVER V4.2.0 (WoW: Forever)
         AoE macro; Shadow Priest and Rogue have no AoE spell: one macro each, Combat uses Blade Flurry).
  HEAL : Paladin, Druid, Shaman, Priest. A HEAL macro (one friend and the group) and a DAMAGE macro.
         Hover a frame and hold the key: it heals the friend under your mouse, otherwise you.
- Level ranges 1-10, 10-40, 40-60: Ronin picks the one for your level when you import (Update at 10 and 40).
+ One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.
  Keys: Shift = heal, Ctrl = interrupt / stun, Alt = class extra (Heal macros: Shift = big heal, Alt = dispel;
  Rogue: Shift = opener from Stealth, Ctrl = Kick, Alt = Evasion).
  Every spell is a spell ID: the macros work in every client language.

@@ -1,3 +1,21 @@
+RONIN - GSE SUITE 4.5.0-beta1 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.3.0)   BETA
+REALLY BIG UPDATE for WoW: Forever: lots of changes that make it feel smoother. Please test and report to me!
+CLEAN INSTALL recommended this time: close the game, then in your WoW folder delete the GSE and Ronin files in
+   WTF > Account > (your account) > SavedVariables: GSE.lua and Ronin.lua (and their .bak files), and GSE.lua in
+   the SavedVariables folder of each character. This also deletes your OWN GSE macros and binds: export them in GSE
+   first if you want to keep them. Then start the game, type /ronin and Import.
+NEW every WoW: Forever macro (all classes, Tank, DPS, Heal and Damage) plays ONE version: "All levels (auto)".
+   GSE itself switches to the steps of your level: 1-10, 10-40 from level 10, 40-60 from level 40. No more Update at
+   level 10 and 40, and it is right for every character on your account.
+ * Stances and forms decide too: Warrior tank uses the tank steps once you have Defensive Stance, Fury the 40-60
+   steps once you have Berserker Stance; Druid Bear / Cat follow Bear, Dire Bear and Cat Form (tested in game).
+ * GSE decides OUT of combat only (Blizzard rules), when you level up, learn a spell, change talents or log in.
+ * The level versions (1-10, 10-40, 40-60) stay in GSE if you want to pick one by hand.
+NEW Ronin is now tested with GSE's own code (GSE 3.3.42, the newest): every one of the 776 versions compiles with 0
+   errors, GSE's own sequence checker finds 0 problems, and GSE presses the steps exactly in the order our
+   simulations use. Retail macros are unchanged (Blizzard already skips spells you do not have yet).
+How to report: type /ronin report after a few fights and paste it in a CurseForge comment. Thank you!
+
 RONIN - GSE SUITE 4.4.5-beta1 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.4)   BETA
 TESTING "IF" (pilot): please test and report to me, especially Druid players on WoW: Forever!
  * WoW: Forever Druid macros (Bear tank, Bear AoE, Feral Cat) get ONE new version, "All levels (auto)". GSE itself

@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.5-beta1"
+local ADDON_VERSION = "4.5.0-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -97,7 +97,8 @@ local KEYS_FOREVER = "|cff45b1ffYour keys (WoW: Forever)|r\n"
     .. "|cfff0bb5cCtrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash, Rogue: Kick)\n"
     .. "|cfff0bb5cAlt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova, Rogue: Evasion)\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
-    .. "Ronin picks the level range (1-10, 10-40, 40-60) for your level when you import. At level 10 and 40 press Update."
+    .. "Every macro plays |cfff0bb5cAll levels (auto)|r: GSE switches to the steps of your level by itself, out of combat "
+    .. "(level 10 and 40, new stances and forms). The level versions 1-10, 10-40, 40-60 stay in GSE if you want to pick one."
 local BLESS = "|cfff0bb5cFrom one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"
 local THANKS_BY = {
     retail  = BLESS .. KEYS_RETAIL,
@@ -136,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.2.4",
+        key = "forever", world = "forever", name = "Forever", version = "4.3.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2940,10 +2941,10 @@ pcall(levelCheck.RegisterEvent, levelCheck, "LEARNED_SPELL_IN_TAB")
 levelCheck:SetScript("OnEvent", function(_, event, newLevel)
     if event == "LEARNED_SPELL_IN_TAB" then
         local id = tonumber(newLevel)
-        if id ~= 5487 and id ~= 9634 and id ~= 768 then return end
-        -- 4.4.5 pilot: the auto version switches by itself when GSE compiles again (level up, login, talents)
+        if id ~= 5487 and id ~= 9634 and id ~= 768 and id ~= 71 and id ~= 2458 then return end
+        -- 4.5: the auto version switches by itself when GSE compiles again (new spell, level up, login, talents)
         if type(Ronin.AUTO) == "table" then
-            Print(GOLD .. "New form learned.|r Your Ronin Druid macros switch by themselves (pilot). If they do not, type |cffffffff/reload|r and tell me with |cffffffff/ronin report|r.")
+            Print(GOLD .. "New stance or form learned.|r Your Ronin macros use it by themselves (GSE switches out of combat).")
             return
         end
         if type(C_Timer) ~= "table" or not C_Timer.After then return end

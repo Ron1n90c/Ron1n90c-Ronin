@@ -1,24 +1,69 @@
--- Ronin 4.4.5 PILOT (Ron1n, 3 Dec 2026): ONE version for every level, chosen by GSE itself.
--- GSE evaluates an If block when it compiles a sequence - always OUT OF COMBAT (its out-of-combat queue) and again on
--- level up, new spells, talent changes and login. So the If below picks the steps by what the character KNOWS
--- (Bear Form, Dire Bear Form, Cat Form). Nothing is decided in combat: that stays with Blizzard's macro conditionals.
--- The branches are the same steps as the level versions (1-10, 10-40, 40-60), so every Ronin check of those versions
--- still covers them. The level versions stay in the sequence as a fallback.
+-- Ronin 4.5: ONE version for every level on WoW: Forever, chosen by GSE itself ("All levels (auto)").
+-- Pilot 4.4.5-beta1 (Forever Druid) tested in game by Ron1n and players on 3 Dec 2026; 4.5 extends it to every
+-- WoW: Forever sequence.
+-- GSE evaluates an If block when it compiles a sequence - always OUT OF COMBAT (its out-of-combat queue, about 7 s
+-- after the event) and again on level up, new spells, talent changes and login. So the If below picks the steps by what
+-- the character IS and KNOWS (level, stance, form). Nothing is decided in combat: that stays with Blizzard's macro
+-- conditionals. The branches are exactly the level versions (1-10, 10-40, 40-60), so every Ronin check of those
+-- versions still covers them. The level versions stay in the sequence as a fallback (pick them in GSE by hand).
 local _, Ronin = ...
 
--- key -> ordered list of { condition (plain Lua, evaluated by GSE), level version index }; the last entry has no condition
+Ronin.AUTO_LABEL = "All levels (auto)"
+
+-- A range whose stance or form you have not learned yet (WoW: Forever quests) stays on the range before it.
+-- key -> { [version index] = spell ID that version needs }
+local GATE = {
+    RoninForever_Warrior         = { [2] = 71, [3] = 71 },     -- Defensive Stance (quest at 10)
+    RoninForever_Warrior_AoE     = { [2] = 71, [3] = 71 },
+    RoninFDPS_Warrior_Fury       = { [3] = 2458 },              -- Berserker Stance (quest at 30)
+    RoninFDPS_Warrior_Fury_AoE   = { [3] = 2458 },
+}
+
+-- Proven in the pilot (keep exactly): the druid forms decide, not the level.
 Ronin.AUTO = {
     RoninForever_Druid     = { { "IsPlayerSpell(9634)", 3 }, { "IsPlayerSpell(5487)", 2 }, { nil, 1 } },  -- Dire Bear, Bear
     RoninForever_Druid_AoE = { { "IsPlayerSpell(9634)", 3 }, { "IsPlayerSpell(5487)", 2 }, { nil, 1 } },
     RoninFDPS_Druid_Cat    = { { "IsPlayerSpell(768) and UnitLevel('player') >= 40", 3 }, { "IsPlayerSpell(768)", 2 }, { nil, 1 } },
 }
-Ronin.AUTO_LABEL = "All levels (auto)"
 
 local function Copy(t)
     if type(t) ~= "table" then return t end
     local c = {}
     for k, v in pairs(t) do c[k] = Copy(v) end
     return c
+end
+
+-- the lowest level of a "Level 10-40" label, or nil
+local function LowLevel(v)
+    return type(v) == "table" and tonumber(tostring(v.Label or ""):match("^Level%s+(%d+)%s*%-%s*%d+")) or nil
+end
+
+-- the If list for a sequence whose versions are all level ranges: highest range first, the lowest one has no condition
+function Ronin.AutoList(key, seq)
+    if Ronin.AUTO[key] then return Ronin.AUTO[key] end
+    if type(key) ~= "string" or not key:find("^RoninF") then return nil end
+    if type(seq) ~= "table" or type(seq.Versions) ~= "table" then return nil end
+    local ranges = {}
+    for i, v in pairs(seq.Versions) do
+        if type(i) == "number" and not (type(v) == "table" and v.Auto) then
+            local lo = LowLevel(v)
+            if not lo then return nil end                      -- not a level sequence: no auto version
+            ranges[#ranges + 1] = { i = i, lo = lo }
+        end
+    end
+    if #ranges < 2 then return nil end
+    table.sort(ranges, function(a, b) return a.lo > b.lo end)
+    local gate, list = GATE[key] or {}, {}
+    for n, r in ipairs(ranges) do
+        if n == #ranges then
+            list[#list + 1] = { nil, r.i }
+        else
+            local cond = "UnitLevel('player') >= " .. r.lo
+            if gate[r.i] then cond = cond .. " and IsPlayerSpell(" .. gate[r.i] .. ")" end
+            list[#list + 1] = { cond, r.i }
+        end
+    end
+    return list
 end
 
 -- the If chain: If(c1) then v[a] else If(c2) then v[b] else v[c]
@@ -30,12 +75,13 @@ local function Chain(seq, list, n)
     return { { Type = "If", Variable = entry[1], [1] = body, [2] = Chain(seq, list, n + 1) } }
 end
 
--- adds the auto version (once) to every AUTO sequence in seqs; returns how many were added
+-- adds the auto version (once) to every WoW: Forever level sequence in seqs; returns how many were added
 function Ronin.AddAutoVersions(seqs)
     local added = 0
-    for key, list in pairs(Ronin.AUTO) do
-        local seq = type(seqs) == "table" and seqs[key]
-        if type(seq) == "table" and type(seq.Versions) == "table" then
+    if type(seqs) ~= "table" then return 0 end
+    for key, seq in pairs(seqs) do
+        local list = Ronin.AutoList(key, seq)
+        if list and type(seq) == "table" and type(seq.Versions) == "table" then
             local has
             for _, v in pairs(seq.Versions) do if type(v) == "table" and v.Auto then has = true end end
             if not has then
@@ -45,6 +91,9 @@ function Ronin.AddAutoVersions(seqs)
                     Actions = Chain(seq, list, 1),
                     InbuiltVariables = Copy(first.InbuiltVariables),
                 }
+                -- 4.5: the shipped Default is the auto version, so it is right for every class GSE keeps on the account
+                -- (GSE stores sequences per class for the whole account; another class's login no longer has to fix it)
+                if type(seq.MetaData) == "table" then seq.MetaData.Default = #seq.Versions end
                 added = added + 1
             end
         end

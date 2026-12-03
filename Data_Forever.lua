@@ -1,4 +1,4 @@
--- Ronin Forever V4.2.4 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.3.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -55,7 +55,7 @@ local PSEQ1 = "/castsequence [nomod] reset=combat/28 20154, null"
 local PSEQ  = "/castsequence [nomod] reset=combat/28 1311649, null"
 local function P(m, ...) return { TGT, m, ... } end
 
-local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal once a fight, Judgement in every step, Holy Strike, Holy Shield and Holy Shock when you have them. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal once a fight, Judgement in every step, Holy Strike, Holy Shield and Holy Shock when you have them. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
     { "Level 1-10", {
         P(PM1, PSEQ1, "/cast 20271", "/cast 679"),
@@ -88,7 +88,7 @@ local DEMO = "/castsequence [nomod] reset=combat/28 1160, null"
 local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
 local function W(...) return { TGT, STANCE, WM, ... } end
 
-local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     -- below 10 there is no Defensive Stance: Battle Stance fighting
     { "Level 1-10", {
@@ -136,7 +136,7 @@ local FAERIE = "/castsequence [nomod] reset=target/30 770, null"
 local function B(...) return { TGT, BEAR, DM, ... } end
 local function D(...) return { TGT, DIRE, DM4, ... } end
 
-local NOTE_DRU = "Bear tank for WoW: Forever, single target. Level 10-40 works only once you have Bear Form (druid class quest at level 10): until then Ronin keeps 1-10 and tells you when to press Update. Caster until Bear Form (level 10), then Primal Bite, Lacerate, Maul, Faerie Fire and Demoralizing Roar; Dire Bear Form from 40. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Feral Charge goes on its own key. Packs: RoninForever_Druid_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_DRU = "Bear tank for WoW: Forever, single target. The Bear steps start once you have Bear Form (druid class quest at level 10): until then the macro casts Moonfire and Wrath. Caster until Bear Form (level 10), then Primal Bite, Lacerate, Maul, Faerie Fire and Demoralizing Roar; Dire Bear Form from 40. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Feral Charge goes on its own key. Packs: RoninForever_Druid_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local DRUID = Flat("RoninForever_Druid", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
@@ -167,7 +167,7 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
 local HS = "/cast 679"
 local J  = "/cast 20271"
 local CONS = "/cast [nomod]26573"
-local NOTE_PAL_AOE = "Protection Paladin AoE for WoW: Forever, for packs. Consecration on cooldown, Judgement, Holy Shield, Holy Strike, Holy Shock (30). Consecration costs a lot of mana. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_PAL_AOE = "Protection Paladin AoE for WoW: Forever, for packs. Consecration on cooldown, Judgement, Holy Shield, Holy Strike, Holy Shock (30). Consecration costs a lot of mana. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     { "Level 1-10", {
         P(PM1, J, CONS, HS),
@@ -192,7 +192,7 @@ local TC = "/cast [nomod] 6343"
 local SUN = "/cast [nomod] 7386"
 local SSL = "/cast [nomod] 23922"
 local REV = "/cast [nomod] 6572"
-local NOTE_WAR_AOE = "Protection Warrior AoE for WoW: Forever, for packs. Thunder Clap, Shield Slam, Revenge, Shield Block, Sunder Armor, Cleave with spare rage, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_WAR_AOE = "Protection Warrior AoE for WoW: Forever, for packs. Thunder Clap, Shield Slam, Revenge, Shield Block, Sunder Armor, Cleave with spare rage, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
     { "Level 1-10", {
         { TGT, WM, TC, "/cast [nomod] 78" },
@@ -221,7 +221,7 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
 local SWIPE = "/cast [nomod] 779"
 -- Maul (next swing, off the global cooldown) behind Swipe: Swipe comes at 16, and spare rage goes into Maul.
 local MAUL = "/cast [nomod] 6807"
-local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). Level 10-40 works only once you have Bear Form (druid class quest at level 10): until then Ronin keeps 1-10. Swipe (from 16; until then use the single-target macro) with Maul for spare rage, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). The Bear steps start once you have Bear Form (druid class quest at level 10). Swipe (from 16; until then use the single-target macro) with Maul for spare rage, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },

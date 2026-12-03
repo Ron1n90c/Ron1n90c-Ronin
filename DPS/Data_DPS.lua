@@ -1283,7 +1283,7 @@ local PM   = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 local PSQA = "/castsequence [nomod] reset=combat/28 20154, null"
 local PSQ  = "/castsequence [nomod] reset=combat/28 20375, null"
 local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
-    "Retribution Paladin for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Seal of Command comes at 20: before that change the seal in the first line to Seal of Righteousness.",
+    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Seal of Command comes at 20: before that change the seal in the first line to Seal of Righteousness.",
     {
     { "Level 1-10", {
         { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
@@ -1308,7 +1308,7 @@ local WM  = "/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246"
 local BATTLE = "/cast [nostance:1] 2457"
 local BSH = "/castsequence [nomod] reset=combat/110 6673, null"
 local FWAR = Flat("RoninFDPS_Warrior", 71,
-    "Arms Warrior DPS for WoW: Forever, Battle Stance. Levels 1-10, 10-40, 40-60. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Pummel (needs Berserker Stance, change the stance yourself), Alt = Intimidating Shout.",
+    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Pummel (needs Berserker Stance, change the stance yourself), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -1386,7 +1386,7 @@ local SM   = "/cast [mod:shift,@player]331;[mod:ctrl]8042"
 local TOTA = "/castsequence [mod:alt] reset=5 8075, 3599, null"
 local TOTB = "/castsequence [mod:alt] reset=5 8075, 8512, null"
 local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
-    "Enhancement Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (Strength of Earth, then Searing / Windfury Totem; press again for the next one). Put the weapon imbue (Windfury Weapon) and Lightning Shield on by hand. From 10 the macro does not cast Lightning Bolt in melee (it resets your swing below 5 Maelstrom Weapon stacks): press it yourself at 5 stacks.",
+    "Enhancement Shaman for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (Strength of Earth, then Searing / Windfury Totem; press again for the next one). Put the weapon imbue (Windfury Weapon) and Lightning Shield on by hand. From 10 the macro does not cast Lightning Bolt in melee (it resets your swing below 5 Maelstrom Weapon stacks): press it yourself at 5 stacks.",
     {
     { "Level 1-10", {
         { TGT, SMA, "/cast [nomod] 403" },
@@ -1405,7 +1405,7 @@ local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
     } },
 })
 local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
-    "Elemental Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (press again for the next totem). Put Lightning Shield on yourself before the pull (it lasts 10 minutes).",
+    "Elemental Shaman for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (press again for the next totem). Put Lightning Shield on yourself before the pull (it lasts 10 minutes).",
     {
     { "Level 1-10", {
         { TGT, SMA, "/cast [nomod] 403" },
@@ -1436,7 +1436,7 @@ local PETB = "/cast [nopet,nodead]697"
 local PATK = "/petattack"
 local MGM  = "/cast [mod:shift]12051;[mod:ctrl]2139;[mod:alt]122"
 local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
-    "Affliction Warlock for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in. Wrack (the Forever filler, a channel) is used when you know it, otherwise Shadow Bolt. Use your wand and Life Tap by hand.",
+    "Affliction Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in. Wrack (the Forever filler, a channel) is used when you know it, otherwise Shadow Bolt. Use your wand and Life Tap by hand.",
     {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
@@ -1461,7 +1461,7 @@ local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
     } },
 })
 local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
-    "Demonology Warlock for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in; swap the summon line for your Succubus after 20 if you prefer. Soul Link is refreshed out of combat.",
+    "Demonology Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in; swap the summon line for your Succubus after 20 if you prefer. Soul Link is refreshed out of combat.",
     {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
@@ -1485,7 +1485,7 @@ local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
     } },
 })
 local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
-    "Destruction Warlock for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). Shadowburn from 20, Conflagrate from 25, Incinerate from 40. The macro summons your Imp (1-10) or Voidwalker and sends it in.",
+    "Destruction Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). Shadowburn from 20, Conflagrate from 25, Incinerate from 40. The macro summons your Imp (1-10) or Voidwalker and sends it in.",
     {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
@@ -1508,7 +1508,7 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
     } },
 })
 local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
-    "Arcane Mage for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Arcane Missiles from 8, Arcane Blast from 20. Use your wand and Arcane Intellect by hand.",
+    "Arcane Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Arcane Missiles from 8, Arcane Blast from 20. Use your wand and Arcane Intellect by hand.",
     {
     { "Level 1-10", {
         { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 116" },
@@ -1528,7 +1528,7 @@ local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
     } },
 })
 local FFIR = Flat("RoninFDPS_Mage_Fire", 63,
-    "Fire Mage for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Frostfire Bolt replaces Fireball at 40 (the macro uses both, the first one you know). Use your wand by hand.",
+    "Fire Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Frostfire Bolt replaces Fireball at 40 (the macro uses both, the first one you know). Use your wand by hand.",
     {
     { "Level 1-10", {
         { TGT, MGM, "/cast [nomod] 133" },
@@ -1547,7 +1547,7 @@ local FFIR = Flat("RoninFDPS_Mage_Fire", 63,
     } },
 })
 local FFRO = Flat("RoninFDPS_Mage_Frost", 64,
-    "Frost Mage for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Frostbolt, Fire Blast, Ice Barrier from 40. Ice Lance is not in the loop: press it yourself on a frozen target (after Frost Nova). Use your wand, Frost Armor and Arcane Intellect by hand.",
+    "Frost Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Frostbolt, Fire Blast, Ice Barrier from 40. Ice Lance is not in the loop: press it yourself on a frozen target (after Frost Nova). Use your wand, Frost Armor and Arcane Intellect by hand.",
     {
     { "Level 1-10", {
         { TGT, MGM, "/cast [nomod] 116" },
@@ -1593,7 +1593,7 @@ local HLV1 = { "Level 1-10", {
     } }
 local HKEYS = " Keys: Shift = Mend Pet, Ctrl = Concussive Shot, Alt = Freezing Trap."
 local FHUN = Flat("RoninFDPS_Hunter", 253,
-    "Beast Mastery Hunter for WoW: Forever. Levels 1-10, 10-40, 40-60." .. HKEYS .. " The macro calls or revives your pet (from level 10) and sends it in, keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark once on each target. Summon Hawk on cooldown (talent, keeps two Hawks up), Aimed Shot on cooldown, Arcane Shot, Rapid Fire and Bestial Wrath when ready. Raptor Strike when a mob reaches you.",
+    "Beast Mastery Hunter for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself." .. HKEYS .. " The macro calls or revives your pet (from level 10) and sends it in, keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark once on each target. Summon Hawk on cooldown (talent, keeps two Hawks up), Aimed Shot on cooldown, Arcane Shot, Rapid Fire and Bestial Wrath when ready. Raptor Strike when a mob reaches you.",
     {
     HLV1,
     { "Level 10-40", {
@@ -1612,7 +1612,7 @@ local FHUN = Flat("RoninFDPS_Hunter", 253,
     } },
 })
 local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
-    "Marksmanship Hunter for WoW: Forever. Levels 1-10, 10-40, 40-60." .. HKEYS .. " Keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark once on each target. Aimed Shot on cooldown, Arcane Shot, Rapid Fire; from 40 Sniper Shot on cooldown (talent, 4 s cast: stand still). 10-40 calls and sends your pet; 40-60 does NOT call a pet (Lone Wolf): call it by hand if you play with one.",
+    "Marksmanship Hunter for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself." .. HKEYS .. " Keeps Auto Shot running and Aspect of the Hawk up, Serpent Sting and Hunter's Mark once on each target. Aimed Shot on cooldown, Arcane Shot, Rapid Fire; from 40 Sniper Shot on cooldown (talent, 4 s cast: stand still). 10-40 calls and sends your pet; 40-60 does NOT call a pet (Lone Wolf): call it by hand if you play with one.",
     {
     HLV1,
     { "Level 10-40", {
@@ -1631,7 +1631,7 @@ local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
     } },
 })
 local FHUN_SV = Flat("RoninFDPS_Hunter_Surv", 255,
-    "Survival Hunter for WoW: Forever (melee). Levels 1-10, 10-40, 40-60." .. HKEYS .. " The macro calls or revives your pet and sends it in, Hunter's Mark and Serpent Sting once on each target, then fights in melee: Raptor Strike, Mongoose Bite (after a dodge), Counterattack (talent, after a parry), Strider Kick (talent, from 30), Immolation Trap at your feet. 40-60: Aspect of the Beast and Rapid Fire. Auto Shot and Aspect of the Hawk stay in your hands (Aspect of the Beast before 40 too).",
+    "Survival Hunter for WoW: Forever (melee). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself." .. HKEYS .. " The macro calls or revives your pet and sends it in, Hunter's Mark and Serpent Sting once on each target, then fights in melee: Raptor Strike, Mongoose Bite (after a dodge), Counterattack (talent, after a parry), Strider Kick (talent, from 30), Immolation Trap at your feet. 40-60: Aspect of the Beast and Rapid Fire. Auto Shot and Aspect of the Hawk stay in your hands (Aspect of the Beast before 40 too).",
     {
     HLV1,
     { "Level 10-40", {
@@ -1660,7 +1660,7 @@ local PRB = "/cast [mod:shift,@player]2061;[mod:ctrl]8122;[mod:alt,@player]17"
 local WAND = "/cast [nomod,equipped:Wands]!5019;[nomod]585"
 local CHAN = "/stopmacro [channeling]"
 local FPRI = Flat("RoninFDPS_Priest", 258,
-    "Priest DAMAGE for WoW: Forever (leveling, solo). Levels 1-10, 10-40, 40-60. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay and Shadow Word: Death from 40. The macro waits while Mind Flay channels.",
+    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay and Shadow Word: Death from 40. The macro waits while Mind Flay channels.",
     {
     { "Level 1-10", {
         { TGT, PRA, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 585" },
@@ -1693,7 +1693,7 @@ local WSS = "/castsequence [nomod] reset=8 5176, 2912, 2912"
 -- 4.3.3: a castsequence always gets a plain fallback in the same step (Starfire fails while moving, then the chain waits)
 local WRF = "/cast [nomod] 5176"
 local FBAL = Flat("RoninFDPS_Druid_Balance", 102,
-    "Balance Druid for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Healing Touch (Regrowth from 10) on yourself, Ctrl = Entangling Roots, Alt = Faerie Fire (from 40: Hurricane at your cursor). Moonfire, Faerie Fire and Insect Swarm go once on each target, then Wrath and two Starfire. From 40 the macro keeps Moonkin Form up (if you have the talent).",
+    "Balance Druid for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Touch (Regrowth from 10) on yourself, Ctrl = Entangling Roots, Alt = Faerie Fire (from 40: Hurricane at your cursor). Moonfire, Faerie Fire and Insect Swarm go once on each target, then Wrath and two Starfire. From 40 the macro keeps Moonkin Form up (if you have the talent).",
     {
     { "Level 1-10", {
         { TGT, BMA, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
@@ -2046,7 +2046,7 @@ local function RLV2(extra)
 end
 local RNOTE = " No AoE: rogues hit one target (Combat: Blade Flurry hits a second one). Keys: Shift = opener from Stealth, Ctrl = Kick (Gouge at 1-10), Alt = Evasion; hold the key, it fires within a few presses. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot and the poisons stay in your hands. Below 10: Sinister Strike x3, Eviscerate; from 10: Slice and Dice at 2 combo points, Eviscerate at 3. The combo chain starts again on every new target."
 local FROG_C = Flat("RoninFDPS_Rogue_Combat", 260,
-    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). Levels 1-10, 10-40, 40-60. Sinister Strike builds, Slice and Dice at 2 combo points, Eviscerate at 3 (a fixed chain keeps Slice and Dice up more often than waiting for 5), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Garrote from Stealth (behind the target)." .. RNOTE,
+    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Sinister Strike builds, Slice and Dice at 2 combo points, Eviscerate at 3 (a fixed chain keeps Slice and Dice up more often than waiting for 5), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Garrote from Stealth (behind the target)." .. RNOTE,
     {
     RLV1,
     { "Level 10-40", {

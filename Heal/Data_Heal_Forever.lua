@@ -40,7 +40,7 @@ local FHRX = "/cast [mod:shift,@player]2050;[mod:ctrl]8122;[mod:alt,@player]17"
 local FHRY = "/cast [mod:shift,@player]2061;[mod:ctrl]8122;[mod:alt,@player]17"
 
 local FH_PALADIN = Flat("RoninFHeal_Paladin", 65,
-    "Holy Paladin for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Holy Light (Flash of Light from 40), Alt = Cleanse / Purify on the friend under the mouse (Hammer of Justice: in the DPS macro or on its own key). Flash of Light is the main heal (best healing per mana), Holy Light comes now and then. Holy Shock and Light's Vigil are yours to press (Light's Vigil before big damage, Holy Shock right after). For damage (solo, leveling) use RoninFHeal_Paladin_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Holy Paladin for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Holy Light (Flash of Light from 40), Alt = Cleanse / Purify on the friend under the mouse (Hammer of Justice: in the DPS macro or on its own key). Flash of Light is the main heal (best healing per mana), Holy Light comes now and then. Holy Shock and Light's Vigil are yours to press (Light's Vigil before big damage, Holy Shock right after). For damage (solo, leveling) use RoninFHeal_Paladin_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHPA, "/cast [@mouseover,help][@player]635" },
@@ -57,7 +57,7 @@ local FH_PALADIN = Flat("RoninFHeal_Paladin", 65,
 })
 
 local FH_DRUID = Flat("RoninFHeal_Druid", 105,
-    "Restoration Druid for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Regrowth is the main heal, Rejuvenation now and then, Wild Growth on cooldown (it heals the group of the friend under your mouse) and Swiftmend when you have them; Healing Touch only before you learn Regrowth. Keys: Shift = Healing Touch (Regrowth from 10), Alt = Remove Curse on the friend under the mouse. Tranquility is yours to press. For damage (solo, leveling) use RoninFHeal_Druid_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Restoration Druid for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Regrowth is the main heal, Rejuvenation now and then, Wild Growth on cooldown (it heals the group of the friend under your mouse) and Swiftmend when you have them; Healing Touch only before you learn Regrowth. Keys: Shift = Healing Touch (Regrowth from 10), Alt = Remove Curse on the friend under the mouse. Tranquility is yours to press. For damage (solo, leveling) use RoninFHeal_Druid_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHDA, "/cast [@mouseover,help][@player]5185" },
@@ -77,7 +77,7 @@ local FH_DRUID = Flat("RoninFHeal_Druid", 105,
 })
 
 local FH_SHAMAN = Flat("RoninFHeal_Shaman", 264,
-    "Restoration Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Riptide first when it is ready, Healing Wave is the main heal, Chain Heal from 40 (it jumps to hurt friends near the one under your mouse), Healing Stream Totem once a minute (from 20). Keys: Shift = Healing Wave (Lesser Healing Wave from 40), Ctrl = Earth Shock, Alt = Healing Stream Totem. Nature's Swiftness and Mana Tide Totem are yours to press. For damage (solo, leveling) use RoninFHeal_Shaman_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Restoration Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Riptide first when it is ready, Healing Wave is the main heal, Chain Heal from 40 (it jumps to hurt friends near the one under your mouse), Healing Stream Totem once a minute (from 20). Keys: Shift = Healing Wave (Lesser Healing Wave from 40), Ctrl = Earth Shock, Alt = Healing Stream Totem. Nature's Swiftness and Mana Tide Totem are yours to press. For damage (solo, leveling) use RoninFHeal_Shaman_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHSA, "/cast [@mouseover,help][@player]331" },
@@ -96,7 +96,7 @@ local FH_SHAMAN = Flat("RoninFHeal_Shaman", 264,
 })
 
 local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
-    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHRA, "/cast [@mouseover,help][@player]2050" },
@@ -118,7 +118,7 @@ local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
 })
 
 local FH_PALADIN_DMG = Flat("RoninFHeal_Paladin_Damage", 65,
-    "Holy Paladin DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Seal of Righteousness once a fight, Judgement in every step, Holy Strike, Holy Shock and Exorcism when you have them, Hammer of Wrath on low targets. Keys: Shift = Holy Light (Flash of Light from 40) on yourself, Ctrl = Hammer of Justice. Damage macro for solo and leveling: it attacks your target. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Holy Paladin DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Seal of Righteousness once a fight, Judgement in every step, Holy Strike, Holy Shock and Exorcism when you have them, Hammer of Wrath on low targets. Keys: Shift = Holy Light (Flash of Light from 40) on yourself, Ctrl = Hammer of Justice. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHPX, "/targetenemy [noexists][dead]", "/castsequence [nomod] reset=combat/28 20154, null", "/cast 20271", "/cast 679" },
@@ -137,7 +137,7 @@ local FH_PALADIN_DMG = Flat("RoninFHeal_Paladin_Damage", 65,
 })
 
 local FH_DRUID_DMG = Flat("RoninFHeal_Druid_Damage", 105,
-    "Restoration Druid DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Moonfire once on each target, Faerie Fire (from 18), Wrath to fill (it is cheap). Keys: Shift = Healing Touch (Regrowth from 10) on yourself, Ctrl = Entangling Roots. Damage macro for solo and leveling: it attacks your target. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Restoration Druid DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Moonfire once on each target, Faerie Fire (from 18), Wrath to fill (it is cheap). Keys: Shift = Healing Touch (Regrowth from 10) on yourself, Ctrl = Entangling Roots. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHDX, "/targetenemy [noexists][dead]", "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
@@ -157,7 +157,7 @@ local FH_DRUID_DMG = Flat("RoninFHeal_Druid_Damage", 105,
 })
 
 local FH_SHAMAN_DMG = Flat("RoninFHeal_Shaman_Damage", 264,
-    "Restoration Shaman DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Flame Shock once on each target, Earth Shock, Lightning Bolt to fill, Chain Lightning from 40. Keys: Shift = Healing Wave (Lesser Healing Wave from 40) on yourself, Ctrl = Earth Shock, Alt = Healing Stream Totem. Damage macro for solo and leveling: it attacks your target. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Restoration Shaman DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Flame Shock once on each target, Earth Shock, Lightning Bolt to fill, Chain Lightning from 40. Keys: Shift = Healing Wave (Lesser Healing Wave from 40) on yourself, Ctrl = Earth Shock, Alt = Healing Stream Totem. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHSX, "/targetenemy [noexists][dead]", "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 403" },
@@ -177,7 +177,7 @@ local FH_SHAMAN_DMG = Flat("RoninFHeal_Shaman_Damage", 264,
 })
 
 local FH_PRIEST_DMG = Flat("RoninFHeal_Priest_Damage", 257,
-    "Holy Priest DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Shadow Word: Pain once on each target, Holy Fire and Mind Blast on cooldown, Penance when you have it, wand to fill (Smite if you have no wand). Keys: Shift = Lesser Heal (Flash Heal from 20) on yourself, Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Damage macro for solo and leveling: it attacks your target. Ronin picks the level range for your level (Update at 10 and 40).",
+    "Holy Priest DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Shadow Word: Pain once on each target, Holy Fire and Mind Blast on cooldown, Penance when you have it, wand to fill (Smite if you have no wand). Keys: Shift = Lesser Heal (Flash Heal from 20) on yourself, Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHRX, "/targetenemy [noexists][dead]", "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 585" },
