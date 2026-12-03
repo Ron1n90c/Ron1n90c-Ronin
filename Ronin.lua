@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.4"
+local ADDON_VERSION = "4.4.5-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -136,7 +136,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.2.3",
+        key = "forever", world = "forever", name = "Forever", version = "4.2.4",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -226,6 +226,8 @@ for pk, pack in pairs(PACKS) do
         PACK_OF[name] = pack
     end
 end
+-- 4.4.5 pilot (Auto.lua): one version for every level, GSE picks the steps with If blocks (out of combat)
+if type(Ronin.AddAutoVersions) == "function" then Ronin.AddAutoVersions(Ronin.Sequences) end
 
 -- ---------------------------------------------------------------------------
 -- Finding what GSE already has (GSE changed how it stores sequences, so every
@@ -436,6 +438,10 @@ end
 local SEQ_KEY
 local function LevelVersion(seq)
     if type(seq) ~= "table" or type(seq.Versions) ~= "table" then return nil end
+    -- 4.4.5 pilot: a sequence with an auto version always plays it (GSE chooses the steps by what you know)
+    for i, v in pairs(seq.Versions) do
+        if type(i) == "number" and type(v) == "table" and v.Auto then return i end
+    end
     local lvl = (type(UnitLevel) == "function" and UnitLevel("player")) or 60
     local ranges = {}
     for i, v in pairs(seq.Versions) do
@@ -450,7 +456,7 @@ local function LevelVersion(seq)
         SEQ_KEY = {}
         for k, sq in pairs(Ronin.Sequences or {}) do SEQ_KEY[sq] = k end
     end
-    local need = LEVEL_NEED[SEQ_KEY[seq] or ""]
+    local need = LEVEL_NEED[SEQ_KEY[seq] or (type(seq.MetaData) == "table" and seq.MetaData.Name) or ""]
     for n, r in ipairs(ranges) do
         local id = need and need[r.i]
         if not id or NeedKnown(id) or n == #ranges then return r.i end
@@ -2934,7 +2940,12 @@ pcall(levelCheck.RegisterEvent, levelCheck, "LEARNED_SPELL_IN_TAB")
 levelCheck:SetScript("OnEvent", function(_, event, newLevel)
     if event == "LEARNED_SPELL_IN_TAB" then
         local id = tonumber(newLevel)
-        if id ~= 5487 and id ~= 9634 then return end
+        if id ~= 5487 and id ~= 9634 and id ~= 768 then return end
+        -- 4.4.5 pilot: the auto version switches by itself when GSE compiles again (level up, login, talents)
+        if type(Ronin.AUTO) == "table" then
+            Print(GOLD .. "New form learned.|r Your Ronin Druid macros switch by themselves (pilot). If they do not, type |cffffffff/reload|r and tell me with |cffffffff/ronin report|r.")
+            return
+        end
         if type(C_Timer) ~= "table" or not C_Timer.After then return end
         C_Timer.After(3, function()
             if not EnsureGSE() then return end

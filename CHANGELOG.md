@@ -1,3 +1,15 @@
+RONIN - GSE SUITE 4.4.5-beta1 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.4)   BETA
+TESTING "IF" (pilot): please test and report to me, especially Druid players on WoW: Forever!
+ * WoW: Forever Druid macros (Bear tank, Bear AoE, Feral Cat) get ONE new version, "All levels (auto)". GSE itself
+   picks the steps by what your druid knows: caster (Moonfire, Wrath) until Bear / Cat Form, then Bear Form, then
+   Dire Bear Form from 40; Cat Form steps once you have Cat Form, the 40-60 Cat steps from level 40.
+ * No more level ranges to switch for these macros: GSE decides again by itself when you level up, learn a form,
+   change talents or log in. It decides OUT of combat only (Blizzard rules): nothing changes during a fight.
+ * After learning a new form: if the macro does not switch, type /reload and please send me /ronin report.
+ * The old level versions (1-10, 10-40, 40-60) stay in the macro as a fallback. Everything else is unchanged.
+ * Ronin now also tests every macro with GSE's own released code (GSE 3.3.41): 0 errors.
+How to report: type /ronin report after a few fights and paste it in a CurseForge comment. Thank you!
+
 RONIN - GSE SUITE 4.4.4 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.3)
 Sorry for the inconvenience: 4.4.3 had a bad bug in WoW: Forever. This release fixes it, and we hope everything is ok
 now. Thank you for your patience and for every report!
