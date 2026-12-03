@@ -1,4 +1,4 @@
--- Ronin Forever V4.2.2 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.2.3 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -136,7 +136,7 @@ local FAERIE = "/castsequence [nomod] reset=target/30 770, null"
 local function B(...) return { TGT, BEAR, DM, ... } end
 local function D(...) return { TGT, DIRE, DM4, ... } end
 
-local NOTE_DRU = "Bear tank for WoW: Forever, single target. Caster until Bear Form (level 10), then Primal Bite, Lacerate, Maul, Faerie Fire and Demoralizing Roar; Dire Bear Form from 40. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Feral Charge goes on its own key. Packs: RoninForever_Druid_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_DRU = "Bear tank for WoW: Forever, single target. Level 10-40 works only once you have Bear Form (druid class quest at level 10): until then Ronin keeps 1-10 and tells you when to press Update. Caster until Bear Form (level 10), then Primal Bite, Lacerate, Maul, Faerie Fire and Demoralizing Roar; Dire Bear Form from 40. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Feral Charge goes on its own key. Packs: RoninForever_Druid_AoE (same row). Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local DRUID = Flat("RoninForever_Druid", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
@@ -221,7 +221,7 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
 local SWIPE = "/cast [nomod] 779"
 -- Maul (next swing, off the global cooldown) behind Swipe: Swipe comes at 16, and spare rage goes into Maul.
 local MAUL = "/cast [nomod] 6807"
-local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). Swipe (from 16; until then use the single-target macro) with Maul for spare rage, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
+local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). Level 10-40 works only once you have Bear Form (druid class quest at level 10): until then Ronin keeps 1-10. Swipe (from 16; until then use the single-target macro) with Maul for spare rage, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Ronin picks the level range for your level (1-10, 10-40, 40-60; Update at 10 and 40)."
 local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },

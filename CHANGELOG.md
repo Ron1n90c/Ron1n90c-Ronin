@@ -1,17 +1,16 @@
-RONIN - GSE SUITE 4.4.4-beta2 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.2)
-FIX WoW: Forever Bear macros: Bear Form is a quest at level 10, so they stay on 1-10 (caster) until you have learned
-   it, and on 10-40 until you have Dire Bear Form. When you learn the form Ronin tells you to press Update.
-FIX WoW: Forever talent tree: /ronin check and "For you" now pick your tree (Feral) even when the game has no old
-   talent functions at all.
-
-RONIN - GSE SUITE 4.4.4-beta1 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.2)
-FIX WoW: Forever level range follows YOUR class only: a level 10 druid's Update also switched the Warrior and
-   Paladin macros to 10-40. Now only the macros of the class you are logged in with change; the others get their
-   range when you log in with that character (press Update there once if a range is wrong).
-NEW Retail Feral Druid: Druid of the Claw (single target + AoE), the most played Mythic+ tree; Talents button with
-   the Mythic+ and Raid builds. Ravage replaces Ferocious Bite by itself when it procs.
-WoW: Forever: Ronin now reads your talent tree from the new talent system ("For you" and /ronin check pick the macro
-   of the tree with the most points). Please send /ronin report if it picks the wrong tree.
+RONIN - GSE SUITE 4.4.4 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.3)
+Sorry for the inconvenience: 4.4.3 had a bad bug in WoW: Forever. This release fixes it, and we hope everything is ok
+now. Thank you for your patience and for every report!
+FIX WoW: Forever level range follows YOUR character only: on a level 10 druid, Update also switched the Warrior and
+   Paladin macros to 10-40. Now only the macros of the class you are logged in with change. If a range is wrong on
+   another character, log in with it, press Update once (or /ronin update) and type /reload.
+FIX WoW: Forever Bear macros: Bear Form is a druid class quest at level 10, so the Bear macros stay on 1-10 (caster)
+   until you have learned it, and on 10-40 until you have Dire Bear Form. When you learn the form Ronin tells you to
+   press Update. The GSE notes say it too.
+FIX WoW: Forever talent tree: Ronin now reads your talent tree from the game's new talent system, so "For you" and
+   /ronin check show the macro of the tree with the most points.
+NEW Retail Feral Druid: Druid of the Claw (single target + AoE), the most played Mythic+ tree; the Talents button has
+   its Mythic+ and Raid builds. Ravage replaces Ferocious Bite by itself when it procs.
 
 RONIN - GSE SUITE 4.4.3 - 2026-12-03   (Retail pack 7.3.9, WoW: Forever pack 4.2.2)
 The weekly Thursday update. Thank you for the reports from the game!
