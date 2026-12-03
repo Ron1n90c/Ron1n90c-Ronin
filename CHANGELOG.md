@@ -1,3 +1,8 @@
+RONIN - GSE SUITE 4.5.1-beta1 - 2026-12-03   (Retail pack 7.4.1, WoW: Forever pack 4.3.0)   BETA
+FIX Brewmaster Monk (Master of Harmony + Shado-Pan, every version): Breath of Fire now fires. It sat behind Keg Smash
+   and Blackout Kick in every step and almost never got its turn in game. It now leads one step (it costs no Energy,
+   so Keg Smash keeps its Energy). Thank you for the report!
+
 RONIN - GSE SUITE 4.5.0 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.3.0)
 REALLY BIG UPDATE: lots of changes that make WoW: Forever feel much smoother. Thank you for testing it in game!
 CLEAN INSTALL recommended this time: close the game, then in your WoW folder delete the GSE and Ronin files in

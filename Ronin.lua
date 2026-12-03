@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.5.0"
+local ADDON_VERSION = "4.5.1-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.4.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.4.1",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",

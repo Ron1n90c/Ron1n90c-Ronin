@@ -1,4 +1,4 @@
--- Ronin Retail V7.4.0 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.4.1 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -190,7 +190,7 @@ local PAL_TEMPLAR = {
 -- so the Energy pools for Keg Smash (Blackout Kick / Breath of Fire / Chi Burst cover the other steps).
 local BREW_HARMONY = {
     { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
-    { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
+    { S("Breath of Fire"), S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },   -- 4.5.1: Breath of Fire first here (no Energy, 15 s cooldown): behind Keg Smash + Blackout Kick it almost never fired (player report)
     { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },   -- 4.4.0: Purifying Brew was missing (off GCD)
     { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Celestial Infusion", "c"), S("Keg Smash"), S("Blackout Kick"), S("Tiger Palm") },
@@ -198,7 +198,7 @@ local BREW_HARMONY = {
 }
 local BREW_SHADOPAN = {
     { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
-    { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
+    { S("Breath of Fire"), S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },   -- 4.5.1: Breath of Fire first here (no Energy, 15 s cooldown): behind Keg Smash + Blackout Kick it almost never fired (player report)
     { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },
     { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Blackout Kick"), S("Keg Smash"), S("Tiger Palm") },
