@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.5.0-beta1"
+local ADDON_VERSION = "4.5.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
