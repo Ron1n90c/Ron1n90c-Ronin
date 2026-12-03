@@ -1,3 +1,24 @@
+RONIN - GSE SUITE 4.4.3 - 2026-12-03   (Retail pack 7.3.9, WoW: Forever pack 4.2.2)
+The weekly Thursday update. Thank you for the reports from the game!
+FIX WoW: Forever level range: a macro imported before (another character of the same class, an older Ronin or a
+   higher level) kept its old level range in GSE, so a level 9 druid got the 10-40 version. Ronin now reads what GSE
+   really stored, shows "New level range" and sets it for your level (after an import, with Update or
+   /ronin update; then type /reload). /ronin check shows which range GSE plays ("GSE plays Level 1-10 (your level)").
+FIX WoW: Forever Cat and Moonkin Form: the macros used a fixed form number. Without Aquatic Form, Cat Form is the
+   2nd form, so the macro took you OUT of Cat Form and cast Wrath ("Cat Form: Not enough mana"). Now the forms are
+   only entered when you are in no form (also Retail Feral, Balance and Restoration Druid).
+FIX /ronin report said "GSE not loaded" with GSE 3.3.x: it now shows the GSE version.
+WoW: Forever talents: the game keeps them in the new talent system; /ronin check no longer says "no talent points
+   yet" when you have points, and /ronin report lists them (so we can teach Ronin your talent tree next).
+NEW look in game: the official gold Ronin logo (welcome screen, header, minimap, add-on list) and the same royal
+   navy / light blue / gold colours as ron1n.cc.
+Rotation review (every spec, guide core rotation): Vengeance casts Sigil of Flame (Aldrachi Reaver) and Immolation
+   Aura (Annihilator) more often, Brewmaster presses Tiger Palm in one more step (less energy capping).
+   No sequence got worse in the simulations.
+Weekly check (3 Dec): Retail patch 12.1.7 brought no class changes; the 2 Dec hotfixes (Parry / Dodge, Runeforging)
+   change no spell. WoW: Forever hotfixes of 25 Nov and 1 Dec (Balance talents renamed, Moonkin Form +10% Arcane and
+   Nature damage, Oath of Light 60 min) need no macro change. Every talent string still valid.
+
 RONIN - GSE SUITE 4.4.2 - 2026-12-01   (Retail pack 7.3.8, WoW: Forever pack 4.2.1)
 A big one, released early so you can enjoy it today.
 NEW: Hunter for WoW: Forever, one row per talent tree (Ronin marks the one for your tree "For you"):

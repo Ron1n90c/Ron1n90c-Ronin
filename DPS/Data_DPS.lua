@@ -115,10 +115,10 @@ local D_WARF = { S("Enraged Regeneration", "c") }
 local C_MONK = { gate = "nochanneling", stop = false, util = { "/cast [mod:shift,@player]Vivify;[mod:alt]Leg Sweep" } }
 local D_MONK = { S("Touch of Karma", "c") }
 
-local C_FERAL = { stop = false, preall = true, pre = { "/cast [noform:2]Cat Form" }, util = { "/cast [mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" } }
+local C_FERAL = { stop = false, preall = true, pre = { "/cast [noform]Cat Form" }, util = { "/cast [mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" } }
 local D_FERAL = { S("Barkskin", "c") }
 
-local C_BAL = { stop = false, preall = true, pre = { "/cast [noform:4]Moonkin Form" }, util = { "/cast [mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" } }
+local C_BAL = { stop = false, preall = true, pre = { "/cast [noform]Moonkin Form" }, util = { "/cast [mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" } }
 local D_BAL = { S("Barkskin", "c") }
 
 local C_WART = { stop = false, util = { "/cast [mod:shift]Impending Victory;[mod:alt]Storm Bolt" } }
@@ -1327,7 +1327,8 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
 
 -- DRUID CAT (made from RoninForever_Druid): caster below the Cat Form, then Claw/Shred, Rake, Rip, Ferocious Bite.
 local CM  = "/cast [mod:shift,@player]5185;[mod:ctrl]1238122"
-local CAT = "/cast [noform:3] 768"
+-- 4.4.3: [noform] only (form numbers count only the forms you HAVE: without Aquatic Form, Cat is 2 and [noform:3] toggled you out)
+local CAT = "/cast [noform] 768"
 local CMA = "/cast [mod:shift,@player]5185;[mod:alt]339"
 -- Claw in Cat Form, Wrath before you have it (one line, so a press never does nothing)
 local CLAWW = "/cast [form,nomod] 1082; [nomod] 5176"
@@ -1661,7 +1662,7 @@ local BMA = "/cast [mod:shift,@player]5185;[mod:ctrl]339;[mod:alt]770"
 local BMB = "/cast [mod:shift,@player]8936;[mod:ctrl]339;[mod:alt]770"
 local BMC = "/cast [mod:shift,@player]8936;[mod:ctrl]339;[mod:alt,@cursor]16914"
 local UNMK = "/cancelform [mod:shift]"
-local MKF = "/cast [noform:5,nomod]24858"
+local MKF = "/cast [noform,nomod]24858"
 local WSS = "/castsequence [nomod] reset=8 5176, 2912, 2912"
 -- 4.3.3: a castsequence always gets a plain fallback in the same step (Starfire fails while moving, then the chain waits)
 local WRF = "/cast [nomod] 5176"

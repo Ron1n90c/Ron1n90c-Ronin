@@ -114,7 +114,7 @@ local D_MWD = { S("Fortifying Brew", "c") }
 local C_HPD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light;[mod:alt]Hammer of Justice" }, pre = { "/targetenemy [noharm][dead]" } }
 local D_HPD = { S("Divine Protection", "c") }
 
-local C_RDD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" }, pre = { "/targetenemy [noharm][dead]", "/cast [noform:2]Cat Form" } }
+local C_RDD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" }, pre = { "/targetenemy [noharm][dead]", "/cast [noform]Cat Form" } }
 local D_RDD = { S("Barkskin", "c") }
 
 local C_RSD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave;[mod:alt]Capacitor Totem" }, pre = { "/targetenemy [noharm][dead]" } }

@@ -1,4 +1,4 @@
--- Ronin Retail V7.3.8 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.3.9 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -192,7 +192,7 @@ local BREW_HARMONY = {
     { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
     { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
     { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },   -- 4.4.0: Purifying Brew was missing (off GCD)
-    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick") },
+    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Celestial Infusion", "c"), S("Keg Smash"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
 }
@@ -200,7 +200,7 @@ local BREW_SHADOPAN = {
     { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
     { S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },
     { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },
-    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick") },
+    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Blackout Kick"), S("Keg Smash"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
 }
@@ -318,7 +318,7 @@ local DH_CS_ALDRACHI = {
     { S("Fel Devastation"), S("Reaver's Glaive"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
     { S("Sigil of Spite", "p"), S("Soul Carver"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
-    { S("Immolation Aura"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },   -- 4.4.3: Sigil of Flame waited (rotation review)
     { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
     { S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Soul Carver", "c"), S("Felblade"), S("Throw Glaive"), S("Fracture") },
 }
@@ -326,7 +326,7 @@ local DH_CS_ANNIHILATOR = {
     { S("Fel Devastation"), S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
     { S("Soul Carver"), S("Sigil of Spite", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
-    { S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Immolation Aura"), S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },   -- 4.4.3: Immolation Aura waited behind Fel Devastation
     { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
     { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Felblade"), S("Throw Glaive"), S("Fracture") },
 }

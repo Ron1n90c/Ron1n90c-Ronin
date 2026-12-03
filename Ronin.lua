@@ -27,16 +27,16 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.2"
+local ADDON_VERSION = "4.4.3"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
--- 4.4.2 Ronin style (same as the reels and the site): deep violet panels, warm gold, teal, soft green / red.
-local ACCENT = "|cff00e5cc"
+-- 4.4.3 Ronin style = the official logo (same as ron1n.cc): royal navy panels, light blue accent, warm gold, soft green / red.
+local ACCENT = "|cff45b1ff"
 local GOLD   = "|cfff0bb5c"
 local GREEN  = "|cff62dc8c"
 local RED    = "|cffff7a6b"
-local DIM    = "|cffa9a4c2"
+local DIM    = "|cff9fb0cc"
 local VIOLET = "|cff9a7cf6"
 local WHITE_T = "|cffece9f6"
 
@@ -66,11 +66,11 @@ local function IconTex(name, size) return "|T" .. MEDIA .. name .. ".tga:" .. (s
 local LOG_BAR = "|T" .. WHITE .. ":14:3:0:0:8:8:0:8:0:8:255:122:107|t  "
 
 local C = {
-    bg     = { 0.043, 0.035, 0.086, 0.985 },
-    row    = { 0.086, 0.071, 0.149, 0.95 },
+    bg     = { 0.027, 0.043, 0.094, 0.985 },
+    row    = { 0.059, 0.090, 0.188, 0.95 },
     gold   = { 0.94, 0.73, 0.36, 1 },
-    cyanDim= { 0.00, 0.55, 0.50, 0.60 },
-    edge   = { 0.24, 0.21, 0.36, 1 },
+    cyanDim= { 0.16, 0.42, 0.70, 0.60 },
+    edge   = { 0.20, 0.29, 0.50, 1 },
 }
 
 local LINKS = {
@@ -83,7 +83,7 @@ local LINKS = {
 local THANKS = "|cfff0bb5cHi, I'm Ron1n. I really hope U enjoy my Macros :)|r\nI hope I could help you get a little closer to enjoying Azeroth, whether you play solo, with family or push hard content. See U in Azeroth!\n\n|cfff0bb5cMade by a tank, for every tank.|r\nNo macro plays the game for you: mechanics and positioning are still yours.\nMay your cooldowns be ready and every pull end with the whole group standing.\n\n"
     .. "These macros are free. A coffee, a follow or a share keeps the updates coming. Thank you."
 
-local KEYS_RETAIL = "|cff00e5ccYour keys (Retail)|r\n"
+local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
     .. "|cfff0bb5cShift|r  heal / self-sustain\n"
     .. "|cfff0bb5cAlt|r  crowd control (stun)\n"
     .. "Interrupt: bind it on a separate key.\n"
@@ -92,7 +92,7 @@ local KEYS_RETAIL = "|cff00e5ccYour keys (Retail)|r\n"
     .. "Heal: hover a frame and hold the key, it heals the friend under your mouse, otherwise you. Emergency cooldowns stay in your hands.\n"
     .. "Leveling: every macro has a |cfff0bb5cLeveling|r version for the way to 90 (pick it in GSE).\n\n"
     .. "Hold the button: the Priority list picks the spell."
-local KEYS_FOREVER = "|cff00e5ccYour keys (WoW: Forever)|r\n"
+local KEYS_FOREVER = "|cff45b1ffYour keys (WoW: Forever)|r\n"
     .. "|cfff0bb5cShift|r  heal (Rogue: opener from Stealth)\n"
     .. "|cfff0bb5cCtrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash, Rogue: Kick)\n"
     .. "|cfff0bb5cAlt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova, Rogue: Evasion)\n"
@@ -121,7 +121,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.3.8",
+        key = "retail", world = "retail", name = "Retail", version = "7.3.9",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -136,7 +136,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.2.1",
+        key = "forever", world = "forever", name = "Forever", version = "4.2.2",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -236,6 +236,25 @@ local function EnsureGSE()
     return type(GSE) == "table"
         and (type(GSE.ImportSerialisedSequence) == "function" or type(GSE.RegisterAddon) == "function")
 end
+
+-- 4.4.3: the GSE 3.3.x proxy has no VersionString: read the version from the add-on metadata,
+-- and say "not loaded" only when neither GSE nor its SavedVariable GSEStore is there
+local function GSEVersionText()
+    if type(GSE) == "table" and (GSE.VersionString or GSE.VersionNumber) then
+        return tostring(GSE.VersionString or GSE.VersionNumber)
+    end
+    local v
+    if type(C_AddOns) == "table" and type(C_AddOns.GetAddOnMetadata) == "function" then
+        local ok, r = pcall(C_AddOns.GetAddOnMetadata, "GSE", "Version"); if ok then v = r end
+    end
+    if (v == nil or v == "") and type(GetAddOnMetadata) == "function" then
+        local ok, r = pcall(GetAddOnMetadata, "GSE", "Version"); if ok then v = r end
+    end
+    if type(v) == "string" and v ~= "" then return v end
+    if type(GSE) == "table" or type(GSEStore) == "table" then return "loaded (version unknown)" end
+    return "not loaded"
+end
+Ronin.GSEVersionText = GSEVersionText
 
 -- returns found (true / false / nil = no way to look), sequence table (or nil)
 local function Lookup(name)
@@ -414,6 +433,43 @@ local function LevelOK(lib, want)
     return true
 end
 
+-- 4.4.3: what GSE REALLY stored. GSE 3.3.x keeps its Library private; the account-wide SavedVariable GSEStore holds
+-- sequence[classid][id] = { Name, Body } with Body = "!GSE3!" .. base64(compress(CBOR({ name, sequence }))) (GSE
+-- Serialisation EncodeMessage / DecodeMessage, same C_EncodingUtil calls). A Druid macro imported before (another
+-- druid, an older Ronin, a higher level) keeps ITS Default: GSE merges an import into an existing sequence or asks,
+-- so the stored Default can differ from the one Ronin sent. Ronin reads it here and fixes it (FixLevel).
+local function StoreEnv(name)
+    if type(GSEStore) ~= "table" or type(GSEStore.sequence) ~= "table" or type(name) ~= "string" then return nil end
+    local short = #name > 28 and name:sub(1, 28) or name
+    for _, envs in pairs(GSEStore.sequence) do
+        if type(envs) == "table" then
+            for id, env in pairs(envs) do
+                if type(env) == "table" and (env.Name == name or env.Name == short) then return env, id end
+            end
+        end
+    end
+end
+local function DecodeBody(body)
+    local E = C_EncodingUtil
+    if type(body) ~= "string" or type(E) ~= "table" or body:sub(1, 7) == "!GSE3!+" or body:sub(1, 6) ~= "!GSE3!" then return nil end
+    local ok, t = pcall(function() return E.DeserializeCBOR(E.DecompressString(E.DecodeBase64(body:sub(6, #body)))) end)
+    if ok and type(t) == "table" then return t end
+end
+local function EncodeBody(t)
+    local E = C_EncodingUtil
+    if type(E) ~= "table" then return nil end
+    local ok, out = pcall(function() return "!GSE3!" .. E.EncodeBase64(E.CompressString(E.SerializeCBOR(t))) end)
+    if ok and type(out) == "string" then return out end
+end
+-- MetaData of the stored copy (nil when it cannot be read: then Ronin never nags)
+local function StoredMeta(name)
+    local env = StoreEnv(name)
+    local t = env and DecodeBody(env.Body)
+    local seq = t and type(t[2]) == "table" and t[2] or nil
+    if seq and type(seq.MetaData) == "table" then return seq.MetaData, seq, env, t end
+end
+Ronin.StoredMeta = StoredMeta
+
 -- "none" | "current" | "present" | "old" | "modified" | "mineold" | "other" | "level"
 local StatusCore
 local function StatusOf(key)
@@ -421,12 +477,79 @@ local function StatusOf(key)
     if st == "current" and type(key) == "string" and key:find("^RoninF") then
         local want = LevelVersion(Ronin.Sequences[key])
         local rec = DB.imported and DB.imported[key]
-        if want and not (rec and rec.def == want) then
-            local _, lib = Lookup(key)
-            if not LevelOK(lib, want) then return "level", want end
+        if want then
+            local meta = StoredMeta(key)
+            if meta then
+                -- the stored copy decides; a range you picked yourself AFTER Ronin verified its own import stays yours
+                if not (rec and rec.def == want and rec.lvok) and not LevelOK({ MetaData = meta }, want) then
+                    return "level", want
+                end
+            elseif not (rec and rec.def == want) then
+                local _, lib = Lookup(key)
+                if not LevelOK(lib, want) then return "level", want end
+            end
         end
     end
     return st, v
+end
+
+-- 4.4.3: set the stored Default of WoW: Forever macros to the level range of THIS character (out of combat).
+-- Writes GSE's own stored copy (same id: binds stay); GSE reads it after /reload. Returns fixed, keys it could not fix.
+function Ronin.FixLevel(keys)
+    local fixed, rest = 0, {}
+    if type(InCombatLockdown) == "function" and InCombatLockdown() then return 0, keys end
+    for _, key in ipairs(keys or {}) do
+        local want = key:find("^RoninF") and LevelVersion(Ronin.Sequences[key])
+        local meta, seq, env, t = StoredMeta(key)
+        local body
+        if want and meta then
+            meta.Default = want
+            for _, k in ipairs(LEVEL_CTX) do meta[k] = nil end
+            body = EncodeBody(t)
+        end
+        if body then
+            env.Body = body
+            fixed = fixed + 1
+            DB.imported = DB.imported or {}
+            local rec = DB.imported[key]
+            if rec then rec.def, rec.lvok = want, true end
+        else
+            rest[#rest + 1] = key
+        end
+    end
+    if fixed > 0 then
+        Ronin.needReload = true
+        Print(GOLD .. fixed .. " WoW: Forever macro(s) set to your level range.|r Type |cffffffff/reload|r: GSE reads it after a reload. Your binds stay the same.")
+    end
+    return fixed, rest
+end
+
+-- after an import: GSE may have merged into an older copy and kept its Default; check the stored copy and fix it
+function Ronin.VerifyLevelAfterImport(keys)
+    local list = {}
+    for _, key in ipairs(keys or {}) do
+        if key:find("^RoninF") then
+            local want = LevelVersion(Ronin.Sequences[key])
+            local meta = StoredMeta(key)
+            local rec = DB.imported and DB.imported[key]
+            if want and meta then
+                if LevelOK({ MetaData = meta }, want) then
+                    if rec and rec.def == want then rec.lvok = true end
+                else
+                    list[#list + 1] = key
+                end
+            end
+        end
+    end
+    if #list > 0 then Ronin.FixLevel(list) end
+    return #list
+end
+local function AfterImportCheck(keys)
+    if type(C_Timer) ~= "table" or not C_Timer.After then return end
+    local copy = {}
+    for i, k in ipairs(keys) do copy[i] = k end
+    C_Timer.After(10, function() Ronin.VerifyLevelAfterImport(copy) end)
+    C_Timer.After(25, function() Ronin.VerifyLevelAfterImport(copy) end)
 end
 
 StatusCore = function(key)
@@ -620,7 +743,7 @@ local function MakeButton(parent, text, w, h, primary)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     b:SetSize(w, h)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    local base  = primary and { 0.94, 0.73, 0.36, 1 } or { 0.11, 0.09, 0.19, 1 }
+    local base  = primary and { 0.94, 0.73, 0.36, 1 } or { 0.08, 0.13, 0.26, 1 }
     local hover = primary and { 1.00, 0.82, 0.48, 1 } or { 0.16, 0.13, 0.27, 1 }
     local edge  = primary and C.gold or C.cyanDim
     b:SetBackdropColor(unpack(base))
@@ -628,11 +751,11 @@ local function MakeButton(parent, text, w, h, primary)
     local fs = b:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
     fs:SetPoint("CENTER", 0, 0)
     fs:SetText(text)
-    fs:SetTextColor(primary and 0.043 or 0.93, primary and 0.035 or 0.91, primary and 0.086 or 0.96)
+    fs:SetTextColor(primary and 0.027 or 0.93, primary and 0.043 or 0.91, primary and 0.094 or 0.96)
     b.label = fs
     b:SetScript("OnEnter", function(self)
         self:SetBackdropColor(unpack(hover))
-        self:SetBackdropBorderColor(0.0, 0.90, 0.80, 1)
+        self:SetBackdropBorderColor(0.27, 0.69, 1.00, 1)
     end)
     b:SetScript("OnLeave", function(self)
         self:SetBackdropColor(unpack(base))
@@ -669,7 +792,7 @@ local function MakeHalo(parent, pack)
     local h = parent:CreateTexture(nil, "BACKGROUND")
     h:SetTexture(MEDIA .. "Spark.tga")
     h:SetBlendMode("ADD")
-    if pack.art == "W" then h:SetVertexColor(0.60, 0.49, 0.96, 0.55) else h:SetVertexColor(0.00, 0.90, 0.80, 0.45) end
+    if pack.art == "W" then h:SetVertexColor(0.60, 0.49, 0.96, 0.55) else h:SetVertexColor(0.27, 0.69, 1.00, 0.45) end
     return h
 end
 
@@ -821,7 +944,7 @@ local function MakeWorldCard(parent, pack)
     b:SetSize(230, 104)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     b:SetBackdropColor(unpack(C.row))
-    b:SetBackdropBorderColor(0.30, 0.27, 0.45, 1)
+    b:SetBackdropBorderColor(0.25, 0.36, 0.60, 1)
 
     local halo = MakeHalo(b, pack)
     halo:SetSize(130, 130)
@@ -849,11 +972,11 @@ local function MakeWorldCard(parent, pack)
     ver:SetText(DIM .. "V" .. pack.version .. "|r")
 
     b:SetScript("OnEnter", function(self)
-        self:SetBackdropBorderColor(0.0, 0.90, 0.80, 1)
-        self:SetBackdropColor(0.11, 0.09, 0.19, 1)
+        self:SetBackdropBorderColor(0.27, 0.69, 1.00, 1)
+        self:SetBackdropColor(0.08, 0.13, 0.26, 1)
     end)
     b:SetScript("OnLeave", function(self)
-        self:SetBackdropBorderColor(0.30, 0.27, 0.45, 1)
+        self:SetBackdropBorderColor(0.25, 0.36, 0.60, 1)
         self:SetBackdropColor(unpack(C.row))
     end)
     b:SetScript("OnClick", function() ShowPage("roles_" .. pack.key) end)
@@ -938,7 +1061,7 @@ local function MakeRoleCard(parent, pack, role, page)
 
     b:SetScript("OnEnter", function(self)
         self:SetBackdropBorderColor(r, g, bl, ready and 1 or 0.5)
-        if ready then self:SetBackdropColor(0.11, 0.09, 0.19, 1) end
+        if ready then self:SetBackdropColor(0.08, 0.13, 0.26, 1) end
     end)
     b:SetScript("OnLeave", function(self)
         self:SetBackdropBorderColor(unpack(self.baseBorder))
@@ -1020,7 +1143,7 @@ local function BuildThanks()
     t:SetPoint("BOTTOMRIGHT", -14, 14)
     t:SetFrameLevel(frame:GetFrameLevel() + 30)
     t:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    t:SetBackdropColor(0.043, 0.035, 0.086, 0.985)
+    t:SetBackdropColor(0.027, 0.043, 0.094, 0.985)
     t:SetBackdropBorderColor(unpack(C.gold))
     t:EnableMouse(true)
     t:Hide()
@@ -1044,7 +1167,7 @@ local function BuildThanks()
     t.body = body
 
     local hint = t:CreateFontString(nil, "OVERLAY", FONT_SMALL)
-    hint:SetTextColor(0.66, 0.64, 0.76)
+    hint:SetTextColor(0.62, 0.69, 0.80)
     hint:SetText("Click a box, press Ctrl+C, then paste it in your browser.")
 
     local prev
@@ -1059,7 +1182,7 @@ local function BuildThanks()
         eb:SetHeight(26)
         eb:SetTextInsets(8, 8, 0, 0)
         eb:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-        eb:SetBackdropColor(0.035, 0.03, 0.07, 1)
+        eb:SetBackdropColor(0.020, 0.035, 0.080, 1)
         eb:SetBackdropBorderColor(unpack(C.cyanDim))
         eb:SetText(l[2]); eb:SetCursorPosition(0)
         eb:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
@@ -1139,9 +1262,9 @@ local function BuildInstallPage(inner, pack)
     scroll:EnableMouseWheel(true)
     page.scroll, page.content, page.maxScroll = scroll, content, 0
     local track = page:CreateTexture(nil, "ARTWORK")
-    track:SetColorTexture(0.24, 0.21, 0.36, 0.6)
+    track:SetColorTexture(0.20, 0.29, 0.50, 0.6)
     local thumb = page:CreateTexture(nil, "OVERLAY")
-    thumb:SetColorTexture(0.0, 0.90, 0.80, 0.85)
+    thumb:SetColorTexture(0.27, 0.69, 1.00, 0.85)
     page.track, page.thumb = track, thumb
     local function SetScroll(v)
         v = math.max(0, math.min(page.maxScroll or 0, v or 0))
@@ -1214,7 +1337,7 @@ local function BuildInstallPage(inner, pack)
         local fyGlow = row:CreateTexture(nil, "BACKGROUND", nil, 1)
         fyGlow:SetAllPoints(); fyGlow:SetColorTexture(0.94, 0.73, 0.36, 0.10); fyGlow:Hide()
         row.fyGlow = fyGlow
-        row:SetScript("OnEnter", function(self) self:SetBackdropBorderColor(0.0, 0.8, 0.78, 0.9) end)
+        row:SetScript("OnEnter", function(self) self:SetBackdropBorderColor(0.27, 0.69, 1.00, 0.9) end)
         row:SetScript("OnLeave", function(self)
             if self.forYou then self:SetBackdropBorderColor(unpack(C.gold)) else self:SetBackdropBorderColor(unpack(C.edge)) end
         end)
@@ -1273,10 +1396,27 @@ local function BuildInstallPage(inner, pack)
         if #keys == 0 then
             SetMsg(page, GREEN .. "Everything here is up to date.|r"); return
         end
+        -- 4.4.3: a sequence that only needs the level range: fix GSE's stored copy (no import dialog)
+        local lvl = {}
+        for _, key in ipairs(keys) do if StatusOf(key) == "level" then lvl[#lvl + 1] = key end end
+        if #lvl > 0 then
+            local nfix, rest = Ronin.FixLevel(lvl)
+            local skip = {}
+            for _, key in ipairs(lvl) do skip[key] = true end
+            for _, key in ipairs(rest) do skip[key] = nil end
+            local left = {}
+            for _, key in ipairs(keys) do if not skip[key] then left[#left + 1] = key end end
+            keys = left
+            if #keys == 0 then
+                SetMsg(page, GREEN .. "Level range set for " .. nfix .. " sequence(s).|r " .. DIM .. "Type /reload so GSE reads it.|r")
+                RefreshStatus(page); return
+            end
+        end
         local before = Snapshot(keys)
         local ok, err = Ronin.InstallBatch(keys, true, pack.regkey)
         if ok then
             RecordImport(keys, before)
+            AfterImportCheck(keys)
             SetMsg(page, GREEN .. "Updated " .. #keys .. " sequence(s).|r " .. DIM .. "GSE saves them in a few seconds. Your binds stay the same.|r")
             Print(GREEN .. "Updated " .. #keys .. " sequence(s).|r")
             RefreshStatus(page)
@@ -1314,6 +1454,7 @@ local function BuildInstallPage(inner, pack)
             SetMsg(page, GREEN .. "Imported " .. #selected .. " sequence(s).|r " .. DIM .. "Bind them in GSE and place the macro on your bar.|r")
             Print(GREEN .. "Imported " .. #selected .. " sequence(s).|r Bind them in GSE.")
             RecordImport(selected, before)
+            AfterImportCheck(selected)
             RefreshStatus(page)
             if type(C_Timer) == "table" and C_Timer.After then
                 C_Timer.After(9, function() RefreshStatus(page) end)
@@ -1434,8 +1575,8 @@ local function CreateFrameUI()
     inner:SetPoint("TOPLEFT", 6, -6)
     inner:SetPoint("BOTTOMRIGHT", -6, 6)
     inner:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-    inner:SetBackdropColor(0.03, 0.025, 0.06, 0.55)
-    inner:SetBackdropBorderColor(0.0, 0.55, 0.60, 0.40)
+    inner:SetBackdropColor(0.020, 0.030, 0.070, 0.55)
+    inner:SetBackdropBorderColor(0.16, 0.42, 0.70, 0.40)
 
     local close = MakeButton(frame, "X", 24, 24, false)
     close:SetPoint("TOPRIGHT", -12, -12)
@@ -1474,7 +1615,7 @@ local function CreateFrameUI()
     skip:SetScript("OnClick", function(self) DB.skipWelcome = self:GetChecked() and true or false end)
     local skipTxt = welcome:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     skipTxt:SetPoint("LEFT", skip, "RIGHT", 4, 1)
-    skipTxt:SetTextColor(0.66, 0.64, 0.76)
+    skipTxt:SetTextColor(0.62, 0.69, 0.80)
     skipTxt:SetText("Skip this screen next time")
 
     local wthanks = MakeButton(welcome, "Thank you", 120, 34, false)
@@ -1532,7 +1673,7 @@ local function Toggle(which)
 end
 
 local function Debug()
-    Print("GSE: " .. tostring(type(GSE) == "table" and (GSE.VersionString or GSE.VersionNumber) or "not loaded"))
+    Print("GSE: " .. GSEVersionText())
     Print("FindSequenceId=" .. tostring(type(GSE) == "table" and type(GSE.FindSequenceId)) ..
         "  GetSequence=" .. tostring(type(GSE) == "table" and type(GSE.GetSequence)) ..
         "  Library=" .. tostring(type(GSE) == "table" and type(GSE.Library)) ..
@@ -1736,6 +1877,46 @@ local function ForeverTree()
 end
 Ronin.ForeverTree = ForeverTree
 
+-- 4.4.3: WoW: Forever keeps talents in C_ClassTalents / C_Traits (Ron1n's dumps, 2 Dec 2026: GetTalentInfo is nil,
+-- GetTalentTabInfo / GetNumTalentTabs / GetSpecialization return nothing, GetActiveConfigID returns an id).
+-- Read-only: count the purchased points and group them (sub tree, else column) for /ronin report, so the mapping to
+-- the three talent trees can be confirmed in game before Ronin picks a macro from it. Returns points, text.
+local function ForeverTraits()
+    if type(C_ClassTalents) ~= "table" or type(C_Traits) ~= "table" or type(C_ClassTalents.GetActiveConfigID) ~= "function" then return nil end
+    local ok, cfg = pcall(C_ClassTalents.GetActiveConfigID)
+    if not ok or cfg == nil then return nil end
+    local ok2, ci = pcall(C_Traits.GetConfigInfo, cfg)
+    local trees = ok2 and type(ci) == "table" and type(ci.treeIDs) == "table" and ci.treeIDs or {}
+    local nodesN, points, groups, names = 0, 0, {}, {}
+    for _, tid in ipairs(trees) do
+        local ok3, nodes = pcall(C_Traits.GetTreeNodes, tid)
+        for _, nid in ipairs(ok3 and type(nodes) == "table" and nodes or {}) do
+            local ok4, ni = pcall(C_Traits.GetNodeInfo, cfg, nid)
+            if ok4 and type(ni) == "table" then
+                nodesN = nodesN + 1
+                local r = tonumber(ni.ranksPurchased) or 0
+                if r > 0 then
+                    points = points + r
+                    local g = ni.subTreeID and ("sub" .. tostring(ni.subTreeID)) or ("x" .. tostring(math.floor((tonumber(ni.posX) or 0) / 100)))
+                    groups[g] = (groups[g] or 0) + r
+                    local eid = type(ni.activeEntry) == "table" and ni.activeEntry.entryID or (type(ni.entryIDs) == "table" and ni.entryIDs[1])
+                    local ok5, ei = pcall(C_Traits.GetEntryInfo, cfg, eid)
+                    local ok6, di = pcall(C_Traits.GetDefinitionInfo, ok5 and type(ei) == "table" and ei.definitionID or nil)
+                    local sp = ok6 and type(di) == "table" and di.spellID
+                    local nm = sp and type(C_Spell) == "table" and type(C_Spell.GetSpellName) == "function" and C_Spell.GetSpellName(sp)
+                    if #names < 8 then names[#names + 1] = tostring(nm or sp or nid) .. "@" .. g end
+                end
+            end
+        end
+    end
+    local gl = {}
+    for g, n in pairs(groups) do gl[#gl + 1] = g .. "=" .. n end
+    table.sort(gl)
+    return points, "config " .. tostring(cfg) .. ", trees " .. #trees .. ", nodes " .. nodesN .. ", points " .. points ..
+        (#gl > 0 and (", groups " .. table.concat(gl, " ")) or "") .. (#names > 0 and (", talents " .. table.concat(names, ", ")) or "")
+end
+Ronin.ForeverTraits = ForeverTraits
+
 -- which Ronin sequences are for your character (Retail: your spec, Forever: your talent tree, else your class)
 local function MySequences()
     local list = {}
@@ -1923,8 +2104,10 @@ local function CheckText(plain)
         head = tostring(specName or "you") .. (hero and (" - " .. hero) or "")
     else
         local _, tname, pts = ForeverTree()
+        local tp = not tname and ForeverTraits() or nil
         head = tostring((UnitClass and UnitClass("player")) or "you") .. " - " ..
-            (tname and (tname .. " (" .. pts .. " points)") or "no talent points yet") .. " - " .. ForeverLabel()
+            (tname and (tname .. " (" .. pts .. " points)") or (tp and tp > 0 and (tp .. " talent points, tree not readable yet")) or "no talent points yet") ..
+            " - " .. ForeverLabel()
     end
     lines[#lines + 1] = plain and ("Ronin check: " .. head) or (GOLD .. head .. "|r")
     lines[#lines + 1] = ""
@@ -1945,6 +2128,18 @@ local function CheckText(plain)
         local macros = {}
         for _, r in ipairs(res) do macros[#macros + 1] = r.name end
         lines[#lines + 1] = (plain and "" or DIM) .. "Macro: " .. table.concat(macros, ", ") .. (plain and "" or "|r")
+        -- 4.4.3: the level range GSE really plays (its stored Default) against your level
+        for _, r in ipairs(res) do
+            local want = LevelVersion(Ronin.Sequences[r.name])
+            local meta = want and StoredMeta(r.name)
+            local have = meta and tonumber(meta.Default or 1)
+            if have and have ~= want then
+                lines[#lines + 1] = noI .. "GSE plays " .. LevelLabel(Ronin.Sequences[r.name], have) .. " in " .. r.name ..
+                    ", you are level " .. tostring(UnitLevel and UnitLevel("player") or "?") .. ": press Update (/ronin update)"
+            elseif have then
+                lines[#lines + 1] = okI .. "GSE plays " .. LevelLabel(Ronin.Sequences[r.name], have) .. " (your level)"
+            end
+        end
         if #miss == 0 and #later == 0 then
             lines[#lines + 1] = okI .. "Spells: all learned"
         end
@@ -1959,7 +2154,9 @@ local function CheckText(plain)
                 table.concat(opt, ", ") .. (plain and "" or "|r")
         end
         if not ForeverTree() and #res > 1 then
-            lines[#lines + 1] = (plain and "" or DIM) .. "Spend your first talent point: then check shows only the macro of your tree." .. (plain and "" or "|r")
+            local tp = ForeverTraits()
+            lines[#lines + 1] = (plain and "" or DIM) .. ((tp and tp > 0) and "Ronin cannot read your talent tree on this client yet: check shows every macro of your class." or
+                "Spend your first talent point: then check shows only the macro of your tree.") .. (plain and "" or "|r")
         end
         return table.concat(lines, "\n"), res
     end
@@ -2086,7 +2283,7 @@ local function ShowCopy(title, hint, text, choices)
                 b.label:SetText(c.label)
                 b:SetScript("OnClick", function(self) put(c.text, self) end)
                 b:SetScript("OnLeave", function(self)
-                    self:SetBackdropColor(0.11, 0.09, 0.19, 1)
+                    self:SetBackdropColor(0.08, 0.13, 0.26, 1)
                     self:SetBackdropBorderColor(unpack(self.sel and C.gold or C.cyanDim))
                 end)
                 b:Show()
@@ -2173,12 +2370,16 @@ function Ronin.ReportText()
     local lines = {}
     local _, specName = PlayerSpec()
     local spec = PlayerSpec()
-    local gse = type(GSE) == "table" and (GSE.VersionString or GSE.VersionNumber) or "not loaded"
+    local gse = GSEVersionText()
     local _, _, _, toc = GetBuildInfo()
     lines[#lines + 1] = "Ronin " .. ADDON_VERSION .. " (Retail " .. PACKS.retail.version .. ", Forever " .. PACKS.forever.version .. ") | GSE " .. tostring(gse) .. " | client " .. tostring(toc)
     lines[#lines + 1] = "Character: " .. tostring(UnitClass and UnitClass("player") or "?") .. " " .. tostring(specName or "") ..
         (spec and (" (" .. spec .. ")") or "") .. " | hero tree: " .. tostring(PlayerHero() or "-") .. " | level " .. tostring(UnitLevel and UnitLevel("player") or "?")
     lines[#lines + 1] = "Talents: " .. tostring(LoadoutString() or "-")
+    if not IsRetailClient() then
+        local _, tt = ForeverTraits()
+        lines[#lines + 1] = "Forever talents: " .. tostring(tt or "C_Traits not available")
+    end
     local mine = MySequences()
     local st = {}
     for _, n in ipairs(mine) do st[#st + 1] = n .. "=" .. tostring((StatusOf(n))) end
@@ -2423,7 +2624,7 @@ local function LogHookButtons()
 end
 function Ronin.LogDebug()
     local out = {}
-    local gv = type(GSE) == "table" and tostring(GSE.VersionString or GSE.VersionNumber) or "not loaded"
+    local gv = GSEVersionText()
     out[#out + 1] = "Ronin " .. ADDON_VERSION .. " | GSE " .. gv .. " | GSEStore " .. (type(GSEStore) == "table" and "yes" or "no") .. " | log " .. (LogOn() and "ON" or "OFF") ..
         " | GSE icon hook: " .. (logGSEHooked and "yes" or "no") .. " | in combat: " .. tostring(InCombatLockdown())
     local mine, keys = {}, {}
@@ -2465,7 +2666,7 @@ function Ronin.LogText(maxIssues)
     end
     return table.concat(lines, "\n")
 end
--- the styled log (same look as the 4.4.2 reel): white sequence, muted counts, a red bar per refusal, teal spell, gold count
+-- the styled log (same look as the 4.4.2 reel): white sequence, muted counts, a red bar per refusal, blue spell, gold count
 function Ronin.LogRich(maxIssues, maxSeq)
     local keys = {}
     for k, b in pairs(type(DB.log) == "table" and DB.log or {}) do
@@ -2598,6 +2799,15 @@ function Ronin.UpdateAll()
     if InCombatLockdown() then Print(RED .. "Leave combat first.|r"); return end
     local keys = AllUpdatable()
     if #keys == 0 then Print(GREEN .. "Everything you imported is up to date.|r"); return end
+    -- 4.4.3: level range only -> fix GSE's stored copy, the rest goes through the import
+    local lvl, left = {}, {}
+    for _, key in ipairs(keys) do if StatusOf(key) == "level" then lvl[#lvl + 1] = key else left[#left + 1] = key end end
+    if #lvl > 0 then
+        local _, rest = Ronin.FixLevel(lvl)
+        for _, key in ipairs(rest) do left[#left + 1] = key end
+    end
+    keys = left
+    if #keys == 0 then return end
     local byReg = {}
     for _, key in ipairs(keys) do
         local reg = PACK_OF[key] and PACK_OF[key].regkey or "Ronin"
@@ -2608,7 +2818,7 @@ function Ronin.UpdateAll()
     for reg, list in pairs(byReg) do
         local before = Snapshot(list)
         local ok, err = Ronin.InstallBatch(list, true, reg)
-        if ok then RecordImport(list, before); done = done + #list else Print(RED .. "Update failed: " .. tostring(err)) end
+        if ok then RecordImport(list, before); AfterImportCheck(list); done = done + #list else Print(RED .. "Update failed: " .. tostring(err)) end
     end
     if done > 0 then
         Print(GREEN .. "Updated " .. done .. " sequence(s).|r Your binds stay the same.")
@@ -2623,7 +2833,14 @@ loginCheck:SetScript("OnEvent", function()
         if not EnsureGSE() then return end
         local ok, keys = pcall(AllUpdatable)
         if ok and #keys > 0 then
-            Print(GOLD .. #keys .. " of your Ronin sequence(s) have an update.|r Type |cffffffff/ronin update|r or open |cffffffff/ronin|r and press Update.")
+            local nl = 0
+            for _, key in ipairs(keys) do if StatusOf(key) == "level" then nl = nl + 1 end end
+            if nl > 0 then
+                Print(GOLD .. "GSE plays another level range than your level in " .. nl .. " WoW: Forever macro(s).|r Type |cffffffff/ronin update|r (out of combat).")
+            end
+            if #keys > nl then
+                Print(GOLD .. (#keys - nl) .. " of your Ronin sequence(s) have an update.|r Type |cffffffff/ronin update|r or open |cffffffff/ronin|r and press Update.")
+            end
         end
         if DB.toolsHint ~= ADDON_VERSION then
             DB.toolsHint = ADDON_VERSION
