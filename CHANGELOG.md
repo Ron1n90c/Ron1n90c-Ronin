@@ -1,3 +1,9 @@
+RONIN - GSE SUITE 4.4.4-beta2 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.2)
+FIX WoW: Forever Bear macros: Bear Form is a quest at level 10, so they stay on 1-10 (caster) until you have learned
+   it, and on 10-40 until you have Dire Bear Form. When you learn the form Ronin tells you to press Update.
+FIX WoW: Forever talent tree: /ronin check and "For you" now pick your tree (Feral) even when the game has no old
+   talent functions at all.
+
 RONIN - GSE SUITE 4.4.4-beta1 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.2.2)
 FIX WoW: Forever level range follows YOUR class only: a level 10 druid's Update also switched the Warrior and
    Paladin macros to 10-40. Now only the macros of the class you are logged in with change; the others get their

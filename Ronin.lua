@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.4.4-beta1"
+local ADDON_VERSION = "4.4.4-beta2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -416,17 +416,45 @@ local function MyLevelSeq(key)
 end
 Ronin.MyLevelSeq = MyLevelSeq
 
+-- 4.4.4 (Ron1n, 3 Dec): a range whose form spell you have not learned yet stays on the range before it. WoW: Forever
+-- Bear Form is a quest at level 10: a level 10 druid without it gets 1-10 (caster), not 10-40 (Bear).
+local LEVEL_NEED = {
+    RoninForever_Druid     = { [2] = 5487, [3] = 9634 },   -- Bear Form (10-40), Dire Bear Form (40-60)
+    RoninForever_Druid_AoE = { [2] = 5487, [3] = 9634 },
+}
+local function NeedKnown(id)
+    -- no spell API (old client / tests without it): never hold a range back
+    if type(IsPlayerSpell) ~= "function" and type(IsSpellKnown) ~= "function" then return true end
+    if type(IsPlayerSpell) == "function" then
+        local ok, v = pcall(IsPlayerSpell, id); if ok and v then return true end
+    end
+    if type(IsSpellKnown) == "function" then
+        local ok, v = pcall(IsSpellKnown, id); if ok and v then return true end
+    end
+    return false
+end
+local SEQ_KEY
 local function LevelVersion(seq)
     if type(seq) ~= "table" or type(seq.Versions) ~= "table" then return nil end
     local lvl = (type(UnitLevel) == "function" and UnitLevel("player")) or 60
-    local best, bestLo
+    local ranges = {}
     for i, v in pairs(seq.Versions) do
         if type(i) == "number" and type(v) == "table" then
             local lo = tonumber(tostring(v.Label or ""):match("(%d+)%s*%-%s*%d+"))
-            if lo and lvl >= lo and (bestLo == nil or lo > bestLo) then best, bestLo = i, lo end
+            if lo and lvl >= lo then ranges[#ranges + 1] = { i = i, lo = lo } end
         end
     end
-    return best
+    if #ranges == 0 then return nil end
+    table.sort(ranges, function(a, b) return a.lo > b.lo end)
+    if not SEQ_KEY then
+        SEQ_KEY = {}
+        for k, sq in pairs(Ronin.Sequences or {}) do SEQ_KEY[sq] = k end
+    end
+    local need = LEVEL_NEED[SEQ_KEY[seq] or ""]
+    for n, r in ipairs(ranges) do
+        local id = need and need[r.i]
+        if not id or NeedKnown(id) or n == #ranges then return r.i end
+    end
 end
 Ronin.LevelVersion = LevelVersion
 
@@ -1873,8 +1901,9 @@ end
 local function ForeverTree()
     local classTag = type(UnitClass) == "function" and select(2, UnitClass("player"))
     local trees = FOREVER_TREES[classTag or ""]
-    if not trees or type(GetTalentTabInfo) ~= "function" then return nil end
-    local n = (type(GetNumTalentTabs) == "function" and GetNumTalentTabs()) or 3
+    if not trees then return nil end
+    -- 4.4.4: on WoW: Forever the old tab API may be missing entirely: then go straight to C_Traits (below)
+    local n = (type(GetTalentTabInfo) == "function") and ((type(GetNumTalentTabs) == "function" and GetNumTalentTabs()) or 3) or 0
     local best, bestPts = nil, 0
     for i = 1, math.min(n, 3) do
         local r = { pcall(GetTalentTabInfo, i) }
@@ -2900,7 +2929,22 @@ end)
 -- WoW: Forever: at level 10 and 40 the macros get the next level range (Update sets it)
 local levelCheck = CreateFrame("Frame")
 levelCheck:RegisterEvent("PLAYER_LEVEL_UP")
-levelCheck:SetScript("OnEvent", function(_, _, newLevel)
+-- 4.4.4: learning Bear Form (quest) / Dire Bear Form opens the next range of the Bear macros
+pcall(levelCheck.RegisterEvent, levelCheck, "LEARNED_SPELL_IN_TAB")
+levelCheck:SetScript("OnEvent", function(_, event, newLevel)
+    if event == "LEARNED_SPELL_IN_TAB" then
+        local id = tonumber(newLevel)
+        if id ~= 5487 and id ~= 9634 then return end
+        if type(C_Timer) ~= "table" or not C_Timer.After then return end
+        C_Timer.After(3, function()
+            if not EnsureGSE() then return end
+            local ok, keys = pcall(AllUpdatable)
+            if ok and #keys > 0 then
+                Print(GOLD .. "New form learned: your Bear macros can use the next level range.|r Type |cffffffff/ronin update|r (out of combat).")
+            end
+        end)
+        return
+    end
     if newLevel ~= 10 and newLevel ~= 40 then return end
     if type(C_Timer) ~= "table" or not C_Timer.After then return end
     C_Timer.After(3, function()
