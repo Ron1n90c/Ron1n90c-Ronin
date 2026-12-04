@@ -1,4 +1,7 @@
-RONIN - GSE SUITE 4.5.1-beta2 - 2026-12-04   (Retail pack 7.4.1, WoW: Forever pack 4.3.1)   BETA
+RONIN - GSE SUITE 4.5.1-beta3 - 2026-12-04   (Retail pack 7.5.0, WoW: Forever pack 4.3.1)   BETA
+NEW Retail macros now work in EVERY client language (Chinese, German, French, Russian, Spanish...). Every spell goes
+   to GSE as its spell ID, like WoW: Forever already does, and GSE shows and casts it in your language. On an English
+   client nothing changes. Please press Update in /ronin (or Import again) and tell me if anything does not cast.
 FIX Brewmaster Monk (Master of Harmony + Shado-Pan, every version): Breath of Fire now fires. It sat behind Keg Smash
    and Blackout Kick in every step and almost never got its turn in game. It now leads one step (it costs no Energy,
    so Keg Smash keeps its Energy). Thank you for the report!

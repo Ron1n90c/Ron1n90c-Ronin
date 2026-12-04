@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.5.1-beta2"
+local ADDON_VERSION = "4.5.1-beta3"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.4.1",
+        key = "retail", world = "retail", name = "Retail", version = "7.5.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -228,6 +228,7 @@ for pk, pack in pairs(PACKS) do
     end
 end
 -- 4.4.5 pilot (Auto.lua): one version for every level, GSE picks the steps with If blocks (out of combat)
+if type(Ronin.RetailToIDs) == "function" then Ronin.RetailToIDs(Ronin.Sequences) end   -- 4.5.1: every client language
 if type(Ronin.AddAutoVersions) == "function" then Ronin.AddAutoVersions(Ronin.Sequences) end
 
 -- ---------------------------------------------------------------------------
