@@ -1,7 +1,10 @@
-RONIN - GSE SUITE 4.5.1-beta1 - 2026-12-03   (Retail pack 7.4.1, WoW: Forever pack 4.3.0)   BETA
+RONIN - GSE SUITE 4.5.1-beta2 - 2026-12-04   (Retail pack 7.4.1, WoW: Forever pack 4.3.1)   BETA
 FIX Brewmaster Monk (Master of Harmony + Shado-Pan, every version): Breath of Fire now fires. It sat behind Keg Smash
    and Blackout Kick in every step and almost never got its turn in game. It now leads one step (it costs no Energy,
    so Keg Smash keeps its Energy). Thank you for the report!
+FIX Hunter for WoW: Forever (Beast Mastery, Marksmanship, Survival, single target + AoE): the macros no longer cast
+   Aspect of the Hawk / Aspect of the Beast. It was cast again and again and wasted a lot of mana. Aspects stay on
+   until you change them: turn yours on by hand once. Thank you for the report!
 
 RONIN - GSE SUITE 4.5.0 - 2026-12-03   (Retail pack 7.4.0, WoW: Forever pack 4.3.0)
 REALLY BIG UPDATE: lots of changes that make WoW: Forever feel much smoother. Thank you for testing it in game!
