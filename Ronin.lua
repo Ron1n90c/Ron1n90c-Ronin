@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.5.1-beta3"
+local ADDON_VERSION = "4.5.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2330,6 +2330,7 @@ local function ShowCopy(title, hint, text, choices)
     for _, g in ipairs(f.groups) do g:Hide() end
     if f.info then f.info:Hide() end
     if f.logCopy then f.logCopy:Hide() end
+    if f.repCopy then f.repCopy:Hide() end
     f.sf:Show()
     local function put(t, btn)
         f.text = t
@@ -2476,8 +2477,22 @@ function Ronin.ReportText()
     lines[#lines + 1] = "What happens: "
     return table.concat(lines, "\n")
 end
+-- 4.5.1 (Ron1n): a Copy button, like /ronin log. Add-ons cannot write to the clipboard (Blizzard only), so the
+-- button selects the whole text again and puts the cursor in it: only Ctrl+C is left, even after a click in the text.
+function Ronin.ReportCopy(f)
+    if not (f and f.eb and f.text) then return end
+    f.eb:SetText(f.text); f.eb:SetFocus(); f.eb:HighlightText()
+    f.hint:SetText(GOLD .. "Text selected: press Ctrl+C, then Ctrl+V in a comment on the Ronin CurseForge page.|r")
+end
 function Ronin.ShowReport()
-    ShowCopy("Ronin report", "Ctrl+C and paste it in a comment on the Ronin CurseForge page. Add the version and what happens at the end.", Ronin.ReportText())
+    local f = ShowCopy("Ronin report", "Ctrl+C and paste it in a comment on the Ronin CurseForge page. Add what happens at the end.", Ronin.ReportText())
+    if not f.repCopy then
+        f.repCopy = MakeButton(f, "Copy text", 110, 24, true)
+        f.repCopy:SetPoint("TOPRIGHT", -44, -12)
+        f.repCopy:SetScript("OnClick", function() Ronin.ReportCopy(f) end)
+    end
+    f.repCopy:Show()
+    return f
 end
 
 -- rows for your spec: gold border + "for you" (and your hero tree when it is known)
