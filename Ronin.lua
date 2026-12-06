@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.5.2"
+local ADDON_VERSION = "4.6.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.5.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.6.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -137,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.3.3",
+        key = "forever", world = "forever", name = "Forever", version = "4.4.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -615,6 +615,12 @@ StatusCore = function(key)
     local trusted = rec and rec.s == REC_SCHEMA and not rec.pending and rec.lib ~= nil
     local edited = trusted and cur ~= nil and cur ~= rec.lib
     if cur and pkg and cur == pkg then return "current" end
+    -- 4.6: GSE's merge left the old and the new versions side by side (4.5.1 "every macro twice"): Update repairs it
+    local src = Ronin.Sequences[key]
+    if type(lib) == "table" and type(lib.Versions) == "table" and type(src) == "table" and type(src.Versions) == "table"
+        and #src.Versions > 0 and #lib.Versions >= 2 * #src.Versions then
+        return "old", rec and rec.v
+    end
     if rec and pkg and rec.fp == pkg then
         if edited then return "modified" end
         return "current"
@@ -678,31 +684,73 @@ function Ronin.Sign(name)
     return string.format("R1N-%08X%08X", h1, h2)
 end
 
+-- the copy of a Ronin sequence that goes to GSE (import or in-place update)
+local function Prepare(key)
+    local src = Ronin.Sequences[key]
+    if not src then return nil end
+    local seq = DeepCopy(src)
+    if MyLevelSeq(key) then   -- 4.4.4: another class keeps the shipped Default (its own login sets it)
+        local d = LevelVersion(seq)
+        if d then
+            seq.MetaData.Default = d
+            for _, k in ipairs(LEVEL_CTX) do seq.MetaData[k] = nil end
+        end
+    end
+    seq.MetaData.GSEVersion = tonumber(type(GSE) == "table" and GSE.VersionNumber) or 3400
+    seq.MetaData.TOC = tonumber((select(4, GetBuildInfo())))
+    -- authorship mark (invisible in game, does not change the macro)
+    local sig = Ronin.Sign(key)
+    seq.MetaData.RoninSig = sig
+    if type(seq.Versions) == "table" then
+        for _, ver in pairs(seq.Versions) do
+            if type(ver) == "table" then ver.RoninSig = sig end
+        end
+    end
+    return seq
+end
+Ronin.Prepare = Prepare
+
+-- 4.6: UPDATE WITHOUT A CLEAN INSTALL. An import onto a sequence GSE already has goes to GSE's compare window, and its
+-- default answer MERGE adds the new versions next to the old ones (4.5.1: every macro twice). So Update writes the new
+-- Ronin sequence straight into GSE's own stored copy - same id (binds stay), same name - the way Ronin already sets the
+-- level range (FixLevel). GSE reads it after /reload. Stamps GSE put in the stored MetaData (ids, origin) are kept.
+-- Only unsealed copies Ronin can read; anything else (new, unreadable) still goes through the normal import.
+-- Returns replaced count, keys it could not replace.
+function Ronin.ReplaceStored(keys)
+    local done, rest = 0, {}
+    if type(InCombatLockdown) == "function" and InCombatLockdown() then return 0, keys end
+    for _, key in ipairs(keys or {}) do
+        local meta, old, env, t = StoredMeta(key)
+        local seq = meta and Prepare(key)
+        local body
+        if seq then
+            for k, v in pairs(meta) do
+                if seq.MetaData[k] == nil and k ~= "Default" and k ~= "MythicPlus" and k ~= "Raid" and k ~= "Scenario"
+                    and k ~= "Dungeon" and k ~= "Heroic" and k ~= "Mythic" and k ~= "Party" and k ~= "PVP" and k ~= "Arena"
+                    and k ~= "Timewalking" then
+                    seq.MetaData[k] = v
+                end
+            end
+            seq.MetaData.Name = (type(t[1]) == "string" and t[1]) or seq.MetaData.Name or key
+            t[2] = seq
+            body = EncodeBody(t)
+        end
+        if body then
+            env.Body = body
+            done = done + 1
+        else
+            rest[#rest + 1] = key
+        end
+    end
+    if done > 0 then Ronin.needReload = true end
+    return done, rest
+end
+
 function Ronin.InstallBatch(keys, overwrite, regkey)
-    local gseVersion = tonumber(GSE.VersionNumber) or 3400
-    local toc = tonumber((select(4, GetBuildInfo())))
     local members, names = {}, {}
     for _, key in ipairs(keys) do
-        local src = Ronin.Sequences[key]
-        if src then
-            local seq = DeepCopy(src)
-            if MyLevelSeq(key) then   -- 4.4.4: another class keeps the shipped Default (its own login sets it)
-                local d = LevelVersion(seq)
-                if d then
-                    seq.MetaData.Default = d
-                    for _, k in ipairs(LEVEL_CTX) do seq.MetaData[k] = nil end
-                end
-            end
-            seq.MetaData.GSEVersion = gseVersion
-            seq.MetaData.TOC = toc
-            -- authorship mark (invisible in game, does not change the macro)
-            local sig = Ronin.Sign(key)
-            seq.MetaData.RoninSig = sig
-            if type(seq.Versions) == "table" then
-                for _, ver in pairs(seq.Versions) do
-                    if type(ver) == "table" then ver.RoninSig = sig end
-                end
-            end
+        local seq = Prepare(key)
+        if seq then
             members[key] = seq
             names[#names + 1] = key
         end
@@ -1461,13 +1509,28 @@ local function BuildInstallPage(inner, pack)
                 RefreshStatus(page); return
             end
         end
+        -- 4.6: sequences GSE already has are replaced in GSE's own store (no merge, no doubles); the rest is imported
         local before = Snapshot(keys)
+        local nrep, rest = Ronin.ReplaceStored(keys)
+        if nrep > 0 then
+            local isRest = {}
+            for _, k in ipairs(rest) do isRest[k] = true end
+            local repl = {}
+            for _, k in ipairs(keys) do if not isRest[k] then repl[#repl + 1] = k end end
+            RecordImport(repl, before)
+            keys = rest
+            if #keys == 0 then
+                SetMsg(page, GREEN .. "Updated " .. nrep .. " sequence(s).|r " .. GOLD .. "Type /reload|r " .. DIM .. "so GSE reads them. Your binds stay the same.|r")
+                Print(GREEN .. "Updated " .. nrep .. " sequence(s) in place.|r Type |cffffffff/reload|r so GSE reads them. Your binds stay the same.")
+                RefreshStatus(page); return
+            end
+        end
         local ok, err = Ronin.InstallBatch(keys, true, pack.regkey)
         if ok then
             RecordImport(keys, before)
             AfterImportCheck(keys)
-            SetMsg(page, GREEN .. "Updated " .. #keys .. " sequence(s).|r " .. DIM .. "GSE saves them in a few seconds. Your binds stay the same.|r")
-            Print(GREEN .. "Updated " .. #keys .. " sequence(s).|r")
+            SetMsg(page, GREEN .. "Updated " .. (#keys + nrep) .. " sequence(s).|r " .. DIM .. (nrep > 0 and "Type /reload so GSE reads them. " or "GSE saves them in a few seconds. ") .. "Your binds stay the same.|r")
+            Print(GREEN .. "Updated " .. (#keys + nrep) .. " sequence(s).|r" .. (nrep > 0 and " Type |cffffffff/reload|r." or ""))
             RefreshStatus(page)
             if type(C_Timer) == "table" and C_Timer.After then
                 C_Timer.After(9, function() RefreshStatus(page) end)
@@ -1498,9 +1561,28 @@ local function BuildInstallPage(inner, pack)
             SetMsg(page, DIM .. "Nothing to import (tick a row, or turn Overwrite ON to replace).|r"); return
         end
         local before = Snapshot(selected)
+        -- 4.6: Overwrite ON replaces GSE's stored copy in place (no merge window, no doubles, binds stay)
+        local nrep = 0
+        if overwrite then
+            local rest
+            nrep, rest = Ronin.ReplaceStored(selected)
+            if nrep > 0 then
+                local isRest = {}
+                for _, k in ipairs(rest) do isRest[k] = true end
+                local repl = {}
+                for _, k in ipairs(selected) do if not isRest[k] then repl[#repl + 1] = k end end
+                RecordImport(repl, before)
+                selected = rest
+                if #selected == 0 then
+                    SetMsg(page, GREEN .. "Replaced " .. nrep .. " sequence(s).|r " .. GOLD .. "Type /reload|r " .. DIM .. "so GSE reads them. Your binds stay the same.|r")
+                    Print(GREEN .. "Replaced " .. nrep .. " sequence(s) in place.|r Type |cffffffff/reload|r so GSE reads them.")
+                    RefreshStatus(page); return
+                end
+            end
+        end
         local ok, err = Ronin.InstallBatch(selected, overwrite, pack.regkey)
         if ok then
-            SetMsg(page, GREEN .. "Imported " .. #selected .. " sequence(s).|r " .. DIM .. "Bind them in GSE and place the macro on your bar.|r")
+            SetMsg(page, GREEN .. "Imported " .. (#selected + nrep) .. " sequence(s).|r " .. DIM .. (nrep > 0 and "Type /reload so GSE reads the replaced ones. " or "") .. "Bind them in GSE and place the macro on your bar.|r")
             Print(GREEN .. "Imported " .. #selected .. " sequence(s).|r Bind them in GSE.")
             RecordImport(selected, before)
             AfterImportCheck(selected)
@@ -1705,6 +1787,8 @@ local function CreateFrameUI()
         else
             ShowPage("welcome")
         end
+        -- 4.6: the first time ever, the short guide opens next to the installer
+        if not DB.guideSeen and Ronin.ShowGuide and not frame.guideOpening then Ronin.ShowGuide(1) end
     end)
     Layout()
     frame:Hide()
@@ -2331,6 +2415,7 @@ local function ShowCopy(title, hint, text, choices)
     if f.info then f.info:Hide() end
     if f.logCopy then f.logCopy:Hide() end
     if f.repCopy then f.repCopy:Hide() end
+    if f.gNext then f.gNext:Hide(); f.gBack:Hide() end
     f.sf:Show()
     local function put(t, btn)
         f.text = t
@@ -2473,6 +2558,8 @@ function Ronin.ReportText()
     local text = CheckText(true)
     lines[#lines + 1] = "Check: " .. text:gsub("\n+", " | ")
     lines[#lines + 1] = "Log (what the game refused in combat): " .. (Ronin.LogText and Ronin.LogText(3) or "-"):gsub("\n", " | ")
+    if Ronin.LocaleText then lines[#lines + 1] = (Ronin.LocaleText()) end
+    if type(GetCVar) == "function" then lines[#lines + 1] = "Auto Self Cast: " .. ((GetCVar("autoSelfCast") == "0") and "OFF" or "on") end
     lines[#lines + 1] = "Which version (Mythic+ / Raid / Delve / Beginner / Leveling): "
     lines[#lines + 1] = "What happens: "
     return table.concat(lines, "\n")
@@ -2687,6 +2774,7 @@ local function LogPress(btn, fromHook)
     elseif fromHook == "icon" then
         return   -- old GSE: icon refreshes are not presses, the OnClick hook counts
     end
+    Ronin.RnpSample(key)
     logLast.key, logLast.t = key, Now()
     local bk = LogBucket(key)
     bk.presses = (bk.presses or 0) + 1
@@ -2763,6 +2851,8 @@ function Ronin.LogText(maxIssues)
         local top, total = LogTop(b.issues, maxIssues or 6)
         lines[#lines + 1] = k .. ": " .. (b.presses or 0) .. " presses in " .. (b.fights or 0) .. " fights" ..
             (total == 0 and ", no game errors" or (", game errors: " .. table.concat(top, "; ") .. (total > #top and " ..." or "")))
+        local rnp = Ronin.RnpText and Ronin.RnpText(k, 3)
+        if rnp then lines[#lines] = lines[#lines] .. " | ready but not pressed: " .. rnp end
     end
     return table.concat(lines, "\n")
 end
@@ -2784,6 +2874,8 @@ function Ronin.LogRich(maxIssues, maxSeq)
         local list = {}
         for issue, n in pairs(b.issues or {}) do list[#list + 1] = { issue, n } end
         table.sort(list, function(x, y) if x[2] ~= y[2] then return x[2] > y[2] end return x[1] < y[1] end)
+        local rnp = Ronin.RnpText and Ronin.RnpText(k, 3)
+        if rnp then lines[#lines + 1] = "      " .. GOLD .. "Ready but not pressed:|r " .. WHITE_T .. rnp .. "|r" end
         if #list == 0 then lines[#lines + 1] = "      " .. OK_ICON .. GREEN .. "no game errors|r" end
         for j = 1, math.min(maxIssues or 6, #list) do
             local issue, n = list[j][1], list[j][2]
@@ -2823,12 +2915,19 @@ end
 if not pcall(logFrame.RegisterUnitEvent, logFrame, "UNIT_SPELLCAST_FAILED", "player") then
     pcall(logFrame.RegisterEvent, logFrame, "UNIT_SPELLCAST_FAILED")
 end
+if not pcall(logFrame.RegisterUnitEvent, logFrame, "UNIT_SPELLCAST_SUCCEEDED", "player") then
+    pcall(logFrame.RegisterEvent, logFrame, "UNIT_SPELLCAST_SUCCEEDED")
+end
 local function LogEvent(_, event, a1, a2, a3)
     if event == "PLAYER_ENTERING_WORLD" then
         if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(8, LogHookButtons) else LogHookButtons() end
         return
     end
-    if event == "PLAYER_REGEN_DISABLED" then LogHookButtons(); logFight = {}; return end
+    if event == "PLAYER_REGEN_DISABLED" then LogHookButtons(); logFight = {}; Ronin.RnpReset(); return end
+    if event == "UNIT_SPELLCAST_SUCCEEDED" then
+        if a1 == "player" and InCombatLockdown() then Ronin.RnpCast(a3) end
+        return
+    end
     if not LogOn() then return end
     if event == "PLAYER_REGEN_ENABLED" then
         LogFlush()
@@ -2860,6 +2959,373 @@ logFrame:SetScript("OnEvent", LogEvent)
 Ronin.LogEvent = function(event, ...) LogEvent(logFrame, event, ...) end
 Ronin.LogFlush = LogFlush
 
+
+-- ---------------------------------------------------------------------------
+-- 4.6: LENGTH IN YOUR LANGUAGE. GSE stores spell IDs and writes every spell in the client's language; its editor and
+-- the game count LETTERS (GSE GetMacroEditorTextLength: strlenutf8, comment lines left out) and stop at 255. A step
+-- that fits in English can be longer in German, French, Russian... So Ronin measures every step of every Ronin
+-- sequence the way YOUR client writes it: spell IDs -> names in your language (C_Spell.GetSpellName / GetSpellInfo).
+-- ---------------------------------------------------------------------------
+local function LocalName(tok)
+    local id = tonumber(tok)
+    if not id then return nil end
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellName) == "function" then
+        local ok, n = pcall(C_Spell.GetSpellName, id); if ok and type(n) == "string" and n ~= "" then return n end
+    end
+    if type(GetSpellInfo) == "function" then
+        local ok, n = pcall(GetSpellInfo, id); if ok and type(n) == "string" and n ~= "" then return n end
+    end
+    return nil
+end
+local function Letters(text)
+    local keep = {}
+    for line in (text .. "\n"):gmatch("(.-)\r?\n") do
+        if not line:match("^%s*%-%-") then keep[#keep + 1] = line end
+    end
+    local body = table.concat(keep, "\n")
+    if type(strlenutf8) == "function" then return strlenutf8(body) end
+    return select(2, body:gsub("[^\128-\191]", ""))
+end
+-- the step as your client writes it: every spell ID in /cast, /castsequence, /use lines becomes its local name
+function Ronin.LocalText(macro)
+    local out = {}
+    for raw in (tostring(macro) .. "\n"):gmatch("(.-)\n") do
+        local line = raw
+        local cmd, body = line:match("^(%s*/cast%S*%s+)(.*)$")
+        if not cmd then cmd, body = line:match("^(%s*/use%s+)(.*)$") end
+        if cmd then
+            -- brackets ([form:1]) and reset=12/target keep their numbers: set them aside first
+            local keep = {}
+            body = body:gsub("%b[]", function(b) keep[#keep + 1] = b; return "\1" .. string.char(64 + #keep) .. "\2" end)
+            body = body:gsub("reset=%S+", function(b) keep[#keep + 1] = b; return "\1" .. string.char(64 + #keep) .. "\2" end)
+            body = body:gsub("%f[%w](%d+)%f[^%w]", function(num) return LocalName(num) or num end)
+            body = body:gsub("\1(.)\2", function(c) return keep[c:byte() - 64] end)
+            line = cmd .. body
+        end
+        out[#out + 1] = line
+    end
+    return table.concat(out, "\n")
+end
+local function Steps(node, out)
+    if type(node) ~= "table" then return out end
+    if type(node.macro) == "string" then out[#out + 1] = node.macro end
+    local ks = {}
+    for k in pairs(node) do if type(k) == "number" then ks[#ks + 1] = k end end
+    table.sort(ks)
+    for _, k in ipairs(ks) do Steps(node[k], out) end
+    return out
+end
+-- every step over the limit in this client's language: { key, label, step, letters }
+function Ronin.LocaleCheck(limit)
+    limit = limit or 255
+    local over, n, worst = {}, 0, 0
+    local keys = {}
+    for k in pairs(Ronin.Sequences) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for _, key in ipairs(keys) do
+        local seq = Ronin.Sequences[key]
+        for _, v in ipairs(type(seq) == "table" and seq.Versions or {}) do
+            if type(v) == "table" and not v.Auto then
+                for i, m in ipairs(Steps(v.Actions, {})) do
+                    local len = Letters(Ronin.LocalText(m)); n = n + 1
+                    if len > worst then worst = len end
+                    if len > limit then over[#over + 1] = { key, tostring(v.Label), i, len } end
+                end
+            end
+        end
+    end
+    return over, n, worst
+end
+local function ClientLocale() return type(GetLocale) == "function" and GetLocale() or "?" end
+function Ronin.LocaleText()
+    local over, n, worst = Ronin.LocaleCheck(255)
+    if #over == 0 then
+        return "Length (" .. ClientLocale() .. "): all " .. n .. " steps fit (longest " .. worst .. " of 255 letters)", 0
+    end
+    local list = {}
+    for i = 1, math.min(8, #over) do local o = over[i]; list[#list + 1] = o[1] .. " " .. o[2] .. " step " .. o[3] .. " (" .. o[4] .. ")" end
+    return "Length (" .. ClientLocale() .. "): " .. #over .. " of " .. n .. " steps over 255 letters: " .. table.concat(list, "; ") ..
+        (#over > 8 and " ..." or ""), #over
+end
+
+-- ---------------------------------------------------------------------------
+-- 4.6: READY BUT NOT PRESSED (in game). While you press a Ronin sequence in combat, Ronin looks at the spells of that
+-- sequence at every press: a spell you know that is off cooldown (the global cooldown does not count) and usable
+-- (resources, range) but was not cast since the last press counts the time until it is cast. /ronin log shows the
+-- spells that waited longest (seconds per minute of pressing): the spots where the macro could cast more.
+-- Reads only your own spells; nothing is sent anywhere. Off with the log (/ronin log off).
+-- ---------------------------------------------------------------------------
+local rnpSpells = {}          -- key -> { id, ... } (plain, unmodified spells of the sequence)
+local rnpState = {}           -- key -> { last = t, ready = { [id] = true } }
+local rnpCast = {}            -- id -> time of the last cast
+local rnpCastName = {}        -- name -> time of the last cast (another ID of the same spell)
+local CastSince
+local function Secret(v) return type(issecretvalue) == "function" and issecretvalue(v) end
+local function SpellIdOf(tok)
+    local id = tonumber(tok)
+    if id then return id end
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellInfo) == "function" then
+        local ok, info = pcall(C_Spell.GetSpellInfo, tok)
+        if ok and type(info) == "table" and info.spellID then return info.spellID end
+    end
+    return nil
+end
+local function RnpList(key)
+    if rnpSpells[key] then return rnpSpells[key] end
+    local seq = Ronin.Sequences[key]
+    local out, seen = {}, {}
+    if type(seq) == "table" then
+        for _, v in ipairs(seq.Versions or {}) do
+            for _, m in ipairs(Steps(type(v) == "table" and v.Actions or {}, {})) do
+                for line in (m .. "\n"):gmatch("(.-)\n") do
+                    local cmd, body = line:match("^%s*/(%a+)%s+(.*)$")
+                    if cmd == "cast" or cmd == "castsequence" then
+                        for clause in (body .. ";"):gmatch("([^;]*);") do
+                            local cond = clause:match("%[(.-)%]")
+                            if not (cond and cond:find("mod") and not cond:find("nomod")) then
+                                local c = clause:gsub("%b[]", ""):gsub("reset=%S+", "")
+                                for rawtok in c:gmatch("[^,]+") do
+                                    local tok = rawtok:gsub("^%s+", ""):gsub("%s+$", ""):gsub("^!", "")
+                                    local id = tok ~= "" and tok:lower() ~= "null" and SpellIdOf(tok)
+                                    if id and not seen[id] then seen[id] = true; out[#out + 1] = id end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    -- 4.6 beta5: only ROTATION COOLDOWNS count (base cooldown 3-60 s, or charges). A filler (Tiger Palm) is always
+    -- ready by design, and big cooldowns / defensives (Fortifying Brew) are kept for the right moment on purpose.
+    local rot = {}
+    for _, id in ipairs(out) do if Ronin.RnpRotation(id) then rot[#rot + 1] = id end end
+    rnpSpells[key] = rot
+    return rot
+end
+function Ronin.RnpRotation(id)
+    local ms
+    if type(GetSpellBaseCooldown) == "function" then
+        local ok, a = pcall(GetSpellBaseCooldown, id); if ok and type(a) == "number" and not Secret(a) then ms = a end
+    end
+    if ms and ms >= 3000 and ms <= 60000 then return true end
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellCharges) == "function" then
+        local ok, ch = pcall(C_Spell.GetSpellCharges, id)
+        if ok and type(ch) == "table" and type(ch.maxCharges) == "number" and not Secret(ch.maxCharges) and ch.maxCharges > 1 then return true end
+    end
+    return false
+end
+local function Known(id)
+    if type(IsPlayerSpell) == "function" then local ok, k = pcall(IsPlayerSpell, id); if ok and k then return true end end
+    if type(IsSpellKnown) == "function" then local ok, k = pcall(IsSpellKnown, id); if ok and k then return true end end
+    return false
+end
+-- 0 = ready (the global cooldown does not count), > 0 = on cooldown, nil = the client hides it.
+-- Midnight: startTime / duration are secret in combat (SecretWhenCooldownsRestricted); isActive and isOnGCD never are.
+local function CooldownLeft(id)
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellCooldown) == "function" then
+        local ok, cd = pcall(C_Spell.GetSpellCooldown, id)
+        if not ok or type(cd) ~= "table" then return nil end
+        local active, ongcd = cd.isActive, cd.isOnGCD
+        if active ~= nil and not Secret(active) then
+            if not active then return 0 end
+            if ongcd ~= nil and not Secret(ongcd) and ongcd then return 0 end
+            -- active and not the GCD: on cooldown (time left only when it is readable)
+            local st, du = cd.startTime, cd.duration
+            if type(st) == "number" and type(du) == "number" and not Secret(st) and not Secret(du) then
+                if du <= 1.6 then return 0 end
+                return math.max(0.01, st + du - Now())
+            end
+            return 1
+        end
+        local st, du = cd.startTime, cd.duration
+        if st == nil or Secret(st) or Secret(du) or type(st) ~= "number" or type(du) ~= "number" then return nil end
+        if st == 0 or du <= 1.6 then return 0 end
+        return math.max(0, st + du - Now())
+    elseif type(GetSpellCooldown) == "function" then
+        local ok, st, du = pcall(GetSpellCooldown, id)
+        if not ok or type(st) ~= "number" then return nil end
+        if st == 0 or du <= 1.6 then return 0 end
+        return math.max(0, st + du - Now())
+    end
+    return nil
+end
+local function Usable(id)
+    if type(C_Spell) == "table" and type(C_Spell.IsSpellUsable) == "function" then
+        local ok, u = pcall(C_Spell.IsSpellUsable, id)
+        if ok and not Secret(u) then return u and true or false end
+        return nil
+    end
+    if type(IsUsableSpell) == "function" then
+        local ok, u = pcall(IsUsableSpell, id); if ok then return u and true or false end
+    end
+    return nil
+end
+function Ronin.RnpSample(key)
+    if not LogOn() or not key then return end
+    local now = Now()
+    local st = rnpState[key]
+    if not st then st = { last = now, ready = {} }; rnpState[key] = st end
+    local dt = math.min(0.6, math.max(0, now - (st.last or now)))
+    local b = LogBucket(key)
+    -- numbers from an older Ronin (other rules) start again
+    if b.rnpVer ~= ADDON_VERSION then b.rnp, b.rnpTime, b.rnpBlind, b.rnpNoUse, b.rnpVer = {}, 0, nil, nil, ADDON_VERSION end
+    b.rnp = type(b.rnp) == "table" and b.rnp or {}
+    b.rnpTime = (b.rnpTime or 0) + dt
+    st.cd = st.cd or {}
+    -- beta7: while the global cooldown runs NOTHING can be pressed, so that time never counts as waiting
+    local gcdFree = true
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellCooldown) == "function" then
+        local okg, g = pcall(C_Spell.GetSpellCooldown, 61304)
+        if okg and type(g) == "table" and g.isActive ~= nil and not Secret(g.isActive) then gcdFree = not g.isActive end
+    end
+    local couldPress = st.gcdFree ~= false
+    st.gcdFree = gcdFree
+    for _, id in ipairs(RnpList(key)) do
+        local left = Known(id) and CooldownLeft(id) or nil
+        -- pressed since the last sample: the cast event (ID or name), or the spell went from ready to cooldown
+        local pressed = CastSince(id, st.last or 0) or (st.cd[id] == 0 and left ~= nil and left > 0)
+        if couldPress and st.ready[id] and not pressed then
+            b.rnp[id] = (b.rnp[id] or 0) + dt
+        end
+        st.cd[id] = left
+        local ok = Known(id)
+        if ok then
+            local left, use = CooldownLeft(id), Usable(id)
+            if left == nil then b.rnpBlind = true; ok = false
+            else
+                -- usable hidden by the client: the cooldown alone decides (marked in the log text)
+                if use == nil then b.rnpNoUse = true; use = true end
+                ok = (left <= 0.05) and use
+            end
+        end
+        st.ready[id] = ok or nil
+    end
+    st.last = now
+end
+-- a cast of the player (UNIT_SPELLCAST_SUCCEEDED). The event can carry another ID than the macro (talent / hero
+-- override of the same spell) or, in a restricted client, a secret value: match by NAME too, and the sample also
+-- treats "was ready, now on cooldown" as pressed.
+function Ronin.RnpCast(id)
+    if id == nil or Secret(id) then return end
+    local n = tonumber(id)
+    if not n then return end
+    rnpCast[n] = Now()
+    local name = LocalName and LocalName(n)
+    if name then rnpCastName[name] = Now() end
+end
+CastSince = function(id, t)
+    if (rnpCast[id] or -1) >= t then return true end
+    local name = LocalName and LocalName(id)
+    return name ~= nil and (rnpCastName[name] or -1) >= t
+end
+function Ronin.RnpReset() rnpState = {} end
+function Ronin.RnpForget() rnpSpells = {} end
+-- "Breath of Fire 8.2 s/min, Keg Smash 3.1 s/min"
+function Ronin.RnpText(key, n)
+    local b = type(DB.log) == "table" and DB.log[key]
+    if not (b and type(b.rnp) == "table" and (b.rnpTime or 0) >= 5) then return nil end
+    if b.rnpBlind and next(b.rnp) == nil then return "not measured (this client hides cooldowns in combat)", 0 end
+    local list = {}
+    for id, sec in pairs(b.rnp) do
+        local per = sec * 60 / b.rnpTime
+        if per >= 1 then list[#list + 1] = { LogSpellName(id) or ("#" .. id), per } end
+    end
+    table.sort(list, function(x, y) return x[2] > y[2] end)
+    if #list == 0 then return "nothing waited" .. (b.rnpNoUse and " (cooldowns only)" or ""), 0 end
+    local out = {}
+    for i = 1, math.min(n or 3, #list) do out[#out + 1] = list[i][1] .. " " .. string.format("%.1f", list[i][2]) .. " s/min" end
+    return table.concat(out, ", ") .. (b.rnpNoUse and " (cooldowns only)" or ""), #list
+end
+
+-- ---------------------------------------------------------------------------
+-- 4.6: FIRST-RUN GUIDE. The first time /ronin opens, four short pages show how to get a Ronin macro on the bar.
+-- /ronin guide opens it again.
+-- ---------------------------------------------------------------------------
+local GUIDE = {
+    { "1 / 4   Pick your macro",
+      "Choose " .. ACCENT .. "Retail|r or " .. ACCENT .. "WoW: Forever|r, then your role (Tank, DPS, Heal).\n\n" ..
+      "The row with the " .. GOLD .. "gold border|r (" .. GOLD .. "For you|r) fits your spec and hero tree. Tick it and press " .. GREEN .. "Import|r.\n\n" ..
+      "Out of combat only: GSE saves the macro a few seconds later." },
+    { "2 / 4   Put it on your bar",
+      "Type " .. WHITE_T .. "/gse|r. Find the Ronin macro (its name starts with Ronin) and set a key bind for it, or drag its icon to an action bar.\n\n" ..
+      "Then " .. GOLD .. "press that one key|r in every fight. Ronin macros are made to be pressed again and again." },
+    { "3 / 4   The right version",
+      GOLD .. "WoW: Forever:|r nothing to do. \"All levels (auto)\" switches by your level, stance and form by itself.\n\n" ..
+      GOLD .. "Retail:|r Mythic+ and Raid are picked by GSE in dungeons and raids. Delve, Beginner and Leveling: pick them in GSE " ..
+      "(the version list of the macro).\n\n" .. GOLD .. "Talents:|r the Talents button in /ronin copies the build the macro is made for." },
+    { "4 / 4   Keep it working",
+      WHITE_T .. "/ronin check|r  your spells and talents next to the macro\n" ..
+      WHITE_T .. "/ronin update|r  new Ronin versions (your binds stay)\n" ..
+      WHITE_T .. "/ronin log|r  what the game refused and which spells waited\n" ..
+      WHITE_T .. "/ronin report|r  copy it into a CurseForge comment if something is wrong\n\n" ..
+      DIM .. "/ronin guide shows these pages again.|r" },
+}
+-- 4.6: Auto Self Cast off while a Ronin heal macro is imported (heals then wait for a target instead of healing you)
+function Ronin.SelfCastOff()
+    if type(GetCVar) ~= "function" or GetCVar("autoSelfCast") ~= "0" then return false end
+    for key in pairs(Ronin.Sequences) do
+        if key:find("Heal") and StatusOf(key) ~= "none" then return true end
+    end
+    return false
+end
+local FONT_GTITLE = RoninFont("RoninFontGuideTitle", F_BOLD, 26, 0.94, 0.73, 0.36)
+local FONT_GSTEP  = RoninFont("RoninFontGuideStep", F_MED, 14, 0.27, 0.69, 1.00)
+local FONT_GBODY  = RoninFont("RoninFontGuideBody", F_MED, USE_RONIN_FONT and 17 or 18, 0.93, 0.91, 0.96)
+-- the guide fills the whole Ronin window (same size as the installer), big text; Start opens the installer itself
+function Ronin.ShowGuide(page)
+    page = math.max(1, math.min(#GUIDE, tonumber(page) or 1))
+    local main = CreateFrameUI()
+    if not main:IsShown() then main.guideOpening = true; main:Show(); main.guideOpening = nil end
+    local g = main.guide
+    if not g then
+        g = CreateFrame("Frame", nil, main, "BackdropTemplate")
+        g:SetAllPoints(main)
+        g:SetFrameLevel(main:GetFrameLevel() + 30)
+        g:EnableMouse(true)
+        g:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 2 })
+        g:SetBackdropColor(unpack(C.bg))
+        g:SetBackdropBorderColor(unpack(C.gold))
+        g.head = g:CreateFontString(nil, "OVERLAY", FONT_GSTEP)
+        g.head:SetPoint("TOPLEFT", 48, -44)
+        g.title = g:CreateFontString(nil, "OVERLAY", FONT_GTITLE)
+        g.title:SetPoint("TOPLEFT", g.head, "BOTTOMLEFT", 0, -10)
+        g.line = g:CreateTexture(nil, "ARTWORK")
+        g.line:SetColorTexture(0.94, 0.73, 0.36, 0.6)
+        g.line:SetHeight(2)
+        g.line:SetPoint("TOPLEFT", g.title, "BOTTOMLEFT", 0, -14)
+        g.line:SetPoint("RIGHT", g, "RIGHT", -48, 0)
+        g.body = g:CreateFontString(nil, "OVERLAY", FONT_GBODY)
+        g.body:SetPoint("TOPLEFT", g.line, "BOTTOMLEFT", 0, -26)
+        g.body:SetPoint("RIGHT", g, "RIGHT", -48, 0)
+        g.body:SetJustifyH("LEFT"); g.body:SetJustifyV("TOP")
+        if g.body.SetSpacing then g.body:SetSpacing(9) end
+        g.gNext = MakeButton(g, "Next", 150, 38, true); g.gNext:SetPoint("BOTTOMRIGHT", -32, 28)
+        g.gBack = MakeButton(g, "Back", 120, 38, false); g.gBack:SetPoint("RIGHT", g.gNext, "LEFT", -12, 0)
+        g.gSkip = MakeButton(g, "Skip the guide", 150, 38, false); g.gSkip:SetPoint("BOTTOMLEFT", 32, 28)
+        g.dots = g:CreateFontString(nil, "OVERLAY", FONT_GSTEP)
+        g.dots:SetPoint("BOTTOM", g, "BOTTOM", 0, 40)
+        main.guide = g
+    end
+    local function Done() DB.guideSeen = true; g:Hide() end
+    local p = GUIDE[page]
+    local num, name = p[1]:match("^(%d+ / %d+)%s+(.*)$")
+    g.head:SetText("RONIN GUIDE   " .. (num or ""))
+    g.title:SetText(name or p[1])
+    g.body:SetText(p[2])
+    local d = {}
+    for i = 1, #GUIDE do d[#d + 1] = (i == page) and (GOLD .. "|TInterface\\Buttons\\WHITE8X8:10:10|t|r") or (DIM .. "|TInterface\\Buttons\\WHITE8X8:6:6|t|r") end
+    g.dots:SetText(table.concat(d, "  "))
+    g.gNext.label:SetText(page < #GUIDE and "Next" or "Start")
+    g.gNext:SetScript("OnClick", function() if page < #GUIDE then Ronin.ShowGuide(page + 1) else Done() end end)
+    g.gBack:SetScript("OnClick", function() Ronin.ShowGuide(page - 1) end)
+    g.gSkip:SetScript("OnClick", Done)
+    g.gBack:SetShown(page > 1); g.gNext:Show()
+    g:Show()
+    DB.guideSeen = true
+    return g
+end
+
 SLASH_RONIN1 = "/ronin"
 SLASH_RONIN2 = "/roninforever"
 SLASH_RONIN3 = "/roninretail"
@@ -2870,6 +3336,11 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "retail" or msg == "forever" then Toggle("roles_" .. msg); return end
     if msg == "check" then Ronin.ShowCheck(); return end
     if msg == "report" then Ronin.ShowReport(); return end
+    if msg == "guide" then Ronin.ShowGuide(1); return end
+    if msg == "lang" or msg == "length" then
+        local t, n = Ronin.LocaleText()
+        Print((n == 0 and GREEN or GOLD) .. t .. "|r"); return
+    end
     if msg == "log" then Ronin.ShowLog(); return end
     if msg == "log debug" then Ronin.LogHookButtons(); ShowCopy("Ronin log debug", "Send this to Ron1n if /ronin log stays empty.", Ronin.LogDebug()); return end
     if msg == "log reset" then DB.log = {}; Print(GREEN .. "Ronin log cleared.|r"); return end
@@ -2881,7 +3352,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused in combat (log on / off / reset)  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log on / off / reset)  |  /ronin lang  step length in your language  |  /ronin guide  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)
@@ -2915,6 +3386,22 @@ function Ronin.UpdateAll()
         table.insert(byReg[reg], key)
     end
     local done = 0
+    -- 4.6: in place first (no merge, no doubles), then import what GSE does not have
+    local before0 = Snapshot(keys)
+    local nrep, rest = Ronin.ReplaceStored(keys)
+    if nrep > 0 then
+        local isRest = {}
+        for _, k in ipairs(rest) do isRest[k] = true end
+        local repl = {}
+        for _, k in ipairs(keys) do if not isRest[k] then repl[#repl + 1] = k end end
+        RecordImport(repl, before0)
+        Print(GREEN .. "Updated " .. nrep .. " sequence(s) in place.|r Type |cffffffff/reload|r so GSE reads them. Your binds stay the same.")
+        for reg, list in pairs(byReg) do
+            local keep = {}
+            for _, k in ipairs(list) do if isRest[k] then keep[#keep + 1] = k end end
+            byReg[reg] = #keep > 0 and keep or nil
+        end
+    end
     for reg, list in pairs(byReg) do
         local before = Snapshot(list)
         local ok, err = Ronin.InstallBatch(list, true, reg)
@@ -2944,7 +3431,12 @@ loginCheck:SetScript("OnEvent", function()
         end
         if DB.toolsHint ~= ADDON_VERSION then
             DB.toolsHint = ADDON_VERSION
-            Print("New: |cffffffff/ronin log|r counts what the game refuses while your Ronin macros run in combat (|cffffffff/ronin log off|r stops it), |cffffffff/ronin report|r includes it.")
+            Print("New: Update without a clean install (then |cffffffff/reload|r), |cffffffff/ronin log|r shows spells that were ready but not pressed, |cffffffff/ronin lang|r checks the macro length in your language, |cffffffff/ronin guide|r.")
+        end
+        -- 4.6: heal macros cast on [] (your friendly target, otherwise yourself): that needs the game's Auto Self Cast
+        if Ronin.SelfCastOff and Ronin.SelfCastOff() and not DB.selfCastHint then
+            DB.selfCastHint = true
+            Print(GOLD .. "Your Ronin heal macros heal yourself through the game option Auto Self Cast, and it is off.|r Turn it on: Options, Combat, Auto Self Cast.")
         end
     end)
 end)

@@ -1,3 +1,39 @@
+RONIN - GSE SUITE 4.6.0 - 2026-12-06   (Retail pack 7.6.0, WoW: Forever pack 4.4.0)
+Ronin: really big improvements on both worlds. Smoother macros, smarter tools, and no clean install needed any more.
+
+UPDATE WITHOUT A CLEAN INSTALL
+- Update (and Import with Overwrite ON) now replaces your Ronin macro directly in GSE: same macro, your binds stay,
+  no compare window, no macros twice. Type /reload after the Update. A macro that was doubled before shows
+  "Update available" and the Update repairs it. Macros you edited yourself stay yours.
+
+NEW TOOLS
+- First-run guide: four short pages the first time you open /ronin (pick, bind, version, keep it working).
+  /ronin guide opens it again.
+- /ronin log now also shows rotation spells that were ready but not pressed while your Ronin macro ran in combat.
+- /ronin lang checks every step in YOUR client language (GSE stops at 255 letters).
+- /ronin report: copy button, length and Auto Self Cast lines.
+
+HEALERS (Retail and WoW: Forever)
+- Every heal macro heals the friend under your mouse, otherwise your friendly target, otherwise you. Click or hover
+  a raid frame. Needs the game option Auto Self Cast (on by default; Ronin tells you once if it is off).
+
+RETAIL
+- Tested in a real combat simulator for the first time (full game math), every damage and tank spec it supports.
+- Fury Warrior AoE (Slayer + Mountain Thane): Rampage, Bloodthirst and Raging Blow first, Whirlwind as the backup.
+  Simulated: about twice the damage on 5 targets.
+- Windwalker Monk single target: Rising Sun Kick on cooldown next to Fists of Fury (Conduit +26 to +35%).
+- Destruction Warlock AoE (Hellcaller): Cataclysm before Conflagrate.
+- Havoc Demon Hunter AoE, Leveling: Immolation Aura, Blade Dance, The Hunt and Felblade first (+15 to +23%).
+- Brewmaster Monk: Breath of Fire in the main loop.
+
+WOW: FOREVER
+- Every macro checked level by level from 1 to 60 ("All levels (auto)" too): every step casts something.
+- Frost and Arcane Mage cast Fireball until Frostbolt (level 1-3). Feral Cat 40-60 without Shred (Claw keeps going).
+- Rogue Assassination / Subtlety, Shadow Priest, Arcane Mage: the 40-60 steps wait for their key talent.
+- Shadow Priest 40-60: the wand keeps going when you run out of mana. Destruction 40-60 and Holy Priest 1-10 backups.
+
+Thank you for every report! Feedback: CurseForge comments.
+
 RONIN - GSE SUITE 4.5.2 - 2026-12-06   (Retail pack 7.5.0, WoW: Forever pack 4.3.3)
 WoW: Forever, checked level by level from 1 to 60: every macro now casts something on every press at every level,
    also "All levels (auto)" (the Default). No clean install needed for this update: /ronin, Update.

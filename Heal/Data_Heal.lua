@@ -123,215 +123,215 @@ local D_RSD = { S("Astral Shift", "c") }
 local Retail = {}
 
 Retail.RoninHeal_Mist_Conduit = Heal("RoninHeal_Mist_Conduit", 270, C_MWC, {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][@player]Vivify"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Vivify"), R("/cast [@mouseover,help][@player]Sheilun's Gift"), S("Blackout Kick") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), R("/cast [@mouseover,help][@player]Vivify") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
+    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Vivify"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Vivify"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), R("/cast [@mouseover,help][]Vivify") },
     { S("Rising Sun Kick"), S("Tiger Palm"), S("Blackout Kick") },
     { S("Celestial Conduit", "c"), S("Invoke Chi-Ji, the Red Crane", "c"), S("Mana Tea", "c"), S("Tiger Palm") },
-}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Conduit of the Celestials. Conduit of the Celestials hero tree (Celestial Conduit with the big cooldowns). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Enveloping Mist and Vivify as the spot heals. Keep a hostile target for the damage spells. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Vivify"), S("Blackout Kick") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), S("Tiger Palm") },
+}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Conduit of the Celestials. Conduit of the Celestials hero tree (Celestial Conduit with the big cooldowns). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Enveloping Mist and Vivify as the spot heals. Keep a hostile target for the damage spells. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Vivify"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), S("Tiger Palm") },
 })
 
 Retail.RoninHeal_Mist_Cond_AoE = Heal("RoninHeal_Mist_Cond_AoE", 270, C_MWC, {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][@player]Sheilun's Gift"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), S("Rising Sun Kick"), S("Blackout Kick") },
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), R("/cast [@mouseover,help][@player]Vivify") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
+    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), S("Rising Sun Kick"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), R("/cast [@mouseover,help][]Vivify") },
     { S("Tiger Palm"), S("Blackout Kick"), S("Rushing Wind Kick") },
     { S("Celestial Conduit", "c"), S("Invoke Chi-Ji, the Red Crane", "c"), S("Mana Tea", "c"), S("Tiger Palm") },
-}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Conduit of the Celestials. Conduit of the Celestials hero tree (Celestial Conduit with the big cooldowns). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Enveloping Mist and Vivify as the spot heals. Keep a hostile target for the damage spells. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Sheilun's Gift"), R("/cast [@mouseover,help][@player]Vivify") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), S("Blackout Kick") },
+}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Conduit of the Celestials. Conduit of the Celestials hero tree (Celestial Conduit with the big cooldowns). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Enveloping Mist and Vivify as the spot heals. Keep a hostile target for the damage spells. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Sheilun's Gift"), R("/cast [@mouseover,help][]Vivify") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), S("Blackout Kick") },
 })
 
 Retail.RoninHeal_Mist_Harmony = Heal("RoninHeal_Mist_Harmony", 270, C_MW, {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][@player]Vivify"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Vivify"), R("/cast [@mouseover,help][@player]Sheilun's Gift"), S("Blackout Kick") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), R("/cast [@mouseover,help][@player]Vivify") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
+    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Vivify"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Vivify"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), R("/cast [@mouseover,help][]Vivify") },
     { S("Rising Sun Kick"), S("Tiger Palm"), S("Blackout Kick") },
     { S("Invoke Chi-Ji, the Red Crane", "c"), S("Invoke Yu'lon, the Jade Serpent", "c"), S("Mana Tea", "c"), S("Tiger Palm") },
-}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Master of Harmony. Master of Harmony hero tree (Thunder Focus Tea gives Harmonic Surge charges, spent by Tiger Palm and Vivify). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Vivify as the spot heal. Keep a hostile target for the damage spells. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Vivify"), S("Blackout Kick") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), S("Tiger Palm") },
+}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Master of Harmony. Master of Harmony hero tree (Thunder Focus Tea gives Harmonic Surge charges, spent by Tiger Palm and Vivify). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Vivify as the spot heal. Keep a hostile target for the damage spells. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Vivify"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), S("Tiger Palm") },
 })
 
 Retail.RoninHeal_Mist_Harm_AoE = Heal("RoninHeal_Mist_Harm_AoE", 270, C_MW, {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][@player]Sheilun's Gift"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), S("Rising Sun Kick"), S("Blackout Kick") },
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), R("/cast [@mouseover,help][@player]Vivify") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
+    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), S("Rising Sun Kick"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), R("/cast [@mouseover,help][]Vivify") },
     { S("Tiger Palm"), S("Blackout Kick"), S("Rushing Wind Kick") },
     { S("Invoke Chi-Ji, the Red Crane", "c"), S("Invoke Yu'lon, the Jade Serpent", "c"), S("Mana Tea", "c"), S("Tiger Palm") },
-}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Master of Harmony. Master of Harmony hero tree (Thunder Focus Tea gives Harmonic Surge charges, spent by Tiger Palm and Vivify). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Vivify as the spot heal. Keep a hostile target for the damage spells. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Sheilun's Gift"), R("/cast [@mouseover,help][@player]Vivify") },
-    { R("/cast [@mouseover,help][@player]Enveloping Mist"), S("Blackout Kick") },
+}, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Master of Harmony. Master of Harmony hero tree (Thunder Focus Tea gives Harmonic Surge charges, spent by Tiger Palm and Vivify). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Vivify as the spot heal. Keep a hostile target for the damage spells. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
+    { R("/cast [@mouseover,help][]Sheilun's Gift"), R("/cast [@mouseover,help][]Vivify") },
+    { R("/cast [@mouseover,help][]Enveloping Mist"), S("Blackout Kick") },
 })
 
 Retail.RoninHeal_Holy_Herald = Heal("RoninHeal_Holy_Herald", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Divine Toll", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Herald of the Sun. Herald of the Sun hero tree (Dawnlight, Eternal Flame, Sun's Avatar with Avenging Wrath). Hover a frame and hold the key: Holy Shock on cooldown, Holy Shock and Judgment build Holy Power, Eternal Flame is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Flash of Light spends Infusion of Light. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), R("/cast [@mouseover,help][]Eternal Flame"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Divine Toll", "c"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Eternal Flame"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
+    { S("Avenging Wrath", "c"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][]Flash of Light") }, "Holy Paladin, Herald of the Sun. Herald of the Sun hero tree (Dawnlight, Eternal Flame, Sun's Avatar with Avenging Wrath). Hover a frame and hold the key: Holy Shock on cooldown, Holy Shock and Judgment build Holy Power, Eternal Flame is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Flash of Light spends Infusion of Light. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Holy Shock"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Eternal Flame"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Judgment"), R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
 })
 
 Retail.RoninHeal_Holy_Herald_AoE = Heal("RoninHeal_Holy_Herald_AoE", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Herald of the Sun. Herald of the Sun hero tree (Dawnlight, Eternal Flame, Sun's Avatar with Avenging Wrath). Hover a frame and hold the key: Holy Shock on cooldown, Holy Shock and Judgment build Holy Power, Eternal Flame is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Flash of Light spends Infusion of Light. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), S("Light of Dawn"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][]Eternal Flame"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
+    { S("Avenging Wrath", "c"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][]Flash of Light") }, "Holy Paladin, Herald of the Sun. Herald of the Sun hero tree (Dawnlight, Eternal Flame, Sun's Avatar with Avenging Wrath). Hover a frame and hold the key: Holy Shock on cooldown, Holy Shock and Judgment build Holy Power, Eternal Flame is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Flash of Light spends Infusion of Light. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Holy Shock"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Judgment"), R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
 })
 
 Retail.RoninHeal_Holy_Lightsmith = Heal("RoninHeal_Holy_Lightsmith", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Divine Toll", "c"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Lightsmith. Lightsmith hero tree (Holy Armaments, Hammer and Anvil from Judgment, Blessing of the Forge). Hover a frame and hold the key: Holy Shock and Judgment build Holy Power, Word of Glory is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Holy Armaments with Avenging Wrath. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Eternal Flame"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Divine Toll", "c"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
+    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][]Flash of Light") }, "Holy Paladin, Lightsmith. Lightsmith hero tree (Holy Armaments, Hammer and Anvil from Judgment, Blessing of the Forge). Hover a frame and hold the key: Holy Shock and Judgment build Holy Power, Word of Glory is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Holy Armaments with Avenging Wrath. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Holy Shock"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Eternal Flame"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Judgment"), R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
 })
 
 Retail.RoninHeal_Holy_Light_AoE = Heal("RoninHeal_Holy_Light_AoE", 65, C_HP, {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Holy Shock"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
-    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light") },
-}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][@player]Flash of Light") }, "Holy Paladin, Lightsmith. Lightsmith hero tree (Holy Armaments, Hammer and Anvil from Judgment, Blessing of the Forge). Hover a frame and hold the key: Holy Shock and Judgment build Holy Power, Word of Glory is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Holy Armaments with Avenging Wrath. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Holy Shock"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Light of Dawn"), R("/cast [@mouseover,help][@player]Word of Glory"), R("/cast [@mouseover,help][@player]Flash of Light") },
-    { S("Judgment"), R("/cast [@mouseover,help][@player]Flash of Light"), R("/cast [@mouseover,help][@player]Holy Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), S("Light of Dawn"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Divine Toll", "c"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Holy Shock"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
+    { S("Avenging Wrath", "c"), S("Holy Armaments"), S("Judgment"), R("/cast [@mouseover,help][]Flash of Light") },
+}, { S("Divine Protection", "c"), R("/cast [@mouseover,help][]Flash of Light") }, "Holy Paladin, Lightsmith. Lightsmith hero tree (Holy Armaments, Hammer and Anvil from Judgment, Blessing of the Forge). Hover a frame and hold the key: Holy Shock and Judgment build Holy Power, Word of Glory is the main spender (AoE macro: Light of Dawn), Divine Toll high up, Holy Armaments with Avenging Wrath. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Flash of Light (friend under the mouse, otherwise you), Alt = Hammer of Justice. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Holy Shock"), S("Judgment"), S("Light of Dawn"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Light of Dawn"), R("/cast [@mouseover,help][]Word of Glory"), R("/cast [@mouseover,help][]Flash of Light") },
+    { S("Judgment"), R("/cast [@mouseover,help][]Flash of Light"), R("/cast [@mouseover,help][]Holy Light") },
 })
 
 Retail.RoninHeal_Resto_Keeper = Heal("RoninHeal_Resto_Keeper", 105, C_RD, {
-    { R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Regrowth"), R("/cast [@mouseover,help][@player]Rejuvenation") },
-    { S("Nature's Swiftness", "c"), S("Convoke the Spirits", "c"), R("/cast [@mouseover,help][@player]Regrowth") },
-}, { S("Barkskin", "c"), R("/cast [@mouseover,help][@player]Regrowth") }, "Restoration Druid, Keeper of the Grove. Keeper of the Grove hero tree (Sylvan Beckoning empowers your next Swiftmend, strong healing with little cat-weaving). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Regrowth as the spot heal. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
+    { R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Regrowth"), R("/cast [@mouseover,help][]Rejuvenation") },
+    { S("Nature's Swiftness", "c"), S("Convoke the Spirits", "c"), R("/cast [@mouseover,help][]Regrowth") },
+}, { S("Barkskin", "c"), R("/cast [@mouseover,help][]Regrowth") }, "Restoration Druid, Keeper of the Grove. Keeper of the Grove hero tree (Sylvan Beckoning empowers your next Swiftmend, strong healing with little cat-weaving). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Regrowth as the spot heal. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
 })
 
 Retail.RoninHeal_Resto_Keeper_AoE = Heal("RoninHeal_Resto_Keeper_AoE", 105, C_RD, {
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Swiftmend") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@player]Efflorescence"), R("/cast [@mouseover,help][@player]Wild Growth") },
-    { R("/cast [@mouseover,help][@player]Regrowth"), R("/cast [@mouseover,help][@player]Rejuvenation") },
-    { S("Convoke the Spirits", "c"), S("Nature's Swiftness", "c"), R("/cast [@mouseover,help][@player]Regrowth") },
-}, { S("Barkskin", "c"), R("/cast [@mouseover,help][@player]Regrowth") }, "Restoration Druid, Keeper of the Grove. Keeper of the Grove hero tree (Sylvan Beckoning empowers your next Swiftmend, strong healing with little cat-weaving). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Regrowth as the spot heal. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Swiftmend") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@player]Efflorescence"), R("/cast [@mouseover,help][]Wild Growth") },
+    { R("/cast [@mouseover,help][]Regrowth"), R("/cast [@mouseover,help][]Rejuvenation") },
+    { S("Convoke the Spirits", "c"), S("Nature's Swiftness", "c"), R("/cast [@mouseover,help][]Regrowth") },
+}, { S("Barkskin", "c"), R("/cast [@mouseover,help][]Regrowth") }, "Restoration Druid, Keeper of the Grove. Keeper of the Grove hero tree (Sylvan Beckoning empowers your next Swiftmend, strong healing with little cat-weaving). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Regrowth as the spot heal. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Starfire") },
 })
 
 Retail.RoninHeal_Resto_Wildstalk = Heal("RoninHeal_Resto_Wildstalk", 105, C_RD, {
-    { R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Regrowth") },
+    { R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Regrowth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
-    { S("Nature's Swiftness", "c"), S("Convoke the Spirits", "c"), R("/cast [@mouseover,help][@player]Regrowth") },
-}, { S("Barkskin", "c"), R("/cast [@mouseover,help][@player]Regrowth") }, "Restoration Druid, Wildstalker. Wildstalker hero tree (Symbiotic Bloom, Vigorous Creepers, Bursting Growth from Rejuvenation). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Moonfire and Sunfire kept up on your hostile target. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
+    { S("Nature's Swiftness", "c"), S("Convoke the Spirits", "c"), R("/cast [@mouseover,help][]Regrowth") },
+}, { S("Barkskin", "c"), R("/cast [@mouseover,help][]Regrowth") }, "Restoration Druid, Wildstalker. Wildstalker hero tree (Symbiotic Bloom, Vigorous Creepers, Bursting Growth from Rejuvenation). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Moonfire and Sunfire kept up on your hostile target. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
 })
 
 Retail.RoninHeal_Resto_Wild_AoE = Heal("RoninHeal_Resto_Wild_AoE", 105, C_RD, {
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Swiftmend") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@player]Efflorescence"), R("/cast [@mouseover,help][@player]Wild Growth") },
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Swiftmend") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@player]Efflorescence"), R("/cast [@mouseover,help][]Wild Growth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
-    { S("Convoke the Spirits", "c"), S("Nature's Swiftness", "c"), R("/cast [@mouseover,help][@player]Regrowth") },
-}, { S("Barkskin", "c"), R("/cast [@mouseover,help][@player]Regrowth") }, "Restoration Druid, Wildstalker. Wildstalker hero tree (Symbiotic Bloom, Vigorous Creepers, Bursting Growth from Rejuvenation). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Moonfire and Sunfire kept up on your hostile target. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Wild Growth"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/cast [@mouseover,help][@player]Rejuvenation"), R("/cast [@mouseover,help][@player]Regrowth") },
-    { R("/castsequence [@mouseover,help][@player] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][@player]Swiftmend"), R("/cast [@mouseover,help][@player]Regrowth") },
+    { S("Convoke the Spirits", "c"), S("Nature's Swiftness", "c"), R("/cast [@mouseover,help][]Regrowth") },
+}, { S("Barkskin", "c"), R("/cast [@mouseover,help][]Regrowth") }, "Restoration Druid, Wildstalker. Wildstalker hero tree (Symbiotic Bloom, Vigorous Creepers, Bursting Growth from Rejuvenation). Hover a frame and hold the key: Lifebloom once every 15 s, Rejuvenation on the friend under your mouse, Swiftmend and Wild Growth on cooldown, Moonfire and Sunfire kept up on your hostile target. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Wild Growth"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/cast [@mouseover,help][]Rejuvenation"), R("/cast [@mouseover,help][]Regrowth") },
+    { R("/castsequence [@mouseover,help][] reset=15 Lifebloom, Null"), R("/cast [@mouseover,help][]Swiftmend"), R("/cast [@mouseover,help][]Regrowth") },
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Starfire") },
 })
 
 Retail.RoninHeal_RShaman_Farseer = Heal("RoninHeal_RShaman_Farseer", 264, C_RS, {
-    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { R("/cast [@mouseover,help][@player]Unleash Life"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { R("/cast [@mouseover,help][@player]Healing Wave"), S("Lava Burst") },
-    { S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Ancestral Swiftness", "c"), R("/cast [@mouseover,help][@player]Healing Wave") },
-}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][@player]Healing Wave") }, "Restoration Shaman, Farseer. Farseer hero tree (Ancestral Swiftness calls your Ancestors). Hover a frame and hold the key: Riptide on cooldown on the friend under your mouse, Healing Stream Totem and Unleash Life on cooldown, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
+    { R("/cast [@mouseover,help][]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][]Healing Wave") },
+    { R("/cast [@mouseover,help][]Unleash Life"), R("/cast [@mouseover,help][]Healing Wave") },
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Healing Wave") },
+    { R("/cast [@mouseover,help][]Healing Wave"), S("Lava Burst") },
+    { S("Flame Shock", "s"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Ancestral Swiftness", "c"), R("/cast [@mouseover,help][]Healing Wave") },
+}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][]Healing Wave") }, "Restoration Shaman, Farseer. Farseer hero tree (Ancestral Swiftness calls your Ancestors). Hover a frame and hold the key: Riptide on cooldown on the friend under your mouse, Healing Stream Totem and Unleash Life on cooldown, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][]Healing Wave") },
 })
 
 Retail.RoninHeal_RSham_Far_AoE = Heal("RoninHeal_RSham_Far_AoE", 264, C_RS, {
-    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@mouseover,help][@player]Unleash Life"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Ancestral Swiftness", "c"), R("/cast [@mouseover,help][@player]Chain Heal") },
-}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][@player]Chain Heal") }, "Restoration Shaman, Farseer. Farseer hero tree (Ancestral Swiftness calls your Ancestors). Hover a frame and hold the key: Riptide on cooldown on the friend under your mouse, Healing Stream Totem and Unleash Life on cooldown, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
+    { R("/cast [@mouseover,help][]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@mouseover,help][]Unleash Life"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Ancestral Swiftness", "c"), R("/cast [@mouseover,help][]Chain Heal") },
+}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][]Chain Heal") }, "Restoration Shaman, Farseer. Farseer hero tree (Ancestral Swiftness calls your Ancestors). Hover a frame and hold the key: Riptide on cooldown on the friend under your mouse, Healing Stream Totem and Unleash Life on cooldown, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][]Chain Heal") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Chain Heal") },
 })
 
 Retail.RoninHeal_RShaman_Totemic = Heal("RoninHeal_RShaman_Totemic", 264, C_RS, {
-    { R("/cast [@player]Surging Totem"), R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][@player]Healing Wave") }, "Restoration Shaman, Totemic. Totemic hero tree (Surging Totem at your feet). Hover a frame and hold the key: Surging Totem and Riptide on cooldown, Healing Stream Totem, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Earth Shield on the tank stays yours. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Healing Wave") },
-    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][@player]Healing Wave") },
+    { R("/cast [@player]Surging Totem"), R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Healing Wave") },
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Healing Wave") },
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Healing Wave") },
+}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][]Healing Wave") }, "Restoration Shaman, Totemic. Totemic hero tree (Surging Totem at your feet). Hover a frame and hold the key: Surging Totem and Riptide on cooldown, Healing Stream Totem, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Earth Shield on the tank stays yours. Single target / spot healing macro, use the AoE macro for raid damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Healing Wave") },
+    { S("Lava Burst"), S("Flame Shock", "s"), R("/cast [@mouseover,help][]Healing Wave") },
 })
 
 Retail.RoninHeal_RSham_Tot_AoE = Heal("RoninHeal_RSham_Tot_AoE", 264, C_RS, {
-    { R("/cast [@player]Surging Totem"), R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@mouseover,help][@player]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
-}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][@player]Chain Heal") }, "Restoration Shaman, Totemic. Totemic hero tree (Surging Totem at your feet). Hover a frame and hold the key: Surging Totem and Riptide on cooldown, Healing Stream Totem, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Earth Shield on the tank stays yours. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
-    { R("/cast [@mouseover,help][@player]Riptide"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][@player]Chain Heal") },
-    { S("Healing Stream Totem"), R("/cast [@mouseover,help][@player]Chain Heal") },
+    { R("/cast [@player]Surging Totem"), R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@mouseover,help][]Riptide"), S("Healing Stream Totem"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Chain Heal") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Chain Heal") },
+}, { S("Astral Shift", "c"), R("/cast [@mouseover,help][]Chain Heal") }, "Restoration Shaman, Totemic. Totemic hero tree (Surging Totem at your feet). Hover a frame and hold the key: Surging Totem and Riptide on cooldown, Healing Stream Totem, Healing Wave as the single target heal (AoE macro: Chain Heal, Healing Rain at your feet). Earth Shield on the tank stays yours. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Healing Wave (friend under the mouse, otherwise you), Alt = Capacitor Totem. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
+    { R("/cast [@mouseover,help][]Riptide"), R("/cast [@mouseover,help][]Chain Heal") },
+    { R("/cast [@player]Healing Rain"), R("/cast [@mouseover,help][]Chain Heal") },
+    { S("Healing Stream Totem"), R("/cast [@mouseover,help][]Chain Heal") },
 })
 
 Retail.RoninHeal_Mist_Damage = Dmg("RoninHeal_Mist_Damage", 270, C_MWD, {
@@ -339,7 +339,7 @@ Retail.RoninHeal_Mist_Damage = Dmg("RoninHeal_Mist_Damage", 270, C_MWD, {
     { S("Touch of Death"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
     { S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
     { S("Spinning Crane Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
-    { R("/cast [@mouseover,help][@player]Renewing Mist"), S("Blackout Kick") },
+    { R("/cast [@mouseover,help][]Renewing Mist"), S("Blackout Kick") },
     { S("Thunder Focus Tea", "c"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },
 }, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, DAMAGE macro (Delves, solo, leveling, or when nobody needs healing). Rising Sun Kick / Rushing Wind Kick on cooldown, Tiger Palm three times then Blackout Kick (Teachings of the Monastery), Touch of Death when it lights up, Thunder Focus Tea whenever it is ready, Spinning Crane Kick now and then for packs, Renewing Mist kept rolling. Talents: your healing build (Talents button in /ronin). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target), Delve (cooldowns early + one defensive), Beginner (one defensive, cooldowns later), Leveling (basic spells).", {
     { S("Rising Sun Kick"), R("/castsequence reset=8 Tiger Palm, Tiger Palm, Tiger Palm, Blackout Kick"), S("Tiger Palm") },

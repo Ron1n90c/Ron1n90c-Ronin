@@ -274,7 +274,8 @@ Retail.RoninDPS_DH_Hav_Aldr_AoE = DPS("RoninDPS_DH_Hav_Aldr_AoE", 577, C_DH, {
 }, { S("Blur", "c"), S("Demon's Bite") }, "Havoc DH, Aldrachi Reaver. Raid: Aldrachi Reaver single target (Essence Break, Reaver's Glaive, Cycle of Hatred). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_DH_Havoc_Aldrachi (Talents button in /ronin). Keys: Shift = Disrupt, Alt = Chaos Nova. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Blade Dance"), S("Chaos Strike"), S("Demon's Bite") },
     { S("Immolation Aura"), S("Eye Beam"), S("Throw Glaive"), S("Demon's Bite") },
-    { S("Felblade"), S("Metamorphosis", "cp"), S("Chaos Strike"), S("Demon's Bite") },
+    { S("Immolation Aura"), S("Blade Dance"), S("The Hunt"), S("Felblade"), S("Chaos Strike"), S("Demon's Bite") },
+    { S("Metamorphosis", "cp"), S("Chaos Strike"), S("Demon's Bite") },
 })
 
 Retail.RoninDPS_DH_Havoc_FelScarred = DPS("RoninDPS_DH_Havoc_FelScarred", 577, C_DH, {
@@ -300,7 +301,8 @@ Retail.RoninDPS_DH_Hav_Fel_AoE = DPS("RoninDPS_DH_Hav_Fel_AoE", 577, C_DH, {
 }, { S("Blur", "c"), S("Demon's Bite") }, "Havoc DH, Fel-Scarred. Mythic+ and Delve: Fel-Scarred AoE (Eye Beam, Immolation Aura, Demonsurge, A Fire Inside). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_DH_Havoc_FelScarred (Talents button in /ronin). Keys: Shift = Disrupt, Alt = Chaos Nova. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Blade Dance"), S("Chaos Strike"), S("Demon's Bite") },
     { S("Immolation Aura"), S("Eye Beam"), S("Throw Glaive"), S("Demon's Bite") },
-    { S("Felblade"), S("Metamorphosis", "cp"), S("Chaos Strike"), S("Demon's Bite") },
+    { S("Immolation Aura"), S("Blade Dance"), S("The Hunt"), S("Felblade"), S("Chaos Strike"), S("Demon's Bite") },
+    { S("Metamorphosis", "cp"), S("Chaos Strike"), S("Demon's Bite") },
 })
 
 Retail.RoninDPS_DH_Devourer_Annih = DPS("RoninDPS_DH_Devourer_Annih", 1480, C_DEV, {
@@ -681,14 +683,14 @@ Retail.RoninDPS_Fury_Slayer = DPS("RoninDPS_Fury_Slayer", 72, C_WARF, {
 })
 
 Retail.RoninDPS_Fury_Slayer_AoE = DPS("RoninDPS_Fury_Slayer_AoE", 72, C_WARF, {
-    { S("Whirlwind"), S("Rampage"), S("Bloodthirst") },
-    { S("Execute"), S("Whirlwind"), S("Rampage") },
-    { S("Odyn's Fury", "c"), S("Bladestorm", "c"), S("Whirlwind"), S("Raging Blow") },
+    { S("Rampage"), S("Bloodthirst"), S("Whirlwind") },
+    { S("Execute"), S("Rampage"), S("Whirlwind") },
+    { S("Odyn's Fury", "c"), S("Bladestorm", "c"), S("Raging Blow"), S("Whirlwind") },
     { S("Whirlwind"), S("Bloodthirst"), S("Raging Blow") },
-    { S("Whirlwind"), S("Raging Blow") },
+    { S("Raging Blow"), S("Whirlwind") },
     { S("Recklessness", "c"), S("Avatar", "c"), S("Whirlwind") },
 }, { S("Enraged Regeneration", "c"), S("Whirlwind") }, "Fury Warrior, Slayer. Raid: Slayer (Bladestorm, Whirlwind, Recklessness with Avatar). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Fury_Slayer (Talents button in /ronin). Keys: Shift = Impending Victory, Alt = Storm Bolt. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
-    { S("Whirlwind"), S("Bloodthirst"), S("Raging Blow") },
+    { S("Bloodthirst"), S("Raging Blow"), S("Whirlwind") },
     { S("Rampage"), S("Execute"), S("Whirlwind") },
     { S("Recklessness", "c"), S("Thunder Clap"), S("Slam") },
 })
@@ -707,14 +709,14 @@ Retail.RoninDPS_Fury_Thane = DPS("RoninDPS_Fury_Thane", 72, C_WART, {
 })
 
 Retail.RoninDPS_Fury_Thane_AoE = DPS("RoninDPS_Fury_Thane_AoE", 72, C_WART, {
-    { S("Thunder Blast"), S("Whirlwind"), S("Rampage") },
-    { S("Whirlwind"), S("Execute"), S("Bloodthirst") },
-    { S("Thunder Clap"), S("Whirlwind"), S("Raging Blow") },
+    { S("Thunder Blast"), S("Rampage"), S("Whirlwind") },
+    { S("Execute"), S("Bloodthirst"), S("Whirlwind") },
+    { S("Raging Blow"), S("Thunder Clap"), S("Whirlwind") },
     { S("Whirlwind"), S("Bloodthirst"), S("Thunder Clap") },
-    { S("Thunder Clap"), S("Raging Blow") },
+    { S("Rampage"), S("Raging Blow"), S("Thunder Clap") },
     { S("Recklessness", "c"), S("Avatar", "c"), S("Bladestorm", "c"), S("Thunder Blast"), S("Whirlwind") },
 }, { S("Rallying Cry", "c"), S("Whirlwind") }, "Fury Warrior, Mountain Thane. Mythic+ and Delve: Mountain Thane (Thunder Blast, Thunder Clap, Recklessness with Avatar). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Fury_Thane (Talents button in /ronin). Keys: Shift = Impending Victory, Alt = Storm Bolt. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
-    { S("Whirlwind"), S("Bloodthirst"), S("Raging Blow") },
+    { S("Bloodthirst"), S("Raging Blow"), S("Whirlwind") },
     { S("Rampage"), S("Execute"), S("Whirlwind") },
     { S("Recklessness", "c"), S("Thunder Clap"), S("Slam") },
 })
@@ -773,8 +775,8 @@ Retail.RoninDPS_Arms_Colossus_AoE = DPS("RoninDPS_Arms_Colossus_AoE", 71, C_WAR,
 
 Retail.RoninDPS_Monk_WW_Conduit = DPS("RoninDPS_Monk_WW_Conduit", 269, C_MONK, {
     { S("Whirling Dragon Punch"), S("Celestial Conduit", "c"), S("Tiger Palm") },
-    { S("Fists of Fury"), S("Rushing Wind Kick"), S("Strike of the Windlord") },
-    { R("/castsequence [nochanneling] reset=3 Tiger Palm, Rising Sun Kick"), S("Blackout Kick"), S("Tiger Palm") },
+    { S("Fists of Fury"), S("Rising Sun Kick"), S("Rushing Wind Kick"), S("Strike of the Windlord") },
+    { S("Rising Sun Kick"), S("Blackout Kick"), S("Tiger Palm") },
     { R("/castsequence [nochanneling] reset=3 Tiger Palm, Blackout Kick, Spinning Crane Kick"), S("Blackout Kick") },
     { S("Touch of Death", "c"), S("Zenith Stomp"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Invoke Xuen, the White Tiger", "c"), S("Zenith", "c"), S("Tiger Palm") },
@@ -799,8 +801,8 @@ Retail.RoninDPS_Monk_WW_Cond_AoE = DPS("RoninDPS_Monk_WW_Cond_AoE", 269, C_MONK,
 
 Retail.RoninDPS_Monk_WW_ShadoPan = DPS("RoninDPS_Monk_WW_ShadoPan", 269, C_MONK, {
     { S("Whirling Dragon Punch"), S("Strike of the Windlord"), S("Tiger Palm") },
-    { S("Fists of Fury"), S("Rushing Wind Kick"), S("Rising Sun Kick") },
-    { R("/castsequence [nochanneling] reset=3 Tiger Palm, Rising Sun Kick"), S("Blackout Kick"), S("Tiger Palm") },
+    { S("Fists of Fury"), S("Rising Sun Kick"), S("Rushing Wind Kick") },
+    { S("Rising Sun Kick"), S("Blackout Kick"), S("Tiger Palm") },
     { R("/castsequence [nochanneling] reset=3 Tiger Palm, Blackout Kick, Spinning Crane Kick"), S("Blackout Kick") },
     { S("Touch of Death", "c"), S("Zenith Stomp"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Zenith", "c"), S("Touch of Death", "c"), S("Tiger Palm") },
@@ -1054,7 +1056,7 @@ Retail.RoninDPS_Destro_Hellcaller = DPS("RoninDPS_Destro_Hellcaller", 267, C_LOC
 Retail.RoninDPS_Destro_Hell_AoE = DPS("RoninDPS_Destro_Hell_AoE", 267, C_LOCKD, {
     { R("/cast [nochanneling,@cursor]Rain of Fire"), S("Chaos Bolt"), S("Conflagrate"), S("Incinerate") },
     { S("Wither", "s"), S("Immolate", "s"), S("Incinerate") },
-    { S("Shadowburn"), S("Conflagrate"), S("Cataclysm"), S("Incinerate") },
+    { S("Shadowburn"), S("Cataclysm"), S("Conflagrate"), S("Incinerate") },
     { S("Chaos Bolt"), S("Incinerate") },
     { R("/cast [nochanneling,@cursor]Rain of Fire"), S("Incinerate") },
     { R("/cast [nopet,nocombat]Summon Imp"), S("Summon Infernal", "c"), S("Malevolence", "c"), S("Soul Fire"), S("Incinerate") },
@@ -1660,9 +1662,11 @@ local FHUN_SV = Flat("RoninFDPS_Hunter_Surv", 255,
 local PRA = "/cast [mod:shift,@player]2050;[mod:ctrl]8122;[mod:alt,@player]17"
 local PRB = "/cast [mod:shift,@player]2061;[mod:ctrl]8122;[mod:alt,@player]17"
 local WAND = "/cast [nomod,equipped:Wands]!5019;[nomod]585"
+local WANDO = "/cast [nomod,equipped:Wands]!5019"
+local TGTS = "/targetenemy [noharm][dead]"   -- 4.6: same as TGT, 2 letters shorter (no target = no harm)   -- 4.6: out of mana, the wand keeps the macro going
 local CHAN = "/stopmacro [channeling]"
 local FPRI = Flat("RoninFDPS_Priest", 258,
-    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay and Shadow Word: Death from 40. The macro waits while Mind Flay channels.",
+    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay and Shadow Word: Death from 40 (the wand when you run out of mana). The macro waits while Mind Flay channels.",
     {
     { "Level 1-10", {
         { TGT, PRA, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 585" },
@@ -1675,11 +1679,11 @@ local FPRI = Flat("RoninFDPS_Priest", 258,
         { TGT, PRA, WAND },
     } },
     { "Level 40-60", {
-        { CHAN, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
-        { CHAN, TGT, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407" },
+        { CHAN, TGTS, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
+        { CHAN, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407", WANDO },
         { CHAN, PRB, "/castsequence [nomod] reset=target/24 2944, null", "/cast [nomod] 15407" },
         { CHAN, PRB, "/castsequence [nomod] reset=target/60 15286, null", "/cast [nomod] 15407" },
-        { CHAN, PRB, "/cast [nomod] 15407", WAND },
+        { CHAN, PRB, "/cast [nomod] 15407", WANDO },
     } },
 })
 

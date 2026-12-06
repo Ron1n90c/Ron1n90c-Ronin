@@ -40,80 +40,80 @@ local FHRX = "/cast [mod:shift,@player]2050;[mod:ctrl]8122;[mod:alt,@player]17"
 local FHRY = "/cast [mod:shift,@player]2061;[mod:ctrl]8122;[mod:alt,@player]17"
 
 local FH_PALADIN = Flat("RoninFHeal_Paladin", 65,
-    "Holy Paladin for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Holy Light (Flash of Light from 40), Alt = Cleanse / Purify on the friend under the mouse (Hammer of Justice: in the DPS macro or on its own key). Flash of Light is the main heal (best healing per mana), Holy Light comes now and then. Holy Shock and Light's Vigil are yours to press (Light's Vigil before big damage, Holy Shock right after). For damage (solo, leveling) use RoninFHeal_Paladin_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Holy Paladin for WoW: Forever. Levels 1-10, 10-40, 40-60. Keys: Shift = Holy Light (Flash of Light from 40), Alt = Cleanse / Purify on the friend under the mouse (Hammer of Justice: in the DPS macro or on its own key). Flash of Light is the main heal (best healing per mana), Holy Light comes now and then. Holy Shock and Light's Vigil are yours to press (Light's Vigil before big damage, Holy Shock right after). For damage (solo, leveling) use RoninFHeal_Paladin_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
-        { FHPA, "/cast [@mouseover,help][@player]635" },
+        { FHPA, "/cast [@mouseover,help][]635" },
     } },
     { "Level 10-40", {
-        { FHPB, "/cast [@mouseover,help][@player]19750", "/cast [@mouseover,help][@player]635" },
-        { FHPB, "/cast [@mouseover,help][@player]635", "/cast [@mouseover,help][@player]19750" },
+        { FHPB, "/cast [@mouseover,help][]19750", "/cast [@mouseover,help][]635" },
+        { FHPB, "/cast [@mouseover,help][]635", "/cast [@mouseover,help][]19750" },
     } },
     { "Level 40-60", {
-        { FHPC, "/cast [@mouseover,help][@player]19750" },
-        { FHPC, "/cast [@mouseover,help][@player]19750", "/cast [@mouseover,help][@player]635" },
-        { FHPC, "/cast [@mouseover,help][@player]635", "/cast [@mouseover,help][@player]19750" },
+        { FHPC, "/cast [@mouseover,help][]19750" },
+        { FHPC, "/cast [@mouseover,help][]19750", "/cast [@mouseover,help][]635" },
+        { FHPC, "/cast [@mouseover,help][]635", "/cast [@mouseover,help][]19750" },
     } },
 })
 
 local FH_DRUID = Flat("RoninFHeal_Druid", 105,
-    "Restoration Druid for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Regrowth is the main heal, Rejuvenation now and then, Wild Growth on cooldown (it heals the group of the friend under your mouse) and Swiftmend when you have them; Healing Touch only before you learn Regrowth. Keys: Shift = Healing Touch (Regrowth from 10), Alt = Remove Curse on the friend under the mouse. Tranquility is yours to press. For damage (solo, leveling) use RoninFHeal_Druid_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Restoration Druid for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Regrowth is the main heal, Rejuvenation now and then, Wild Growth on cooldown (it heals the group of the friend under your mouse) and Swiftmend when you have them; Healing Touch only before you learn Regrowth. Keys: Shift = Healing Touch (Regrowth from 10), Alt = Remove Curse on the friend under the mouse. Tranquility is yours to press. For damage (solo, leveling) use RoninFHeal_Druid_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
-        { FHDA, "/cast [@mouseover,help][@player]5185" },
-        { FHDA, "/cast [@mouseover,help][@player]774", "/cast [@mouseover,help][@player]5185" },
+        { FHDA, "/cast [@mouseover,help][]5185" },
+        { FHDA, "/cast [@mouseover,help][]774", "/cast [@mouseover,help][]5185" },
     } },
     { "Level 10-40", {
-        { FHDB, "/cast [@mouseover,help][@player]8936", "/cast [@mouseover,help][@player]5185" },
-        { FHDB, "/cast [@mouseover,help][@player]774", "/cast [@mouseover,help][@player]8936" },
-        { FHDB, "/cast [@mouseover,help][@player]8936", "/cast [@mouseover,help][@player]774" },
+        { FHDB, "/cast [@mouseover,help][]8936", "/cast [@mouseover,help][]5185" },
+        { FHDB, "/cast [@mouseover,help][]774", "/cast [@mouseover,help][]8936" },
+        { FHDB, "/cast [@mouseover,help][]8936", "/cast [@mouseover,help][]774" },
     } },
     { "Level 40-60", {
-        { FHDB, "/cast [@mouseover,help][@player]8936" },
-        { FHDB, "/cast [@mouseover,help][@player]408120", "/cast [@mouseover,help][@player]8936" },
-        { FHDB, "/cast [@mouseover,help][@player]18562", "/cast [@mouseover,help][@player]8936" },
-        { FHDB, "/cast [@mouseover,help][@player]8936", "/cast [@mouseover,help][@player]774" },
+        { FHDB, "/cast [@mouseover,help][]8936" },
+        { FHDB, "/cast [@mouseover,help][]408120", "/cast [@mouseover,help][]8936" },
+        { FHDB, "/cast [@mouseover,help][]18562", "/cast [@mouseover,help][]8936" },
+        { FHDB, "/cast [@mouseover,help][]8936", "/cast [@mouseover,help][]774" },
     } },
 })
 
 local FH_SHAMAN = Flat("RoninFHeal_Shaman", 264,
-    "Restoration Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Riptide first when it is ready, Healing Wave is the main heal, Chain Heal from 40 (it jumps to hurt friends near the one under your mouse), Healing Stream Totem once a minute (from 20). Keys: Shift = Healing Wave (Lesser Healing Wave from 40), Ctrl = Earth Shock, Alt = Healing Stream Totem. Nature's Swiftness and Mana Tide Totem are yours to press. For damage (solo, leveling) use RoninFHeal_Shaman_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Restoration Shaman for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Riptide first when it is ready, Healing Wave is the main heal, Chain Heal from 40 (it jumps to hurt friends near the one under your mouse), Healing Stream Totem once a minute (from 20). Keys: Shift = Healing Wave (Lesser Healing Wave from 40), Ctrl = Earth Shock, Alt = Healing Stream Totem. Nature's Swiftness and Mana Tide Totem are yours to press. For damage (solo, leveling) use RoninFHeal_Shaman_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
-        { FHSA, "/cast [@mouseover,help][@player]331" },
+        { FHSA, "/cast [@mouseover,help][]331" },
     } },
     { "Level 10-40", {
-        { FHSA, "/cast [@mouseover,help][@player]408521", "/cast [@mouseover,help][@player]331" },
-        { FHSA, "/cast [@mouseover,help][@player]331", "/cast [@mouseover,help][@player]8004" },
-        { FHSA, "/castsequence [nomod] reset=60 5394, null", "/cast [@mouseover,help][@player]331" },
+        { FHSA, "/cast [@mouseover,help][]408521", "/cast [@mouseover,help][]331" },
+        { FHSA, "/cast [@mouseover,help][]331", "/cast [@mouseover,help][]8004" },
+        { FHSA, "/castsequence [nomod] reset=60 5394, null", "/cast [@mouseover,help][]331" },
     } },
     { "Level 40-60", {
-        { FHSB, "/cast [@mouseover,help][@player]408521", "/cast [@mouseover,help][@player]331" },
-        { FHSB, "/cast [@mouseover,help][@player]1064", "/cast [@mouseover,help][@player]331" },
-        { FHSB, "/cast [@mouseover,help][@player]331", "/cast [@mouseover,help][@player]1064" },
-        { FHSB, "/castsequence [nomod] reset=60 5394, null", "/cast [@mouseover,help][@player]1064" },
+        { FHSB, "/cast [@mouseover,help][]408521", "/cast [@mouseover,help][]331" },
+        { FHSB, "/cast [@mouseover,help][]1064", "/cast [@mouseover,help][]331" },
+        { FHSB, "/cast [@mouseover,help][]331", "/cast [@mouseover,help][]1064" },
+        { FHSB, "/castsequence [nomod] reset=60 5394, null", "/cast [@mouseover,help][]1064" },
     } },
 })
 
 local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
-    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic (from 18) on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic (from 18) on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
-        { FHRA, "/cast [@mouseover,help][@player]2050" },
-        { FHRA, "/cast [@mouseover,help][@player]17", "/cast [@mouseover,help][@player]139", "/cast [@mouseover,help][@player]2050" },
+        { FHRA, "/cast [@mouseover,help][]2050" },
+        { FHRA, "/cast [@mouseover,help][]17", "/cast [@mouseover,help][]139", "/cast [@mouseover,help][]2050" },
     } },
     { "Level 10-40", {
-        { FHRB, "/cast [@mouseover,help][@player]2054", "/cast [@mouseover,help][@player]2050" },
-        { FHRB, "/cast [@mouseover,help][@player]139", "/cast [@mouseover,help][@player]2054" },
-        { FHRB, "/cast [@mouseover,help][@player]17", "/cast [@mouseover,help][@player]2054" },
-        { FHRB, "/castsequence [nomod] reset=15 596, null", "/cast [@mouseover,help][@player]2054" },
+        { FHRB, "/cast [@mouseover,help][]2054", "/cast [@mouseover,help][]2050" },
+        { FHRB, "/cast [@mouseover,help][]139", "/cast [@mouseover,help][]2054" },
+        { FHRB, "/cast [@mouseover,help][]17", "/cast [@mouseover,help][]2054" },
+        { FHRB, "/castsequence [nomod] reset=15 596, null", "/cast [@mouseover,help][]2054" },
     } },
     { "Level 40-60", {
-        { FHRB, "/cast [@mouseover,help][@player]2060", "/cast [@mouseover,help][@player]2054" },
-        { FHRB, "/cast [@mouseover,help][@player]401859", "/cast [@mouseover,help][@player]2054" },
-        { FHRB, "/cast [@mouseover,help][@player]139", "/cast [@mouseover,help][@player]2060" },
-        { FHRB, "/cast [@mouseover,help][@player]17", "/cast [@mouseover,help][@player]2054" },
-        { FHRB, "/castsequence [nomod] reset=15 596, null", "/cast [@mouseover,help][@player]2060" },
+        { FHRB, "/cast [@mouseover,help][]2060", "/cast [@mouseover,help][]2054" },
+        { FHRB, "/cast [@mouseover,help][]401859", "/cast [@mouseover,help][]2054" },
+        { FHRB, "/cast [@mouseover,help][]139", "/cast [@mouseover,help][]2060" },
+        { FHRB, "/cast [@mouseover,help][]17", "/cast [@mouseover,help][]2054" },
+        { FHRB, "/castsequence [nomod] reset=15 596, null", "/cast [@mouseover,help][]2060" },
     } },
 })
 
