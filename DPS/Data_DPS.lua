@@ -1501,7 +1501,7 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
     } },
     { "Level 40-60", {
         { WLM, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { TGT, WLM, PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 412758" },
+        { TGT, WLM, PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 412758", "/cast [nomod] 686" },
         { WLM, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
         { WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
         { TGT, WLM, PETB, PATK, "/cast [nomod] 412758", "/cast [nomod] 686" },

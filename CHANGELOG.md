@@ -1,9 +1,17 @@
-RONIN - GSE SUITE 4.5.2-beta1 - 2026-12-06   (Retail pack 7.5.0, WoW: Forever pack 4.3.2)   BETA
-FIX Frost and Arcane Mage for WoW: Forever (single target + AoE): at level 1-3 the macros cast nothing, because
-   Frostbolt comes at level 4. They now cast Fireball until you learn Frostbolt. Thank you for the report!
-FIX Feral Cat for WoW: Forever, level 40-60: no more Shred in the loop. After Feral Charge (or solo) you stand in
-   front of the target, Shred failed and the macro seemed to stop. Claw now keeps the macro going; press Shred yourself
-   when you stand behind the target. Thank you for the report!
+RONIN - GSE SUITE 4.5.2 - 2026-12-06   (Retail pack 7.5.0, WoW: Forever pack 4.3.3)
+WoW: Forever, checked level by level from 1 to 60: every macro now casts something on every press at every level,
+   also "All levels (auto)" (the Default). No clean install needed for this update: /ronin, Update.
+FIX Frost and Arcane Mage (single target + AoE): at level 1-3 the macros cast nothing, because Frostbolt comes at
+   level 4. They now cast Fireball until you learn Frostbolt. Thank you for the report!
+FIX Feral Cat, level 40-60: no more Shred in the loop. After Feral Charge (or solo) you stand in front of the target,
+   Shred failed and the macro seemed to stop. Claw now keeps the macro going; press Shred yourself when you stand
+   behind the target. Thank you for the report!
+FIX Assassination and Subtlety Rogue, Shadow Priest, Arcane Mage: "All levels (auto)" moves to the 40-60 steps only
+   when you have the talent they are built on (Mutilate, Hemorrhage, Mind Flay, Arcane Blast). Without it you keep
+   the 10-40 steps, which work with trainer spells. GSE switches by itself, out of combat.
+FIX Destruction Warlock 40-60: Shadow Bolt as backup in the Conflagrate step (it did nothing without the talents).
+FIX Holy Priest heal, level 1-10: Lesser Heal as backup until Power Word: Shield (6) and Renew (8).
+Good to know: a Paladin has no attack spell before Judgement (level 4): at level 1-3 start the fight with a right click.
 
 RONIN - GSE SUITE 4.5.1 - 2026-12-04   (Retail pack 7.5.0, WoW: Forever pack 4.3.1)
 NEW Retail macros now work in EVERY client language (Chinese, German, French, Russian, Spanish...). Every spell goes

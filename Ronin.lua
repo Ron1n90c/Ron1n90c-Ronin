@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.5.2-beta1"
+local ADDON_VERSION = "4.5.2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -137,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.3.2",
+        key = "forever", world = "forever", name = "Forever", version = "4.3.3",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2957,7 +2957,8 @@ pcall(levelCheck.RegisterEvent, levelCheck, "LEARNED_SPELL_IN_TAB")
 levelCheck:SetScript("OnEvent", function(_, event, newLevel)
     if event == "LEARNED_SPELL_IN_TAB" then
         local id = tonumber(newLevel)
-        if id ~= 5487 and id ~= 9634 and id ~= 768 and id ~= 71 and id ~= 2458 then return end
+        local GATED = { [5487] = 1, [9634] = 1, [768] = 1, [71] = 1, [2458] = 1, [399956] = 1, [16511] = 1, [15407] = 1, [400574] = 1 }
+        if not GATED[id] then return end
         -- 4.5: the auto version switches by itself when GSE compiles again (new spell, level up, login, talents)
         if type(Ronin.AUTO) == "table" then
             Print(GOLD .. "New stance or form learned.|r Your Ronin macros use it by themselves (GSE switches out of combat).")

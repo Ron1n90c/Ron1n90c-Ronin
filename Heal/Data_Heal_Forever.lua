@@ -28,7 +28,7 @@ local FHDA = "/cast [mod:shift,@mouseover,help][mod:shift,@player]5185;[mod:alt,
 local FHDB = "/cast [mod:shift,@mouseover,help][mod:shift,@player]8936;[mod:alt,@mouseover,help][mod:alt,@player]2782"
 local FHSA = "/cast [mod:shift,@mouseover,help][mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]5394"
 local FHSB = "/cast [mod:shift,@mouseover,help][mod:shift,@player]8004;[mod:ctrl]8042;[mod:alt]5394"
-local FHRA = "/cast [mod:shift,@mouseover,help][mod:shift,@player]2050;[mod:alt,@mouseover,help][mod:alt,@player]527"
+local FHRA = "/cast [mod:shift,@mouseover,help][mod:shift,@player]2050"
 local FHRB = "/cast [mod:shift,@mouseover,help][mod:shift,@player]2061;[mod:alt,@mouseover,help][mod:alt,@player]527"
 local FHPX = "/cast [mod:shift,@player]635;[mod:ctrl]853"
 local FHPY = "/cast [mod:shift,@player]19750;[mod:ctrl]853"
@@ -96,11 +96,11 @@ local FH_SHAMAN = Flat("RoninFHeal_Shaman", 264,
 })
 
 local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
-    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic (from 18) on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise you. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHRA, "/cast [@mouseover,help][@player]2050" },
-        { FHRA, "/cast [@mouseover,help][@player]17", "/cast [@mouseover,help][@player]139" },
+        { FHRA, "/cast [@mouseover,help][@player]17", "/cast [@mouseover,help][@player]139", "/cast [@mouseover,help][@player]2050" },
     } },
     { "Level 10-40", {
         { FHRB, "/cast [@mouseover,help][@player]2054", "/cast [@mouseover,help][@player]2050" },

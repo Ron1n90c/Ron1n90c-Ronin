@@ -17,6 +17,11 @@ local GATE = {
     RoninForever_Warrior_AoE     = { [2] = 71, [3] = 71 },
     RoninFDPS_Warrior_Fury       = { [3] = 2458 },              -- Berserker Stance (quest at 30)
     RoninFDPS_Warrior_Fury_AoE   = { [3] = 2458 },
+    -- 4.5.2: a 40-60 range built on its talent tree's key talent waits for that talent (no talent = 10-40 steps)
+    RoninFDPS_Rogue_Assassin     = { [3] = 399956 },            -- Mutilate
+    RoninFDPS_Rogue_Subtlety     = { [3] = 16511 },             -- Hemorrhage
+    RoninFDPS_Priest             = { [3] = 15407 },             -- Mind Flay
+    RoninFDPS_Mage_Arcane        = { [3] = 400574 },            -- Arcane Blast
 }
 
 -- Proven in the pilot (keep exactly): the druid forms decide, not the level.
