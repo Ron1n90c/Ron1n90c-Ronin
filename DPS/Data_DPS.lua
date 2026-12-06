@@ -1372,7 +1372,7 @@ local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
         { CAT, CM, "/castsequence [form,nomod] reset=target/30 770, null", CLAWW },
     } },
     { "Level 40-60", {
-        { TGT, CAT, CM, "/cast [nomod] 5221", "/cast [nomod] 1082" },
+        { TGT, CAT, CM, "/cast [nomod] 1082" },   -- 4.5.2: no Shred (player report: after Feral Charge you stand in front, Shred failed and the macro "stopped")
         { CAT, CM, "/castsequence [nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 1328618", "/cast [nomod] 1082" },
         { TGT, CAT, CM, "/cast [nomod] 1322605", "/cast [nomod] 1082" },
         { CAT, CM, "/castsequence [nomod] reset=target/30 770, null", "/cast [nomod] 1082" },
@@ -1508,12 +1508,12 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
     } },
 })
 local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
-    "Arcane Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Arcane Missiles from 8, Arcane Blast from 20. Use your wand and Arcane Intellect by hand.",
+    "Arcane Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Fireball until you learn Frostbolt (level 4), Arcane Missiles from 8, Arcane Blast from 20. Use your wand and Arcane Intellect by hand.",
     {
     { "Level 1-10", {
-        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 116", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 116", "/cast [nomod] 133" },
     } },
     { "Level 10-40", {
         { TGT, MGM, "/cast [nomod] 400574", "/cast [nomod] 5143", "/cast [nomod] 116" },
@@ -1547,11 +1547,11 @@ local FFIR = Flat("RoninFDPS_Mage_Fire", 63,
     } },
 })
 local FFRO = Flat("RoninFDPS_Mage_Frost", 64,
-    "Frost Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Frostbolt, Fire Blast, Ice Barrier from 40. Ice Lance is not in the loop: press it yourself on a frozen target (after Frost Nova). Use your wand, Frost Armor and Arcane Intellect by hand.",
+    "Frost Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Fireball until you learn Frostbolt (level 4), then Frostbolt, Fire Blast, Ice Barrier from 40. Ice Lance is not in the loop: press it yourself on a frozen target (after Frost Nova). Use your wand, Frost Armor and Arcane Intellect by hand.",
     {
     { "Level 1-10", {
-        { TGT, MGM, "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 116", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116", "/cast [nomod] 133" },
     } },
     { "Level 10-40", {
         { TGT, MGM, "/cast [nomod] 116" },
@@ -1942,8 +1942,8 @@ local FFRO_AOE = Flat("RoninFDPS_Mage_Frost_AoE", 64,
     "Frost Mage AoE for WoW: Forever. Cone of Cold on cooldown, Blizzard at your mouse cursor as the filler (point the mouse at the pack); Arcane Explosion before you learn Blizzard. The macro never breaks Blizzard while it channels. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova." .. AOE_NOTE,
     {
     { "Level 1-10", {
-        { TGT, MGM, "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 116", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116", "/cast [nomod] 133" },
     } },
     { "Level 10-40", {
         { CHN, TGT, MGM, "/cast [nomod] 120", BLIZ, "/cast [nomod] 116" },
@@ -1978,8 +1978,8 @@ local FARC_AOE = Flat("RoninFDPS_Mage_Arcane_AoE", 62,
     "Arcane Mage AoE for WoW: Forever. Arcane Explosion on the pack around you (stand in it, Frost Nova on Alt to hold them), Cone of Cold on cooldown, Arcane Power from 40; Frostbolt before you learn Arcane Explosion. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova." .. AOE_NOTE,
     {
     { "Level 1-10", {
-        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 116", "/cast [nomod] 133" },
+        { TGT, MGM, "/cast [nomod] 116", "/cast [nomod] 133" },
     } },
     { "Level 10-40", {
         { TGT, MGM, AEX, "/cast [nomod] 116" },

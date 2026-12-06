@@ -1,3 +1,10 @@
+RONIN - GSE SUITE 4.5.2-beta1 - 2026-12-06   (Retail pack 7.5.0, WoW: Forever pack 4.3.2)   BETA
+FIX Frost and Arcane Mage for WoW: Forever (single target + AoE): at level 1-3 the macros cast nothing, because
+   Frostbolt comes at level 4. They now cast Fireball until you learn Frostbolt. Thank you for the report!
+FIX Feral Cat for WoW: Forever, level 40-60: no more Shred in the loop. After Feral Charge (or solo) you stand in
+   front of the target, Shred failed and the macro seemed to stop. Claw now keeps the macro going; press Shred yourself
+   when you stand behind the target. Thank you for the report!
+
 RONIN - GSE SUITE 4.5.1 - 2026-12-04   (Retail pack 7.5.0, WoW: Forever pack 4.3.1)
 NEW Retail macros now work in EVERY client language (Chinese, German, French, Russian, Spanish...). Every spell goes
    to GSE as its spell ID, like WoW: Forever already does, and GSE shows and casts it in your language.
