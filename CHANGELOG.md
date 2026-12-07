@@ -1,3 +1,7 @@
+RONIN - GSE SUITE 4.6.1-beta1 - 2026-12-07   (Retail pack 7.6.0, WoW: Forever pack 4.4.0)   BETA
+NEW /ronin log hide: no more Ronin log messages in chat. The log still counts in the background (/ronin log shows
+   it, /ronin report includes it). /ronin log show brings the messages back. Thank you for the idea!
+
 RONIN - GSE SUITE 4.6.0 - 2026-12-06   (Retail pack 7.6.0, WoW: Forever pack 4.4.0)
 Ronin: really big improvements on both worlds. Smoother macros, smarter tools, and no clean install needed any more.
 

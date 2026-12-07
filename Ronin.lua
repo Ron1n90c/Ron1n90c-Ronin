@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.6.0"
+local ADDON_VERSION = "4.6.1-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -2889,7 +2889,7 @@ function Ronin.LogRich(maxIssues, maxSeq)
     return table.concat(lines, "\n")
 end
 function Ronin.ShowLog()
-    local f = ShowCopy("Ronin log", "What the game refused while your Ronin macros ran, in your client language. /ronin log reset clears it, /ronin log off stops it.", "")
+    local f = ShowCopy("Ronin log", "What the game refused while your Ronin macros ran, in your client language. /ronin log hide: no chat messages. /ronin log reset clears it, /ronin log off stops it.", "")
     f.text = nil; f.eb:ClearFocus()
     f.sf:Hide()
     if not f.info then
@@ -2934,12 +2934,12 @@ local function LogEvent(_, event, a1, a2, a3)
         for key, issues in pairs(logFight) do
             local top, total = LogTop(issues, 1)
             local _, cnt = next(issues)
-            if total > 0 and not logHinted[key] then
+            if total > 0 and not logHinted[key] and not DB.logHide then   -- 4.6.1: /ronin log hide = no chat lines
                 local worst = 0
                 for _, v in pairs(issues) do if v > worst then worst = v end end
                 if worst >= 3 then
                     logHinted[key] = true
-                    Print(GOLD .. "Ronin log|r " .. key .. ": " .. top[1] .. ". Type |cffffffff/ronin log|r (copy it for a CurseForge comment).")
+                    Print(GOLD .. "Ronin log|r " .. key .. ": " .. top[1] .. ". Type |cffffffff/ronin log|r (copy it for a CurseForge comment), |cffffffff/ronin log hide|r stops these messages.")
                 end
             end
         end
@@ -3344,6 +3344,8 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "log" then Ronin.ShowLog(); return end
     if msg == "log debug" then Ronin.LogHookButtons(); ShowCopy("Ronin log debug", "Send this to Ron1n if /ronin log stays empty.", Ronin.LogDebug()); return end
     if msg == "log reset" then DB.log = {}; Print(GREEN .. "Ronin log cleared.|r"); return end
+    if msg == "log hide" then DB.logHide = true; Print("Ronin log: no more chat messages. It still counts in the background (/ronin log shows it, /ronin log show brings the messages back)."); return end
+    if msg == "log show" then DB.logHide = nil; Print("Ronin log: chat messages " .. GREEN .. "ON|r again."); return end
     if msg == "log off" then DB.logOff = true; Print("Ronin log " .. RED .. "OFF|r (/ronin log on starts it again)."); return end
     if msg == "log on" then DB.logOff = nil; Ronin.LogHookButtons(); Print("Ronin log " .. GREEN .. "ON|r: it counts what the game refuses while your Ronin macros run (/ronin log)."); return end
     if msg == "talents" then
@@ -3352,7 +3354,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log on / off / reset)  |  /ronin lang  step length in your language  |  /ronin guide  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin lang  step length in your language  |  /ronin guide  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)
