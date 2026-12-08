@@ -2,9 +2,13 @@
 """Post a Ronin release to Discord (webhook in the DISCORD_WEBHOOK secret). Usage: discord_post.py <tag> | test"""
 import json, os, re, sys, urllib.request
 
-hook = os.environ.get('DISCORD_WEBHOOK', '').strip()
-if not hook:
-    print('DISCORD_WEBHOOK is not set: nothing posted'); sys.exit(0)
+# every channel gets the post: DISCORD_WEBHOOK (first channel) and DISCORD_WEBHOOK_RONIN (Ron1n's own Ronin channel)
+hooks = []
+for k in ('DISCORD_WEBHOOK', 'DISCORD_WEBHOOK_RONIN'):
+    h = os.environ.get(k, '').strip()
+    if h and h not in hooks: hooks.append(h)
+if not hooks:
+    print('no Discord webhook set: nothing posted'); sys.exit(0)
 arg = sys.argv[1] if len(sys.argv) > 1 else 'test'
 CF = 'https://www.curseforge.com/wow/addons/ronin'
 SITE = 'https://ron1n.cc'
@@ -16,7 +20,9 @@ if arg == 'test':
 else:
     ver = arg.lstrip('v')
     text = open('CHANGELOG.txt', encoding='utf-8').read()
-    first = re.split(r'\n(?=RONIN - GSE SUITE \d)', text.strip())[0]
+    entries = re.split(r'\n(?=RONIN - GSE SUITE \d)', text.strip())
+    # the entry of THIS version (a repost of an older release finds its own text), else the newest
+    first = next((e for e in entries if e.startswith('RONIN - GSE SUITE %s ' % ver)), entries[0])
     lines = first.split('\n')
     head, body = lines[0], '\n'.join(lines[1:]).strip()
     if len(body) > 1500:
@@ -35,21 +41,27 @@ payload = {
     }],
     'allowed_mentions': {'parse': []},
 }
-import urllib.error
+import copy, urllib.error
 
-def send(p):
+def send(hook, p):
     req = urllib.request.Request(hook, data=json.dumps(p).encode(), headers={'Content-Type': 'application/json', 'User-Agent': 'Ronin-release'})
     with urllib.request.urlopen(req) as r:
         print('Discord:', r.status)
 
-try:
-    send(payload)
-except urllib.error.HTTPError as e:
-    body = e.read().decode('utf-8', 'replace')
-    print('Discord said:', e.code, body[:500])
-    # a webhook of a FORUM channel needs a thread: every release becomes its own forum post
-    if e.code == 400 and ('thread_name' in body or 'thread_id' in body or '220001' in body):
-        payload['thread_name'] = title[:100]
-        send(payload)
-    else:
-        raise
+failed = 0
+for n, hook in enumerate(hooks, 1):
+    p = copy.deepcopy(payload)
+    print('channel %d:' % n, end=' ')
+    try:
+        send(hook, p)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode('utf-8', 'replace')
+        print('Discord said:', e.code, body[:500])
+        # a webhook of a FORUM channel needs a thread: every release becomes its own forum post
+        if e.code == 400 and ('thread_name' in body or 'thread_id' in body or '220001' in body):
+            p['thread_name'] = title[:100]
+            try: send(hook, p)
+            except urllib.error.HTTPError as e2: print('Discord said:', e2.code); failed += 1
+        else:
+            failed += 1
+sys.exit(1 if failed else 0)

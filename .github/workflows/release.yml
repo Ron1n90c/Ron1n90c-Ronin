@@ -19,9 +19,13 @@ on:
         type: string
         default: ""
       discord_test:
-        description: "Only send a TEST post to the Discord channel (nothing else runs)"
+        description: "Only send a TEST post to the Discord channels (nothing else runs)"
         type: boolean
         default: false
+      discord_repost:
+        description: "Only post this released tag again on Discord (for example v4.6.0; nothing else runs)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -41,9 +45,18 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_test }}
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_RONIN: ${{ secrets.DISCORD_WEBHOOK_RONIN }}
         run: python3 .github/discord_post.py test
+      - name: Discord repost of a release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.discord_repost != '' }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_RONIN: ${{ secrets.DISCORD_WEBHOOK_RONIN }}
+        run: |
+          git checkout "${{ inputs.discord_repost }}" -- CHANGELOG.txt
+          python3 .github/discord_post.py "${{ inputs.discord_repost }}"
       - name: Create release tag
-        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.tag != '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.tag != '' && inputs.discord_repost == '' }}
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
@@ -62,17 +75,18 @@ jobs:
           gh workflow run release.yml --ref main -f dry_run=false -f tag="v$VER"
           echo "Started the release run for v$VER"
       - uses: BigWigsMods/packager@v2
-        if: ${{ steps.auto.outputs.release != 'no' && !(github.event_name == 'workflow_dispatch' && inputs.discord_test) }}
+        if: ${{ steps.auto.outputs.release != 'no' && !(github.event_name == 'workflow_dispatch' && (inputs.discord_test || inputs.discord_repost != '')) }}
         with:
           args: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '-d' || '' }} -p ${{ vars.CF_PROJECT_ID }}
-      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && !inputs.discord_test && inputs.discord_repost == '' }}
         uses: actions/upload-artifact@v4
         with:
           name: Ronin-dry-run
           path: .release/*.zip
       # Full releases only (no "-beta" tag): one post in Ron1n's creator channel after the CurseForge upload.
       - name: Announce on Discord
-        if: ${{ success() && github.event_name == 'workflow_dispatch' && !inputs.dry_run && !inputs.discord_test && inputs.tag != '' && !contains(inputs.tag, '-beta') }}
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && !inputs.dry_run && !inputs.discord_test && inputs.discord_repost == '' && inputs.tag != '' && !contains(inputs.tag, '-beta') }}
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_RONIN: ${{ secrets.DISCORD_WEBHOOK_RONIN }}
         run: python3 .github/discord_post.py "${{ inputs.tag }}"
