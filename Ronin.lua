@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.6.1-beta2"
+local ADDON_VERSION = "4.6.1-beta3"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -3164,6 +3164,16 @@ local function Usable(id)
     end
     return nil
 end
+-- nil = no charges (normal cooldown spell), true = every charge is full, false = recharging or unreadable
+local function ChargesFull(id)
+    if type(C_Spell) ~= "table" or type(C_Spell.GetSpellCharges) ~= "function" then return nil end
+    local ok, ch = pcall(C_Spell.GetSpellCharges, id)
+    if not ok or type(ch) ~= "table" then return nil end
+    local mx, cur = ch.maxCharges, ch.currentCharges
+    if mx == nil or Secret(mx) or type(mx) ~= "number" or mx <= 1 then return nil end
+    if cur == nil or Secret(cur) or type(cur) ~= "number" then return false end
+    return cur >= mx
+end
 function Ronin.RnpSample(key)
     if not LogOn() or not key then return end
     local now = Now()
@@ -3200,6 +3210,13 @@ function Ronin.RnpSample(key)
                 -- usable hidden by the client: the cooldown alone decides (marked in the log text)
                 if use == nil then b.rnpNoUse = true; use = true end
                 ok = (left <= 0.05) and use
+                -- beta3: a spell with charges (Fracture, Throw Glaive, Blood Boil, Purifying Brew) has a charge
+                -- ready most of the fight while the next one recharges: that is no waste. It only waits when
+                -- ALL charges are full (the recharge is lost); unreadable charges = not counted.
+                if ok then
+                    local full = ChargesFull(id)
+                    if full ~= nil then ok = full end
+                end
             end
         end
         st.ready[id] = ok or nil

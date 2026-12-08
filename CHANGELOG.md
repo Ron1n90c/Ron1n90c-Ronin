@@ -1,3 +1,14 @@
+RONIN - GSE SUITE 4.6.1-beta3 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
+Vengeance Demon Hunter, both hero trees, all versions (from your logs + the combat simulator):
+ - Aldrachi Reaver now uses Metamorphosis in its cooldown step (it was missing outside Delve / Beginner).
+ - Soul Cleave before Fracture in two steps, Fel Devastation only in the cooldown step: more Fury for Soul Cleave.
+ - Simulator: Aldrachi Mythic+ 66% -> 79%, Raid 69% -> 82%, Delve 73% -> 80%; Annihilator Mythic+ 67% -> 69%,
+   Raid 69% -> 72%.
+/ronin log "ready but not pressed": spells with charges (Fracture, Throw Glaive, Blood Boil, Purifying Brew) count only
+   when ALL charges are full. One charge left while the next one recharges is no waste.
+Tanks checked with the simulator: Brewmaster (Blackout Kick higher) and Blood (Blood Boil higher) stay as they are:
+   higher would cost Breath of Fire / Marrowrend.
+
 RONIN - GSE SUITE 4.6.1-beta2 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
 NEW Rogue for Retail (you asked for it!): Assassination (Fatebound), Outlaw (Trickster) and Subtlety (Trickster +
    Deathstalker), each with a single target and an AoE macro and all five versions (Mythic+, Raid, Delve, Beginner,
