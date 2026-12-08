@@ -124,6 +124,9 @@ local D_BAL = { S("Barkskin", "c") }
 local C_WART = { stop = false, util = { "/cast [mod:shift]Impending Victory;[mod:alt]Storm Bolt" } }
 local D_WART = { S("Rallying Cry", "c") }
 
+local C_ROG = { stop = false, util = { "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot" } }
+local D_ROG = { S("Evasion", "c") }
+
 local C_LOCK = { gate = "nochanneling", stop = false, util = { "/cast [mod:shift]Drain Life;[mod:alt]Mortal Coil" } }
 local D_LOCK = { S("Unending Resolve", "c") }
 
@@ -929,6 +932,118 @@ Retail.RoninDPS_Bal_Elune_AoE = DPS("RoninDPS_Bal_Elune_AoE", 102, C_BAL, {
     { S("Celestial Alignment", "c"), S("Starfall"), S("Starfire") },
 })
 
+Retail.RoninDPS_Rogue_Assa_Fateb = DPS("RoninDPS_Rogue_Assa_Fateb", 259, C_ROG, {
+    { R("/castsequence [nomod] reset=16/target Garrote, Null, Null"), S("Mutilate") },
+    { S("Envenom"), S("Mutilate") },
+    { R("/castsequence [nomod] reset=20/target Rupture, Null, Null"), S("Kingsbane"), S("Envenom"), S("Mutilate") },
+    { S("Shiv"), S("Mutilate") },
+    { S("Envenom"), S("Mutilate") },
+    { S("Deathmark", "c"), S("Thistle Tea", "c"), S("Kingsbane"), S("Envenom"), S("Mutilate") },
+}, { S("Evasion", "c"), S("Mutilate") }, "Assassination Rogue, Fatebound. Garrote and Rupture kept up, Mutilate builds, Envenom as the finisher, Kingsbane and Shiv on cooldown, Deathmark and Thistle Tea as cooldowns. AoE: Fan of Knives builds, Crimson Tempest spreads the bleed. Stealth openers (Ambush, Vanish for Improved Garrote) and your poisons by hand. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { R("/castsequence [nomod] reset=16/target Garrote, Null, Null"), S("Mutilate") },
+    { S("Envenom"), S("Mutilate") },
+    { R("/castsequence [nomod] reset=20/target Rupture, Null, Null"), S("Envenom"), S("Mutilate") },
+    { S("Deathmark", "c"), S("Envenom"), S("Mutilate") },
+})
+
+Retail.RoninDPS_Rogue_Assa_FB_AoE = DPS("RoninDPS_Rogue_Assa_FB_AoE", 259, C_ROG, {
+    { R("/castsequence [nomod] reset=16/target Garrote, Null, Null"), S("Fan of Knives") },
+    { S("Crimson Tempest"), S("Fan of Knives") },
+    { R("/castsequence [nomod] reset=20/target Rupture, Null, Null"), S("Kingsbane"), S("Envenom"), S("Fan of Knives") },
+    { S("Shiv"), S("Fan of Knives") },
+    { S("Envenom"), S("Fan of Knives") },
+    { S("Deathmark", "c"), S("Thistle Tea", "c"), S("Kingsbane"), S("Crimson Tempest"), S("Fan of Knives") },
+}, { S("Evasion", "c"), S("Fan of Knives") }, "Assassination Rogue, Fatebound. Garrote and Rupture kept up, Mutilate builds, Envenom as the finisher, Kingsbane and Shiv on cooldown, Deathmark and Thistle Tea as cooldowns. AoE: Fan of Knives builds, Crimson Tempest spreads the bleed. Stealth openers (Ambush, Vanish for Improved Garrote) and your poisons by hand. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Rogue_Assa_Fateb (Talents button in /ronin). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { R("/castsequence [nomod] reset=16/target Garrote, Null, Null"), S("Fan of Knives") },
+    { S("Crimson Tempest"), S("Fan of Knives") },
+    { R("/castsequence [nomod] reset=20/target Rupture, Null, Null"), S("Envenom"), S("Fan of Knives") },
+    { S("Deathmark", "c"), S("Fan of Knives") },
+})
+
+Retail.RoninDPS_Rogue_Out_Trickst = DPS("RoninDPS_Rogue_Out_Trickst", 260, C_ROG, {
+    { S("Roll the Bones"), S("Between the Eyes"), S("Dispatch"), S("Sinister Strike") },
+    { S("Sinister Strike") },
+    { S("Blade Rush"), S("Between the Eyes"), S("Dispatch"), S("Sinister Strike") },
+    { S("Keep It Rolling"), S("Pistol Shot"), S("Sinister Strike") },
+    { S("Dispatch"), S("Sinister Strike") },
+    { S("Adrenaline Rush", "c"), S("Killing Spree", "c"), S("Preparation", "c"), S("Between the Eyes"), S("Sinister Strike") },
+}, { S("Evasion", "c"), S("Sinister Strike") }, "Outlaw Rogue, Trickster. Roll the Bones and Keep It Rolling, Sinister Strike builds, Between the Eyes and Dispatch (Coup de Grace when it is charged) as finishers, Blade Rush, Pistol Shot on Opportunity, Adrenaline Rush with Killing Spree. AoE: Blade Flurry first. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Roll the Bones"), S("Between the Eyes"), S("Dispatch"), S("Sinister Strike") },
+    { S("Pistol Shot"), S("Sinister Strike") },
+    { S("Dispatch"), S("Sinister Strike") },
+    { S("Adrenaline Rush", "c"), S("Sinister Strike") },
+})
+
+Retail.RoninDPS_Rogue_Out_Trick_AoE = DPS("RoninDPS_Rogue_Out_Trick_AoE", 260, C_ROG, {
+    { S("Blade Flurry"), S("Roll the Bones"), S("Between the Eyes"), S("Sinister Strike") },
+    { S("Sinister Strike") },
+    { S("Blade Rush"), S("Blade Flurry"), S("Dispatch"), S("Sinister Strike") },
+    { S("Keep It Rolling"), S("Pistol Shot"), S("Sinister Strike") },
+    { S("Dispatch"), S("Sinister Strike") },
+    { S("Adrenaline Rush", "c"), S("Killing Spree", "c"), S("Preparation", "c"), S("Between the Eyes"), S("Sinister Strike") },
+}, { S("Evasion", "c"), S("Sinister Strike") }, "Outlaw Rogue, Trickster. Roll the Bones and Keep It Rolling, Sinister Strike builds, Between the Eyes and Dispatch (Coup de Grace when it is charged) as finishers, Blade Rush, Pistol Shot on Opportunity, Adrenaline Rush with Killing Spree. AoE: Blade Flurry first. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Rogue_Out_Trickst (Talents button in /ronin). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Blade Flurry"), S("Roll the Bones"), S("Sinister Strike") },
+    { S("Between the Eyes"), S("Dispatch"), S("Sinister Strike") },
+    { S("Dispatch"), S("Sinister Strike") },
+    { S("Adrenaline Rush", "c"), S("Sinister Strike") },
+})
+
+Retail.RoninDPS_Rogue_Sub_Trickst = DPS("RoninDPS_Rogue_Sub_Trickst", 261, C_ROG, {
+    { S("Shadowstrike"), S("Eviscerate"), S("Backstab") },
+    { S("Backstab") },
+    { S("Secret Technique"), S("Eviscerate"), S("Shadowstrike"), S("Backstab") },
+    { S("Backstab") },
+    { S("Goremaw's Bite"), S("Eviscerate"), S("Backstab") },
+    { S("Shadow Blades", "c"), S("Shadow Dance", "c"), S("Shadowstrike"), S("Backstab") },
+}, { S("Evasion", "c"), S("Backstab") }, "Subtlety Rogue, Trickster. Shadow Dance and Shadow Blades as cooldowns, Shadowstrike in Shadow Dance, Backstab outside, Secret Technique, Eviscerate (Coup de Grace when it is charged) as the finisher. AoE: Shuriken Storm and Black Powder. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Shadowstrike"), S("Eviscerate"), S("Backstab") },
+    { S("Backstab") },
+    { S("Secret Technique"), S("Eviscerate"), S("Backstab") },
+    { S("Shadow Dance", "c"), S("Shadowstrike"), S("Backstab") },
+})
+
+Retail.RoninDPS_Rogue_Sub_Trick_AoE = DPS("RoninDPS_Rogue_Sub_Trick_AoE", 261, C_ROG, {
+    { S("Shadowstrike"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shuriken Storm") },
+    { S("Secret Technique"), S("Black Powder"), S("Shadowstrike"), S("Shuriken Storm") },
+    { S("Shuriken Storm") },
+    { S("Goremaw's Bite"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shadow Blades", "c"), S("Shadow Dance", "c"), S("Shadowstrike"), S("Shuriken Storm") },
+}, { S("Evasion", "c"), S("Shuriken Storm") }, "Subtlety Rogue, Trickster. Shadow Dance and Shadow Blades as cooldowns, Shadowstrike in Shadow Dance, Backstab outside, Secret Technique, Eviscerate (Coup de Grace when it is charged) as the finisher. AoE: Shuriken Storm and Black Powder. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Rogue_Sub_Trickst (Talents button in /ronin). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Shadowstrike"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shuriken Storm") },
+    { S("Secret Technique"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shadow Dance", "c"), S("Shuriken Storm") },
+})
+
+Retail.RoninDPS_Rogue_Sub_Deathst = DPS("RoninDPS_Rogue_Sub_Deathst", 261, C_ROG, {
+    { S("Shadowstrike"), S("Eviscerate"), S("Backstab") },
+    { S("Backstab") },
+    { S("Secret Technique"), S("Eviscerate"), S("Shadowstrike"), S("Backstab") },
+    { S("Backstab") },
+    { S("Goremaw's Bite"), S("Eviscerate"), S("Backstab") },
+    { S("Shadow Blades", "c"), S("Shadow Dance", "c"), S("Shadowstrike"), S("Backstab") },
+}, { S("Evasion", "c"), S("Backstab") }, "Subtlety Rogue, Deathstalker. Deathstalker's Mark from your Stealth opener, Shadow Dance and Shadow Blades, Shadowstrike in Shadow Dance, Secret Technique, Eviscerate as the finisher. AoE: Shuriken Storm and Black Powder. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Shadowstrike"), S("Eviscerate"), S("Backstab") },
+    { S("Backstab") },
+    { S("Secret Technique"), S("Eviscerate"), S("Backstab") },
+    { S("Shadow Dance", "c"), S("Shadowstrike"), S("Backstab") },
+})
+
+Retail.RoninDPS_Rogue_Sub_DS_AoE = DPS("RoninDPS_Rogue_Sub_DS_AoE", 261, C_ROG, {
+    { S("Shadowstrike"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shuriken Storm") },
+    { S("Secret Technique"), S("Black Powder"), S("Shadowstrike"), S("Shuriken Storm") },
+    { S("Shuriken Storm") },
+    { S("Goremaw's Bite"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shadow Blades", "c"), S("Shadow Dance", "c"), S("Shadowstrike"), S("Shuriken Storm") },
+}, { S("Evasion", "c"), S("Shuriken Storm") }, "Subtlety Rogue, Deathstalker. Deathstalker's Mark from your Stealth opener, Shadow Dance and Shadow Blades, Shadowstrike in Shadow Dance, Secret Technique, Eviscerate as the finisher. AoE: Shuriken Storm and Black Powder. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Rogue_Sub_Deathst (Talents button in /ronin). Keys: Shift = Crimson Vial, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
+    { S("Shadowstrike"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shuriken Storm") },
+    { S("Secret Technique"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Shadow Dance", "c"), S("Shuriken Storm") },
+})
+
 Retail.RoninDPS_Aff_Hellcaller = DPS("RoninDPS_Aff_Hellcaller", 265, C_LOCKA, {
     { S("Haunt"), S("Summon Darkglare", "c"), S("Malevolence", "c"), S("Shadow Bolt") },
     { S("Agony", "s"), S("Wither", "s"), S("Shadow Bolt") },
@@ -1353,7 +1468,7 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
     } },
 })
 
--- DRUID CAT (made from RoninForever_Druid): caster below the Cat Form, then Claw/Shred, Rake, Rip, Ferocious Bite.
+-- DRUID CAT (made from RoninForever_Druid): caster below the Cat Form, then Claw, Rake, Rip, Ferocious Bite (short chains: finishers in short fights too).
 local CM  = "/cast [mod:shift,@player]5185;[mod:ctrl]1238122"
 -- 4.4.3: [noform] only (form numbers count only the forms you HAVE: without Aquatic Form, Cat is 2 and [noform:3] toggled you out)
 local CAT = "/cast [noform] 768"
@@ -1361,7 +1476,7 @@ local CMA = "/cast [mod:shift,@player]5185;[mod:alt]339"
 -- Claw in Cat Form, Wrath before you have it (one line, so a press never does nothing)
 local CLAWW = "/cast [form,nomod] 1082; [nomod] 5176"
 local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
-    "Feral Cat for WoW: Forever. Levels 1-10 (caster: Moonfire, Wrath), 10-40, 40-60. Cat Form comes at 20: until then the macro keeps casting Moonfire and Wrath. Keys: Shift = Healing Touch, Ctrl = Feral Charge (Alt = Entangling Roots as a caster).",
+    "Feral Cat for WoW: Forever. Levels 1-10 (caster: Moonfire, Wrath), 10-40, 40-60. Cat Form comes at 20: until then the macro keeps casting Moonfire and Wrath. In Cat Form: Ferocious Bite after two Claws, Rake and Rip on every target. Keys: Shift = Healing Touch, Ctrl = Feral Charge (Alt = Entangling Roots as a caster).",
     {
     { "Level 1-10", {
         { TGT, CMA, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
@@ -1369,13 +1484,17 @@ local FDRU = Flat("RoninFDPS_Druid_Cat", 103,
     } },
     { "Level 10-40", {
         { TGT, CAT, CM, "/castsequence [noform,nomod] reset=target 8921, 5176, 5176, 5176", CLAWW },
-        { CM, "/castsequence [form,nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 1328618", CLAWW },
+        -- 4.6.1 (player report: Rip / Ferocious Bite never came): the long chain started again on every new target and
+        -- reached its finishers only in long fights. Short chains: Ferocious Bite after 2 Claws, Rake then Rip.
+        { CM, "/castsequence [form,nomod] reset=target 1082, 1082, 1328618", CLAWW },
+        { CAT, CM, "/castsequence [form,nomod] reset=target/30 1822, 1082, 1079", CLAWW },
         { TGT, CAT, CM, "/cast [form,nomod] 1322605", CLAWW },
         { CAT, CM, "/castsequence [form,nomod] reset=target/30 770, null", CLAWW },
     } },
     { "Level 40-60", {
         { TGT, CAT, CM, "/cast [nomod] 1082" },   -- 4.5.2: no Shred (player report: after Feral Charge you stand in front, Shred failed and the macro "stopped")
-        { CAT, CM, "/castsequence [nomod] reset=target/30 1822, 1082, 1082, 1082, 1079, 1082, 1082, 1082, 1328618", "/cast [nomod] 1082" },
+        { CAT, CM, "/castsequence [nomod] reset=target 1082, 1082, 1328618", "/cast [nomod] 1082" },
+        { CAT, CM, "/castsequence [nomod] reset=target/30 1822, 1082, 1079", "/cast [nomod] 1082" },
         { TGT, CAT, CM, "/cast [nomod] 1322605", "/cast [nomod] 1082" },
         { CAT, CM, "/castsequence [nomod] reset=target/30 770, null", "/cast [nomod] 1082" },
     } },

@@ -1,3 +1,12 @@
+RONIN - GSE SUITE 4.6.1-beta2 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
+NEW Rogue for Retail (you asked for it!): Assassination (Fatebound), Outlaw (Trickster) and Subtlety (Trickster +
+   Deathstalker), each with a single target and an AoE macro and all five versions (Mythic+, Raid, Delve, Beginner,
+   Leveling). Talents button with the build each macro is made for. Tested in the combat simulator before release.
+   Keys: Shift = Crimson Vial, Alt = Kidney Shot, Kick on its own key. Stealth openers and poisons by hand.
+FIX Feral Cat for WoW: Forever: Rip and Ferocious Bite came only in long fights (the finisher chain started again on
+   every new target). Now Ferocious Bite comes after two Claws, and Rake and Rip on every target. Thanks for the report!
+NEW /ronin log hide (from beta1): no Ronin log messages in chat, the log still counts.
+
 RONIN - GSE SUITE 4.6.1-beta1 - 2026-12-07   (Retail pack 7.6.0, WoW: Forever pack 4.4.0)   BETA
 NEW /ronin log hide: no more Ronin log messages in chat. The log still counts in the background (/ronin log shows
    it, /ronin report includes it). /ronin log show brings the messages back. Thank you for the idea!
