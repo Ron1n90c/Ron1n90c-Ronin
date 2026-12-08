@@ -1,3 +1,10 @@
+RONIN - GSE SUITE 4.6.1-beta4 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
+Vengeance Demon Hunter (your report: "it does not press enough"):
+ - Annihilator: every step now ends with Felblade + Throw Glaive, so a press always has something to cast when Fury is
+   low and Fracture recharges (step 1, the most pressed one, had neither). Felblade was ready but waiting 41 s/min.
+   Simulator: presses that cast nothing Mythic+ 18% -> 16%, Beginner 26% -> 18%, Raid 13% -> 11%; damage the same.
+ - Leveling (both hero trees): Throw Glaive in every step, Felblade in two: presses that cast nothing 37% -> 26%.
+
 RONIN - GSE SUITE 4.6.1-beta3 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
 Vengeance Demon Hunter, both hero trees, all versions (from your logs + the combat simulator):
  - Aldrachi Reaver now uses Metamorphosis in its cooldown step (it was missing outside Delve / Beginner).

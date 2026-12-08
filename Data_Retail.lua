@@ -323,11 +323,11 @@ local DH_CS_ALDRACHI = {
     { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Soul Carver", "c"), S("Felblade"), S("Fracture") },   -- 4.6.1: Meta in (255 letters: Throw Glaive out here)
 }
 local DH_CS_ANNIHILATOR = {
-    { S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },   -- 4.6.1: Fel Devastation only in the cooldown step
-    { S("Soul Carver"), S("Sigil of Spite", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
-    { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
-    { S("Immolation Aura"), S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },   -- 4.4.3: Immolation Aura waited behind Fel Devastation
-    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Throw Glaive") },
+    { S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
+    { S("Soul Carver"), S("Sigil of Spite", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
+    { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Felblade"), S("Throw Glaive") },
+    { S("Immolation Aura"), S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Felblade"), S("Throw Glaive") },
     { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Felblade"), S("Throw Glaive"), S("Fracture") },
 }
 -- 4.3.0 talents-first: Soul Carver is in the Raid builds only (top Mythic+ players skip it).
@@ -402,10 +402,10 @@ local LV_BREW = {
     { S("Chi Burst"), S("Spinning Crane Kick"), S("Tiger Palm") },
 }
 local LV_DH = {
-    { S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
-    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
-    { S("Fel Devastation"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
-    { S("Fel Devastation", "c"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") },
+    { S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },   -- 4.6.1-beta4: Felblade + Throw Glaive end every step (no dead presses)
+    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Fel Devastation"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Fel Devastation", "c"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
 }
 local LV_DK = {
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
