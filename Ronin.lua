@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.6.1-beta4"
+local ADDON_VERSION = "4.6.1-beta5"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -209,8 +209,8 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Subtlety Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Subtlety" }, icon = "Interface\\Icons\\Ability_Stealth" },
             { name = "Enhancement Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Enh", "RoninFDPS_Shaman_Enh_AoE" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
             { name = "Elemental Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Ele", "RoninFDPS_Shaman_Ele_AoE" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
-            { name = "Affliction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Aff", "RoninFDPS_Warlock_Aff_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
-            { name = "Demonology Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Demo", "RoninFDPS_Warlock_Demo_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
+            { name = "Affliction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE, + Wand)", seqs = { "RoninFDPS_Warlock_Aff", "RoninFDPS_Warlock_Aff_AoE", "RoninFDPS_Warlock_Aff_Wand" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
+            { name = "Demonology Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE, + Wand)", seqs = { "RoninFDPS_Warlock_Demo", "RoninFDPS_Warlock_Demo_AoE", "RoninFDPS_Warlock_Demo_Wand" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
             { name = "Destruction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Destro", "RoninFDPS_Warlock_Destro_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
             { name = "Arms Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior", "RoninFDPS_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_OffensiveStance" },
             { name = "Fury Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior_Fury", "RoninFDPS_Warrior_Fury_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },

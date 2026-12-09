@@ -1,3 +1,8 @@
+RONIN - GSE SUITE 4.6.1-beta5 - 2026-12-09   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
+WoW: Forever, new: Warlock WAND macros for Affliction and Demonology (leveling, saves mana). Your DoTs once per target,
+   your demon on it, then the wand (Shadow Bolt if you have no wand). In the same row as the Affliction / Demonology
+   macros. All levels (auto), same keys.
+
 RONIN - GSE SUITE 4.6.1-beta4 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
 Vengeance Demon Hunter (your report: "it does not press enough"):
  - Annihilator: every step now ends with Felblade + Throw Glaive, so a press always has something to cast when Fury is

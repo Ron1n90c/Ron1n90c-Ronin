@@ -1628,6 +1628,61 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
         { TGT, WLM, PETB, PATK, "/cast [nomod] 412758", "/cast [nomod] 686" },
     } },
 })
+-- 4.6.1 (Ron1n, 9 Dec 2026): Warlock WAND macros for leveling (Affliction, Demonology). DoTs once per target, the demon
+-- on the target, then the wand (Shadow Bolt when you have no wand): the classic mana-saving way to level a Warlock.
+-- Same keys as the main macro. The wand line keeps "!Shoot" so a press never stops the wand that is already firing.
+local WANDW = {}   -- one local only (Lua: max 200 locals in the file)
+do
+local WWND = "/cast [nomod,equipped:Wands]!5019;[nomod]686"
+local TGTW = "/targetenemy [noharm][dead]"
+local WLW  = "/cast [mod:shift]689;[mod:ctrl]6789"   -- shorter keys: German names must fit 255 (no Rain of Fire in a wand macro)
+local WDC  = "/castsequence [nomod] reset=target/18 172, null"
+local WDA  = "/castsequence [nomod] reset=target/24 980, null"
+local WDI  = "/castsequence [nomod] reset=target/15 348, null"
+local WD1 = { "Level 1-10", {
+        { TGTW, WLW, PATK, WDC, WWND },
+        { TGTW, WLW, PETA, PATK, WWND },
+        { TGTW, WLW, PATK, WDI, WWND },
+        { TGTW, WLW, PATK, WDA, WWND },
+    } }
+WANDW.aff = Flat("RoninFDPS_Warlock_Aff_Wand", 265,
+    "Affliction Warlock WAND for WoW: Forever (leveling, saves mana). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil. Corruption, Bane of Agony and Siphon Life once per target, your demon on it, then your wand (Shadow Bolt if you have no wand). Life Tap by hand. For faster kills use the normal Affliction macro.",
+    {
+    WD1,
+    { "Level 10-40", {
+        { LCH, TGTW, WLW, WDC, WWND },
+        { LCH, TGTW, WLW, WDA, WWND },
+        { LCH, TGTW, WLW, "/castsequence [nomod] reset=target/30 18265, null", WWND },
+        { LCH, TGTW, WLW, PETB, PATK, WWND },
+    } },
+    { "Level 40-60", {
+        { LCH, TGTW, WLW, WDC, WWND },
+        { LCH, TGTW, WLW, WDA, WWND },
+        { LCH, TGTW, WLW, "/castsequence [nomod] reset=target/30 18265, null", WWND },
+        { LCH, TGTW, WLW, "/castsequence [nomod] reset=target/60 440892, null", WWND },
+        { LCH, TGTW, WLW, PETB, PATK, WWND },
+    } },
+})
+WANDW.demo = Flat("RoninFDPS_Warlock_Demo_Wand", 266,
+    "Demonology Warlock WAND for WoW: Forever (leveling, saves mana). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil. Corruption, Immolate and Bane of Agony once per target, your Voidwalker on it, then your wand (Shadow Bolt if you have no wand). Soul Link is refreshed out of combat. Life Tap by hand. For faster kills use the normal Demonology macro.",
+    {
+    WD1,
+    { "Level 10-40", {
+        { LCH, TGTW, WLW, PATK, WDC, WWND },
+        { LCH, TGTW, WLW, PETB, PATK, WWND },
+        { LCH, TGTW, WLW, PATK, WDI, WWND },
+        { LCH, TGTW, WLW, PATK, WDA, WWND },
+        { LCH, TGTW, WLW, "/castsequence [nomod] reset=combat 19028, null", WWND },
+    } },
+    { "Level 40-60", {
+        { LCH, TGTW, WLW, PATK, WDC, WWND },
+        { LCH, TGTW, WLW, PETB, PATK, WWND },
+        { LCH, TGTW, WLW, PATK, WDI, WWND },
+        { LCH, TGTW, WLW, PATK, WDA, WWND },
+        { LCH, TGTW, WLW, "/castsequence [nomod] reset=combat 19028, null", WWND },
+    } },
+})
+end
 local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
     "Arcane Mage for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. Fireball until you learn Frostbolt (level 4), Arcane Missiles from 8, Arcane Blast from 20. Use your wand and Arcane Intellect by hand.",
     {
@@ -2241,6 +2296,8 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Warlock_Aff = FAFF,
     RoninFDPS_Warlock_Demo = FDEM,
     RoninFDPS_Warlock_Destro = FDES,
+    RoninFDPS_Warlock_Aff_Wand = WANDW.aff,
+    RoninFDPS_Warlock_Demo_Wand = WANDW.demo,
     RoninFDPS_Mage_Arcane = FARC,
     RoninFDPS_Mage_Fire   = FFIR,
     RoninFDPS_Mage_Frost  = FFRO,
