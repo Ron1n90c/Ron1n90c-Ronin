@@ -296,7 +296,7 @@ local DK_SANLAYN_AIO = {
 local DK_SANLAYN_AIO_BS = {
     { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart  Strike, Heart  Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
-    { S("Marrowrend"), S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2: Marrowrend before DnD (Bone Shield fell off in game: 2 runes never free)
+    { S("Death and Decay", "p"), S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2-beta2: DnD (a cooldown) first, then Marrowrend before Heart Strike: in game a spell that fails for RESOURCES ends the press (beta1 never cast DnD)
     { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- 4.4.0: Dancing Rune Weapon was missing
     { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
@@ -316,7 +316,7 @@ local DK_DEATHBRINGER_CS = {
 local DK_DEATHBRINGER_CS_BS = {
     { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart Strike, Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
-    { S("Marrowrend"), S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2: Marrowrend before DnD
+    { S("Death and Decay", "p"), S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2-beta2: DnD (a cooldown) first, then Marrowrend before Heart Strike: in game a spell that fails for RESOURCES ends the press (beta1 never cast DnD)
     { S("Reaper's Mark"), S("Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Heart Strike, Heart Strike, Blood Boil"), S("Death Strike") },
     { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Marrowrend"), S("Heart Strike") },

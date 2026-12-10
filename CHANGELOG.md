@@ -1,3 +1,7 @@
+RONIN - GSE SUITE 4.6.2-beta2 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
+Blood Death Knight (Ron1n's dummy log on beta1): Bone Shield 71% -> 98%, but Death and Decay was never cast. The step
+   now starts with Death and Decay, then Marrowrend, then Heart Strike: Bone Shield stays up and DnD is back.
+
 RONIN - GSE SUITE 4.6.2-beta1 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
 New: News button on the welcome screen (and /ronin news): what is new in this version, one line each, in the Ronin
    style. A gold NEW mark shows until you open it once.
