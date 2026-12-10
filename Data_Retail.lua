@@ -292,6 +292,15 @@ local DK_SANLAYN_AIO = {
     { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
 }
+-- 4.6.2 (Ron1n combat logs 10 Dec 2026): Mythic+, Delve and Beginner keep Bone Shield up (Marrowrend before DnD); Raid keeps the old list.
+local DK_SANLAYN_AIO_BS = {
+    { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart  Strike, Heart  Strike"), S("Blood Boil") },
+    { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
+    { S("Marrowrend"), S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2: Marrowrend before DnD (Bone Shield fell off in game: 2 runes never free)
+    { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- 4.4.0: Dancing Rune Weapon was missing
+    { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
+    { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
+}
 
 -- DEATHBRINGER in the same castsequence style (Reaper's Mark instead of Raise
 -- Dead's slot priority; plain "Heart Strike" because Deathbringer has no
@@ -300,6 +309,14 @@ local DK_DEATHBRINGER_CS = {
     { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart Strike, Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
     { S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },
+    { S("Reaper's Mark"), S("Heart Strike"), S("Blood Boil") },
+    { R("/castsequence reset=4 Heart Strike, Heart Strike, Blood Boil"), S("Death Strike") },
+    { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Marrowrend"), S("Heart Strike") },
+}
+local DK_DEATHBRINGER_CS_BS = {
+    { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart Strike, Heart Strike"), S("Blood Boil") },
+    { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
+    { S("Marrowrend"), S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2: Marrowrend before DnD
     { S("Reaper's Mark"), S("Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Heart Strike, Heart Strike, Blood Boil"), S("Death Strike") },
     { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Marrowrend"), S("Heart Strike") },
@@ -371,8 +388,8 @@ Ronin.RetailSequences = {
     RoninWarrior_Colossus       = Seq("RoninWarrior_Colossus",       73,  WARRIOR,     WAR_COLOSSUS,    WAR_COLOSSUS,    nil, Beginner(WAR_COLOSSUS, DEF_WAR), DEF_WAR),
     RoninDH_Vengeance_Aldrachi    = Seq("RoninDH_Vengeance_Aldrachi",    581, DEMONHUNTER, DH_CS_ALDRACHI_M,    DH_CS_ALDRACHI,    nil, Beginner(DH_CS_ALDRACHI_M, DEF_DH_ALD), DEF_DH_ALD),
     RoninDH_Vengeance_Annihil     = Seq("RoninDH_Vengeance_Annihil", 581, DEMONHUNTER, DH_CS_ANNIHILATOR_M, DH_CS_ANNIHILATOR, nil, Beginner(DH_CS_ANNIHILATOR_M, DEF_DH_ANN), DEF_DH_ANN),
-    RoninDK_Blood_Deathbringer = Seq("RoninDK_Blood_Deathbringer", 250, DEATHKNIGHT, DK_DEATHBRINGER_CS, DK_DEATHBRINGER_CS, nil, Beginner(DK_DEATHBRINGER_CS, DEF_DK), DEF_DK),
-    RoninDK_Blood_Sanlayn      = Seq("RoninDK_Blood_Sanlayn",       250, DEATHKNIGHT, DK_SANLAYN_AIO,  DK_SANLAYN_AIO,  nil, Beginner(DK_SANLAYN_AIO, DEF_DK), DEF_DK),
+    RoninDK_Blood_Deathbringer = Seq("RoninDK_Blood_Deathbringer", 250, DEATHKNIGHT, DK_DEATHBRINGER_CS_BS, DK_DEATHBRINGER_CS, nil, Beginner(DK_DEATHBRINGER_CS_BS, DEF_DK), DEF_DK),
+    RoninDK_Blood_Sanlayn      = Seq("RoninDK_Blood_Sanlayn",       250, DEATHKNIGHT, DK_SANLAYN_AIO_BS, DK_SANLAYN_AIO, nil, Beginner(DK_SANLAYN_AIO_BS, DEF_DK), DEF_DK),
 }
 
 -- ---------------------------------------------------------------------------

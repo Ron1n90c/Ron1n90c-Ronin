@@ -1,3 +1,11 @@
+RONIN - GSE SUITE 4.6.2-beta1 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
+New: News button on the welcome screen (and /ronin news): what is new in this version, one line each, in the Ronin
+   style. A gold NEW mark shows until you open it once.
+Blood Death Knight, San'layn and Deathbringer (from Ron1n's combat logs): Bone Shield fell off for up to a minute in big
+   pulls, because Heart Strike and Death and Decay took every new rune and Marrowrend (2 runes) never got its turn.
+   Mythic+, Delve and Beginner now cast Marrowrend before Death and Decay: simulator Bone Shield up 92% -> 99.6%
+   (San'layn) and 85% -> 99.7% (Deathbringer), about 3% less damage. Raid stays as it was.
+
 RONIN - GSE SUITE 4.6.1 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)
 Rogue on Retail, smoother tanks, Warlock Wand macros. Update in /ronin: no clean install needed.
 

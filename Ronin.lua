@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.6.1"
+local ADDON_VERSION = "4.6.2-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -1755,6 +1755,18 @@ local function CreateFrameUI()
     local wthanks = MakeButton(welcome, "Thank you", 120, 34, false)
     wthanks:SetPoint("BOTTOMRIGHT", -30, 18)
     wthanks:SetScript("OnClick", function() OpenThanks(nil) end)
+    -- 4.6.2: News, what is new in this version (gold NEW mark until you open it once)
+    local wnews = MakeButton(welcome, "News", 100, 34, false)
+    wnews:SetPoint("RIGHT", wthanks, "LEFT", -12, 0)
+    wnews:SetScript("OnClick", function() Ronin.ShowNews() end)
+    local nb = welcome:CreateFontString(nil, "OVERLAY", FONT_SMALL)
+    nb:SetPoint("BOTTOM", wnews, "TOP", 0, 4)
+    nb:SetText(GOLD .. "NEW|r")
+    UI.newsBtn, UI.newsBadge = wnews, nb
+    Ronin.NewsBadge = function()
+        if Ronin.NewsUnseen() then nb:Show() else nb:Hide() end
+    end
+    Ronin.NewsBadge()
 
     ---------------------------------------------------------------- INSTALLER PAGES
     UI.pages.roles_retail  = BuildRolePage(inner, PACKS.retail)
@@ -2911,6 +2923,45 @@ function Ronin.ShowLog()
     FitInfo(f, 36)
     f.logCopy:Show()
 end
+-- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
+-- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
+Ronin.NEWS = { version = "4.6.1", headline = "more classes, smoother tanks", items = {
+    { "Rogue on Retail", "Assassination, Outlaw, Subtlety. Single target + AoE, all five versions" },
+    { "Warlock Wand macros", "WoW: Forever Affliction and Demonology: DoTs, demon, wand. Saves mana" },
+    { "Vengeance reworked", "Aldrachi gets Metamorphosis, Annihilator always has something to press" },
+    { "Feral Cat fixed", "WoW: Forever: Rip and Ferocious Bite now land in every fight" },
+    { "Smarter log", "Charge spells count only when full. /ronin log hide keeps your chat clean" },
+    { "Tanks checked in the simulator", "Brewmaster and Blood tested: they stay as they are, already strong" }
+} }
+function Ronin.NewsUnseen()
+    local N = Ronin.NEWS
+    return type(N) == "table" and N.version and DB and DB.newsSeen ~= N.version and true or false
+end
+function Ronin.NewsText()
+    local N = Ronin.NEWS
+    if type(N) ~= "table" or type(N.items) ~= "table" then return DIM .. "No news in this version.|r" end
+    local out = { GOLD .. "Ronin " .. tostring(N.version) .. "|r  " .. WHITE_T .. tostring(N.headline or "") .. "|r", "" }
+    for i, it in ipairs(N.items) do
+        out[#out + 1] = GOLD .. string.format("%02d", i) .. "|r   " .. WHITE_T .. tostring(it[1]) .. "|r"
+        out[#out + 1] = "      " .. DIM .. tostring(it[2]) .. "|r"
+    end
+    return table.concat(out, "\n")
+end
+function Ronin.ShowNews()
+    local N = Ronin.NEWS or {}
+    local f = ShowCopy("Ronin news", "What is new in this version. Every change, one by one: the changelog on CurseForge.", "")
+    f.text = nil; f.eb:ClearFocus()
+    f.sf:Hide()
+    if not f.info then
+        f.info = f:CreateFontString(nil, "OVERLAY", FONT_TEXT)
+        f.info:SetPoint("TOPLEFT", 20, -70); f.info:SetPoint("RIGHT", -20, 0)
+        f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
+    end
+    f.info:SetText(Ronin.NewsText()); f.info:Show()
+    FitInfo(f, 12)
+    if DB and N.version then DB.newsSeen = N.version end
+    if Ronin.NewsBadge then Ronin.NewsBadge() end
+end
 local logFrame = CreateFrame("Frame")
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do
     logFrame:RegisterEvent(ev)
@@ -3357,6 +3408,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "check" then Ronin.ShowCheck(); return end
     if msg == "report" then Ronin.ShowReport(); return end
     if msg == "guide" then Ronin.ShowGuide(1); return end
+    if msg == "news" then Ronin.ShowNews(); return end
     if msg == "lang" or msg == "length" then
         local t, n = Ronin.LocaleText()
         Print((n == 0 and GREEN or GOLD) .. t .. "|r"); return
@@ -3374,7 +3426,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin lang  step length in your language  |  /ronin guide  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)
