@@ -1,4 +1,4 @@
-RONIN - GSE SUITE                                              V4.4.2-beta7
+RONIN - GSE SUITE                                                    V4.6.1
 Tank, DPS and Heal macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
 Website: https://ron1n.cc   |   CurseForge: https://www.curseforge.com/wow/addons/ronin
 Ko-fi: https://ko-fi.com/ron1n90c   |   Patreon: https://www.patreon.com/RON1N90C
@@ -14,24 +14,27 @@ START
 COMMANDS
  /ronin  /ronin retail  /ronin forever  /ronin update  /ronin debug
  /ronin check (does your build fit the macro?)  /ronin talents (copy the talent strings)  /ronin report  /ronin help
- /ronin log: what the game refused while your Ronin macros ran in combat (on by default; /ronin log off | on | reset | debug).
- Update: the installer shows which sequences have a newer Ronin version; press Update (or type /ronin update) to replace only those.
+ /ronin log: what the game refused while your Ronin macros ran in combat, and key spells that were ready but not pressed
+ (on by default; /ronin log off | on | reset | hide | show | debug).  /ronin guide  /ronin lang
+ Update: the installer shows which sequences have a newer Ronin version; press Update (or type /ronin update) to replace only those
+ (in place: your binds stay, then /reload).
 
-RETAIL V7.3.8 (Midnight)
+RETAIL V7.7.0 (Midnight)
  TANK : every tank spec, both hero trees.
- DPS  : Death Knight, Demon Hunter (Havoc, Devourer), Druid, Hunter, Mage, Monk, Paladin, Shaman, Warlock, Warrior.
-        One single target and one AoE macro per hero tree.
+ DPS  : Death Knight, Demon Hunter (Havoc, Devourer), Druid, Hunter, Mage, Monk, Paladin, Rogue, Shaman,
+        Warlock, Warrior. One single target and one AoE macro per hero tree.
  HEAL : Mistweaver, Holy Paladin, Restoration Druid, Restoration Shaman. Heal single target, Heal AoE and a DAMAGE macro.
-        Hover a frame and hold the key: it heals the friend under your mouse, otherwise you.
+        Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you.
  Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target; Heal: big cooldowns are yours),
            Delve (solo: cooldowns early + one defensive), Beginner (one defensive), Leveling (basic spells).
  Keys: Shift = heal, Alt = crowd control, interrupt on its own key.
 
-FOREVER V4.2.0 (WoW: Forever)
+FOREVER V4.4.1 (WoW: Forever)
  TANK : Paladin, Warrior, Druid (Bear). One single target and one AoE macro each.
  DPS  : Paladin, Warrior (Arms, Fury), Druid (Cat, Balance), Hunter, Shaman (Enhancement, Elemental), Warlock, Mage,
         Priest (damage), Rogue (Assassination, Combat, Subtlety). One single target and one AoE macro (Cat: the Bear
         AoE macro; Shadow Priest and Rogue have no AoE spell: one macro each, Combat uses Blade Flurry).
+        Warlock Affliction / Demonology also have a WAND macro for leveling.
  HEAL : Paladin, Druid, Shaman, Priest. A HEAL macro (one friend and the group) and a DAMAGE macro.
         Hover a frame and hold the key: it heals the friend under your mouse, otherwise you.
  One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.

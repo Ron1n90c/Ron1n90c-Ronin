@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.6.1-beta5"
+local ADDON_VERSION = "4.6.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -3210,7 +3210,7 @@ function Ronin.RnpSample(key)
                 -- usable hidden by the client: the cooldown alone decides (marked in the log text)
                 if use == nil then b.rnpNoUse = true; use = true end
                 ok = (left <= 0.05) and use
-                -- beta3: a spell with charges (Fracture, Throw Glaive, Blood Boil, Purifying Brew) has a charge
+                -- 4.6.1: a spell with charges (Fracture, Throw Glaive, Blood Boil, Purifying Brew) has a charge
                 -- ready most of the fight while the next one recharges: that is no waste. It only waits when
                 -- ALL charges are full (the recharge is lost); unreadable charges = not counted.
                 if ok then

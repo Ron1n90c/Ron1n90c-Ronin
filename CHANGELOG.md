@@ -1,38 +1,37 @@
-RONIN - GSE SUITE 4.6.1-beta5 - 2026-12-09   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
-WoW: Forever, new: Warlock WAND macros for Affliction and Demonology (leveling, saves mana). Your DoTs once per target,
-   your demon on it, then the wand (Shadow Bolt if you have no wand). In the same row as the Affliction / Demonology
-   macros. All levels (auto), same keys.
+RONIN - GSE SUITE 4.6.1 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)
+Rogue on Retail, smoother tanks, Warlock Wand macros. Update in /ronin: no clean install needed.
 
-RONIN - GSE SUITE 4.6.1-beta4 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
-Vengeance Demon Hunter (your report: "it does not press enough"):
- - Annihilator: every step now ends with Felblade + Throw Glaive, so a press always has something to cast when Fury is
-   low and Fracture recharges (step 1, the most pressed one, had neither). Felblade was ready but waiting 41 s/min.
-   Simulator: presses that cast nothing Mythic+ 18% -> 16%, Beginner 26% -> 18%, Raid 13% -> 11%; damage the same.
- - Leveling (both hero trees): Throw Glaive in every step, Felblade in two: presses that cast nothing 37% -> 26%.
+RETAIL
+- NEW Rogue (you asked for it!): Assassination (Fatebound), Outlaw (Trickster) and Subtlety (Trickster + Deathstalker),
+  each with a single target and an AoE macro and all five versions (Mythic+, Raid, Delve, Beginner, Leveling).
+  Talents button with the build each macro is made for. Tested in the combat simulator: finishers come before the
+  builder, so they really land. Keys: Shift = Crimson Vial, Alt = Kidney Shot, Kick on its own key. Stealth openers
+  and poisons by hand.
+- Vengeance Demon Hunter, both hero trees, all versions (from your logs + the combat simulator):
+  Aldrachi Reaver now uses Metamorphosis in its cooldown step (it was missing outside Delve / Beginner); Soul Cleave
+  gets more Fury (Fel Devastation only in the cooldown step). Annihilator: every step ends with Felblade + Throw Glaive,
+  so a press always has something to cast when Fury is low. Leveling: Throw Glaive in every step.
+  Simulator: Aldrachi Mythic+ 66% -> 79%, Raid 69% -> 82%, Delve 73% -> 80%; Annihilator presses that cast nothing
+  Mythic+ 18% -> 16%, Beginner 26% -> 18%; Leveling 37% -> 26%.
+- Brewmaster (Blackout Kick higher) and Blood (Blood Boil higher) checked in the simulator: they stay as they are,
+  higher would cost Breath of Fire / Marrowrend.
 
-RONIN - GSE SUITE 4.6.1-beta3 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
-Vengeance Demon Hunter, both hero trees, all versions (from your logs + the combat simulator):
- - Aldrachi Reaver now uses Metamorphosis in its cooldown step (it was missing outside Delve / Beginner).
- - Soul Cleave before Fracture in two steps, Fel Devastation only in the cooldown step: more Fury for Soul Cleave.
- - Simulator: Aldrachi Mythic+ 66% -> 79%, Raid 69% -> 82%, Delve 73% -> 80%; Annihilator Mythic+ 67% -> 69%,
-   Raid 69% -> 72%.
-/ronin log "ready but not pressed": spells with charges (Fracture, Throw Glaive, Blood Boil, Purifying Brew) count only
-   when ALL charges are full. One charge left while the next one recharges is no waste.
-Tanks checked with the simulator: Brewmaster (Blackout Kick higher) and Blood (Blood Boil higher) stay as they are:
-   higher would cost Breath of Fire / Marrowrend.
+WOW: FOREVER
+- NEW Warlock WAND macros for Affliction and Demonology (leveling, saves mana): your DoTs once per target, your demon
+  on it, then the wand (Shadow Bolt if you have no wand). In the same row as the Affliction / Demonology macros.
+- FIX Feral Cat: Rip and Ferocious Bite came only in long fights (the finisher chain started again on every new
+  target). Now Ferocious Bite comes after two Claws, Rake and Rip on every target. Thanks for the report!
+- Checked against the WoW: Forever class tuning of 3-9 December (Hunter Volley 30 s cooldown, Strider Kick shares its
+  cooldown with Aimed Shot / Multi-Shot, Druid Lacerate, Paladin Seal of Fury, Rogue, Shaman, Shadow Priest): the
+  macros already fit, nothing to change. Hunter AoE: Volley now comes every 30 s and Multi-Shot more often.
 
-RONIN - GSE SUITE 4.6.1-beta2 - 2026-12-08   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
-NEW Rogue for Retail (you asked for it!): Assassination (Fatebound), Outlaw (Trickster) and Subtlety (Trickster +
-   Deathstalker), each with a single target and an AoE macro and all five versions (Mythic+, Raid, Delve, Beginner,
-   Leveling). Talents button with the build each macro is made for. Tested in the combat simulator before release.
-   Keys: Shift = Crimson Vial, Alt = Kidney Shot, Kick on its own key. Stealth openers and poisons by hand.
-FIX Feral Cat for WoW: Forever: Rip and Ferocious Bite came only in long fights (the finisher chain started again on
-   every new target). Now Ferocious Bite comes after two Claws, and Rake and Rip on every target. Thanks for the report!
-NEW /ronin log hide (from beta1): no Ronin log messages in chat, the log still counts.
+RONIN LOG
+- /ronin log hide: no Ronin log messages in chat, the log still counts (/ronin log shows it, /ronin report includes
+  it). /ronin log show brings them back. Thank you for the idea!
+- "Ready but not pressed": spells with charges (Fracture, Throw Glaive, Blood Boil, Purifying Brew) count only when
+  ALL charges are full.
 
-RONIN - GSE SUITE 4.6.1-beta1 - 2026-12-07   (Retail pack 7.6.0, WoW: Forever pack 4.4.0)   BETA
-NEW /ronin log hide: no more Ronin log messages in chat. The log still counts in the background (/ronin log shows
-   it, /ronin report includes it). /ronin log show brings the messages back. Thank you for the idea!
+Thank you for every report! Feedback: CurseForge comments.
 
 RONIN - GSE SUITE 4.6.0 - 2026-12-06   (Retail pack 7.6.0, WoW: Forever pack 4.4.0)
 Ronin: really big improvements on both worlds. Smoother macros, smarter tools, and no clean install needed any more.
