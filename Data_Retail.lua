@@ -1,4 +1,4 @@
--- Ronin Retail V7.7.0 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.8.0 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -166,9 +166,9 @@ local DEATHKNIGHT = { stop = false, util = {
 -- PALADIN (6 steps): Divine Toll / Avenger's Shield / Shield of the Righteous
 -- first, Judgment + Hammer of Wrath for Holy Power, cooldowns last.
 local PAL_LIGHTSMITH = {
-    { S("Avenger's Shield"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
+    { S("Shield of the Righteous"), S("Avenger's Shield"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },   -- 255 letters: shorter here   -- 4.6.2: SotR also in steps 1 and 3 (realsim: up 89 -> 99%)
     { S("Shield of the Righteous"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
-    { S("Consecration", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },
+    { S("Shield of the Righteous"), S("Consecration", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },
     { S("Sacred Weapon", "p"), S("Avenger's Shield"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
     { S("Holy Bulwark", "p"), S("Shield of the Righteous"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
     { S("Avenging Wrath", "c"), S("Divine Toll", "c"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
@@ -189,18 +189,18 @@ local PAL_TEMPLAR = {
 -- sim Keg Smash fell to under 1 cast a minute. Now Keg Smash leads most steps and Tiger Palm is only in steps 3, 5, 6,
 -- so the Energy pools for Keg Smash (Blackout Kick / Breath of Fire / Chi Burst cover the other steps).
 local BREW_HARMONY = {
-    { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
-    { S("Breath of Fire"), S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },   -- 4.5.1: Breath of Fire first here (no Energy, 15 s cooldown): behind Keg Smash + Blackout Kick it almost never fired (player report)
-    { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },   -- 4.4.0: Purifying Brew was missing (off GCD)
-    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick"), S("Tiger Palm") },
+    { S("Blackout Kick"), S("Keg Smash"), S("Breath of Fire") },   -- 4.6.2-beta4: order D (RoninRetailSim press model)
+    { S("Blackout Kick"), S("Keg Smash"), S("Breath of Fire"), S("Chi Burst") },   -- 4.6.2-beta4: order D (RoninRetailSim press model)
+    { S("Purifying Brew", "c"), S("Tiger Palm"), S("Keg Smash"), S("Breath of Fire") },   -- 4.6.2-beta4: order D (RoninRetailSim press model)
+    { S("Tiger Palm"), S("Blackout Kick"), S("Keg Smash"), S("Breath of Fire"), S("Touch of Death") },   -- 4.6.2-beta4: order D (RoninRetailSim press model)
     { S("Celestial Infusion", "c"), S("Keg Smash"), S("Blackout Kick"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
 }
 local BREW_SHADOPAN = {
-    { S("Keg Smash"), S("Blackout Kick"), S("Breath of Fire") },
+    { S("Blackout Kick"), S("Keg Smash"), S("Breath of Fire") },   -- 4.6.2-beta4: order C (RoninRetailSim press model)
     { S("Breath of Fire"), S("Blackout Kick"), S("Keg Smash"), S("Chi Burst") },   -- 4.5.1: Breath of Fire first here (no Energy, 15 s cooldown): behind Keg Smash + Blackout Kick it almost never fired (player report)
     { S("Purifying Brew", "c"), S("Keg Smash"), S("Breath of Fire"), S("Tiger Palm") },
-    { S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick"), S("Tiger Palm") },
+    { S("Tiger Palm"), S("Touch of Death"), S("Keg Smash"), S("Breath of Fire"), S("Blackout Kick") },   -- 4.6.2-beta4: order B (RoninRetailSim press model)
     { S("Blackout Kick"), S("Keg Smash"), S("Tiger Palm") },
     { S("Invoke Niuzao, the Black Ox", "c"), S("Exploding Keg", "cp"), S("Tiger Palm") },
 }
@@ -240,8 +240,8 @@ local BREW_SHADOPAN_M = NoKeg(BREW_SHADOPAN)
 -- so it costs no GCD, and it can no longer be starved by Mangle / Thrash.
 -- reset=12/target recasts it about every 12 s and on every new target.
 local DRU_ELUNE = {
-    { S("Moonfire", "s"), S("Mangle"), S("Thrash"), S("Moonfire") },
-    { S("Moonfire", "s"), S("Thrash"), S("Mangle"), S("Moonfire") },
+    { S("Ironfur"), S("Moonfire", "s"), S("Mangle"), S("Thrash"), S("Moonfire") },   -- 4.6.2: Ironfur also in steps 1-2 (realsim: up 64 -> 85%)
+    { S("Ironfur"), S("Moonfire", "s"), S("Thrash"), S("Mangle"), S("Moonfire") },
     { S("Ironfur"), S("Mangle"), S("Thrash"), S("Moonfire") },
     { S("Thrash"), S("Mangle"), S("Moonfire") },
     { S("Maul"), S("Mangle"), S("Moonfire") },
@@ -249,7 +249,7 @@ local DRU_ELUNE = {
     { S("Moonfire", "s"), S("Thrash"), S("Moonfire") },
 }
 local DRU_CLAW = {
-    { S("Moonfire", "s"), S("Mangle"), S("Thrash"), S("Swipe") },
+    { S("Ironfur"), S("Moonfire", "s"), S("Mangle"), S("Thrash"), S("Swipe") },   -- 4.6.2: Ironfur also in step 1 (realsim: up 51 -> 84%, -2.5% damage)
     { S("Moonfire", "s"), S("Thrash"), S("Mangle"), S("Swipe") },
     { S("Ironfur"), S("Mangle"), S("Thrash"), S("Swipe") },
     { S("Ravage"), S("Thrash"), S("Swipe") },
@@ -262,19 +262,19 @@ local DRU_CLAW = {
 -- Ignore Pain as the rage sinks, cooldowns last, Revenge is the filler.
 -- Thunder Blast / Thunder Clap is in steps 1-4 so it never sits ready.
 local WAR_COLOSSUS = {
-    { S("Shield Slam"), S("Revenge"), S("Thunder Clap"), S("Devastate"), S("Shield Charge") },
-    { S("Shield Block"), S("Shield Slam"), S("Thunder Clap"), S("Revenge"), S("Shield Charge") },
-    { S("Demolish"), S("Shield Slam"), S("Revenge"), S("Thunder Clap"), S("Shield Charge") },
-    { S("Shield Charge"), S("Execute"), S("Revenge"), S("Thunder Clap") },
-    { S("Ignore Pain"), S("Shield Slam"), S("Thunder Clap"), S("Devastate"), S("Revenge"), S("Shield Charge") },
+    { S("Shield Block"), S("Shield Slam"), S("Thunder Clap") },   -- 4.7.0: one on-GCD spell leads each step (RoninRetailSim press model): Shield Block 78 -> 94%, Ignore Pain 71 -> 96%
+    { S("Demolish"), S("Thunder Clap"), S("Shield Slam") },
+    { S("Ignore Pain"), S("Revenge"), S("Shield Slam") },
+    { S("Shield Charge"), S("Thunder Clap"), S("Revenge") },
+    { S("Thunder Clap"), S("Execute"), S("Revenge") },
     { S("Avatar", "c"), S("Demoralizing Shout", "c"), S("Ravager", "cp"), S("Thunder Clap"), S("Revenge") },
 }
 local WAR_THANE = {
-    { S("Shield Slam"), S("Thunder Blast"), S("Thunder Clap"), S("Revenge"), S("Shield Charge") },
-    { S("Shield Block"), S("Thunder Blast"), S("Shield Slam"), S("Thunder Clap"), S("Revenge"), S("Shield Charge") },
-    { S("Thunder Blast"), S("Shield Slam"), S("Revenge"), S("Thunder Clap"), S("Shield Charge") },
-    { S("Shield Charge"), S("Execute"), S("Thunder Clap"), S("Revenge") },
-    { S("Ignore Pain"), S("Shield Slam"), S("Thunder Clap"), S("Devastate"), S("Revenge"), S("Shield Charge") },
+    { S("Shield Block"), S("Shield Slam"), S("Thunder Blast"), S("Thunder Clap") },   -- 4.7.0: one on-GCD spell leads each step (RoninRetailSim press model): damage +5%, Ignore Pain 37 -> 80%
+    { S("Thunder Blast"), S("Thunder Clap"), S("Shield Slam") },
+    { S("Ignore Pain"), S("Revenge"), S("Shield Slam") },
+    { S("Shield Charge"), S("Thunder Clap"), S("Revenge") },
+    { S("Thunder Blast"), S("Thunder Clap"), S("Execute"), S("Revenge") },
     { S("Avatar", "c"), S("Demoralizing Shout", "c"), S("Ravager", "cp"), S("Thunder Clap"), S("Revenge") },
 }
 
@@ -332,18 +332,18 @@ local DK_DEATHBRINGER_CS_BS = {
 -- Fiery Brand + Fel Devastation + Soul Carver together in the cooldown step (Brand first).
 -- Fel Devastation is protected by the /stopmacro [channeling:Fel Devastation] line.
 local DH_CS_ALDRACHI = {
-    { S("Reaver's Glaive"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },   -- 4.6.1: Fel Devastation only in the cooldown step, Throw Glaive as filler (realsim +13 points)   -- 4.6.1: Fel Devastation only in the cooldown step (fury for Soul Cleave)
+    { S("Demon Spikes", "c"), S("Reaver's Glaive"), S("Soul Cleave"), S("Spirit Bomb"), S("Fracture"), S("Throw Glaive") },   -- 4.6.2-beta4: order B (RoninRetailSim press model)
     { S("Sigil of Spite", "p"), S("Soul Carver"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
-    { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite") },   -- 4.6.1: Soul Cleave before Fracture here (realsim)
+    { S("Fracture"), S("Spirit Bomb"), S("Immolation Aura"), S("Soul Cleave"), S("Sigil of Flame", "p"), S("Demon's Bite") },   -- 4.6.2-beta4: order C (RoninRetailSim press model)
     { S("Immolation Aura"), S("Sigil of Flame", "p"), S("Felblade"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },   -- 4.4.3: Sigil of Flame waited (rotation review)
-    { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Felblade"), S("Throw Glaive") },
+    { S("Demon Spikes", "c"), S("Fracture"), S("Soul Cleave"), S("Throw Glaive"), S("Demon's Bite"), S("Felblade"), S("Spirit Bomb") },   -- 4.6.2-beta4: order C (RoninRetailSim press model)
     { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Soul Carver", "c"), S("Felblade"), S("Fracture") },   -- 4.6.1: Meta in (255 letters: Throw Glaive out here)
 }
 local DH_CS_ANNIHILATOR = {
-    { S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
+    { S("Demon Spikes", "c"), S("Soul Cleave"), S("Immolation Aura"), S("Spirit Bomb"), S("Fracture"), S("Throw Glaive") },   -- 4.6.2-beta4: order B (RoninRetailSim press model)
     { S("Soul Carver"), S("Sigil of Spite", "p"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Felblade"), S("Throw Glaive") },
     { S("Sigil of Flame", "p"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Felblade"), S("Throw Glaive") },
-    { S("Immolation Aura"), S("Felblade"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") },
+    { S("Fracture"), S("Throw Glaive"), S("Felblade"), S("Spirit Bomb"), S("Demon's Bite"), S("Soul Cleave"), S("Immolation Aura") },   -- 4.6.2-beta4: order C (RoninRetailSim press model)
     { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Soul Cleave"), S("Fracture"), S("Demon's Bite"), S("Felblade"), S("Throw Glaive") },
     { S("Metamorphosis", "c"), S("Fiery Brand", "c"), S("Fel Devastation", "c"), S("Felblade"), S("Throw Glaive"), S("Fracture") },
 }

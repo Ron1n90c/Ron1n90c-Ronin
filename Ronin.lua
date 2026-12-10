@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.6.2-beta2"
+local ADDON_VERSION = "4.7.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.7.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.8.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -137,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.4.1",
+        key = "forever", world = "forever", name = "Forever", version = "4.4.2",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2925,13 +2925,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.6.1", headline = "more classes, smoother tanks", items = {
-    { "Rogue on Retail", "Assassination, Outlaw, Subtlety. Single target + AoE, all five versions" },
-    { "Warlock Wand macros", "WoW: Forever Affliction and Demonology: DoTs, demon, wand. Saves mana" },
-    { "Vengeance reworked", "Aldrachi gets Metamorphosis, Annihilator always has something to press" },
-    { "Feral Cat fixed", "WoW: Forever: Rip and Ferocious Bite now land in every fight" },
-    { "Smarter log", "Charge spells count only when full. /ronin log hide keeps your chat clean" },
-    { "Tanks checked in the simulator", "Brewmaster and Blood tested: they stay as they are, already strong" }
+Ronin.NEWS = { version = "4.7.0", headline = "the Simulation update", feedback = "Tell us how it feels: a combat log + /ronin report in the CurseForge comments makes the simulator better every week.", items = {
+    { "Ronin Simulation", "Two new simulators built from real combat logs: same talents, level, targets and fight length" },
+    { "Every press counts", "The logs showed a press stops at the first GCD spell: steps are now built for it" },
+    { "Brewmaster fixed", "Blackout Kick and Tiger Palm lead steps: about 2x the damage in the simulator" },
+    { "Vengeance fixed", "Soul Cleave and Fracture lead steps: Fracture is finally cast, 2-3x the damage" },
+    { "Protection Warrior rebuilt", "Thunder Clap, Shield Slam, Revenge in turn: Ignore Pain up to 80-96%" },
+    { "More fixes", "Resto Druid Damage stays in caster form, Forever Ret always has a seal, Guardian Ironfur" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -2944,6 +2944,10 @@ function Ronin.NewsText()
     for i, it in ipairs(N.items) do
         out[#out + 1] = GOLD .. string.format("%02d", i) .. "|r   " .. WHITE_T .. tostring(it[1]) .. "|r"
         out[#out + 1] = "      " .. DIM .. tostring(it[2]) .. "|r"
+    end
+    if type(N.feedback) == "string" and N.feedback ~= "" then
+        out[#out + 1] = ""
+        out[#out + 1] = GOLD .. "Feedback|r   " .. WHITE_T .. N.feedback .. "|r"
     end
     return table.concat(out, "\n")
 end

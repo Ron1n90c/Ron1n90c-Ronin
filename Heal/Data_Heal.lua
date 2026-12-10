@@ -114,7 +114,7 @@ local D_MWD = { S("Fortifying Brew", "c") }
 local C_HPD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light;[mod:alt]Hammer of Justice" }, pre = { "/targetenemy [noharm][dead]" } }
 local D_HPD = { S("Divine Protection", "c") }
 
-local C_RDD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" }, pre = { "/targetenemy [noharm][dead]", "/cast [noform]Cat Form" } }
+local C_RDD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:alt]Mighty Bash" }, pre = { "/targetenemy [noharm][dead]" } }
 local D_RDD = { S("Barkskin", "c") }
 
 local C_RSD = { util = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave;[mod:alt]Capacitor Totem" }, pre = { "/targetenemy [noharm][dead]" } }
@@ -361,16 +361,16 @@ Retail.RoninHeal_Holy_Damage = Dmg("RoninHeal_Holy_Damage", 65, C_HPD, {
 })
 
 Retail.RoninHeal_Resto_Damage = Dmg("RoninHeal_Resto_Damage", 105, C_RDD, {
-    { S("Rake", "s"), S("Shred") },
-    { R("/castsequence reset=8 Shred, Shred, Shred, Rip, Shred, Shred, Shred, Ferocious Bite"), S("Shred") },
-    { S("Sunfire", "s"), S("Shred") },
-    { R("/castsequence reset=8 Shred, Shred, Shred, Rip, Shred, Shred, Shred, Ferocious Bite"), S("Thrash") },
-    { S("Thrash"), S("Swipe"), S("Shred") },
-    { S("Heart of the Wild", "c"), S("Convoke the Spirits", "c"), S("Shred") },
-}, { S("Barkskin", "c"), S("Shred") }, "Restoration Druid, DAMAGE macro (Delves, solo, leveling, or when nobody needs healing). Shifts into Cat Form by itself: Rake once per target, Shred builds combo points, Rip then Ferocious Bite only after three Shreds, Sunfire woven in once per target (the next press goes back to Cat Form), Thrash and Swipe for packs, Heart of the Wild with Convoke the Spirits. Shift = Regrowth leaves Cat Form, the next press goes back in. Talents: your healing build (Talents button in /ronin). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target), Delve (cooldowns early + one defensive), Beginner (one defensive, cooldowns later), Leveling (basic spells).", {
-    { S("Rake", "s"), S("Shred") },
-    { R("/castsequence reset=8 Shred, Shred, Shred, Rip, Shred, Shred, Shred, Ferocious Bite"), S("Shred") },
-    { S("Thrash"), S("Swipe"), S("Shred") },
+    { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
+    { S("Wrath") },
+    { S("Sunfire", "s"), S("Moonfire", "s"), S("Wrath") },
+    { S("Starsurge"), S("Wrath") },
+    { S("Wrath") },
+    { S("Convoke the Spirits", "c"), S("Heart of the Wild", "c"), S("Wrath") },
+}, { S("Barkskin", "c"), S("Wrath") }, "Restoration Druid, DAMAGE macro (Delves, solo, leveling, or when nobody needs healing). Stays in caster form (your action bar does not change): Moonfire and Sunfire once per target, Wrath as the filler, Starsurge when you have it, Convoke the Spirits and Heart of the Wild. Shift = Regrowth on the friend under your mouse (otherwise you), Alt = Mighty Bash. Talents: your healing build (Talents button in /ronin). Keys: Shift = Regrowth (friend under the mouse, otherwise you), Alt = Mighty Bash. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target), Delve (cooldowns early + one defensive), Beginner (one defensive, cooldowns later), Leveling (basic spells).", {
+    { S("Moonfire", "s"), S("Wrath") },
+    { S("Sunfire", "s"), S("Wrath") },
+    { S("Wrath") },
 })
 
 Retail.RoninHeal_RShaman_Damage = Dmg("RoninHeal_RShaman_Damage", 264, C_RSD, {

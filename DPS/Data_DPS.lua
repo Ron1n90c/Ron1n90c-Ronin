@@ -1279,9 +1279,9 @@ Retail.RoninDPS_Fire_FF_AoE = DPS("RoninDPS_Fire_FF_AoE", 63, C_MAGF, {
     { S("Combustion", "c"), R("/cast [nochanneling,@cursor]Meteor"), S("Fire Blast"), S("Frostfire Bolt") },
     { S("Fire Blast"), S("Frostfire Bolt"), S("Scorch") },
     { R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball") },
-    { S("Frostfire Bolt"), S("Fireball"), S("Scorch") },
-    { S("Fire Blast"), S("Fireball"), S("Scorch") },
-    { S("Combustion", "c"), R("/cast [nochanneling,@cursor]Meteor"), S("Fireball") },
+    { S("Frostfire Bolt"), R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball"), S("Scorch") },
+    { S("Fire Blast"), R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball"), S("Scorch") },
+    { S("Combustion", "c"), R("/cast [nochanneling,@cursor]Meteor"), R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball") },
 }, { S("Mirror Image", "c"), S("Fireball") }, "Fire Mage, Frostfire. Combustion with Meteor, Pyroblast on Hot Streak, Frostfire Bolt filler. Frostfire hero tree; AoE: Flamestrike on Hot Streak (cast at your cursor). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Fire_Frostfire (Talents button in /ronin). Keys: Shift = Blazing Barrier, Alt = Frost Nova. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Combustion", "c"), S("Fire Blast"), R("/cast [nochanneling,@cursor]Meteor"), S("Fireball") },
     { R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball") },
@@ -1303,11 +1303,11 @@ Retail.RoninDPS_Fire_Sunfury = DPS("RoninDPS_Fire_Sunfury", 63, C_MAGF, {
 
 Retail.RoninDPS_Fire_Sun_AoE = DPS("RoninDPS_Fire_Sun_AoE", 63, C_MAGF, {
     { S("Combustion", "c"), R("/cast [nochanneling,@cursor]Meteor"), S("Fire Blast"), S("Fireball") },
-    { S("Fire Blast"), S("Fireball"), S("Scorch") },
+    { S("Fire Blast"), R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball"), S("Scorch") },
     { R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball") },
-    { S("Fireball"), S("Scorch") },
-    { S("Fire Blast"), S("Fireball"), S("Scorch") },
-    { S("Combustion", "c"), R("/cast [nochanneling,@cursor]Meteor"), S("Fireball") },
+    { R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball"), S("Scorch") },
+    { S("Fire Blast"), R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball"), S("Scorch") },
+    { S("Combustion", "c"), R("/cast [nochanneling,@cursor]Meteor"), R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball") },
 }, { S("Mirror Image", "c"), S("Fireball") }, "Fire Mage, Sunfury. Combustion summons an Arcane Phoenix, Meteor, Pyroblast on Hot Streak, Scorch kept in your build. Sunfury hero tree; AoE: Flamestrike on Hot Streak (cast at your cursor). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Fire_Sunfury (Talents button in /ronin). Keys: Shift = Blazing Barrier, Alt = Frost Nova. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Combustion", "c"), S("Fire Blast"), R("/cast [nochanneling,@cursor]Meteor"), S("Fireball") },
     { R("/cast [nochanneling,@cursor]Flamestrike"), S("Fireball") },
@@ -1354,9 +1354,9 @@ Retail.RoninDPS_Arc_Sunfury = DPS("RoninDPS_Arc_Sunfury", 62, C_MAGE, {
 })
 
 Retail.RoninDPS_Arc_Sun_AoE = DPS("RoninDPS_Arc_Sun_AoE", 62, C_MAGE, {
-    { S("Arcane Orb"), S("Prismatic Bolt"), S("Arcane Blast") },
-    { R("/castsequence [nochanneling] reset=10 Arcane Blast, Arcane Blast, Arcane Blast, Arcane Blast, Arcane Barrage"), S("Arcane Blast") },
-    { S("Arcane Orb"), S("Arcane Blast") },
+    { S("Arcane Missiles"), S("Arcane Orb"), S("Prismatic Bolt"), S("Arcane Blast") },
+    { R("/castsequence [nochanneling] reset=10 Arcane Blast, Arcane Barrage"), S("Arcane Blast") },
+    { S("Arcane Missiles"), S("Arcane Orb"), S("Arcane Blast") },
     { S("Arcane Missiles"), S("Arcane Blast") },
     { S("Arcane Explosion"), S("Arcane Barrage") },
     { S("Touch of the Magi", "c"), S("Arcane Surge", "c"), S("Arcane Blast") },
@@ -1399,24 +1399,26 @@ local PM   = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- Judgement no longer uses up the seal in Forever: seal once (again after 28 s or a new fight), Judgement in every step.
 local PSQA = "/castsequence [nomod] reset=combat/28 20154, null"
 local PSQ  = "/castsequence [nomod] reset=combat/28 20375, null"
+-- 4.6.2: one line, Seal of Righteousness then Seal of Command (no talent: the sequence waits on it, SoR stays up)
+local PSQB = "/castsequence [nomod] reset=combat/28 20154, 20375, null"
 local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
-    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Seal of Command comes at 20: before that change the seal in the first line to Seal of Righteousness.",
+    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Seal of Righteousness for everyone; with the Seal of Command talent the macro puts Seal of Command on right after it. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
     { "Level 1-10", {
         { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679" },
     } },
     { "Level 10-40", {
-        { TGT, PMA, PSQ, "/cast 20271", "/cast 679" },
+        { TGT, PMA, PSQB, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679", "/cast [nomod]879" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
-        { TGT, PMA, PSQ, "/cast 20271", "/cast 679" },
+        { TGT, PMA, PSQB, "/cast 20271", "/cast 679" },
     } },
     { "Level 40-60", {
-        { TGT, PM, PSQ, "/cast 20271", "/cast 679" },
+        { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast 679", "/cast [nomod]879" },
         { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
-        { TGT, PM, PSQ, "/cast 20271", "/cast 679" },
+        { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
     } },
 })
 
@@ -1917,13 +1919,13 @@ local FPAL_AOE = Flat("RoninFDPS_Paladin_Ret_AoE", 70,
         { TGT, PMA, "/cast 20271", CONSA, "/cast 679" },
         { TGT, PMA, "/cast 20271", CONSA, "/cast [nomod]24275", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679", "/cast [nomod]879" },
-        { TGT, PMA, PSQ, "/cast 20271", "/cast 679" },
+        { TGT, PMA, PSQB, "/cast 20271", "/cast 679" },
     } },
     { "Level 40-60", {
         { TGT, PM, "/cast 20271", CONSA, "/cast 679" },
         { TGT, PM, "/cast 20271", CONSA, "/cast [nomod]24275", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast 679", "/cast [nomod]879" },
-        { TGT, PM, PSQ, "/cast 20271", "/cast 679" },
+        { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
     } },
 })
 

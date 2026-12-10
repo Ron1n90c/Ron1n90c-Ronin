@@ -1,14 +1,43 @@
-RONIN - GSE SUITE 4.6.2-beta2 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
-Blood Death Knight (Ron1n's dummy log on beta1): Bone Shield 71% -> 98%, but Death and Decay was never cast. The step
-   now starts with Death and Decay, then Marrowrend, then Heart Strike: Bone Shield stays up and DnD is back.
+RONIN - GSE SUITE 4.7.0 - 2026-12-10   (Retail pack 7.8.0, WoW: Forever pack 4.4.2)
+A new simulator, made from real combat logs. That is why this release comes today and not on Wednesday.
+Update in /ronin: no clean install needed.
 
-RONIN - GSE SUITE 4.6.2-beta1 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)   BETA
-New: News button on the welcome screen (and /ronin news): what is new in this version, one line each, in the Ronin
-   style. A gold NEW mark shows until you open it once.
-Blood Death Knight, San'layn and Deathbringer (from Ron1n's combat logs): Bone Shield fell off for up to a minute in big
-   pulls, because Heart Strike and Death and Decay took every new rune and Marrowrend (2 runes) never got its turn.
-   Mythic+, Delve and Beginner now cast Marrowrend before Death and Decay: simulator Bone Shield up 92% -> 99.6%
-   (San'layn) and 85% -> 99.7% (Deathbringer), about 3% less damage. Raid stays as it was.
+RONIN SIMULATION (new)
+- Two new simulators: RoninRetailSim and RoninForeverSim. They read real combat logs and /ronin reports and replay
+  the same fights: same talents, level, targets and fight length. The game's own numbers are fitted to the log (item
+  level, reaction time, regeneration; WoW: Forever cooldowns measured in the log). Every fight gets a score: how
+  close the simulator is to what really happened.
+- The big lesson from the logs: in game, a press of the GSE button stops at the FIRST spell with a global cooldown
+  that you know, whether it is cast or not. A step that starts with a spell on cooldown does nothing on that press,
+  and spells further down came far less often than they should. From now on every Ronin step is built for that:
+  the spell that leads a step is the one that should come, cooldowns lead only where they are ready often.
+
+RETAIL
+- Brewmaster Monk: Blackout Kick and Tiger Palm now lead steps (in the logs they were cast 0 times), Touch of Death
+  last. Simulator: Master of Harmony about 2x the damage, Shado-Pan +30%.
+- Vengeance Demon Hunter: Soul Cleave and Fracture lead steps (Fracture was never reached). Annihilator about 2x,
+  Aldrachi Reaver about 3x the damage in the simulator. Demon Spikes in the most pressed step.
+- Protection Warrior, rebuilt: one spell leads each step (Shield Slam with Shield Block, Thunder Clap / Thunder Blast,
+  Revenge with Ignore Pain, Shield Charge, Execute). Thane: +25% damage, Ignore Pain up 37% -> 80%. Colossus: +40%
+  damage, Shield Block 78% -> 94%, Ignore Pain 71% -> 96%.
+- Guardian Druid: Ironfur in more steps (Elune's Chosen 64% -> 85% up, Druid of the Claw 51% -> 84%).
+- Protection Paladin, Lightsmith: Shield of the Righteous in more steps (89% -> 99% up).
+- Blood Death Knight: Death and Decay first, then Marrowrend: Bone Shield stays up (96-97% in a real log) and Death
+  and Decay is back.
+- Restoration Druid Damage macro: stays in caster form now (Cat Form swapped your action bar and the GSE button was
+  gone): Moonfire and Sunfire once per target, Wrath, Starsurge, Convoke the Spirits.
+- Mage AoE: Fire casts Flamestrike before Fireball (Sunfury 38% -> 60%, Frostfire 52% -> 62% of the best list),
+  Arcane Sunfury uses Arcane Barrage after each Arcane Blast and Arcane Missiles more often (32% -> 44%).
+
+WOW: FOREVER
+- Retribution Paladin: Seal of Righteousness for everyone (Seal of Command is a talent: without it the macro had no
+  seal), Seal of Command right after it when you have the talent.
+
+NEW IN THE ADD-ON
+- News button on the welcome screen (and /ronin news): what is new, one line each. A gold NEW mark shows until you
+  open it.
+
+Please tell us how it feels: logs and /ronin report in the CurseForge comments make the simulator better every week.
 
 RONIN - GSE SUITE 4.6.1 - 2026-12-10   (Retail pack 7.7.0, WoW: Forever pack 4.4.1)
 Rogue on Retail, smoother tanks, Warlock Wand macros. Update in /ronin: no clean install needed.
