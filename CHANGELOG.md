@@ -1,3 +1,28 @@
+RONIN - GSE SUITE 4.7.5 - 2026-12-11   (Retail pack 7.9.0, WoW: Forever pack 4.5.0)
+THE ULTIMATE SIMULATOR. Our biggest change yet: Ronin Simulation now chooses what is best for you and for every
+sequence. Update in /ronin: no clean install needed.
+
+RONIN SIMULATION NOW KNOWS EVERYTHING AND ADAPTS
+- Until now every Ronin version was one GSE Priority loop. The simulator now knows every GSE block: Priority,
+  Sequential, Reverse Priority and Repeat with an Interval. It plays each one in the exact click order GSE's own
+  compiler makes, under the press model measured in real combat logs, and picks the best one for every macro and
+  every version. If Priority is not the best, Ronin does it differently.
+- Most winners use "Repeat": the step that matters most comes every 2-4 presses, the other steps keep the Priority
+  walk. Your steps and keys did not change.
+- 52 Retail DPS macros are stronger (median +9 % in the simulator). Biggest: Feral Wildstalker +49 %, Arms Slayer
+  +38 %, Frost Mage Spellslinger AoE +33 %, Arcane Sunfury +30 %, Arms Colossus +27 %, Demonology, Frostfire and
+  Affliction +16-21 %, Death Knight, Windwalker, Havoc, Destruction and Fire +4-16 %.
+- Every version (Mythic+, Raid, Delve, Beginner, Leveling) was checked on its own: it changes only if it wins under
+  both press models; otherwise it stays as it was. Nothing got worse.
+- Tanks stay Priority (no structure won without losing mitigation), except Vengeance Annihilator Beginner.
+  Healers stay Priority (the simulator cannot judge healing yet).
+- WoW: Forever: 13 level versions changed (Paladin and Warrior tanks, Bear, Cat, Ret AoE, Hunter, Arcane 1-10):
+  the core spells wait less, and no spell of the macro (DoTs, seals, AoE spells, defensives) is cast less.
+- Every structure is checked through GSE's own compiler: the click order in game is exactly the one the simulator
+  played.
+
+Tell us how it plays: a combat log + /ronin report in the CurseForge comments helps the simulator adapt even better.
+
 RONIN - GSE SUITE 4.7.0 - 2026-12-10   (Retail pack 7.8.0, WoW: Forever pack 4.4.2)
 A new simulator, made from real combat logs. That is why this release comes today and not on Wednesday.
 Update in /ronin: no clean install needed.

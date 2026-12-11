@@ -2,7 +2,7 @@
 ## Title: |cff45b1ffRonin - GSE SUITE|r
 ## Notes: Ronin - GSE SUITE: Tank, DPS and Heal macros for GSE, Retail and WoW: Forever. Type /ronin. Website: ron1n.cc
 ## Author: Ronin
-## Version: 4.7.0
+## Version: 4.7.5
 ## IconTexture: Interface\AddOns\Ronin\Media\Icon.tga
 ## X-Website: https://ron1n.cc
 ## X-Donate: https://ko-fi.com/ron1n90c
@@ -18,6 +18,7 @@ DPS\Data_DPS.lua
 Heal\Data_Heal.lua
 Heal\Data_Heal_Forever.lua
 Data_Meta.lua
+Layouts.lua
 Auto.lua
 RetailIDs.lua
 Ronin.lua

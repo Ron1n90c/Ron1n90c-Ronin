@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.7.0"
+local ADDON_VERSION = "4.7.5"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.8.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.9.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -137,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.4.2",
+        key = "forever", world = "forever", name = "Forever", version = "4.5.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -231,6 +231,7 @@ for pk, pack in pairs(PACKS) do
     end
 end
 -- 4.4.5 pilot (Auto.lua): one version for every level, GSE picks the steps with If blocks (out of combat)
+if type(Ronin.ApplyLayouts) == "function" then Ronin.ApplyLayouts(Ronin.Sequences) end   -- 4.7.1: GSE structure per version
 if type(Ronin.RetailToIDs) == "function" then Ronin.RetailToIDs(Ronin.Sequences) end   -- 4.5.1: every client language
 if type(Ronin.AddAutoVersions) == "function" then Ronin.AddAutoVersions(Ronin.Sequences) end
 
@@ -2925,13 +2926,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.7.0", headline = "the Simulation update", feedback = "Tell us how it feels: a combat log + /ronin report in the CurseForge comments makes the simulator better every week.", items = {
-    { "Ronin Simulation", "Two new simulators built from real combat logs: same talents, level, targets and fight length" },
-    { "Every press counts", "The logs showed a press stops at the first GCD spell: steps are now built for it" },
-    { "Brewmaster fixed", "Blackout Kick and Tiger Palm lead steps: about 2x the damage in the simulator" },
-    { "Vengeance fixed", "Soul Cleave and Fracture lead steps: Fracture is finally cast, 2-3x the damage" },
-    { "Protection Warrior rebuilt", "Thunder Clap, Shield Slam, Revenge in turn: Ignore Pain up to 80-96%" },
-    { "More fixes", "Resto Druid Damage stays in caster form, Forever Ret always has a seal, Guardian Ironfur" }
+Ronin.NEWS = { version = "4.7.5", headline = "the Ultimate Simulator", feedback = "This is our biggest change yet: tell us how it plays. A combat log + /ronin report in the CurseForge comments helps the simulator adapt even better.", items = {
+    { "The Ultimate Simulator", "Ronin Simulation now knows every GSE block and adapts: the best one for each macro" },
+    { "Not only Priority", "Priority, Sequential, Reverse Priority, Repeat: played in GSE's own click order" },
+    { "52 Retail macros stronger", "Median +9% in the simulator: Feral up to +49%, Arms +38%, Frost and Arcane +30%" },
+    { "Checked one by one", "Each version (M+, Raid, Delve, Beginner, Leveling) changes only if it wins" },
+    { "WoW: Forever too", "13 level versions: core spells wait less, DoTs, seals, AoE never cast less" },
+    { "Same steps, smarter order", "Your keys and steps stay the same: Update in /ronin, no clean install" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
