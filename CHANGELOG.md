@@ -1,3 +1,25 @@
+RONIN - GSE SUITE 4.7.6 - 2026-12-11   (Retail pack 7.10.0, WoW: Forever pack 4.6.0)
+RONIN SIMULATION V2: the simulator now plays the best it can find, for every macro and every version.
+Update in /ronin: no clean install needed.
+
+WHAT IS NEW
+- The simulator no longer only picks a GSE structure: it now also changes the ORDER of the steps and can use two
+  Repeat blocks at once (the two steps that matter most, each at its own pace). It tries every move, keeps what wins,
+  and tries again from there, like a player who keeps improving his rotation.
+- 90 Retail macros play smarter. Against 4.7.0 (damage in the simulator): Arms Slayer AoE about 2x, Arms Slayer +48 %,
+  Feral Wildstalker +33 %, Frost Mage AoE +32 %, Arms Colossus +27 %, Unholy AoE +26 %, Outlaw +26 %, Survival
+  Sentinel +24 %, Arcane +24 %, Resto Druid Damage +23 %, Subtlety +18-23 %, Demonology AoE +20 %, Arcane
+  Spellslinger +18 %. (Survival Pack Leader changed too; its hero talents are only partly in the simulation engine.)
+- No lucky numbers: we found that the simulation engine sometimes runs a whole simulation in a "lucky" mode (much more
+  damage with the very same macro). Every choice is now the median of several independent simulations, and 4.7.5 was
+  checked again the same way: it held (one Feral version goes back to Priority).
+- Every version is its own: Mythic+, Raid, Delve, Beginner and Leveling each get the best play the simulator found.
+- WoW: Forever: 16 level versions play their core spells more often (tanks, Bear, Cat, Ret, Enhancement, Hunter,
+  Arcane 1-10); no DoT, seal, AoE spell or defensive is cast less.
+- Every structure is checked through GSE's own compiler: in game the button plays exactly what the simulator played.
+
+The simulator learns from real fights: a combat log + /ronin report in the CurseForge comments helps it play even better.
+
 RONIN - GSE SUITE 4.7.5 - 2026-12-11   (Retail pack 7.9.0, WoW: Forever pack 4.5.0)
 THE ULTIMATE SIMULATOR. Our biggest change yet: Ronin Simulation now chooses what is best for you and for every
 sequence. Update in /ronin: no clean install needed.

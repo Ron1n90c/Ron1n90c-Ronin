@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.7.5"
+local ADDON_VERSION = "4.7.6"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.9.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.10.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -137,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.5.0",
+        key = "forever", world = "forever", name = "Forever", version = "4.6.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2926,13 +2926,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.7.5", headline = "the Ultimate Simulator", feedback = "This is our biggest change yet: tell us how it plays. A combat log + /ronin report in the CurseForge comments helps the simulator adapt even better.", items = {
-    { "The Ultimate Simulator", "Ronin Simulation now knows every GSE block and adapts: the best one for each macro" },
-    { "Not only Priority", "Priority, Sequential, Reverse Priority, Repeat: played in GSE's own click order" },
-    { "52 Retail macros stronger", "Median +9% in the simulator: Feral up to +49%, Arms +38%, Frost and Arcane +30%" },
-    { "Checked one by one", "Each version (M+, Raid, Delve, Beginner, Leveling) changes only if it wins" },
-    { "WoW: Forever too", "13 level versions: core spells wait less, DoTs, seals, AoE never cast less" },
-    { "Same steps, smarter order", "Your keys and steps stay the same: Update in /ronin, no clean install" }
+Ronin.NEWS = { version = "4.7.6", headline = "Simulation v2", feedback = "The simulator learns from real fights: a combat log + /ronin report in the CurseForge comments helps it play even better.", items = {
+    { "Ronin Simulation v2", "Now it also changes the step order and uses two Repeat blocks: the best play it finds" },
+    { "90 Retail macros smarter", "Arms Slayer AoE about 2x, Arms +48%, Feral +33%, Outlaw +26%, Unholy +26%" },
+    { "No lucky numbers", "Every choice is the median of several simulations: a lucky run can no longer fool it" },
+    { "Every version its own", "Mythic+, Raid, Delve, Beginner and Leveling: each gets the best it found" },
+    { "WoW: Forever too", "16 level versions play their core spells more often, no DoT, seal or AoE lost" },
+    { "Same keys, smarter play", "Your keys stay the same: press Update in /ronin, no clean install" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
