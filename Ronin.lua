@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.7.7"
+local ADDON_VERSION = "4.7.7.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -1778,7 +1778,7 @@ local function CreateFrameUI()
     whelp:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText("Help make Ronin better", 0.94, 0.73, 0.36)
-        GameTooltip:AddLine("Send your combat log + /ronin report on Discord", 0.93, 0.91, 0.96, true)
+        GameTooltip:AddLine("Send your combat log + /ronin report: find me on the GSE Discord", 0.93, 0.91, 0.96, true)
         GameTooltip:Show()
     end)
     whelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2446,6 +2446,7 @@ local function ShowCopy(title, hint, text, choices)
     if f.info then f.info:Hide() end
     if f.logCopy then f.logCopy:Hide() end
     if f.repCopy then f.repCopy:Hide() end
+    if f.gseInvite then f.gseInvite:Hide() end
     if f.gNext then f.gNext:Hide(); f.gBack:Hide() end
     f.sf:Show()
     local function put(t, btn)
@@ -2982,17 +2983,17 @@ function Ronin.ShowNews()
     if DB and N.version then DB.newsSeen = N.version end
     if Ronin.NewsBadge then Ronin.NewsBadge() end
 end
--- 4.7.7 (Ron1n, 11 Dec 2026): how players can help Ronin learn (logs + report to Ron1n on Discord, name only, no link)
-Ronin.HELP_DISCORD = "ron1nsoul"
+-- 4.7.7.1 (Ron1n, 11 Dec 2026): how players can help Ronin learn: logs + /ronin report to Ron1n on the GSE Discord
+-- (the link is shown in a copy box: links cannot be clicked in game)
+Ronin.HELP_LINK = "https://discord.com/invite/gseunited"
 function Ronin.HelpText()
     return table.concat({
         GOLD .. "Help make Ronin even better|r", "",
         WHITE_T .. "Ronin learns from real fights. Every combat log and /ronin report you send makes the simulator sharper, for your class and for everyone.|r", "",
         GOLD .. "01|r   " .. WHITE_T .. "Type /combatlog, play a fight with your Ronin macro, type /combatlog again.|r",
         GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report and copy the box (add how it felt, 1-10).|r",
-        GOLD .. "03|r   " .. WHITE_T .. "Send both to me directly. The log file is in your World of Warcraft folder, Logs.|r", "",
-        GOLD .. "Discord name|r   " .. WHITE_T .. Ronin.HELP_DISCORD .. "|r", "",
-        DIM .. "Nothing is sent by the add-on: you choose what to share. Thank you for helping.  - Ron1n|r",
+        GOLD .. "03|r   " .. WHITE_T .. "Join the GSE Discord and find me there (Ron1n): send me both. The log file is in your World of Warcraft folder, Logs.|r", "",
+        GOLD .. "GSE Discord|r   " .. DIM .. "copy the link from the box below (Ctrl+C)|r",
     }, "\n")
 end
 function Ronin.ShowHelpRonin()
@@ -3005,7 +3006,23 @@ function Ronin.ShowHelpRonin()
         f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
     end
     f.info:SetText(Ronin.HelpText()); f.info:Show()
-    FitInfo(f, 12)
+    if not f.gseInvite then
+        local e = CreateFrame("EditBox", nil, f, "BackdropTemplate")
+        e:SetAutoFocus(false); e:SetFontObject(FONT_EDIT); e:SetHeight(28)
+        e:SetTextInsets(10, 10, 0, 0)
+        if e.SetBackdrop then
+            e:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+            e:SetBackdropColor(0.04, 0.07, 0.15, 0.95); e:SetBackdropBorderColor(0.94, 0.73, 0.36, 0.9)
+        end
+        e:SetScript("OnEscapePressed", function() f:Hide() end)
+        e:SetScript("OnTextChanged", function(self, user) if user then self:SetText(Ronin.HELP_LINK); self:HighlightText() end end)
+        e:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+        f.gseInvite = e
+    end
+    local e = f.gseInvite
+    e:ClearAllPoints(); e:SetPoint("TOPLEFT", f.info, "BOTTOMLEFT", 0, -12); e:SetPoint("RIGHT", -20, 0)
+    e:SetText(Ronin.HELP_LINK); e:Show(); e:SetFocus(); e:HighlightText()
+    FitInfo(f, 56)
 end
 local logFrame = CreateFrame("Frame")
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do

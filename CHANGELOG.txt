@@ -1,3 +1,8 @@
+RONIN - GSE SUITE 4.7.7.1 - 2026-12-11   (Retail pack 7.11.0, WoW: Forever pack 4.7.0)
+Small update: the Help Ronin window on the welcome screen (/ronin send) now points to the GSE Discord, where you
+find me: join it and send me your combat log + /ronin report there. The link is in a box you can copy (Ctrl+C).
+Nothing else changed.
+
 RONIN - GSE SUITE 4.7.7 - 2026-12-11   (Retail pack 7.11.0, WoW: Forever pack 4.7.0)
 STEPS THAT REALLY PLAY. Built on an in-game test, our player logs and a much smarter simulator.
 Update in /ronin: no clean install needed.
