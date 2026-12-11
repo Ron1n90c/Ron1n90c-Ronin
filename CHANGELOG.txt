@@ -1,3 +1,32 @@
+RONIN - GSE SUITE 4.7.7 - 2026-12-11   (Retail pack 7.11.0, WoW: Forever pack 4.7.0)
+STEPS THAT REALLY PLAY. Built on an in-game test, our player logs and a much smarter simulator.
+Update in /ronin: no clean install needed.
+
+WHAT WE LEARNED IN GAME
+- A key press plays only the FIRST spell with a global cooldown that your character knows. If it is on cooldown
+  or you lack the resource, that press is lost: the lines under it are never tried. A plain Blizzard macro does the
+  same, so this is how the game works, not a GSE limit. Until now many Ronin steps were written as ladders
+  ("if this is not ready, cast the next one"), and in game that ladder never happened.
+
+WHAT IS NEW
+- Every step rebuilt for it: the simulator now sorts the lines inside each step and splits a step in two where that
+  plays better, on top of the GSE structure and the step order it already chose. Your keys stay the same.
+- 101 Retail macros stronger. Against 4.7.0 (damage in the simulator): Subtlety Deathstalker about 2x, Survival
+  Sentinel AoE about 2x, Subtlety Trickster +88 %, Survival Pack Leader AoE +69 %, Unholy +45-68 %, Arms Slayer AoE
+  +48 %, Fury Thane +43 %, Demonology +36-43 %, Balance AoE +36-43 %, Arms Colossus +39 %, Enhancement +31-34 %.
+  Tanks: Vengeance +13-20 %, Brewmaster +13-18 %, Blood +6-10 %, more damage with the same mitigation.
+- Healers: a new heal model (cooldowns, charges, cast times) makes far fewer presses go to waste: up to twice as
+  many heals per minute on Resto Shaman and Leveling versions, and no heal is cast less.
+- WoW: Forever: 77 level versions play their core spells more often, without losing a DoT, seal or AoE spell.
+- A smarter simulator: it now presses at your real speed (from your logs), a bug that cast once-per-target DoTs
+  every GCD in the simulation is fixed, and every choice is the median of several simulations. Re-checked this way,
+  48 versions from 4.7.6 were weaker than plain Priority: all of them are fixed in 4.7.7.
+- Every version (Mythic+, Raid, Delve, Beginner, Leveling) gets its own best play; the button in game plays exactly
+  what the simulator played (checked through GSE's own compiler).
+- NEW: Help Ronin button on the welcome screen (/ronin send): how to send your combat log + /ronin report to me.
+
+Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report.
+
 RONIN - GSE SUITE 4.7.6 - 2026-12-11   (Retail pack 7.10.0, WoW: Forever pack 4.6.0)
 RONIN SIMULATION V2: the simulator now plays the best it can find, for every macro and every version.
 Update in /ronin: no clean install needed.

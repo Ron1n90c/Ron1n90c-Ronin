@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.7.6"
+local ADDON_VERSION = "4.7.7"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -122,7 +122,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.10.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.11.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -137,7 +137,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.6.0",
+        key = "forever", world = "forever", name = "Forever", version = "4.7.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -1768,6 +1768,21 @@ local function CreateFrameUI()
         if Ronin.NewsUnseen() then nb:Show() else nb:Hide() end
     end
     Ronin.NewsBadge()
+    -- 4.7.7 (Ron1n, 11 Dec 2026): small chat button, how to send combat logs + /ronin report to Ron1n on Discord
+    local whelp = MakeButton(welcome, "", 34, 34, false)
+    whelp:SetPoint("RIGHT", wnews, "LEFT", -12, 0)
+    local hi = whelp:CreateTexture(nil, "ARTWORK")
+    hi:SetPoint("CENTER"); hi:SetSize(20, 20)
+    hi:SetTexture("Interface\\ChatFrame\\UI-ChatIcon-Chat-Up")
+    whelp:SetScript("OnClick", function() Ronin.ShowHelpRonin() end)
+    whelp:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText("Help make Ronin better", 0.94, 0.73, 0.36)
+        GameTooltip:AddLine("Send your combat log + /ronin report on Discord", 0.93, 0.91, 0.96, true)
+        GameTooltip:Show()
+    end)
+    whelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    UI.helpBtn = whelp
 
     ---------------------------------------------------------------- INSTALLER PAGES
     UI.pages.roles_retail  = BuildRolePage(inner, PACKS.retail)
@@ -2926,13 +2941,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.7.6", headline = "Simulation v2", feedback = "The simulator learns from real fights: a combat log + /ronin report in the CurseForge comments helps it play even better.", items = {
-    { "Ronin Simulation v2", "Now it also changes the step order and uses two Repeat blocks: the best play it finds" },
-    { "90 Retail macros smarter", "Arms Slayer AoE about 2x, Arms +48%, Feral +33%, Outlaw +26%, Unholy +26%" },
-    { "No lucky numbers", "Every choice is the median of several simulations: a lucky run can no longer fool it" },
-    { "Every version its own", "Mythic+, Raid, Delve, Beginner and Leveling: each gets the best it found" },
-    { "WoW: Forever too", "16 level versions play their core spells more often, no DoT, seal or AoE lost" },
-    { "Same keys, smarter play", "Your keys stay the same: press Update in /ronin, no clean install" }
+Ronin.NEWS = { version = "4.7.7", headline = "Steps that really play", feedback = "Tell me how it plays: the new Help Ronin button shows how to send your combat log + /ronin report.", items = {
+    { "Built on a real game test", "A press plays only its first GCD spell: confirmed in game, every step built for it" },
+    { "Lines and steps rebuilt", "The simulator now sorts the lines inside every step and splits steps where it helps" },
+    { "101 Retail macros stronger", "Subtlety about 2x, Survival AoE ~2x, Unholy +68%, Arms +39%, Fury +43%" },
+    { "Healers and Forever too", "Heal macros waste far fewer presses; 77 WoW: Forever level versions improved" },
+    { "A smarter simulator", "Your real press speed, a DoT bug fixed, every choice the median of several sims" },
+    { "Help Ronin", "New button on the welcome screen: send me your logs + /ronin report" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -2966,6 +2981,31 @@ function Ronin.ShowNews()
     FitInfo(f, 12)
     if DB and N.version then DB.newsSeen = N.version end
     if Ronin.NewsBadge then Ronin.NewsBadge() end
+end
+-- 4.7.7 (Ron1n, 11 Dec 2026): how players can help Ronin learn (logs + report to Ron1n on Discord, name only, no link)
+Ronin.HELP_DISCORD = "ron1nsoul"
+function Ronin.HelpText()
+    return table.concat({
+        GOLD .. "Help make Ronin even better|r", "",
+        WHITE_T .. "Ronin learns from real fights. Every combat log and /ronin report you send makes the simulator sharper, for your class and for everyone.|r", "",
+        GOLD .. "01|r   " .. WHITE_T .. "Type /combatlog, play a fight with your Ronin macro, type /combatlog again.|r",
+        GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report and copy the box (add how it felt, 1-10).|r",
+        GOLD .. "03|r   " .. WHITE_T .. "Send both to me directly. The log file is in your World of Warcraft folder, Logs.|r", "",
+        GOLD .. "Discord name|r   " .. WHITE_T .. Ronin.HELP_DISCORD .. "|r", "",
+        DIM .. "Nothing is sent by the add-on: you choose what to share. Thank you for helping.  - Ron1n|r",
+    }, "\n")
+end
+function Ronin.ShowHelpRonin()
+    local f = ShowCopy("Help Ronin", "Your fights make Ronin better.", "")
+    f.text = nil; f.eb:ClearFocus()
+    f.sf:Hide()
+    if not f.info then
+        f.info = f:CreateFontString(nil, "OVERLAY", FONT_TEXT)
+        f.info:SetPoint("TOPLEFT", 20, -70); f.info:SetPoint("RIGHT", -20, 0)
+        f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
+    end
+    f.info:SetText(Ronin.HelpText()); f.info:Show()
+    FitInfo(f, 12)
 end
 local logFrame = CreateFrame("Frame")
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do
@@ -3414,6 +3454,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "report" then Ronin.ShowReport(); return end
     if msg == "guide" then Ronin.ShowGuide(1); return end
     if msg == "news" then Ronin.ShowNews(); return end
+    if msg == "help ronin" or msg == "send" then Ronin.ShowHelpRonin(); return end
     if msg == "lang" or msg == "length" then
         local t, n = Ronin.LocaleText()
         Print((n == 0 and GREEN or GOLD) .. t .. "|r"); return
