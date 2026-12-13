@@ -1,3 +1,28 @@
+RONIN - GSE SUITE 4.7.8 - 2026-12-13   (Retail pack 7.12.0, WoW: Forever pack 4.8.0)
+SMOOTH LIKE A REAL PLAYER. When you press, the game should do something.
+Update in /ronin: no clean install needed.
+
+WHAT IS NEW
+- Every press casts: the simulator now scores damage AND the spells you really cast, at real press speeds (2.5 to
+  3.5 a second). 8 Retail macros play smoother and stronger, checked at 2.5 AND 3.5 presses a second (damage in the
+  simulator): Arms Colossus AoE +44-50 % with 5-6 more spells a minute, Vengeance Annihilator +8-10 %, Blood
+  Deathbringer up to +5 %, Guardian (Druid of the Claw +3-4 %, Elune's Chosen +1-3 %), Protection Warrior Thane
+  +1-2 %, Frost Death Knight Rider of the Apocalypse +1 % with more spells cast, Affliction Hellcaller AoE same
+  damage. Tanks keep their mitigation. Layouts that won only at one press speed were NOT shipped (nothing weaker).
+- WoW: Forever: 35 level versions played their core spells less often at real press speeds than plain Priority:
+  they are back to Priority. Every WoW: Forever structure that ships is now checked at 2, 2.5 and 3 presses a second.
+- WoW: Forever Paladin seals fixed (player report): in long boss fights the seal ran out and never came back, and
+  Judgement stopped. Now the seal goes on before the pull and a refresh step comes back about every 30-45 presses
+  (a compromise between seal uptime and mana). Ret, Ret AoE, Protection, Protection AoE and Holy Damage.
+- WoW: Forever Retribution: Exorcism leads its own step (behind Holy Strike it was never cast).
+- NEW: Shockadin All In for WoW: Forever Paladins (Holy + Retribution hybrid): Holy Shock, Judgement and Holy Strike
+  on cooldown, Consecration, Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its
+  talent, Seal of Righteousness before the pull and refreshed in long fights. Mana hungry on purpose.
+- Help Ronin (welcome screen, /ronin send): my Discord name ron1nsoul is back. Send me your combat log + /ronin
+  report; please keep it friendly. The GSE Discord link stays in the box.
+- Thank-you panel: the short Ronin story.
+- Cleaner add-on folder: Retail and Forever, each with Tank, DPS and Heal. The installer stays the same.
+
 RONIN - GSE SUITE 4.7.7.1 - 2026-12-11   (Retail pack 7.11.0, WoW: Forever pack 4.7.0)
 Small update: the Help Ronin window on the welcome screen (/ronin send) now points to the GSE Discord, where you
 find me: join it and send me your combat log + /ronin report there. The link is in a box you can copy (Ctrl+C).

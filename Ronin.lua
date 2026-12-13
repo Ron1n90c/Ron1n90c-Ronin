@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.7.7.1"
+local ADDON_VERSION = "4.7.8"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -80,8 +80,15 @@ local LINKS = {
     { "Patreon", "https://www.patreon.com/RON1N90C" },
 }
 
-local THANKS = "|cfff0bb5cHi, I'm Ron1n. I really hope U enjoy my Macros :)|r\nI hope I could help you get a little closer to enjoying Azeroth, whether you play solo, with family or push hard content. See U in Azeroth!\n\n|cfff0bb5cMade by a tank, for every tank.|r\nNo macro plays the game for you: mechanics and positioning are still yours.\nMay your cooldowns be ready and every pull end with the whole group standing.\n\n"
-    .. "These macros are free. A coffee, a follow or a share keeps the updates coming. Thank you."
+local THANKS = "|cfff0bb5cHi, I'm Ron1n. Thank you for playing Ronin.|r\n"
+    .. "Ronin started as my own project: as a tank I wanted to give my best in every fight. Then I thought: why keep it to myself? "
+    .. "So I shared it, step by step: first tanks, then DPS, then healers. It all came from one wish: to help.\n\n"
+    .. "|cfff0bb5cMore than sequences you import and forget.|r\n"
+    .. "Ronin has a simulator that plays as close as possible to the real game and to how a real player presses, "
+    .. "so the macros feel smooth, strong and natural.\n"
+    .. "No macro plays the game for you: mechanics and positioning are still yours.\n\n"
+    .. "These macros are free. A coffee, a follow or a share keeps the updates coming.\n\n"
+    .. "|cff45b1ffP.S.|r In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am."
 
 local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
     .. "|cfff0bb5cShift|r  heal / self-sustain\n"
@@ -122,7 +129,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.11.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.12.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -137,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.7.0",
+        key = "forever", world = "forever", name = "Forever", version = "4.8.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -203,6 +210,7 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
             { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
             { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
+            { name = "Shockadin Paladin", color = "|cfff48cba", sub = "All In  |  Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Paladin_Shock" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
             { name = "Priest (Damage)", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
             { name = "Assassination Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Assassin" }, icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
             { name = "Combat Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Combat" }, icon = "Interface\\Icons\\Ability_BackStab" },
@@ -1772,13 +1780,13 @@ local function CreateFrameUI()
     local whelp = MakeButton(welcome, "", 34, 34, false)
     whelp:SetPoint("RIGHT", wnews, "LEFT", -12, 0)
     local hi = whelp:CreateTexture(nil, "ARTWORK")
-    hi:SetPoint("CENTER"); hi:SetSize(20, 20)
-    hi:SetTexture("Interface\\ChatFrame\\UI-ChatIcon-Chat-Up")
+    hi:SetPoint("CENTER"); hi:SetSize(24, 24)
+    hi:SetTexture(MEDIA .. "Chat.tga")   -- 4.7.8: own chat icon in the Discord colour
     whelp:SetScript("OnClick", function() Ronin.ShowHelpRonin() end)
     whelp:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText("Help make Ronin better", 0.94, 0.73, 0.36)
-        GameTooltip:AddLine("Send your combat log + /ronin report: find me on the GSE Discord", 0.93, 0.91, 0.96, true)
+        GameTooltip:AddLine("Discord: " .. Ronin.DISCORD_NAME .. ". Send me your combat log + /ronin report.", 0.93, 0.91, 0.96, true)
         GameTooltip:Show()
     end)
     whelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2942,13 +2950,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.7.7", headline = "Steps that really play", feedback = "Tell me how it plays: the new Help Ronin button shows how to send your combat log + /ronin report.", items = {
-    { "Built on a real game test", "A press plays only its first GCD spell: confirmed in game, every step built for it" },
-    { "Lines and steps rebuilt", "The simulator now sorts the lines inside every step and splits steps where it helps" },
-    { "101 Retail macros stronger", "Subtlety about 2x, Survival AoE ~2x, Unholy +68%, Arms +39%, Fury +43%" },
-    { "Healers and Forever too", "Heal macros waste far fewer presses; 77 WoW: Forever level versions improved" },
-    { "A smarter simulator", "Your real press speed, a DoT bug fixed, every choice the median of several sims" },
-    { "Help Ronin", "New button on the welcome screen: send me your logs + /ronin report" }
+Ronin.NEWS = { version = "4.7.8", headline = "Smooth like a real player", feedback = "Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report (Discord: ron1nsoul).", items = {
+    { "Every press casts", "Slower structures removed: Retail and WoW: Forever play your core spells as fast as you press" },
+    { "Paladin seals fixed", "WoW: Forever: seal before the pull and refreshed in long boss fights, Judgement always ready" },
+    { "Shockadin All In", "New WoW: Forever Paladin macro: Holy Shock, Judgement, Holy Strike, Consecration on cooldown" },
+    { "Core rotation first", "Retail: the basic rotation spells come more often; tanks hit harder and keep their defence" },
+    { "Talk to me", "Help Ronin button: my Discord name ron1nsoul, send logs + /ronin report" },
+    { "Cleaner add-on folder", "Retail and Forever folders, each with Tank, DPS and Heal" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -2986,14 +2994,16 @@ end
 -- 4.7.7.1 (Ron1n, 11 Dec 2026): how players can help Ronin learn: logs + /ronin report to Ron1n on the GSE Discord
 -- (the link is shown in a copy box: links cannot be clicked in game)
 Ronin.HELP_LINK = "https://discord.com/invite/gseunited"
+Ronin.DISCORD_NAME = "ron1nsoul"   -- 4.7.8 (Ron1n, 13 Dec 2026): his Discord name is back, logs + /ronin report go to him
 function Ronin.HelpText()
     return table.concat({
         GOLD .. "Help make Ronin even better|r", "",
         WHITE_T .. "Ronin learns from real fights. Every combat log and /ronin report you send makes the simulator sharper, for your class and for everyone.|r", "",
         GOLD .. "01|r   " .. WHITE_T .. "Type /combatlog, play a fight with your Ronin macro, type /combatlog again.|r",
         GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report and copy the box (add how it felt, 1-10).|r",
-        GOLD .. "03|r   " .. WHITE_T .. "Join the GSE Discord and find me there (Ron1n): send me both. The log file is in your World of Warcraft folder, Logs.|r", "",
-        GOLD .. "GSE Discord|r   " .. DIM .. "copy the link from the box below (Ctrl+C)|r",
+        GOLD .. "03|r   " .. WHITE_T .. "Send both to me on Discord: |r" .. GOLD .. Ronin.DISCORD_NAME .. "|r" .. WHITE_T .. " (the log file is in your World of Warcraft folder, Logs). You can also find me on the GSE Discord.|r", "",
+        DIM .. "Ronin is made by one person in his free time. Kind words and honest feedback help a lot; please keep it friendly. Thank you!|r", "",
+        GOLD .. "Discord name|r   " .. WHITE_T .. Ronin.DISCORD_NAME .. "|r      " .. GOLD .. "GSE Discord|r   " .. DIM .. "copy the link below (Ctrl+C)|r",
     }, "\n")
 end
 function Ronin.ShowHelpRonin()

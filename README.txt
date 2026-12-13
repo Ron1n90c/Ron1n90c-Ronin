@@ -1,4 +1,4 @@
-RONIN - GSE SUITE                                                    V4.6.1
+RONIN - GSE SUITE                                                    V4.7.8
 Tank, DPS and Heal macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
 Website: https://ron1n.cc   |   CurseForge: https://www.curseforge.com/wow/addons/ronin
 Ko-fi: https://ko-fi.com/ron1n90c   |   Patreon: https://www.patreon.com/RON1N90C
@@ -10,6 +10,12 @@ START
  2. Type /ronin, pick your world (Retail or Forever), then Tank, DPS or Heal.
  3. Tick your classes and press "Import Selected". Every row shows Up to date / Update available / Not installed.
  4. In GSE: bind the sequence and put the macro on your bar.
+
+FOLDERS
+ Retail\Tank, Retail\DPS, Retail\Heal and Forever\Tank, Forever\DPS, Forever\Heal hold the macros of each world and role.
+
+HELP RONIN
+ Send your combat log + /ronin report to Ron1n on Discord: ron1nsoul (Help Ronin button on the welcome screen).
 
 COMMANDS
  /ronin  /ronin retail  /ronin forever  /ronin update  /ronin debug

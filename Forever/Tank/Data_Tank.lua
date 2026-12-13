@@ -1,4 +1,4 @@
--- Ronin Forever V4.7.0 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.8.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -49,23 +49,27 @@ end
 -- ---------------------------------------------------------------------------
 local PM1 = "/cast [mod:shift,@player]635;[mod:ctrl]853;[mod:alt]26573"
 local PM  = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
--- In Forever Judgement no longer uses up the seal: the seal is cast once (again after 28 s or a new fight)
--- and Judgement (off the global cooldown) sits in every step.
-local PSEQ1 = "/castsequence [nomod] reset=combat/28 20154, null"
-local PSEQ  = "/castsequence [nomod] reset=combat/28 1311649, null"
+-- In Forever Judgement no longer uses up the seal. 4.7.8 (13 Dec 2026): seal before the pull ([nocombat]) and a refresh
+-- step that GSE repeats every 40 presses (layouts.json "reps"): a castsequence reset=28 never reset while you press.
+local PSEQ1 = "/cast [nocombat,nomod]20154"
+local PSEQ  = "/cast [nocombat,nomod]1311649"
+local SR1   = "/cast [nomod]20154"
+local SRF   = "/cast [nomod]1311649"
 local function P(m, ...) return { TGT, m, ... } end
 
-local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal once a fight, Judgement in every step, Holy Strike, Holy Shield and Holy Shock when you have them. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
+local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal before the pull and refreshed in long fights, Judgement in every step, Holy Strike, Holy Shield and Holy Shock when you have them. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
     { "Level 1-10", {
         P(PM1, PSEQ1, "/cast 20271", "/cast 679"),
         P(PM1, "/cast 20271", "/cast 679"),
+        P(PM1, "/cast 20271", SR1),
     } },
     { "Level 10-40", {
         P(PM1, PSEQ, "/cast 20271", "/cast 679"),
         P(PM1, "/cast 20271", "/cast [nomod]20925", "/cast 679"),
         P(PM1, "/cast 20271", "/cast 679", "/cast [nomod]1311606"),
         P(PM1, PSEQ, "/cast 20271", "/cast 679"),
+        P(PM1, "/cast 20271", SRF),
     } },
     { "Level 40-60", {
         P(PM, PSEQ, "/cast 20271", "/cast 679"),
@@ -73,6 +77,7 @@ local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
         P(PM, "/cast 20271", "/cast [nomod]1311606", "/cast 679"),
         P(PM, "/cast 20271", "/cast 679", "/cast [nomod]20925"),
         P(PM, PSEQ, "/cast 20271", "/cast 679"),
+        P(PM, "/cast 20271", SRF),
     } },
 }, NOTE_PAL)
 
@@ -172,12 +177,14 @@ local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     { "Level 1-10", {
         P(PM1, J, CONS, HS),
         P(PM1, PSEQ1, J, HS),
+        P(PM1, "/cast 20271", SR1),
     } },
     { "Level 10-40", {
         P(PM1, J, CONS, HS),
         P(PM1, J, "/cast [nomod]20925", CONS, HS),
         P(PM1, J, CONS, HS),
         P(PM1, PSEQ, J, HS),
+        P(PM1, "/cast 20271", SRF),
     } },
     { "Level 40-60", {
         P(PM, J, CONS, HS),
@@ -185,6 +192,7 @@ local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
         P(PM, J, "/cast [nomod]1311606", CONS, HS),
         P(PM, J, CONS, "/cast [nomod]20925", HS),
         P(PM, PSEQ, J, HS),
+        P(PM, "/cast 20271", SRF),
     } },
 }, NOTE_PAL_AOE)
 
