@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.3"
+local ADDON_VERSION = "4.8.4-beta1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.2",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.3",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",

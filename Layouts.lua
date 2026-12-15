@@ -198,7 +198,7 @@ Ronin.LAYOUTS = {
     ["RoninFDPS_Mage_Arcane"] = { ["Level 1-10"] = { fn = "Priority", perm = { 1, 2, 3 }, reps = { { 1, 4 } }, steps = { { 1, { 1, 2, 4, 3, 5 } }, { 2, { 1, 2, 3, 4, 5 } }, { 3, { 1, 2, 3, 4 } } } }, ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3 }, reps = { { 3, 3 } }, steps = { { 1, { 1, 2, 5, 3, 4 } }, { 2, { 1, 2, 3, 4, 5 } }, { 3, { 1, 2, 3, 4, 5 } } } } },
     ["RoninFDPS_Mage_Arcane_AoE"] = { ["Level 1-10"] = { fn = "Priority", perm = { 1, 2 }, reps = {  }, steps = { { 1, { 1, 2, 4, 3, 5 } }, { 2, { 1, 2, 3, 4 } } } } },
     ["RoninFDPS_Mage_Fire"] = { ["Level 40-60"] = { fn = "Priority", perm = { 1, 2, 3, 4 }, reps = { { 1, 1 } } } },
-    ["RoninFDPS_Mage_Fire_AoE"] = { ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3 }, reps = {  }, steps = { { 1, { 1, 2, 3, 4, 5 } }, { 2, { 1, 2, 3, 4, 5 } }, { 3, { 1, 2, 5, 3, 4 } } } }, ["Level 40-60"] = { fn = "Priority", perm = { 3, 1, 2, 4 }, reps = {  } } },
+    ["RoninFDPS_Mage_Fire_AoE"] = { ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3 }, reps = {  } }, ["Level 40-60"] = { fn = "Priority", perm = { 3, 1, 2, 4 }, reps = {  } } },
     ["RoninFDPS_Mage_Frost"] = { ["Level 1-10"] = { fn = "ReversePriority", perm = { 1, 2 }, reps = {  } }, ["Level 10-40"] = { fn = "ReversePriority", perm = { 1, 2 }, reps = {  } } },
     ["RoninFDPS_Mage_Frost_AoE"] = { ["Level 1-10"] = { fn = "ReversePriority", perm = { 1, 2 }, reps = {  } } },
     ["RoninFDPS_Paladin_Ret"] = { ["Level 1-10"] = { fn = "Priority", perm = { 1, 2, 3 }, reps = { { 3, 99 } }, loops = 15 }, ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3, 4 }, reps = { { 4, 99 } }, loops = 8 }, ["Level 40-60"] = { fn = "Priority", perm = { 1, 2, 3, 4 }, reps = { { 4, 99 } }, loops = 8 } },

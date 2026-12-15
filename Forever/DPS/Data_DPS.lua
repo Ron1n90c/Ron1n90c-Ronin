@@ -190,7 +190,7 @@ local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
     { "Level 10-40", {
         { TGT, SM, TOTA, "/cast [nomod] 17364", "/cast [nomod] 8042" },
         { SM, TOTA, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
-        { TGT, SM, TOTA, "/cast [nomod] 17364", "/cast [nomod] 8042" },
+        { TGT, SM, TOTA, "/cast [nomod] 8042", "/cast [nomod] 17364" },
     } },
     { "Level 40-60", {
         { TGT, SM, TOTB, "/cast [nomod] 17364", "/cast [nomod] 8042" },
@@ -675,13 +675,13 @@ local FENH_AOE = Flat("RoninFDPS_Shaman_Enh_AoE", 263,
     } },
     { "Level 10-40", {
         { TGT, SMX, SST, FNV, ESH },
-        { TGT, SMX, MAGMA, SST, FNV },
-        { TGT, SMX, FSHK, SST, FNV },
+        { TGT, SMX, MAGMA, FNV, SST },
+        { TGT, SMX, FSHK, FNV, SST },
     } },
     { "Level 40-60", {
         { TGT, SMW, SST, FNV, ESH },
-        { TGT, SMW, MAGMA, SST, FNV },
-        { TGT, SMW, FSHK, SST, FNV },
+        { TGT, SMW, MAGMA, FNV, SST },
+        { TGT, SMW, FSHK, FNV, SST },
         { TGT, SMW, "/cast [combat,nomod] 425336", SST, FNV },
     } },
 })
