@@ -1,3 +1,14 @@
+RONIN - GSE SUITE 4.8.2 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.1)
+Death Knight, Warrior, Monk and Paladin checked again (Ron1n's Blood combat log of today).
+- Blood Death Knight (both hero trees, Mythic+, Raid, Delve, Beginner): Bone Shield was up only about a quarter of
+  the time in a real dungeon (Marrowrend 5 times in 13 minutes). Marrowrend now comes back about every 10 presses,
+  so Bone Shield stays up; your Heart Strike / Vampiric Strike damage stays the same or very close.
+- New check: a core spell that never stands first in any step is never cast in game (a press only plays the first
+  spell with a global cooldown your character knows). Found and fixed, each one checked at 2.5 and 3.5 presses a
+  second (at least 98 % of the damage, more of the spell): Windwalker Blackout Kick (Conduit, Conduit AoE, Shado-Pan
+  AoE), Arms AoE Execute + Mortal Strike (Colossus) and Overpower (Slayer), Unholy Outbreak (Rider) and Soul Reaper
+  (San'layn AoE), Retribution Herald AoE Divine Toll + Judgment.
+
 RONIN - GSE SUITE 4.8.1 - 2026-12-15   (Retail pack 7.13.0, WoW: Forever pack 4.9.1)
 FIX (our bug, thanks to the player who reported it): WoW: Forever Priest Damage macro, levels 10-40.
 - Level 20+ (player report): Holy Fire stood behind Mind Blast in
