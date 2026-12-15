@@ -513,17 +513,20 @@ local WANDO = "/cast [nomod,equipped:Wands]!5019"
 local TGTS = "/targetenemy [noharm][dead]"   -- 4.6: same as TGT, 2 letters shorter (no target = no harm)   -- 4.6: out of mana, the wand keeps the macro going
 local CHAN = "/stopmacro [channeling]"
 local FPRI = Flat("RoninFDPS_Priest", 258,
-    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay and Shadow Word: Death from 40 (the wand when you run out of mana). The macro waits while Mind Flay channels.",
+    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay as soon as you have its talent (20), Shadow Word: Death from 40 (the wand when you run out of mana). The macro waits while Mind Flay channels.",
     {
     { "Level 1-10", {
         { TGT, PRA, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 585" },
         { TGT, PRA, "/cast [nomod] 585" },
     } },
     { "Level 10-40", {
-        { PRA, "/castsequence [nomod] reset=target/18 589, null", WAND },
-        { PRA, "/cast [nomod] 8092", "/cast [nomod] 14914", WAND },
-        { TGT, PRA, "/cast [nomod] 402174", WAND },
-        { TGT, PRA, WAND },
+        -- 4.8.1 (player report, level 20): Holy Fire stood behind Mind Blast in one step (a press only plays the first
+        -- GCD spell it knows, so Holy Fire never came) and Mind Flay (talent, 20) was not in 10-40 at all.
+        { CHAN, PRA, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
+        { CHAN, PRA, "/cast [nomod] 8092", WAND },
+        { CHAN, PRA, "/cast [nomod] 14914", WAND },
+        { CHAN, TGTS, PRA, "/cast [nomod] 402174", WAND },
+        { CHAN, PRA, "/cast [nomod] 15407", WAND },
     } },
     { "Level 40-60", {
         { CHAN, TGTS, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },

@@ -1,3 +1,10 @@
+RONIN - GSE SUITE 4.8.1 - 2026-12-15   (Retail pack 7.13.0, WoW: Forever pack 4.9.1)
+FIX (our bug, thanks to the player who reported it): WoW: Forever Priest Damage macro, levels 10-40.
+- Level 20+ (player report): Holy Fire stood behind Mind Blast in
+  the same step, and a key press only plays the first spell with a global cooldown your character knows, so Holy Fire
+  never came; Mind Flay (talent at 20) was not in the 10-40 steps at all. Now Holy Fire has its own step, Mind Flay
+  comes as soon as you have it, and the macro waits while Mind Flay channels. Wand / Smite still fill.
+
 RONIN - GSE SUITE 4.8.0 - 2026-12-15   (Retail pack 7.13.0, WoW: Forever pack 4.9.0)
 SHARPER WITH EVERY FIGHT. Every Retail and WoW: Forever sequence analysed again for one thing: when you press, it
 should feel like a real player. Update in /ronin: no clean install needed.
