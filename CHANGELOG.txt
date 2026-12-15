@@ -1,3 +1,11 @@
+RONIN - GSE SUITE 4.8.5 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.4)
+FIX (our bugs): the last full check of the day compared every WoW: Forever macro, spell by spell, with 4.7.7. When the
+shout / seal refresh steps came in (4.7.8 / 4.8), some macros lost the repeat that made their main spell come often:
+- Protection Warrior (40-60): Shield Slam about 4 times more often again (0.8 -> 3.5 a minute).
+- Protection Paladin (40-60): Judgement more than twice as often (3.2 -> 7.6 a minute), Seal of Fury refreshed in time.
+- Arms Warrior (40-60): more Execute; Fury (40-60 + AoE): Bloodthirst back to the front.
+- Fire Mage (10-40): Fire Blast on cooldown again (0.7 -> 6.7 a minute) instead of many Scorch casts.
+
 RONIN - GSE SUITE 4.8.4 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.3)
 FIX (our bugs, found in a second full check of WoW: Forever today). WoW: Forever, after a new check of every macro and level (which spell leads each step, talents included):
 - Enhancement Shaman AoE (10-60): Fire Nova was never cast once you had Stormstrike; now it leads two steps.
