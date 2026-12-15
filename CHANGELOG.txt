@@ -1,3 +1,31 @@
+RONIN - GSE SUITE 4.8.0 - 2026-12-15   (Retail pack 7.13.0, WoW: Forever pack 4.9.0)
+SHARPER WITH EVERY FIGHT. Every Retail and WoW: Forever sequence analysed again for one thing: when you press, it
+should feel like a real player. Update in /ronin: no clean install needed.
+
+WHAT IS NEW
+- Learns from your fights: the WoW: Forever simulator is calibrated on new combat logs (Bear 19, Paladin 22), knows
+  that a castsequence "reset=N" counts from your last PRESS (the trap behind the old seal bug) and that Faerie Fire
+  works in Bear Form.
+- WoW: Forever tanks: shouts, roars and Faerie Fire come back on a timer in long fights, like the 4.7.8 seals (a macro
+  cannot read buffs or debuffs, so Ronin times them): Protection Warrior (Demoralizing Shout + Battle Shout), Bear
+  (Demoralizing Roar + Faerie Fire), and Battle Shout on the Arms and Fury macros.
+- Retail: every one of the 116 macros went through a new feel search at BOTH real press speeds at once (2.5 and
+  3.5 presses a second): more spells cast, core spells kept, never less damage. 16 macros play smoother: Enhancement
+  Totemic AoE about 9-10 more spells a minute, Unholy San'layn up to +11 %, Arms Colossus AoE +5-9 % on top of 4.7.8,
+  Retribution Templar AoE up to +7 %, Ret Herald +2-4 %, Windwalker Shado-Pan AoE +3-4 %, Havoc Fel-Scarred AoE and
+  both Devourer Annihilator macros 1-4 more spells a minute, Blood Deathbringer (tank) +3 %, Balance Keeper AoE,
+  Elemental Farseer, Marksmanship Dark Ranger, Destruction Hellcaller AoE and Subtlety Trickster AoE +1-2 %. The other
+  100 were already as smooth as the simulator can find (most press a GCD spell nearly every time already).
+- WoW: Forever damage model: the simulator now learns the real damage of your spells per level from your logs and
+  reports damage next to the casts.
+- Smooth at every level: every WoW: Forever structure is checked at the lowest and the highest level of its range at
+  2, 2.5 and 3.5 presses a second. 4 more structures were slower than plain Priority there: they are back to Priority.
+- Paladin seals: the refresh step comes a little less often (about every 45-50 presses) to save mana on long pulls.
+- Login: after an update the chat says only "Ronin - GSE Suite - New Update, please check News".
+- /ronin check: WoW: Forever spells with ranks (Seal of Righteousness after rank 2) no longer show as "not learned".
+- Weekly class check: no Blizzard or Wowhead change this week touches a Ronin rotation (Forever Explosive Trap fixes,
+  pet health changes and Retail Talebound hotfixes only).
+
 RONIN - GSE SUITE 4.7.8 - 2026-12-13   (Retail pack 7.12.0, WoW: Forever pack 4.8.0)
 SMOOTH LIKE A REAL PLAYER. When you press, the game should do something.
 Update in /ronin: no clean install needed.

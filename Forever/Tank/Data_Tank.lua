@@ -1,4 +1,4 @@
--- Ronin Forever V4.8.0 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.9.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -91,6 +91,12 @@ local WM  = "/cast [mod:shift]402927;[mod:ctrl]72;[mod:alt]12809"
 local STANCE  = "/cast [nostance:2] 71"
 local DEMO = "/castsequence [nomod] reset=combat/28 1160, null"
 local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
+-- 4.8 (Ron1n, 13-15 Dec 2026): a castsequence "reset=combat/N" only resets after N s WITHOUT a press, so in a long boss
+-- fight the shouts never came back (same trap as the 4.7.7 seals). The castsequences stay for the pull (and every new
+-- combat); a refresh step (the LAST step) that GSE plays only about every 30 presses (layouts.json "loops") brings
+-- Demoralizing Shout back (2 of 3 refreshes) and Battle Shout (1 of 3) in long fights. A macro cannot read buffs or
+-- debuffs: Ronin times them.
+local WREF = "/castsequence [nomod] 1160, 1160, 6673"
 local function W(...) return { TGT, STANCE, WM, ... } end
 
 local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
@@ -109,6 +115,7 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
         { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
         W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
         { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
+        { STANCE, WM, WREF, "/cast [combat,nomod] 7386" },
     } },
     { "Level 40-60", {
         W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
@@ -117,6 +124,7 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
         { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
         W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
         { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
+        { STANCE, WM, WREF, "/cast [combat,nomod] 7386" },
     } },
 }, NOTE_WAR)
 
@@ -138,6 +146,7 @@ local BEAR = "/cast [noform:1] 5487"
 local DIRE = "/cast [noform:1] 9634"
 local ROAR   = "/castsequence [nomod] reset=target/25 99, null"
 local FAERIE = "/castsequence [nomod] reset=target/30 770, null"
+local BREF   = "/castsequence [nomod] 99, 770"   -- 4.8: refresh step for long fights (last step, about every 30 presses)
 local function B(...) return { TGT, BEAR, DM, ... } end
 local function D(...) return { TGT, DIRE, DM4, ... } end
 
@@ -153,6 +162,7 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
         B(FAERIE, "/cast [nomod] 1328617"),
         B("/cast [nomod] 6807"),
         B(ROAR, "/cast [nomod] 1328617"),
+        B(BREF, "/cast [nomod] 6807"),
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
@@ -160,6 +170,7 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
         D(FAERIE, "/cast [nomod] 1328617"),
         D("/cast [nomod] 6807"),
         D(ROAR, "/cast [nomod] 1328617"),
+        D(BREF, "/cast [nomod] 6807"),
     } },
 }, NOTE_DRU)
 
@@ -214,6 +225,7 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
         { STANCE, WM, DEMO, SUN },
         W("/cast [nomod] 845", SUN),
         { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
+        { STANCE, WM, WREF, SUN },
     } },
     { "Level 40-60", {
         W(TC, SSL, SUN),
@@ -223,6 +235,7 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
         { STANCE, WM, DEMO, SUN },
         W("/cast [nomod] 845", SUN),
         { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
+        { STANCE, WM, WREF, SUN },
     } },
 }, NOTE_WAR_AOE)
 
@@ -241,6 +254,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         B(SWIPE, "/cast [nomod] 1328617"),
         B("/cast [nomod] 1328617", SWIPE),
         { BEAR, DM, FAERIE, SWIPE, MAUL },
+        { BEAR, DM, BREF, MAUL },
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", SWIPE, MAUL),
@@ -248,6 +262,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         D(SWIPE, "/cast [nomod] 1328617"),
         D("/cast [nomod] 1328617", SWIPE),
         { DIRE, DM4, FAERIE, SWIPE, MAUL },
+        { DIRE, DM4, BREF, MAUL },
     } },
 }, NOTE_DRU_AOE)
 

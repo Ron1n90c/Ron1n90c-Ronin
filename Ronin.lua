@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.7.8"
+local ADDON_VERSION = "4.8.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -129,7 +129,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.12.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.13.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.8.0",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -1929,6 +1929,15 @@ local function Known(spell)
     if type(C_SpellBook) == "table" and type(C_SpellBook.IsSpellKnown) == "function" then
         local ok, v = pcall(C_SpellBook.IsSpellKnown, id); if ok and v then return true end
     end
+    -- 4.8: WoW: Forever spells have ranks: after rank 2 the rank-1 ID our macro uses is no longer "known" (Ron1n's
+    -- /ronin check said Seal of Righteousness "not learned" at 22). The spellbook lookup by NAME finds any rank.
+    if not IsRetailClient() and type(GetSpellInfo) == "function" then
+        local ok, name = pcall(GetSpellInfo, id)
+        if ok and type(name) == "string" and name ~= "" then
+            local r = { pcall(GetSpellInfo, name) }
+            if r[1] and r[2] then return true end
+        end
+    end
     return false
 end
 Ronin.Known = Known
@@ -2950,13 +2959,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.7.8", headline = "Smooth like a real player", feedback = "Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report (Discord: ron1nsoul).", items = {
-    { "Every press casts", "Slower structures removed: Retail and WoW: Forever play your core spells as fast as you press" },
-    { "Paladin seals fixed", "WoW: Forever: seal before the pull and refreshed in long boss fights, Judgement always ready" },
-    { "Shockadin All In", "New WoW: Forever Paladin macro: Holy Shock, Judgement, Holy Strike, Consecration on cooldown" },
-    { "Core rotation first", "Retail: the basic rotation spells come more often; tanks hit harder and keep their defence" },
-    { "Talk to me", "Help Ronin button: my Discord name ron1nsoul, send logs + /ronin report" },
-    { "Cleaner add-on folder", "Retail and Forever folders, each with Tank, DPS and Heal" }
+Ronin.NEWS = { version = "4.8.0", headline = "Sharper with every fight", feedback = "Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report (Discord: ron1nsoul).", items = {
+    { "Every macro, real speed", "All 116 Retail macros checked at 2.5 AND 3.5 presses/s: 16 play smoother" },
+    { "Shouts on a timer", "WoW: Forever tanks: shouts, roars and Faerie Fire come back in long fights" },
+    { "Learns from your fights", "The Forever simulator is calibrated on new logs and learns real damage" },
+    { "Smooth at every level", "Forever checked at the low and high level of each range; 4 more back to Priority" },
+    { "Tanks hit harder", "Blood Deathbringer +3 % with the same defence; Paladin seals save mana in long pulls" },
+    { "Please check News", "After an update the chat tells you; /ronin check knows Forever spell ranks" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3576,10 +3585,7 @@ loginCheck:SetScript("OnEvent", function()
                 Print(GOLD .. (#keys - nl) .. " of your Ronin sequence(s) have an update.|r Type |cffffffff/ronin update|r or open |cffffffff/ronin|r and press Update.")
             end
         end
-        if DB.toolsHint ~= ADDON_VERSION then
-            DB.toolsHint = ADDON_VERSION
-            Print("New: Update without a clean install (then |cffffffff/reload|r), |cffffffff/ronin log|r shows spells that were ready but not pressed, |cffffffff/ronin lang|r checks the macro length in your language, |cffffffff/ronin guide|r.")
-        end
+        DB.toolsHint = ADDON_VERSION   -- 4.8: the News line at login replaces the old tools hint
         -- 4.6: heal macros cast on [] (your friendly target, otherwise yourself): that needs the game's Auto Self Cast
         if Ronin.SelfCastOff and Ronin.SelfCastOff() and not DB.selfCastHint then
             DB.selfCastHint = true
@@ -3626,5 +3632,16 @@ end)
 
 local seqCount = 0
 for _ in pairs(Ronin.Sequences) do seqCount = seqCount + 1 end
-print(ACCENT .. "Ronin V" .. ADDON_VERSION .. "|r loaded (" .. seqCount .. " sequences: Retail V" .. PACKS.retail.version ..
-    ", Forever V" .. PACKS.forever.version .. "). Type |cffffffff/ronin|r")
+-- 4.8 (Ron1n, 13 Dec 2026): after a new Ronin version the login chat says ONLY "Ronin - GSE Suite - New Update, please
+-- check News" (the News button on the welcome screen); otherwise the usual one line. RoninDB is only there after
+-- ADDON_LOADED, so the line is printed on PLAYER_LOGIN.
+function Ronin.LoginLine()
+    if Ronin.NewsUnseen and Ronin.NewsUnseen() then
+        return GOLD .. "Ronin - GSE Suite|r - New Update, please check |cffffffffNews|r"
+    end
+    return ACCENT .. "Ronin V" .. ADDON_VERSION .. "|r loaded (" .. seqCount .. " sequences: Retail V" .. PACKS.retail.version ..
+        ", Forever V" .. PACKS.forever.version .. "). Type |cffffffff/ronin|r"
+end
+local loginLine = CreateFrame("Frame")
+loginLine:RegisterEvent("PLAYER_LOGIN")
+loginLine:SetScript("OnEvent", function() print(Ronin.LoginLine()) end)

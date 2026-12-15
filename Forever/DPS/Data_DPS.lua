@@ -93,6 +93,7 @@ local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
 local WM  = "/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246"
 local BATTLE = "/cast [nostance:1] 2457"
 local BSH = "/castsequence [nomod] reset=combat/110 6673, null"
+local BSR = "/cast [nomod] 6673"   -- 4.8: refresh step (last step, about every 90 presses, layouts.json "loops"): Battle Shout comes back in long fights
 local FWAR = Flat("RoninFDPS_Warrior", 71,
     "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Pummel (needs Berserker Stance, change the stance yourself), Alt = Intimidating Shout.",
     {
@@ -111,6 +112,7 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 1240193" },
         { BATTLE, WM, BSH, "/cast [nomod] 7384", "/cast [nomod] 78" },
+        { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
 })
 
@@ -128,12 +130,14 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
         { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 5308", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, BSH, "/cast [nomod] 5308", "/cast [nomod] 78" },
+        { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
         { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881", "/cast [nomod] 78" },
         { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 5308", "/cast [nomod] 78" },
         { TGT, BERS, WM, "/cast [nomod] 5308", "/cast [nomod] 78" },
         { TGT, BERS, WM, BSH, "/cast [nomod] 78" },
+        { BERS, WM, BSR, "/cast [nomod] 5308", "/cast [nomod] 78" },
     } },
 })
 
@@ -613,6 +617,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308", CLV },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
         { BATTLE, WM, BSH, CLV },
+        { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
         { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL, CLV },
@@ -620,6 +625,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308", CLV },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
         { BATTLE, WM, BSH, CLV },
+        { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
 })
 
@@ -635,12 +641,14 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 7384", CLV },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", TCL, CLV },
         { TGT, BATTLE, WM, BSH, CLV },
+        { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
         { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881", CLV },
         { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 5308", CLV },
         { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 1680", CLV },
         { TGT, BERS, WM, BSH, CLV },
+        { BERS, WM, BSR, "/cast [nomod] 78" },
     } },
 })
 
