@@ -1,5 +1,5 @@
-RONIN - GSE SUITE 4.8.4-beta1 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.3)
-WoW: Forever, after a new check of every macro and level (which spell leads each step, talents included):
+RONIN - GSE SUITE 4.8.4 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.3)
+FIX (our bugs, found in a second full check of WoW: Forever today). WoW: Forever, after a new check of every macro and level (which spell leads each step, talents included):
 - Enhancement Shaman AoE (10-60): Fire Nova was never cast once you had Stormstrike; now it leads two steps.
 - Enhancement Shaman (10-40): Earth Shock comes again next to Stormstrike (its own step).
 - Fire Mage AoE (10-40): with the Blast Wave talent, Flamestrike was never cast; now it leads its own step again.
