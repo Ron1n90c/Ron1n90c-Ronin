@@ -1,3 +1,20 @@
+RONIN - GSE SUITE 4.8.3 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.2)
+FIX (our bugs): sorry for so many updates today. We kept wanting to make Ronin better, and with 176 sequences some
+things broke along the way. Every WoW: Forever sequence was checked again against the last version before today's
+changes: every spell it casts, at every level range. If something is still not right, please use /ronin report and
+send it to us. Thank you!
+- Arcane Mage (levels 1-10 and 10-40, also AoE 1-10): Frostbolt came back as the main spell; Arcane Missiles was cast
+  far too often since 4.7.8.
+- Destruction Warlock (levels 10-40): Shadow Bolt is the main spell again and Corruption is cast again; Searing Pain
+  was cast far too often since 4.7.8.
+- Assassination and Subtlety Rogue (levels 40-60): Shank and Ghostly Strike are used again.
+- Protection Warrior AoE (levels 10-40): Thunder Clap comes about three times more often again (the new shout refresh
+  had pushed it back).
+- Shockadin (levels 40-60): Holy Strike was never cast (Hammer of Wrath stood first and only works on low targets);
+  Holy Strike has its own step again. Divine Favor now comes right before Holy Shock, so Holy Shock crits.
+- Bear AoE: the Demoralizing Roar / Faerie Fire refresh step finds a target first ("You have no target" fixed).
+- Demoralizing Roar is in both Bear macros (single target and AoE): at the pull and again during long fights.
+
 RONIN - GSE SUITE 4.8.2 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.1)
 Death Knight, Warrior, Monk and Paladin checked again (Ron1n's Blood combat log of today).
 - Blood Death Knight (both hero trees, Mythic+, Raid, Delve, Beginner): Bone Shield was up only about a quarter of

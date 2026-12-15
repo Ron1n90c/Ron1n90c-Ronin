@@ -61,7 +61,7 @@ local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
 
 -- PALADIN SHOCKADIN ALL IN (4.7.8, Ron1n's request): Holy + Retribution hybrid, spell power, Seal of Righteousness.
 -- Everything that hits goes out on cooldown: Holy Shock, Judgement, Holy Strike, Consecration, Exorcism, Hammer of
--- Wrath, Divine Favor (after Holy Shock, so the next Holy Shock crits). Mana hungry on purpose ("All In").
+-- Wrath, Divine Favor (off the GCD, right before Holy Shock, so that Holy Shock crits); 4.8.3: Holy Strike leads its own step at 40-60 again (Hammer of Wrath ended the press above 20 % health). Mana hungry on purpose ("All In").
 local SHD  = "/cast [nomod]20216"
 local CONSA_SH = "/cast [nomod]26573"
 local SHK  = "/cast [nomod]1311606"
@@ -74,16 +74,17 @@ local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
         { TGT, PMA, "/cast 20271", SRA },
     } },
     { "Level 10-40", {
-        { TGT, PMA, "/cast 20271", SHK, SHD, "/cast 679" },
+        { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
         { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", CONSA_SH, "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
     { "Level 40-60", {
-        { TGT, PM, "/cast 20271", SHK, SHD, "/cast 679" },
-        { TGT, PM, PSQA, "/cast 20271", "/cast [nomod]24275", "/cast 679" },
+        { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
+        { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", CONSA_SH, "/cast 679" },
+        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PM, "/cast 20271", SRA },
     } },

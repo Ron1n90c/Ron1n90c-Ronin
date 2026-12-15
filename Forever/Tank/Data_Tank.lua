@@ -1,4 +1,4 @@
--- Ronin Forever V4.9.1 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V4.9.2 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -254,7 +254,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         B(SWIPE, "/cast [nomod] 1328617"),
         B("/cast [nomod] 1328617", SWIPE),
         { BEAR, DM, FAERIE, SWIPE, MAUL },
-        { BEAR, DM, BREF, MAUL },
+        { TGT, BEAR, DM, BREF, MAUL },
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", SWIPE, MAUL),
@@ -262,7 +262,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         D(SWIPE, "/cast [nomod] 1328617"),
         D("/cast [nomod] 1328617", SWIPE),
         { DIRE, DM4, FAERIE, SWIPE, MAUL },
-        { DIRE, DM4, BREF, MAUL },
+        { TGT, DIRE, DM4, BREF, MAUL },
     } },
 }, NOTE_DRU_AOE)
 
