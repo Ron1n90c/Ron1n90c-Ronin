@@ -66,7 +66,7 @@ local SHD  = "/cast [nomod]20216"
 local CONSA_SH = "/cast [nomod]26573"
 local SHK  = "/cast [nomod]1311606"
 local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
-    "Shockadin All In for WoW: Forever: Holy Shock, Judgement and Holy Strike on cooldown, Consecration, Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. Seal of Righteousness before the pull and refreshed during long fights. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Mana hungry: drink between packs. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Shockadin All In single target for WoW: Forever: Holy Shock, Judgement and Holy Strike on cooldown, no automatic Consecration (saves mana; the AoE macro has it), Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. Seal of Righteousness before the pull and refreshed during long fights. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Mana hungry: drink between packs. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
     { "Level 1-10", {
         { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
@@ -76,19 +76,22 @@ local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
     { "Level 10-40", {
         { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
         { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", CONSA_SH, "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
     { "Level 40-60", {
         { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
         { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", CONSA_SH, "/cast 679" },
+        { TGT, PM, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PM, "/cast 20271", SRA },
     } },
 })
+
+-- 4.8.7 (player request, controller): Shockadin AoE = the All In steps with Consecration; the single-target macro above has no automatic Consecration.
+-- (defined inline in the sequence table at the end of this file: the main chunk is at the 200 local limit)
 
 -- WARRIOR (Battle Stance DPS): Rend per target, Mortal Strike, Overpower, Execute, Heroic Strike.
 local WM  = "/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246"
@@ -968,6 +971,30 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Druid_Balance_AoE = FBAL_AOE,
     RoninFDPS_Paladin_Ret = FPAL,
     RoninFDPS_Paladin_Shock = FPAL_SHOCK,
+    RoninFDPS_Paladin_Shock_AoE = Flat("RoninFDPS_Paladin_Shock_AoE", 70,
+    "Shockadin All In AoE for WoW: Forever (packs): Consecration comes by itself, Holy Shock, Judgement and Holy Strike on cooldown, Consecration, Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. Seal of Righteousness before the pull and refreshed during long fights. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Mana hungry: drink between packs. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    {
+    { "Level 1-10", {
+        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast 679" },
+        { TGT, PMA, "/cast 20271", SRA },
+    } },
+    { "Level 10-40", {
+        { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
+        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
+        { TGT, PMA, "/cast 20271", CONSA_SH, "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
+        { TGT, PMA, "/cast 20271", SRA },
+    } },
+    { "Level 40-60", {
+        { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
+        { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
+        { TGT, PM, "/cast 20271", CONSA_SH, "/cast 679" },
+        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast 679" },
+        { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
+        { TGT, PM, "/cast 20271", SRA },
+    } },
+}),
     RoninFDPS_Warrior     = FWAR,
     RoninFDPS_Warrior_Fury = FFUR,
     RoninFDPS_Druid_Cat   = FDRU,

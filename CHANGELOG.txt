@@ -1,3 +1,13 @@
+RONIN - GSE SUITE 4.8.7 - 2026-12-16   (Retail pack 7.14.0, WoW: Forever pack 4.9.5)
+WoW: Forever, player request (thank you!):
+- Shockadin now has a single-target AND an AoE macro, like Retribution and Fury:
+  - Shockadin (single target): Holy Shock, Judgement, Holy Strike, Exorcism and Hammer of Wrath as before, but no
+    automatic Consecration, so you save mana on single targets (Consecration is still on Alt).
+  - Shockadin AoE (new): the full All In rotation with Consecration by itself, for packs.
+  Both work without modifier keys, so they are easy to play on a controller.
+- Checked spell by spell against 4.8.6: the single-target macro casts every spell as before except Consecration;
+  the AoE macro is the same as the old Shockadin; nothing else changed.
+
 RONIN - GSE SUITE 4.8.6 - 2026-12-16   (Retail pack 7.14.0, WoW: Forever pack 4.9.4)
 EASIER TO USE. No macro changed in this version: your sequences stay as they are, no Update needed for them.
 - Hover a macro row in /ronin: the game's own tooltip lists its Shift / Ctrl / Alt keys, read from the macro itself,

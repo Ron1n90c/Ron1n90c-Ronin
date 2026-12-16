@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.6"
+local ADDON_VERSION = "4.8.7"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.4",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.5",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -210,7 +210,7 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
             { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
             { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
-            { name = "Shockadin Paladin", color = "|cfff48cba", sub = "All In  |  Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Paladin_Shock" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
+            { name = "Shockadin Paladin", color = "|cfff48cba", sub = "All In  |  Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Shock", "RoninFDPS_Paladin_Shock_AoE" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
             { name = "Priest (Damage)", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
             { name = "Assassination Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Assassin" }, icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
             { name = "Combat Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Combat" }, icon = "Interface\\Icons\\Ability_BackStab" },
