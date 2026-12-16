@@ -1,3 +1,20 @@
+RONIN - GSE SUITE 4.8.6 - 2026-12-16   (Retail pack 7.14.0, WoW: Forever pack 4.9.4)
+EASIER TO USE. No macro changed in this version: your sequences stay as they are, no Update needed for them.
+- Hover a macro row in /ronin: the game's own tooltip lists its Shift / Ctrl / Alt keys, read from the macro itself,
+  in your game language.
+- Fight summary (opt-in): /ronin log summary on. After each fight of 20 s or more with a Ronin macro you get one chat
+  line: time, presses, how many went through without a game error and the most common error. Nothing is sent
+  anywhere; /ronin log off turns it off too.
+- Talent warning: after you change spec or talents, Ronin says once when the Ronin macro you imported for that spec
+  was made for other talents (Retail: the same comparison as /ronin check; WoW: Forever: when your talent tree now
+  points to another Ronin macro). Never at login, never in combat. /ronin talents warn off turns it off.
+- Every macro checked again, spell by spell: all Retail macros (every version, at 2.5 and 3.5 presses a second) and all
+  WoW: Forever macros (every level range) against 4.7.7 and 4.8.5. Nothing got worse; what we keep looking at is on
+  ron1n.cc/known-issues.html.
+- /ronin help, /ronin report and the README list the new commands.
+- New on ron1n.cc: Which macro is for me?, a quality card for every macro, What changed for my class, a 30-second
+  install guide and Known issues.
+
 RONIN - GSE SUITE 4.8.5 - 2026-12-15   (Retail pack 7.14.0, WoW: Forever pack 4.9.4)
 FIX (our bugs): the last full check of the day compared every WoW: Forever macro, spell by spell, with 4.7.7. When the
 shout / seal refresh steps came in (4.7.8 / 4.8), some macros lost the repeat that made their main spell come often:

@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.5"
+local ADDON_VERSION = "4.8.6"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -1446,9 +1446,14 @@ local function BuildInstallPage(inner, pack)
         local fyGlow = row:CreateTexture(nil, "BACKGROUND", nil, 1)
         fyGlow:SetAllPoints(); fyGlow:SetColorTexture(0.94, 0.73, 0.36, 0.10); fyGlow:Hide()
         row.fyGlow = fyGlow
-        row:SetScript("OnEnter", function(self) self:SetBackdropBorderColor(0.27, 0.69, 1.00, 0.9) end)
+        -- 4.8.6: the game's own tooltip (the player's fonts) lists the modifier keys of the row's macros
+        row:SetScript("OnEnter", function(self)
+            self:SetBackdropBorderColor(0.27, 0.69, 1.00, 0.9)
+            if Ronin.RowTooltip then pcall(Ronin.RowTooltip, self, g) end
+        end)
         row:SetScript("OnLeave", function(self)
             if self.forYou then self:SetBackdropBorderColor(unpack(C.gold)) else self:SetBackdropBorderColor(unpack(C.edge)) end
+            if GameTooltip and GameTooltip.Hide and (not GameTooltip.IsOwned or GameTooltip:IsOwned(self)) then GameTooltip:Hide() end
         end)
         page.rows[#page.rows + 1] = row
     end
@@ -2607,6 +2612,8 @@ function Ronin.ReportText()
     local text = CheckText(true)
     lines[#lines + 1] = "Check: " .. text:gsub("\n+", " | ")
     lines[#lines + 1] = "Log (what the game refused in combat): " .. (Ronin.LogText and Ronin.LogText(3) or "-"):gsub("\n", " | ")
+    lines[#lines + 1] = "Log: " .. (DB.logOff and "OFF" or "on") .. " | fight summary: " .. (DB.logSummary and "on" or "off") ..
+        " | talent warning: " .. (DB.talWarnOff and "off" or "on")
     if Ronin.LocaleText then lines[#lines + 1] = (Ronin.LocaleText()) end
     if type(GetCVar) == "function" then lines[#lines + 1] = "Auto Self Cast: " .. ((GetCVar("autoSelfCast") == "0") and "OFF" or "on") end
     lines[#lines + 1] = "Which version (Mythic+ / Raid / Delve / Beginner / Leveling): "
@@ -2692,7 +2699,8 @@ for _, g in ipairs({ "ERR_SPELL_COOLDOWN", "ERR_ABILITY_COOLDOWN", "SPELL_FAILED
     "ERR_SPELL_FAILED_ANOTHER_IN_PROGRESS", "SPELL_FAILED_ITEM_NOT_READY", "ERR_ITEM_COOLDOWN", "ERR_GENERIC_THROTTLE" }) do
     if type(_G[g]) == "string" then LOG_IGNORE[_G[g]] = true end
 end
-local logLast = { key = nil, t = -10 }      -- the Ronin sequence pressed last (and when)
+local logLast = { key = nil, t = -10, sum = { start = nil, presses = 0 } }   -- the Ronin sequence pressed last (and when);
+                                             -- 4.8.6 sum = this fight, every Ronin macro together (fight summary)
 local logFight = {}                          -- issues of the current fight: key -> { [issue] = n }
 local logHinted = {}                         -- one chat hint per sequence and session
 local logHooked = {}
@@ -2827,6 +2835,7 @@ local function LogPress(btn, fromHook)
     logLast.key, logLast.t = key, Now()
     local bk = LogBucket(key)
     bk.presses = (bk.presses or 0) + 1
+    logLast.sum.presses = (logLast.sum.presses or 0) + 1
     if not logFight[key] then             -- first press of this macro in this fight: count the fight now, so
         logFight[key] = {}                -- /ronin log is right even while you are still in combat
         bk.fights = (bk.fights or 0) + 1
@@ -2886,6 +2895,26 @@ local function LogTop(issues, n)
     local out = {}
     for i = 1, math.min(n, #list) do out[#out + 1] = list[i][1] .. " x" .. list[i][2] end
     return out, #list
+end
+-- 4.8.6 (Ron1n, 15 Dec 2026): opt-in fight summary (/ronin log summary on). ONE chat line after a fight of 20 s or
+-- more in which a Ronin macro was pressed: duration, presses, presses without a game error, the most frequent error.
+-- Only what the log already counts (presses through the button's UpdateIcon hook, the game's error messages).
+function Ronin.FightSummary(issues, presses, secs)
+    presses = tonumber(presses) or 0; secs = tonumber(secs) or 0
+    if presses < 1 or secs < 20 then return nil end
+    local errs, all = 0, {}
+    for _, list in pairs(issues or {}) do
+        for issue, n in pairs(list) do errs = errs + n; all[issue] = (all[issue] or 0) + n end
+    end
+    local clean = math.floor(100 * math.max(0, presses - errs) / presses + 0.5)
+    local line = GOLD .. "Ronin:|r " .. math.floor(secs + 0.5) .. " s \194\183 " .. presses .. " presses \194\183 " .. clean .. " % clean"
+    local top = LogTop(all, 1)[1]
+    if top then
+        local issue, n = top:match("^(.*) x(%d+)$")
+        local sp, msg = (issue or ""):match("^(.-): (.+)$")
+        line = line .. " \194\183 " .. (n or "?") .. "x " .. (msg and (msg .. " (" .. sp .. ")") or (issue or top))
+    end
+    return line
 end
 function Ronin.LogText(maxIssues)
     local keys = {}
@@ -2959,13 +2988,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.8.0", headline = "Sharper with every fight", feedback = "Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report (Discord: ron1nsoul).", items = {
-    { "Every macro, real speed", "All 116 Retail macros checked at 2.5 AND 3.5 presses/s: 16 play smoother" },
-    { "Shouts on a timer", "WoW: Forever tanks: shouts, roars and Faerie Fire come back in long fights" },
-    { "Learns from your fights", "The Forever simulator is calibrated on new logs and learns real damage" },
-    { "Smooth at every level", "Forever checked at the low and high level of each range; 4 more back to Priority" },
-    { "Tanks hit harder", "Blood Deathbringer +3 % with the same defence; Paladin seals save mana in long pulls" },
-    { "Please check News", "After an update the chat tells you; /ronin check knows Forever spell ranks" }
+Ronin.NEWS = { version = "4.8.6", headline = "Easier to use", feedback = "Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report (Discord: ron1nsoul).", items = {
+    { "Keys on hover", "Hover a macro in /ronin: its Shift, Ctrl and Alt keys, read from the macro itself" },
+    { "Fight summary", "/ronin log summary on: one line after each fight, presses and the top error" },
+    { "Talent warning", "Change spec or talents: Ronin tells you once if your macro needs other talents" },
+    { "Checked spell by spell", "Every Retail and Forever macro, every version, against the last good version" },
+    { "Which macro is for me?", "New on ron1n.cc: your macro in four clicks, with its keys and versions" },
+    { "Quality on ron1n.cc", "Core spells checked per macro, changes per class, an honest known-issues list" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3058,7 +3087,11 @@ local function LogEvent(_, event, a1, a2, a3)
         if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(8, LogHookButtons) else LogHookButtons() end
         return
     end
-    if event == "PLAYER_REGEN_DISABLED" then LogHookButtons(); logFight = {}; Ronin.RnpReset(); return end
+    if event == "PLAYER_REGEN_DISABLED" then
+        LogHookButtons(); logFight = {}; Ronin.RnpReset()
+        logLast.sum.start, logLast.sum.presses = Now(), 0
+        return
+    end
     if event == "UNIT_SPELLCAST_SUCCEEDED" then
         if a1 == "player" and InCombatLockdown() then Ronin.RnpCast(a3) end
         return
@@ -3066,6 +3099,11 @@ local function LogEvent(_, event, a1, a2, a3)
     if not LogOn() then return end
     if event == "PLAYER_REGEN_ENABLED" then
         LogFlush()
+        if DB.logSummary and Ronin.FightSummary then
+            local line = Ronin.FightSummary(logFight, logLast.sum.presses or 0, logLast.sum.start and (Now() - logLast.sum.start) or 0)
+            if line then print(line) end     -- plain line: it already starts with "Ronin:"
+        end
+        logLast.sum.start, logLast.sum.presses = nil, 0
         for key, issues in pairs(logFight) do
             local top, total = LogTop(issues, 1)
             local _, cnt = next(issues)
@@ -3149,6 +3187,90 @@ local function Steps(node, out)
     table.sort(ks)
     for _, k in ipairs(ks) do Steps(node[k], out) end
     return out
+end
+-- 4.8.6 (Ron1n, 15 Dec 2026): the modifier keys of a macro, read from its OWN lines ([mod:shift] / [mod:ctrl] /
+-- [mod:alt] -> spell), so the tooltip can never disagree with what the macro does. Spells as IDs are shown in the
+-- client's language (C_Spell / GetSpellInfo), English name as the fallback on Retail.
+do
+    local ORDER = { "shift", "ctrl", "alt" }
+    local SHOWN = { shift = "Shift", ctrl = "Ctrl", alt = "Alt" }
+    local NAME_OF
+    local function SpellText(tok)
+        local id = tonumber(tok)
+        if not id then return tok end
+        local n = LogSpellName(id)
+        if n and n:sub(1, 1) ~= "#" then return n end
+        if not NAME_OF and type(Ronin.RETAIL_IDS) == "table" then
+            NAME_OF = {}
+            for name, i in pairs(Ronin.RETAIL_IDS) do NAME_OF[i] = NAME_OF[i] or name end
+        end
+        return (NAME_OF and NAME_OF[id]) or n or tok
+    end
+    function Ronin.ModKeys(key)
+        local seq = Ronin.Sequences and Ronin.Sequences[key]
+        local out = {}
+        if type(seq) ~= "table" then return out end
+        local found, seen = {}, {}
+        local idx = {}
+        for i in pairs(seq.Versions or {}) do idx[#idx + 1] = i end
+        table.sort(idx, function(a, b) return tostring(a) < tostring(b) end)
+        for _, i in ipairs(idx) do
+            for _, m in ipairs(Steps(seq.Versions[i].Actions or seq.Versions[i], {})) do
+                for line in m:gmatch("[^\n]+") do
+                    local cmd, body = line:match("^%s*/(%a+)%s+(.*)$")
+                    if cmd == "cast" or cmd == "castsequence" or cmd == "use" then
+                        for clause in (body .. ";"):gmatch("([^;]*);") do
+                            local mods = {}
+                            for cond in clause:gmatch("%[([^%]]*)%]") do
+                                for part in cond:gmatch("[^,]+") do
+                                    local ms = part:match("^%s*mod:([%a/]+)%s*$")
+                                    if ms then for one in ms:gmatch("%a+") do mods[one:lower()] = true end end
+                                end
+                            end
+                            local sp = clause:gsub("%b[]", ""):gsub("^%s*reset=%S+%s*", ""):gsub("^%s+", ""):gsub("%s+$", "")
+                            if cmd == "castsequence" then sp = sp:match("^([^,]*)") or sp end
+                            sp = sp:gsub("^!", ""):gsub("%s+$", "")
+                            if sp ~= "" and sp:lower() ~= "null" then
+                                for mod in pairs(mods) do
+                                    if SHOWN[mod] then
+                                        local txt = SpellText(sp)
+                                        found[mod] = found[mod] or {}
+                                        seen[mod] = seen[mod] or {}
+                                        if not seen[mod][txt] then seen[mod][txt] = true; found[mod][#found[mod] + 1] = txt end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        for _, mod in ipairs(ORDER) do
+            if found[mod] then out[#out + 1] = { key = SHOWN[mod], spells = found[mod] } end
+        end
+        return out
+    end
+    -- the row tooltip: GameTooltip with the game's default fonts (no Poppins here: the player's own font settings)
+    function Ronin.RowTooltip(row, g)
+        if not GameTooltip or not GameTooltip.SetOwner or not g then return end
+        GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+        GameTooltip:SetText(tostring(g.name or ""), 0.94, 0.73, 0.36)
+        local multi = #(g.seqs or {}) > 1
+        for _, key in ipairs(g.seqs or {}) do
+            if multi then GameTooltip:AddLine(" "); GameTooltip:AddLine(key, 0.27, 0.69, 1.00) end
+            local mk = Ronin.ModKeys(key)
+            if #mk == 0 then
+                GameTooltip:AddLine("No modifier keys", 0.62, 0.69, 0.80)
+            else
+                for _, e in ipairs(mk) do
+                    GameTooltip:AddDoubleLine(e.key, table.concat(e.spells, " / "), 0.94, 0.73, 0.36, 1, 1, 1)
+                end
+            end
+        end
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine("Hold the key while you press the macro.", 0.62, 0.69, 0.80, true)
+        GameTooltip:Show()
+    end
 end
 -- every step over the limit in this client's language: { key, label, step, letters }
 function Ronin.LocaleCheck(limit)
@@ -3501,14 +3623,19 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "log hide" then DB.logHide = true; Print("Ronin log: no more chat messages. It still counts in the background (/ronin log shows it, /ronin log show brings the messages back)."); return end
     if msg == "log show" then DB.logHide = nil; Print("Ronin log: chat messages " .. GREEN .. "ON|r again."); return end
     if msg == "log off" then DB.logOff = true; Print("Ronin log " .. RED .. "OFF|r (/ronin log on starts it again)."); return end
+    if msg == "log summary on" then DB.logSummary = true; Print("Ronin fight summary " .. GREEN .. "ON|r: one chat line after every fight of 20 s or more with a Ronin macro (/ronin log summary off)."); return end
+    if msg == "log summary off" then DB.logSummary = nil; Print("Ronin fight summary " .. RED .. "OFF|r."); return end
+    if msg == "log summary" then Print("Ronin fight summary is " .. (DB.logSummary and (GREEN .. "ON|r") or (RED .. "OFF|r")) .. ": /ronin log summary on | off"); return end
     if msg == "log on" then DB.logOff = nil; Ronin.LogHookButtons(); Print("Ronin log " .. GREEN .. "ON|r: it counts what the game refuses while your Ronin macros run (/ronin log)."); return end
+    if msg == "talents warn off" then DB.talWarnOff = true; Print("Ronin talent warning " .. RED .. "OFF|r (/ronin talents warn on)."); return end
+    if msg == "talents warn on" then DB.talWarnOff = nil; Print("Ronin talent warning " .. GREEN .. "ON|r: one line when you change spec or talents and your Ronin macro is made for other talents."); return end
     if msg == "talents" then
         local keys = MySequences()
         if #keys == 0 then Print(DIM .. "No Ronin sequence for your spec.|r") else Ronin.ShowTalents(keys, "Talents for your spec") end
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string (talents warn off / on)  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin log summary on  one line after each fight (off by default)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)
@@ -3629,6 +3756,80 @@ levelCheck:SetScript("OnEvent", function(_, event, newLevel)
         end
     end)
 end)
+
+-- 4.8.6 (Ron1n, 15 Dec 2026): SPEC / TALENT WARNING. After you change spec or talents (not at login, never in combat),
+-- ONE chat line when a Ronin macro you imported for that spec is made for other talents: the same comparison as
+-- /ronin check (your loadout against the macro's talent strings, Data_Meta.lua). WoW: Forever has no talent strings:
+-- there the line comes when your talent tree now points to another Ronin macro than the one you imported.
+-- /ronin talents warn off | on.
+do
+    local W = { frame = CreateFrame("Frame"), ready = false, pending = false, waiting = false, last = nil }
+    for _, ev in ipairs({ "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_SPECIALIZATION_CHANGED", "ACTIVE_PLAYER_SPECIALIZATION_CHANGED",
+        "TRAIT_CONFIG_UPDATED", "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED" }) do
+        pcall(W.frame.RegisterEvent, W.frame, ev)
+    end
+    function W.Imported(key)
+        local ok, st = pcall(Ronin.StatusOf, key)
+        return ok and st ~= nil and st ~= "none"
+    end
+    function Ronin.TalentWarning()
+        if not EnsureGSE() then return nil end
+        if IsRetailClient() then
+            local okc, res = pcall(Ronin.Check)
+            if not okc or type(res) ~= "table" then return nil end
+            local best
+            for _, r in ipairs(res) do
+                if r.tal and W.Imported(r.name) and (not best or r.tal.diff < best.tal.diff) then best = r end
+            end
+            local sig = tostring(PlayerSpec()) .. "|" .. tostring(LoadoutString())
+            if not best or best.tal.diff == 0 then return nil, sig end
+            return GOLD .. "Ronin:|r your talents differ from the " .. best.name .. " build (" .. best.tal.diff .. " talents) - |cffffffff/ronin talents|r", sig
+        end
+        local tree, treeName, _, entry = ForeverTree()
+        if not tree or type(entry) ~= "table" then return nil end
+        local sig = "F" .. tostring(tree)
+        for k = 2, #entry do if W.Imported(entry[k]) then return nil, sig end end
+        local other
+        for _, e in ipairs(FOREVER_TREES[select(2, UnitClass("player")) or ""] or {}) do
+            if e ~= entry then for k = 2, #e do if not other and W.Imported(e[k]) then other = e[k] end end end
+        end
+        if not other then return nil, sig end
+        return GOLD .. "Ronin:|r your talents now point to " .. tostring(treeName) .. ": your imported " .. other ..
+            " is made for another talent tree - the Ronin macro for " .. tostring(treeName) .. " is " .. tostring(entry[2]) .. " (|cffffffff/ronin forever|r)", sig
+    end
+    function W.Run()
+        W.waiting = false
+        if InCombatLockdown() then W.pending = true; return end
+        W.pending = false
+        if DB.talWarnOff then return end
+        local ok, line, sig = pcall(Ronin.TalentWarning)
+        if not ok then return end
+        if sig and sig == W.last then return end      -- once per change
+        W.last = sig or W.last
+        if line then print(line) end     -- plain line: it already starts with "Ronin:"
+    end
+    function W.OnEvent(_, event)
+        if event == "PLAYER_LOGIN" then
+            -- the login itself fires spec / talent events: they set the baseline, no line at login
+            if type(C_Timer) == "table" and C_Timer.After then
+                C_Timer.After(15, function()
+                    local ok, _, sig = pcall(Ronin.TalentWarning); if ok then W.last = sig end
+                    W.ready = true
+                end)
+            end
+            return
+        end
+        if event == "PLAYER_REGEN_ENABLED" then
+            if W.pending and W.ready and not W.waiting then W.waiting = true; C_Timer.After(2, W.Run) end
+            return
+        end
+        if not W.ready or W.waiting or type(C_Timer) ~= "table" or not C_Timer.After then return end
+        W.waiting = true
+        C_Timer.After(3, W.Run)    -- the talent events come in bursts: read once when they settle
+    end
+    W.frame:SetScript("OnEvent", W.OnEvent)
+    Ronin.TalentWarnEvent = function(event) W.OnEvent(W.frame, event) end
+end
 
 local seqCount = 0
 for _ in pairs(Ronin.Sequences) do seqCount = seqCount + 1 end

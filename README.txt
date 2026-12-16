@@ -1,4 +1,4 @@
-RONIN - GSE SUITE                                                    V4.7.8
+RONIN - GSE SUITE                                                    V4.8.6
 Tank, DPS and Heal macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
 Website: https://ron1n.cc   |   CurseForge: https://www.curseforge.com/wow/addons/ronin
 Ko-fi: https://ko-fi.com/ron1n90c   |   Patreon: https://www.patreon.com/RON1N90C
@@ -22,6 +22,9 @@ COMMANDS
  /ronin check (does your build fit the macro?)  /ronin talents (copy the talent strings)  /ronin report  /ronin help
  /ronin log: what the game refused while your Ronin macros ran in combat, and key spells that were ready but not pressed
  (on by default; /ronin log off | on | reset | hide | show | debug).  /ronin guide  /ronin lang
+ /ronin log summary on | off: one chat line after each fight of 20 s or more (presses, how many went through, the most
+ common error). Off by default.  /ronin talents warn off | on: the line after a spec / talent change.
+ Hover a macro row in /ronin: the tooltip lists its Shift / Ctrl / Alt keys.
  Update: the installer shows which sequences have a newer Ronin version; press Update (or type /ronin update) to replace only those
  (in place: your binds stay, then /reload).
 
