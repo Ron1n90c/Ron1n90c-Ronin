@@ -1,3 +1,15 @@
+RONIN - GSE SUITE 4.8.8 - 2026-12-17   (Retail pack 7.14.0, WoW: Forever pack 4.9.6)
+EMERGENCY FIX for WoW: Forever Fury and Arms Warrior (rage). Thank you for the reports and the /ronin report logs!
+- Cleave and Heroic Strike were in every step. They queue on every press (off the GCD), so they ate the rage that
+  Bloodthirst, Whirlwind and Mortal Strike need ("Not enough rage" on almost every second press in dungeons).
+  Now they stay only in the shout / Rend steps, as a rage dump when you have spare rage.
+- Fury AoE (40-60): Bloodthirst about 7 a minute again (was almost none), Whirlwind 5 a minute.
+- Fury (40-60): Bloodthirst 4 a minute (was 1-2), more Whirlwind and Execute.
+- Arms AoE (40-60): Mortal Strike and Sweeping Strikes are cast again.
+- Fury AoE (10-40): more Thunder Clap and Execute.
+- Ronin Simulation now models it exactly like the game: off-GCD spells behind the first spell still fire.
+- Checked spell by spell against 4.8.7: every other macro is unchanged (Protection Warrior and Arms single target too).
+
 RONIN - GSE SUITE 4.8.7 - 2026-12-16   (Retail pack 7.14.0, WoW: Forever pack 4.9.5)
 WoW: Forever, player request (thank you!):
 - Shockadin now has a single-target AND an AoE macro, like Retribution and Fury:

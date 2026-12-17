@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.7"
+local ADDON_VERSION = "4.8.8"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.5",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.6",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2988,13 +2988,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.8.6", headline = "Easier to use", feedback = "Tell me how it plays: the Help Ronin button shows how to send your combat log + /ronin report (Discord: ron1nsoul).", items = {
-    { "Keys on hover", "Hover a macro in /ronin: its Shift, Ctrl and Alt keys, read from the macro itself" },
-    { "Fight summary", "/ronin log summary on: one line after each fight, presses and the top error" },
-    { "Talent warning", "Change spec or talents: Ronin tells you once if your macro needs other talents" },
-    { "Checked spell by spell", "Every Retail and Forever macro, every version, against the last good version" },
-    { "Which macro is for me?", "New on ron1n.cc: your macro in four clicks, with its keys and versions" },
-    { "Quality on ron1n.cc", "Core spells checked per macro, changes per class, an honest known-issues list" }
+Ronin.NEWS = { version = "4.8.7", headline = "Shockadin, your way", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
+    { "Shockadin AoE", "New: the full All In rotation with Consecration by itself, for packs" },
+    { "Shockadin single target", "No automatic Consecration: saves mana on one target" },
+    { "Controller friendly", "Both macros work without modifier keys: one button each" },
+    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.6 before release" },
+    { "Your idea, shipped", "Asked by a player in the comments: thank you!" },
+    { "Tell us more", "Ideas or problems? /ronin report in the CurseForge comments" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
