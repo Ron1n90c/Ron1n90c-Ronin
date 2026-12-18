@@ -1,3 +1,19 @@
+RONIN - GSE SUITE 4.8.9 - 2026-12-18   (Retail pack 7.14.0, WoW: Forever pack 4.9.7)
+EMERGENCY FIX for WoW: Forever Paladin seals in long fights. Thank you for the /ronin report!
+- In long fights the seal could run out and not come back for a while: the macro brought it back only once per round
+  of steps, and if that one press came while the global cooldown was busy, the seal waited a full round more. Without
+  a seal Judgement cannot be cast, so the macro seemed to "hang".
+- Now the seal step comes two or three presses in a row (the first free press puts the seal on, the others cost
+  nothing) and, where it helps, a bit more often. Ronin Simulation, long fights, 1.5 to 3.5 presses a second:
+  Protection (40-60) seal kept 85-100 % of the time (was 66 % at a calm pace), Protection packs (40-60) 78-100 %
+  (was 15-68 %), Shockadin (40-60) 95-100 % (was 55-83 %), Shockadin packs, Retribution, Retribution packs and the
+  healers' Damage macro too.
+- Judgement is cast about every cooldown again in every Paladin macro (up to +45 % at 40-60), no other key spell less.
+- Every Paladin macro keeps its steps and spells; only how often the seal step comes changed. Protection at levels
+  10-40 plays like before (seal casts about the same), only steadier at a calm pace.
+- Forever Priest: the rows and notes now say "Holy / Discipline Priest" (same macros: Discipline uses them too).
+- Checked spell by spell against 4.8.8 at every level range: every other macro is unchanged.
+
 RONIN - GSE SUITE 4.8.8 - 2026-12-17   (Retail pack 7.14.0, WoW: Forever pack 4.9.6)
 EMERGENCY FIX for WoW: Forever Fury and Arms Warrior (rage). Thank you for the reports and the /ronin report logs!
 - Cleave and Heroic Strike were in every step. They queue on every press (off the GCD), so they ate the rage that

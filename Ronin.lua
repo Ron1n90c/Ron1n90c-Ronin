@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.8"
+local ADDON_VERSION = "4.8.9"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.6",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.7",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -226,7 +226,7 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
 SubPack(PACKS.forever, "heal", "Heal", Ronin.ForeverHealSequences, {
             { name = "Restoration Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Druid", "RoninFHeal_Druid_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
             { name = "Holy Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Paladin", "RoninFHeal_Paladin_Damage" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
-            { name = "Holy Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
+            { name = "Holy / Discipline Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
             { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
 })
 
@@ -2988,13 +2988,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.8.7", headline = "Shockadin, your way", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
-    { "Shockadin AoE", "New: the full All In rotation with Consecration by itself, for packs" },
-    { "Shockadin single target", "No automatic Consecration: saves mana on one target" },
-    { "Controller friendly", "Both macros work without modifier keys: one button each" },
-    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.6 before release" },
-    { "Your idea, shipped", "Asked by a player in the comments: thank you!" },
-    { "Tell us more", "Ideas or problems? /ronin report in the CurseForge comments" }
+Ronin.NEWS = { version = "4.8.8", headline = "Emergency fix: Warrior rage", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
+    { "Fury and Arms fixed", "WoW: Forever: no more \"Not enough rage\" on every second press" },
+    { "Bloodthirst is back", "Fury AoE: about 7 a minute again, Whirlwind 5 a minute" },
+    { "Mortal Strike is back", "Arms AoE: Mortal Strike and Sweeping Strikes cast again" },
+    { "Rage dumps in their place", "Cleave and Heroic Strike only when you have spare rage" },
+    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.7" },
+    { "Thank you for the logs", "Your /ronin report found it: keep them coming" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

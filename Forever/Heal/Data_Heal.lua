@@ -96,7 +96,7 @@ local FH_SHAMAN = Flat("RoninFHeal_Shaman", 264,
 })
 
 local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
-    "Holy Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic (from 18) on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Holy / Discipline Priest for WoW: Forever. Levels 1-10, 10-40, 40-60. One heal macro for one friend and the whole group: Heal and Greater Heal are the main heals, Renew and Power Word: Shield, Prayer of Mending (it jumps through the group) when you have it, Prayer of Healing for your party at most once every 15 seconds (from 30). Flash Heal only on Shift (it costs a lot of mana). Keys: Shift = Lesser Heal (Flash Heal from 20), Alt = Dispel Magic (from 18) on the friend under the mouse (Psychic Scream: in the DPS macro). For damage (solo, leveling) use RoninFHeal_Priest_Damage (same row). Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHRA, "/cast [@mouseover,help][]2050" },
@@ -180,7 +180,7 @@ local FH_SHAMAN_DMG = Flat("RoninFHeal_Shaman_Damage", 264,
 })
 
 local FH_PRIEST_DMG = Flat("RoninFHeal_Priest_Damage", 257,
-    "Holy Priest DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Shadow Word: Pain once on each target, Holy Fire and Mind Blast on cooldown, Penance when you have it, wand to fill (Smite if you have no wand). Keys: Shift = Lesser Heal (Flash Heal from 20) on yourself, Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Holy / Discipline Priest DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Shadow Word: Pain once on each target, Holy Fire and Mind Blast on cooldown, Penance when you have it, wand to fill (Smite if you have no wand). Keys: Shift = Lesser Heal (Flash Heal from 20) on yourself, Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
         { FHRX, "/targetenemy [noexists][dead]", "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 585" },
