@@ -1,3 +1,20 @@
+RONIN - GSE SUITE 4.9.0 - 2026-12-18   (Retail pack 7.14.0, WoW: Forever pack 4.9.9)
+WoW: Forever Paladin: the seal once per round, no more seal spam. Thank you for the feedback!
+- After a lot of thinking and testing: the Paladin macros put the seal on too often. GSE starts a macro again at the
+  first step after every fight, and together with the "before the pull" seal line that gave TWO seals for every mob,
+  a few seconds apart. For Shockadin, who lives on mana, that hurt the most.
+- Now, like the Protection macro: the seal once per round. One seal on the first press of a fight, then again about
+  every 25-30 seconds in long fights. Less mana spent on seals, more for Holy Shock, Judgement and Holy Strike.
+- Shockadin (single target and AoE), levels 1-10 and 10-40: no pull line any more, the seal once per round.
+  Shockadin AoE 10-40: Consecration a little less often (it costs the most mana).
+- The same fix for Retribution (1-10, 10-40), Retribution AoE (1-10), Protection (1-10, 10-40), Protection AoE (1-10)
+  and the Holy Damage macro (1-10, 10-40). Leveling: one seal per mob instead of two when you press fast.
+- Levels 40-60 keep their steps: there the seal already came once per fight (Ronin Simulation, every version checked).
+- Ronin Simulation now plays like the game: many short fights with breaks (leveling), packs back to back (dungeon) and
+  long boss fights, with GSE starting the macro again after every fight.
+- Checked spell by spell against 4.8.10: Judgement, Holy Shock, Holy Strike and Holy Shield as often as before; every
+  other macro is unchanged.
+
 RONIN - GSE SUITE 4.8.10 - 2026-12-18   (Retail pack 7.14.0, WoW: Forever pack 4.9.8)
 FIX for WoW: Forever Shockadin mana (levels 40-60). Thank you for the feedback!
 - Shockadin uses a lot of mana, and in long boss fights it could run dry: then nothing works for a while.

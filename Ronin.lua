@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.10"
+local ADDON_VERSION = "4.9.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.8",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.9",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2988,13 +2988,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.8.9", headline = "Emergency fix: Paladin seals", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
-    { "Seals stay up", "WoW: Forever Paladin: the seal comes back in long fights, at any pace" },
-    { "No more hanging", "Judgement about every cooldown again, the macro keeps going" },
-    { "Every Paladin macro", "Protection, Retribution, Shockadin, packs and the healer Damage macro" },
-    { "Same steps, same spells", "Only how often the seal step comes changed" },
-    { "Holy / Discipline Priest", "Forever Priest rows now name both specs" },
-    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.8" }
+Ronin.NEWS = { version = "4.8.10", headline = "Shockadin: mana for the boss", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
+    { "Less mana wasted", "WoW: Forever Shockadin: the seal a little less often when you press fast" },
+    { "Smarter Consecration", "Shockadin AoE: about every 10 seconds instead of every cooldown" },
+    { "Mana for the big spells", "Late in a long fight up to twice as many Holy Shocks" },
+    { "Simulation with mana", "Ronin Simulation now plays Paladin damage with a real mana pool" },
+    { "Same steps, same spells", "Only how often the costly lines come changed" },
+    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.9" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

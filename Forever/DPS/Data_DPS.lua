@@ -29,28 +29,28 @@ local PMA  = "/cast [mod:shift,@player]635;[mod:ctrl]853;[mod:alt]26573"
 local PM   = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- Judgement no longer uses up the seal in Forever. 4.7.8 (player report + Ron1n, 13 Dec 2026): a castsequence
 -- "reset=28" only resets after 28 s WITHOUT a press, so in a long boss fight the seal ran out and never came back.
--- Now: the seal before the pull ([nocombat], a combat line is skipped), and a refresh step that GSE repeats every
--- 40 presses (x/structsim/layouts.json "reps": about every 15-20 s, a compromise between uptime and mana).
+-- 4.7.8: the seal before the pull ([nocombat]) + a refresh step (GSE Repeat). 4.9.0 (18 Dec 2026, player: "seal recast
+-- every 4 seconds"): GSE resets a sequence to step 1 when combat ends, so the pull line + the refresh at the start of the
+-- round put the seal on twice per mob. The pull lines are gone: the refresh step (a GSE Repeat at the start of the round,
+-- layouts.json) is the first press of every fight and comes again once per round in long fights.
 local PSQA = "/cast [nocombat,nomod]20154"
 local PSQB = PSQA   -- the pull seal (German names: two pull lines do not fit 255); Seal of Command comes with the refresh
 local SRA  = "/cast [nomod]20154"
 local SRC  = "/cast [nomod]20375"   -- with its talent; otherwise Seal of Righteousness (next line)
 local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
-    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Seal of Righteousness for everyone, Seal of Command with its talent: put on before the pull and refreshed during long fights. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Seal of Righteousness for everyone, Seal of Command with its talent: once per round (on the first press of a fight, then about every 25-30 seconds in long fights). Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
     { "Level 1-10", {
-        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
     { "Level 10-40", {
-        { TGT, PMA, PSQB, "/cast 20271", "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
-        { TGT, PMA, PSQB, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRC, SRA },
     } },
-    { "Level 40-60", {
+    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh)
         { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
@@ -66,21 +66,22 @@ local SHD  = "/cast [nomod]20216"
 local CONSA_SH = "/cast [nomod]26573"
 local SHK  = "/cast [nomod]1311606"
 local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
-    "Shockadin All In single target for WoW: Forever: Holy Shock, Judgement and Holy Strike on cooldown, no automatic Consecration (saves mana; the AoE macro has it), Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. Seal of Righteousness before the pull and refreshed during long fights. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Mana hungry: drink between packs. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Shockadin single target for WoW: Forever, built to save mana: Holy Shock, Judgement and Holy Strike on cooldown, the seal once per round (on the first press of a fight, then about every 25-30 seconds in long fights), no automatic Consecration (the AoE macro has it), Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
+    -- 4.9.0 (18 Dec 2026, player: "seal recast every 4 seconds"; Ron1n: "like Protection, once per round"): no [nocombat]
+    -- pull seal any more (GSE resets the sequence to step 1 when combat ends, so the refresh step = the first press of every
+    -- fight), the seal step is a GSE Repeat block once per round (x/structsim/layouts.json), every step leads a core spell.
     { "Level 1-10", {
-        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
     { "Level 10-40", {
         { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
-        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
-    { "Level 40-60", {
+    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh): already one seal per fight when leveling
         { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
         { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", "/cast 679" },
@@ -975,21 +976,23 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Paladin_Ret = FPAL,
     RoninFDPS_Paladin_Shock = FPAL_SHOCK,
     RoninFDPS_Paladin_Shock_AoE = Flat("RoninFDPS_Paladin_Shock_AoE", 70,
-    "Shockadin All In AoE for WoW: Forever (packs): Consecration comes by itself, Holy Shock, Judgement and Holy Strike on cooldown, Consecration, Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. Seal of Righteousness before the pull and refreshed during long fights. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Mana hungry: drink between packs. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Shockadin AoE for WoW: Forever (packs), built to save mana: Consecration by itself about every 10 seconds, Holy Shock, Judgement and Holy Strike on cooldown, the seal once per round (on the first press of a fight, then about every 25-30 seconds in long fights), Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
+    -- 4.9.0 (18 Dec 2026, player: "seal recast every 4 seconds"; Ron1n: "like Protection, once per round"): no [nocombat]
+    -- pull seal any more (GSE resets the sequence to step 1 when combat ends, so the refresh step = the first press of every
+    -- fight), the seal step is a GSE Repeat block once per round (x/structsim/layouts.json), every step leads a core spell.
     { "Level 1-10", {
-        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
     { "Level 10-40", {
         { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
-        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
+        { TGT, PMA, "/cast 20271", "/cast 679" },
         { TGT, PMA, "/cast 20271", CONSA_SH, "/cast 679" },
         { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
         { TGT, PMA, "/cast 20271", SRA },
     } },
-    { "Level 40-60", {
+    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh)
         { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
         { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
         { TGT, PM, "/cast 20271", CONSA_SH, "/cast 679" },
