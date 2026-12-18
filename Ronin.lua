@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.8.9"
+local ADDON_VERSION = "4.8.10"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.7",
+        key = "forever", world = "forever", name = "Forever", version = "4.9.8",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2988,13 +2988,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.8.8", headline = "Emergency fix: Warrior rage", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
-    { "Fury and Arms fixed", "WoW: Forever: no more \"Not enough rage\" on every second press" },
-    { "Bloodthirst is back", "Fury AoE: about 7 a minute again, Whirlwind 5 a minute" },
-    { "Mortal Strike is back", "Arms AoE: Mortal Strike and Sweeping Strikes cast again" },
-    { "Rage dumps in their place", "Cleave and Heroic Strike only when you have spare rage" },
-    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.7" },
-    { "Thank you for the logs", "Your /ronin report found it: keep them coming" }
+Ronin.NEWS = { version = "4.8.9", headline = "Emergency fix: Paladin seals", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
+    { "Seals stay up", "WoW: Forever Paladin: the seal comes back in long fights, at any pace" },
+    { "No more hanging", "Judgement about every cooldown again, the macro keeps going" },
+    { "Every Paladin macro", "Protection, Retribution, Shockadin, packs and the healer Damage macro" },
+    { "Same steps, same spells", "Only how often the seal step comes changed" },
+    { "Holy / Discipline Priest", "Forever Priest rows now name both specs" },
+    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.8" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

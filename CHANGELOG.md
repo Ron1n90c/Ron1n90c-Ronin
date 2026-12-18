@@ -1,3 +1,15 @@
+RONIN - GSE SUITE 4.8.10 - 2026-12-18   (Retail pack 7.14.0, WoW: Forever pack 4.9.8)
+FIX for WoW: Forever Shockadin mana (levels 40-60). Thank you for the feedback!
+- Shockadin uses a lot of mana, and in long boss fights it could run dry: then nothing works for a while.
+- Shockadin (single target): the seal is put on a little less often when you press fast (about 1 seal less a minute),
+  still up all the time. Same steps, same spells.
+- Shockadin AoE: Consecration about every 10 seconds instead of on every cooldown (it costs the most mana), the seal a
+  bit less often too. In short pulls every other spell is cast as before; in long fights the saved mana goes to
+  Holy Shock, Judgement and Hammer of Wrath (Ronin Simulation with mana: up to twice as many Holy Shocks late in a fight).
+- Tip: Blessing of Wisdom helps a lot, and when you run low a short drink between pulls saves the next boss.
+- Ronin Simulation now also plays Paladin damage macros with a limited mana pool in long fights.
+- Checked spell by spell against 4.8.9 at every level range: every other macro is unchanged.
+
 RONIN - GSE SUITE 4.8.9 - 2026-12-18   (Retail pack 7.14.0, WoW: Forever pack 4.9.7)
 EMERGENCY FIX for WoW: Forever Paladin seals in long fights. Thank you for the /ronin report!
 - In long fights the seal could run out and not come back for a while: the macro brought it back only once per round
