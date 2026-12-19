@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "4.9.0"
+local ADDON_VERSION = "5.0.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "4.9.9",
+        key = "forever", world = "forever", name = "Forever", version = "5.0.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -1446,14 +1446,12 @@ local function BuildInstallPage(inner, pack)
         local fyGlow = row:CreateTexture(nil, "BACKGROUND", nil, 1)
         fyGlow:SetAllPoints(); fyGlow:SetColorTexture(0.94, 0.73, 0.36, 0.10); fyGlow:Hide()
         row.fyGlow = fyGlow
-        -- 4.8.6: the game's own tooltip (the player's fonts) lists the modifier keys of the row's macros
+        -- 5.0 (Ron1n, 19 Dec 2026): no row tooltip any more (it showed nothing useful on hover); only the border lights up
         row:SetScript("OnEnter", function(self)
             self:SetBackdropBorderColor(0.27, 0.69, 1.00, 0.9)
-            if Ronin.RowTooltip then pcall(Ronin.RowTooltip, self, g) end
         end)
         row:SetScript("OnLeave", function(self)
             if self.forYou then self:SetBackdropBorderColor(unpack(C.gold)) else self:SetBackdropBorderColor(unpack(C.edge)) end
-            if GameTooltip and GameTooltip.Hide and (not GameTooltip.IsOwned or GameTooltip:IsOwned(self)) then GameTooltip:Hide() end
         end)
         page.rows[#page.rows + 1] = row
     end
@@ -1796,6 +1794,11 @@ local function CreateFrameUI()
     end)
     whelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
     UI.helpBtn = whelp
+    -- 5.0 (Ron1n): Report button, opens the anonymous report panel
+    local wrep = MakeButton(welcome, "Report", 100, 34, false)
+    wrep:SetPoint("RIGHT", whelp, "LEFT", -12, 0)
+    wrep:SetScript("OnClick", function() Ronin.ShowReportPanel() end)
+    UI.reportBtn = wrep
 
     ---------------------------------------------------------------- INSTALLER PAGES
     UI.pages.roles_retail  = BuildRolePage(inner, PACKS.retail)
@@ -2469,6 +2472,8 @@ local function ShowCopy(title, hint, text, choices)
     if f.logCopy then f.logCopy:Hide() end
     if f.repCopy then f.repCopy:Hide() end
     if f.gseInvite then f.gseInvite:Hide() end
+    if f.repLink then f.repLink:Hide(); f.repOpen:Hide() end
+    f.reportPanel = nil
     if f.gNext then f.gNext:Hide(); f.gBack:Hide() end
     f.sf:Show()
     local function put(t, btn)
@@ -2625,10 +2630,10 @@ end
 function Ronin.ReportCopy(f)
     if not (f and f.eb and f.text) then return end
     f.eb:SetText(f.text); f.eb:SetFocus(); f.eb:HighlightText()
-    f.hint:SetText(GOLD .. "Text selected: press Ctrl+C, then Ctrl+V in a comment on the Ronin CurseForge page.|r")
+    f.hint:SetText(GOLD .. "Text selected: press Ctrl+C, then Ctrl+V on ron1n.cc/report (anonymous).|r")
 end
 function Ronin.ShowReport()
-    local f = ShowCopy("Ronin report", "Ctrl+C and paste it in a comment on the Ronin CurseForge page. Add what happens at the end.", Ronin.ReportText())
+    local f = ShowCopy("Ronin report", "Ctrl+C, then paste it on ron1n.cc/report (anonymous). Add what happens at the end.", Ronin.ReportText())
     if not f.repCopy then
         f.repCopy = MakeButton(f, "Copy text", 110, 24, true)
         f.repCopy:SetPoint("TOPRIGHT", -44, -12)
@@ -2988,13 +2993,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "4.8.10", headline = "Shockadin: mana for the boss", feedback = "Tell me how it plays: /ronin report in the CurseForge comments.", items = {
-    { "Less mana wasted", "WoW: Forever Shockadin: the seal a little less often when you press fast" },
-    { "Smarter Consecration", "Shockadin AoE: about every 10 seconds instead of every cooldown" },
-    { "Mana for the big spells", "Late in a long fight up to twice as many Holy Shocks" },
-    { "Simulation with mana", "Ronin Simulation now plays Paladin damage with a real mana pool" },
-    { "Same steps, same spells", "Only how often the costly lines come changed" },
-    { "Checked spell by spell", "Every other macro unchanged, compared with 4.8.9" }
+Ronin.NEWS = { version = "5.0.0", headline = "V5.0: every sequence calculated again", feedback = "Send your /ronin report: ron1n.cc/report (anonymous).", items = {
+    { "New: Report button", "/ronin report: anonymous, helps every player of your class" },
+    { "New spell data", "WoW: Forever cooldowns and costs checked for every rank" },
+    { "New tools", "A spell database and a corrected Ronin Simulation" },
+    { "Every sequence calculated", "Retail and WoW: Forever, spell by spell, every level range" },
+    { "Fixes", "Combat Adrenaline Rush, Shadow Priest Mind Blast, Holy Damage seals" },
+    { "Cleaner list", "No more empty tooltip on the macro rows" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3038,7 +3043,7 @@ function Ronin.HelpText()
         GOLD .. "Help make Ronin even better|r", "",
         WHITE_T .. "Ronin learns from real fights. Every combat log and /ronin report you send makes the simulator sharper, for your class and for everyone.|r", "",
         GOLD .. "01|r   " .. WHITE_T .. "Type /combatlog, play a fight with your Ronin macro, type /combatlog again.|r",
-        GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report and copy the box (add how it felt, 1-10).|r",
+        GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report, press Open my report and copy the box (add how it felt, 1-10).|r",
         GOLD .. "03|r   " .. WHITE_T .. "Send both to me on Discord: |r" .. GOLD .. Ronin.DISCORD_NAME .. "|r" .. WHITE_T .. " (the log file is in your World of Warcraft folder, Logs). You can also find me on the GSE Discord.|r", "",
         DIM .. "Ronin is made by one person in his free time. Kind words and honest feedback help a lot; please keep it friendly. Thank you!|r", "",
         GOLD .. "Discord name|r   " .. WHITE_T .. Ronin.DISCORD_NAME .. "|r      " .. GOLD .. "GSE Discord|r   " .. DIM .. "copy the link below (Ctrl+C)|r",
@@ -3072,6 +3077,79 @@ function Ronin.ShowHelpRonin()
     e:SetText(Ronin.HELP_LINK); e:Show(); e:SetFocus(); e:HighlightText()
     FitInfo(f, 56)
 end
+-- 5.0 (Ron1n, 19 Dec 2026): the Report panel (/ronin report, the Report button, the weekly chat line).
+-- Anonymous: the report text has no character or realm name; the player pastes it on the site himself.
+Ronin.REPORT_LINK = "https://ron1n.cc/report"
+function Ronin.ReportPanelText()
+    return table.concat({
+        GOLD .. "Help make your macro better|r", "",
+        WHITE_T .. "Your report shows how your Ronin macro really plays. It is anonymous and it helps every player of your class.|r", "",
+        GOLD .. "01|r   " .. WHITE_T .. "Play a few fights with your Ronin macro.|r",
+        GOLD .. "02|r   " .. WHITE_T .. "Press |r" .. GOLD .. "Open my report|r" .. WHITE_T .. " below, then Ctrl+C.|r",
+        GOLD .. "03|r   " .. WHITE_T .. "Paste it on the page below (Ctrl+V), add a few words and send. You get a report code to follow it.|r", "",
+        DIM .. "No character name, no realm, no account: only the macro, your talents and what the game refused in combat.|r", "",
+        WHITE_T .. "This is how we take Ronin to the next level: the good macros become great, and the great ones stay that way. When everyone helps, things move faster and get better, just like a good group in Azeroth.|r", "",
+        GOLD .. "Report page|r   " .. DIM .. "copy the link (Ctrl+C) and open it in your browser|r",
+    }, "\n")
+end
+function Ronin.ShowReportPanel()
+    local f = ShowCopy("Report", "Anonymous. Helps every player of your class.", "")
+    f.text = nil; f.eb:ClearFocus()
+    f.sf:Hide()
+    if not f.info then
+        f.info = f:CreateFontString(nil, "OVERLAY", FONT_TEXT)
+        f.info:SetPoint("TOPLEFT", 20, -70); f.info:SetPoint("RIGHT", -20, 0)
+        f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
+    end
+    f.info:SetText(Ronin.ReportPanelText()); f.info:Show()
+    if not f.repLink then
+        local e = CreateFrame("EditBox", nil, f, "BackdropTemplate")
+        e:SetAutoFocus(false); e:SetFontObject(FONT_EDIT); e:SetHeight(28)
+        e:SetTextInsets(10, 10, 0, 0)
+        if e.SetBackdrop then
+            e:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+            e:SetBackdropColor(0.04, 0.07, 0.15, 0.95); e:SetBackdropBorderColor(0.94, 0.73, 0.36, 0.9)
+        end
+        e:SetScript("OnEscapePressed", function() f:Hide() end)
+        e:SetScript("OnTextChanged", function(self, user) if user then self:SetText(Ronin.REPORT_LINK); self:HighlightText() end end)
+        e:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+        f.repLink = e
+        f.repOpen = MakeButton(f, "Open my report", 160, 30, true)
+        f.repOpen:SetScript("OnClick", function() Ronin.ShowReport() end)
+    end
+    local e = f.repLink
+    e:ClearAllPoints(); e:SetPoint("TOPLEFT", f.info, "BOTTOMLEFT", 0, -12); e:SetPoint("RIGHT", -20, 0)
+    e:SetText(Ronin.REPORT_LINK); e:Show(); e:SetFocus(); e:HighlightText()
+    f.repOpen:ClearAllPoints(); f.repOpen:SetPoint("TOPLEFT", e, "BOTTOMLEFT", 0, -12); f.repOpen:Show()
+    f.reportPanel = true
+    FitInfo(f, 100)
+    return f
+end
+-- 5.0 (Ron1n): once a week, after a fight with a Ronin macro, ONE gentle chat line (never a window). Clickable.
+Ronin.ASK_EVERY = 7 * 24 * 3600
+Ronin.ASK_LINE = "Ronin: thanks for your fights! Help make your macro better: "
+function Ronin.ReportAskLine()
+    return GOLD .. "Ronin:|r thanks for your fights! Help make your macro better: |cfff0bb5c|Hgarrmission:ronin_report|h[/ronin report]|h|r"
+end
+function Ronin.ReportAsk(presses)
+    if not DB or DB.reportAskOff or (presses or 0) <= 0 then return false end
+    local now = (type(time) == "function") and time() or 0
+    if DB.reportAsk and now - DB.reportAsk < Ronin.ASK_EVERY then return false end
+    DB.reportAsk = now
+    print(Ronin.ReportAskLine())
+    return true
+end
+do
+    local function OnLink(link)
+        if type(link) == "string" and link:find("garrmission:ronin_report", 1, true) then
+            if Ronin.ShowReportPanel then Ronin.ShowReportPanel() end
+        end
+    end
+    Ronin.OnChatLink = OnLink
+    if type(hooksecurefunc) == "function" and type(SetItemRef) == "function" then
+        pcall(hooksecurefunc, "SetItemRef", OnLink)
+    end
+end
 local logFrame = CreateFrame("Frame")
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do
     logFrame:RegisterEvent(ev)
@@ -3099,6 +3177,7 @@ local function LogEvent(_, event, a1, a2, a3)
     if not LogOn() then return end
     if event == "PLAYER_REGEN_ENABLED" then
         LogFlush()
+        if Ronin.ReportAsk then pcall(Ronin.ReportAsk, logLast.sum.presses or 0) end
         if DB.logSummary and Ronin.FightSummary then
             local line = Ronin.FightSummary(logFight, logLast.sum.presses or 0, logLast.sum.start and (Now() - logLast.sum.start) or 0)
             if line then print(line) end     -- plain line: it already starts with "Ronin:"
@@ -3249,27 +3328,6 @@ do
             if found[mod] then out[#out + 1] = { key = SHOWN[mod], spells = found[mod] } end
         end
         return out
-    end
-    -- the row tooltip: GameTooltip with the game's default fonts (no Poppins here: the player's own font settings)
-    function Ronin.RowTooltip(row, g)
-        if not GameTooltip or not GameTooltip.SetOwner or not g then return end
-        GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
-        GameTooltip:SetText(tostring(g.name or ""), 0.94, 0.73, 0.36)
-        local multi = #(g.seqs or {}) > 1
-        for _, key in ipairs(g.seqs or {}) do
-            if multi then GameTooltip:AddLine(" "); GameTooltip:AddLine(key, 0.27, 0.69, 1.00) end
-            local mk = Ronin.ModKeys(key)
-            if #mk == 0 then
-                GameTooltip:AddLine("No modifier keys", 0.62, 0.69, 0.80)
-            else
-                for _, e in ipairs(mk) do
-                    GameTooltip:AddDoubleLine(e.key, table.concat(e.spells, " / "), 0.94, 0.73, 0.36, 1, 1, 1)
-                end
-            end
-        end
-        GameTooltip:AddLine(" ")
-        GameTooltip:AddLine("Hold the key while you press the macro.", 0.62, 0.69, 0.80, true)
-        GameTooltip:Show()
     end
 end
 -- every step over the limit in this client's language: { key, label, step, letters }
@@ -3532,7 +3590,7 @@ local GUIDE = {
       WHITE_T .. "/ronin check|r  your spells and talents next to the macro\n" ..
       WHITE_T .. "/ronin update|r  new Ronin versions (your binds stay)\n" ..
       WHITE_T .. "/ronin log|r  what the game refused and which spells waited\n" ..
-      WHITE_T .. "/ronin report|r  copy it into a CurseForge comment if something is wrong\n\n" ..
+      WHITE_T .. "/ronin report|r  anonymous report for ron1n.cc/report (report off / on: the weekly chat line)\n\n" ..
       DIM .. "/ronin guide shows these pages again.|r" },
 }
 -- 4.6: Auto Self Cast off while a Ronin heal macro is imported (heals then wait for a target instead of healing you)
@@ -3609,7 +3667,10 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "update" then Ronin.UpdateAll(); return end
     if msg == "retail" or msg == "forever" then Toggle("roles_" .. msg); return end
     if msg == "check" then Ronin.ShowCheck(); return end
-    if msg == "report" then Ronin.ShowReport(); return end
+    if msg == "report" then Ronin.ShowReportPanel(); return end
+    if msg == "report text" then Ronin.ShowReport(); return end
+    if msg == "report off" then DB.reportAskOff = true; Print("Ronin: no more weekly report line (/ronin report on brings it back)."); return end
+    if msg == "report on" then DB.reportAskOff = nil; Print("Ronin: the weekly report line is on."); return end
     if msg == "guide" then Ronin.ShowGuide(1); return end
     if msg == "news" then Ronin.ShowNews(); return end
     if msg == "help ronin" or msg == "send" then Ronin.ShowHelpRonin(); return end
@@ -3635,7 +3696,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string (talents warn off / on)  |  /ronin report  text for a bug report  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin log summary on  one line after each fight (off by default)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string (talents warn off / on)  |  /ronin report  anonymous report for ron1n.cc/report (report off / on)  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin log summary on  one line after each fight (off by default)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)

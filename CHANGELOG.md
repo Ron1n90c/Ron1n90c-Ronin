@@ -1,3 +1,21 @@
+RONIN - GSE SUITE 5.0.0 - 2026-12-19   (Retail pack 7.14.0, WoW: Forever pack 5.0.0)
+Ronin V5.0: new spell data, new tools, every sequence calculated again.
+- WoW: Forever: the cooldown, cost and global cooldown of every spell rank the macros use was checked against the
+  game's own spell data (186 spells) and the WoW: Forever spellbook and talent notes. Ronin Simulation now uses
+  these real numbers (for example Holy Shock, Thunder Clap, Shank, Stormstrike, Multi-Shot, Slam).
+- With the corrected numbers every WoW: Forever sequence was calculated again, spell by spell, at every level range,
+  against 4.9.0. Retail: every sequence checked again in the Ronin Simulation, no sequence worse.
+- FIX Combat Rogue (40-60): Adrenaline Rush is on the global cooldown, so behind Sinister Strike it was never cast.
+  Now it leads its own step again.
+- Shadow Priest (40-60): Mind Blast more often (it was ready but not pressed for a long time).
+- Holy Paladin Damage macro (40-60): the seal once per round like the other Paladin macros, and Holy Shock is cast
+  again (it never came before).
+- NEW: Report button in /ronin and /ronin report: a short guide and the page ron1n.cc/report. Anonymous (no character
+  name, no realm), it helps every player of your class. "Open my report" gives the text to copy.
+- NEW: once a week, after a fight with a Ronin macro, one short line in chat (never a window): click it to open the
+  report. /ronin report off stops it, /ronin report on brings it back.
+- The tooltip on the macro rows is gone (it showed nothing useful).
+
 RONIN - GSE SUITE 4.9.0 - 2026-12-18   (Retail pack 7.14.0, WoW: Forever pack 4.9.9)
 WoW: Forever Paladin: the seal once per round, no more seal spam. Thank you for the feedback!
 - After a lot of thinking and testing: the Paladin macros put the seal on too often. GSE starts a macro again at the

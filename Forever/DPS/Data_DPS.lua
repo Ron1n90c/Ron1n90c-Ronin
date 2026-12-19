@@ -534,11 +534,13 @@ local FPRI = Flat("RoninFDPS_Priest", 258,
         { CHAN, PRA, "/cast [nomod] 15407", WAND },
     } },
     { "Level 40-60", {
+        -- V5.0 (19 Dec 2026, corrected spell data): Mind Flay channels 3 s, so Mind Blast in one step only came about once
+        -- a minute (ready but not pressed ~50 s/min). Mind Blast (8 s, core) now also leads the Vampiric Embrace step and the last step (German names: 255 letters).
         { CHAN, TGTS, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
         { CHAN, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407", WANDO },
         { CHAN, PRB, "/castsequence [nomod] reset=target/24 2944, null", "/cast [nomod] 15407" },
-        { CHAN, PRB, "/castsequence [nomod] reset=target/60 15286, null", "/cast [nomod] 15407" },
-        { CHAN, PRB, "/cast [nomod] 15407", WANDO },
+        { CHAN, PRB, "/castsequence [nomod] reset=target/60 15286, null", "/cast [nomod] 8092", "/cast [nomod] 15407" },
+        { CHAN, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407", WANDO },
     } },
 })
 
