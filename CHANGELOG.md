@@ -1,3 +1,13 @@
+RONIN - GSE SUITE 5.0.1 - 2026-12-19   (Retail pack 7.14.0, WoW: Forever pack 5.0.1)
+WoW: Forever: Ronin Simulation now knows real energy (Rogue and Feral Cat).
+- Ronin Simulation used to treat a Rogue's energy as always full. Now energy fills like in the game (10 a second),
+  with the real costs, the energy Shank gives back and Adrenaline Rush, from the WoW: Forever spell data.
+- Every Rogue and Feral Cat macro was calculated again with it, at every level range: all of them play as well as
+  before, except one.
+- FIX Subtlety Rogue (40-60): when you press fast, Hemorrhage took the energy first and Ghostly Strike almost never
+  came (about once in 5 minutes). Now its step comes again right after itself: about 3 Ghostly Strikes a minute at any
+  pace. Hemorrhage and Death Mark a little less often, because that energy now goes to Ghostly Strike.
+
 RONIN - GSE SUITE 5.0.0 - 2026-12-19   (Retail pack 7.14.0, WoW: Forever pack 5.0.0)
 Ronin V5.0: new spell data, new tools, every sequence calculated again.
 - WoW: Forever: the cooldown, cost and global cooldown of every spell rank the macros use was checked against the

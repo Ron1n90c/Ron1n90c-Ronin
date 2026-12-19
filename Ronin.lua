@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.0.0"
+local ADDON_VERSION = "5.0.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.0.0",
+        key = "forever", world = "forever", name = "Forever", version = "5.0.1",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2993,13 +2993,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.0.0", headline = "V5.0: every sequence calculated again", feedback = "Send your /ronin report: ron1n.cc/report (anonymous).", items = {
-    { "New: Report button", "/ronin report: anonymous, helps every player of your class" },
-    { "New spell data", "WoW: Forever cooldowns and costs checked for every rank" },
-    { "New tools", "A spell database and a corrected Ronin Simulation" },
-    { "Every sequence calculated", "Retail and WoW: Forever, spell by spell, every level range" },
-    { "Fixes", "Combat Adrenaline Rush, Shadow Priest Mind Blast, Holy Damage seals" },
-    { "Cleaner list", "No more empty tooltip on the macro rows" }
+Ronin.NEWS = { version = "5.0.1", headline = "Real energy for Rogues", feedback = "Send your /ronin report: ron1n.cc/report (anonymous).", items = {
+    { "Real energy", "Ronin Simulation fills Rogue and Cat energy like the game" },
+    { "Subtlety Rogue fix", "Ghostly Strike about 3 times a minute again, at any pace" },
+    { "WoW: Forever spell data", "Energy costs, Shank energy and Adrenaline Rush from the game data" },
+    { "Every Rogue + Cat macro", "Calculated again at every level range" },
+    { "Spell data check", "Every release now checks the game's spell data for changes" },
+    { "Report button", "/ronin report: anonymous, helps every player of your class" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

@@ -206,7 +206,7 @@ Ronin.LAYOUTS = {
     ["RoninFDPS_Paladin_Shock"] = { ["Level 1-10"] = { fn = "Priority", perm = { 1, 2 }, reps = { { 2, 99 }, { 2, 99 } }, loops = 58 }, ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3, 4 }, reps = { { 4, 99 }, { 4, 99 } }, loops = 13 }, ["Level 40-60"] = { fn = "Priority", perm = { 1, 2, 3, 4, 5, 6 }, reps = { { 6, 60 }, { 6, 60 }, { 6, 60 } }, loops = 5 } },
     ["RoninFDPS_Paladin_Shock_AoE"] = { ["Level 1-10"] = { fn = "Priority", perm = { 1, 2 }, reps = { { 2, 99 }, { 2, 99 } }, loops = 58 }, ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3, 4, 5 }, reps = { { 5, 99 }, { 5, 99 } }, loops = 5 }, ["Level 40-60"] = { fn = "Priority", perm = { 1, 2, 3, 4, 5, 6 }, reps = { { 6, 50 }, { 6, 50 }, { 3, 30 } }, loops = 5 } },
     ["RoninFDPS_Rogue_Assassin"] = { ["Level 40-60"] = { fn = "Priority", perm = { 1, 2, 3 }, reps = { { 3, 2 } } } },
-    ["RoninFDPS_Rogue_Subtlety"] = { ["Level 40-60"] = { fn = "Sequential", perm = { 1, 2, 3 }, reps = { { 1, 1 } } } },
+    ["RoninFDPS_Rogue_Subtlety"] = { ["Level 40-60"] = { fn = "Sequential", perm = { 1, 2, 3 }, reps = { { 3, 1 } } } },
     ["RoninFDPS_Shaman_Enh"] = { ["Level 1-10"] = { fn = "ReversePriority", perm = { 1, 2 }, reps = {  } }, ["Level 40-60"] = { fn = "Priority", perm = { 1, 2, 4, 3 }, reps = {  } } },
     ["RoninFDPS_Shaman_Enh_AoE"] = { ["Level 1-10"] = { fn = "ReversePriority", perm = { 1, 2 }, reps = {  } }, ["Level 10-40"] = { fn = "ReversePriority", perm = { 3, 1, 2 }, reps = {  } }, ["Level 40-60"] = { fn = "Priority", perm = { 3, 1, 2, 4 }, reps = {  } } },
     ["RoninFDPS_Warlock_Demo"] = { ["Level 10-40"] = { fn = "Priority", perm = { 1, 2, 3, 4, 5 }, reps = { { 5, 1 }, { 2, 2 } } } },
