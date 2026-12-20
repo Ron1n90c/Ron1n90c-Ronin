@@ -1,3 +1,27 @@
+RONIN - GSE SUITE 5.1.0 - 2026-12-20   (Retail pack 7.14.0, WoW: Forever pack 5.1.0)
+WoW: Forever: seals that never hang, no more blocked presses, the melee swing starts by itself.
+Ronin tried to find the best balance between leveling, long dungeon fights and trains of mobs, and this is the best
+result the simulator found. Not everything depends on us: a macro can only do what Blizzard's macro rules and GSE allow
+(a macro cannot see your buffs or your target's health). Inside those rules we check every sequence step by step and
+skill by skill, so you get the best sequences we can make.
+- SEALS (every Paladin macro): the seal now comes on the first press of every fight and again after every third Holy
+  Strike (about every 25-30 seconds), so it no longer runs out in long fights and trains, it is not recast on short
+  pulls, and it does not depend on how fast you press. Seal of Righteousness up to 40, Seal of Command (Retribution)
+  from 40, Seal of Fury (Protection) from 10. In the simulator: Retribution 40-60 keeps its seal 98-99 % of a boss
+  fight (was 84-96 %) with fewer seals cast; leveling = one seal per mob at any press speed (was up to two).
+- NO MORE BLOCKED PRESSES: spells that only work now and then (Exorcism on Undead and Demons, Hammer of Wrath and
+  Execute below 20 %, Overpower after a dodge, Raptor Strike in melee) no longer start a main step. On any other
+  target they ended the press ("Invalid target", "You can't do that yet"). They are tried every few presses instead.
+- /startattack: Warrior, Paladin and Enhancement Shaman macros start your melee swing by themselves (a shock, a seal
+  or a shout does not). Enhancement before Stormstrike no longer stands still between shocks.
+- Fury / Arms Warrior: Battle Shout no longer comes at the start of every fight (your first rage goes into damage);
+  it comes back in long fights. Arms 40-60: Mortal Strike leads again and Slam leads its own step (it was never cast).
+- Hunter: Raptor Strike when a mob is in melee (Beast Mastery and Marksmanship too); Raptor Strike is on the global
+  cooldown in WoW: Forever.
+- Combat Rogue and Shadow Priest 40-60: their GSE structure fits the steps again.
+- Ronin Simulation: situational spells by situation (Undead target, last 20 % of a fight), trainer levels of every
+  rank checked, every Forever sequence recalculated against 5.0.1 at every level range.
+
 RONIN - GSE SUITE 5.0.1 - 2026-12-19   (Retail pack 7.14.0, WoW: Forever pack 5.0.1)
 WoW: Forever: Ronin Simulation now knows real energy (Rogue and Feral Cat).
 - Ronin Simulation used to treat a Rogue's energy as always full. Now energy fills like in the game (10 a second),

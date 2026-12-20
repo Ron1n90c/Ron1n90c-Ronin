@@ -2,7 +2,8 @@
 local _, Ronin = ...
 -- WoW: FOREVER (spell IDs, rank 1, no [buff]/[debuff] conditions)
 -- Level ranges: 1-10, 10-40, 40-60. Modifiers: Shift = heal, Ctrl = interrupt, Alt = class extra.
--- Steps are ladders (2-3 spells, the first one that is ready is cast), no /startattack.
+-- Steps are ladders (2-3 spells, the first one that is ready is cast). V5.2: /startattack where the swing must start
+-- (melee steps whose spells do not start it: seals, shocks, shouts).
 -- ---------------------------------------------------------------------------
 local TGT = "/targetenemy [noexists][dead]"
 
@@ -33,29 +34,33 @@ local PM   = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- every 4 seconds"): GSE resets a sequence to step 1 when combat ends, so the pull line + the refresh at the start of the
 -- round put the seal on twice per mob. The pull lines are gone: the refresh step (a GSE Repeat at the start of the round,
 -- layouts.json) is the first press of every fight and comes again once per round in long fights.
-local PSQA = "/cast [nocombat,nomod]20154"
-local PSQB = PSQA   -- the pull seal (German names: two pull lines do not fit 255); Seal of Command comes with the refresh
-local SRA  = "/cast [nomod]20154"
-local SRC  = "/cast [nomod]20375"   -- with its talent; otherwise Seal of Righteousness (next line)
+-- V5.2 (20 Dec 2026, Ron1n + players: "the seal hangs in long fights / trains", "Seal of Fury over and over"): the seal
+-- is now timed by Holy Strike, not by the press rate: one castsequence "seal, Holy Strike x3" (reset=combat). The first
+-- press of every fight puts the seal on, then three Holy Strikes (about 25-30 s, the seal lasts 30), then the seal again.
+-- Leveling = one seal per mob, long fights and trains = a fresh seal before it runs out, at any press speed. Seal of
+-- Seal of Righteousness up to 40, Seal of Command (the Retribution talent) from 40 (two chains do not fit 255 letters).
+-- No [nomod]: with Shift / Ctrl / Alt the modifier line above plays first.
+-- Exorcism (Undead / Demon only) and Hammer of Wrath (target below 20 %) are GSE Repeat steps tried every few clicks
+-- (layouts.json): on any other target they ended the press ("Invalid target" in 15 % of the presses of Ron1n's log).
+-- /startattack (V5.2, Ron1n: the old "no /startattack" rule is gone): seals and Judgement never start the melee swing.
+local PSQA = "/castsequence reset=combat 20154, 679, 679, 679"   -- steps with it skip /startattack (255 letters in German): Holy Strike starts the swing
+local PSQB = "/castsequence reset=combat 20375, 679, 679, 679"
+local SRA  = "/startattack"
+local SRC  = "/cast [nomod]879"
 local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
-    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Seal of Righteousness for everyone, Seal of Command with its talent: once per round (on the first press of a fight, then about every 25-30 seconds in long fights). Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. The seal comes on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds), so it never runs out in long fights and trains and is not recast for nothing: Seal of Righteousness up to level 40, Seal of Command (the Retribution talent) from 40. Judgement in every press, Exorcism on Undead and Demons, Hammer of Wrath below 20 %. Your melee swing starts by itself. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
     } },
     { "Level 10-40", {
-        { TGT, PMA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRC, SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, PMA, "/cast 20271", SRC },
     } },
-    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh)
-        { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast [nomod]1311606", "/cast 679" },
-        { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", SRC, SRA },
+    { "Level 40-60", {
+        { TGT, SRA, PM, "/cast 20271", PSQB },
+        { TGT, SRA, PM, "/cast 20271", SRC },
+        { TGT, SRA, PM, "/cast 20271", "/cast [nomod]24275" },
     } },
 })
 
@@ -66,28 +71,23 @@ local SHD  = "/cast [nomod]20216"
 local CONSA_SH = "/cast [nomod]26573"
 local SHK  = "/cast [nomod]1311606"
 local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
-    "Shockadin single target for WoW: Forever, built to save mana: Holy Shock, Judgement and Holy Strike on cooldown, the seal once per round (on the first press of a fight, then about every 25-30 seconds in long fights), no automatic Consecration (the AoE macro has it), Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Shockadin single target for WoW: Forever, built to save mana: Holy Shock and Judgement on cooldown, Holy Strike, Seal of Righteousness on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds), no automatic Consecration (the AoE macro has it), Exorcism on Undead and Demons, Hammer of Wrath below 20 %, Divine Favor with its talent. Your melee swing starts by itself. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike plays. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
-    -- 4.9.0 (18 Dec 2026, player: "seal recast every 4 seconds"; Ron1n: "like Protection, once per round"): no [nocombat]
-    -- pull seal any more (GSE resets the sequence to step 1 when combat ends, so the refresh step = the first press of every
-    -- fight), the seal step is a GSE Repeat block once per round (x/structsim/layouts.json), every step leads a core spell.
+    -- V5.2: the seal comes from the Holy Strike chain (see Retribution above); Holy Shock leads its own step (without it
+    -- the step plays the chain); Exorcism / Hammer of Wrath are GSE Repeat steps (layouts.json).
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
     } },
     { "Level 10-40", {
-        { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, PMA, "/cast 20271", SHD, SHK },
+        { TGT, SRA, PMA, "/cast 20271", SRC },
     } },
-    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh): already one seal per fight when leveling
-        { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
-        { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PM, "/cast 20271", SRA },
+    { "Level 40-60", {
+        { TGT, SRA, PM, "/cast 20271", "/castsequence reset=combat 20154, 679, 679, 679" },
+        { TGT, SRA, PM, "/cast 20271", SHD, SHK },
+        { TGT, SRA, PM, "/cast 20271", SRC },
+        { TGT, SRA, PM, "/cast 20271", "/cast [nomod]24275" },
     } },
 })
 
@@ -95,9 +95,12 @@ local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
 -- (defined inline in the sequence table at the end of this file: the main chunk is at the 200 local limit)
 
 -- WARRIOR (Battle Stance DPS): Rend per target, Mortal Strike, Overpower, Execute, Heroic Strike.
-local WM  = "/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246"
+-- V5.2 (Ron1n, 20 Dec 2026: the "no /startattack" rule is gone): every Warrior step starts the melee swing.
+local WM  = "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246"
 local BATTLE = "/cast [nostance:1] 2457"
-local BSH = "/castsequence [nomod] reset=combat/110 6673, null"
+-- V5.2 (two players: "Fury spams only Battle Shout"): no Battle Shout at the start of every fight any more (the first
+-- rage of every mob went into it, the shout lasts 2 minutes): only the refresh step BSR, once per round in long fights.
+local BSH = "/cast [nomod] 78"
 local BSR = "/cast [nomod] 6673"   -- 4.8: refresh step (last step, about every 90 presses, layouts.json "loops"): Battle Shout comes back in long fights
 local FWAR = Flat("RoninFDPS_Warrior", 71,
     "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Pummel (needs Berserker Stance, change the stance yourself), Alt = Intimidating Shout.",
@@ -110,13 +113,17 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
         { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 78" },
+        { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 78" },   -- V5.2: after a dodge (Repeat step)
         { TGT, BATTLE, WM, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
-        { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 12294", "/cast [nomod] 5308", "/cast [nomod] 1240193" },
+        -- V5.2: Mortal Strike leads (Overpower first ended every press without a dodge); Overpower / Execute are
+        -- GSE Repeat steps tried every few clicks (layouts.json).
+        { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 1240193" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
+        { TGT, BATTLE, WM, "/cast [nomod] 1240193", "/cast [nomod] 12294" },   -- V5.2: Slam leads a step (it was never cast)
         { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 1240193" },
-        { BATTLE, WM, BSH, "/cast [nomod] 7384", "/cast [nomod] 78" },
+        { BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 78" },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
 })
@@ -134,14 +141,14 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
     { "Level 10-40", {
         { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 5308", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
-        { TGT, BATTLE, WM, BSH, "/cast [nomod] 5308", "/cast [nomod] 78" },
+        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 78" },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
         { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881" },
         { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 5308" },
         { TGT, BERS, WM, "/cast [nomod] 5308" },
-        { TGT, BERS, WM, BSH, "/cast [nomod] 78" },
+        { TGT, BERS, WM, "/cast [nomod] 78" },
         { BERS, WM, BSR, "/cast [nomod] 5308", "/cast [nomod] 78" },
     } },
 })
@@ -185,22 +192,22 @@ local SM   = "/cast [mod:shift,@player]331;[mod:ctrl]8042"
 local TOTA = "/castsequence [mod:alt] reset=5 8075, 3599, null"
 local TOTB = "/castsequence [mod:alt] reset=5 8075, 8512, null"
 local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
-    "Enhancement Shaman for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (Strength of Earth, then Searing / Windfury Totem; press again for the next one). Put the weapon imbue (Windfury Weapon) and Lightning Shield on by hand. From 10 the macro does not cast Lightning Bolt in melee (it resets your swing below 5 Maelstrom Weapon stacks): press it yourself at 5 stacks.",
+    "Enhancement Shaman for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = totems (Strength of Earth, then Searing / Windfury Totem; press again for the next one). Your melee swing starts by itself. Put the weapon imbue (Windfury Weapon) and Lightning Shield on by hand. From 10 the macro does not cast Lightning Bolt in melee (it resets your swing below 5 Maelstrom Weapon stacks): press it yourself at 5 stacks.",
     {
     { "Level 1-10", {
-        { TGT, SMA, "/cast [nomod] 403" },
-        { TGT, SMA, "/cast [nomod] 8042", "/cast [nomod] 403" },
+        { TGT, "/startattack", SMA, "/cast [nomod] 403" },
+        { TGT, "/startattack", SMA, "/cast [nomod] 8042", "/cast [nomod] 403" },
     } },
     { "Level 10-40", {
-        { TGT, SM, TOTA, "/cast [nomod] 17364", "/cast [nomod] 8042" },
-        { SM, TOTA, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
-        { TGT, SM, TOTA, "/cast [nomod] 8042", "/cast [nomod] 17364" },
+        { TGT, "/startattack", SM, TOTA, "/cast [nomod] 17364", "/cast [nomod] 8042" },
+        { SM, "/startattack", TOTA, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
+        { TGT, "/startattack", SM, TOTA, "/cast [nomod] 8042", "/cast [nomod] 17364" },
     } },
     { "Level 40-60", {
-        { TGT, SM, TOTB, "/cast [nomod] 17364", "/cast [nomod] 8042" },
-        { SM, TOTB, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
-        { SM, TOTB, "/cast [combat,nomod] 425336", "/cast [nomod] 17364", "/cast [nomod] 408341" },
-        { TGT, SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] 408341" },
+        { TGT, "/startattack", SM, TOTB, "/cast [nomod] 17364", "/cast [nomod] 8042" },
+        { SM, "/startattack", TOTB, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
+        { SM, "/startattack", TOTB, "/cast [combat] 425336", "/cast [nomod] 17364", "/cast [nomod] 408341" },
+        { TGT, "/startattack", SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] 408341" },
     } },
 })
 local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
@@ -458,6 +465,7 @@ local FHUN = Flat("RoninFDPS_Hunter", 253,
         { HUM, HMK, HAWK, ARC },
         { TGT, HUM, HAUTO, AIM, ARC, RAP },
         { TGT, HUM, "/cast [combat,nomod] 3045", HAWK, ARC },
+        { TGT, HUM, RAP },   -- V5.2: a mob in melee (shots fail "too close"): Raptor Strike, a GSE Repeat step (layouts.json)
     } },
     { "Level 40-60", {
         { HUM, PETH, PATK, HAWK, ARC },
@@ -465,6 +473,7 @@ local FHUN = Flat("RoninFDPS_Hunter", 253,
         { TGT, HUM, HAUTO, AIM, ARC },
         { HUM, HMK, HAWK, ARC },
         { HUM, "/cast [nomod,combat] 19574", "/cast [nomod,combat] 3045", AIM, ARC },
+        { TGT, HUM, RAP },
     } },
 })
 local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
@@ -477,6 +486,7 @@ local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
         { HUM, HMK, ARC, RAP },
         { TGT, HUM, HAUTO, AIM, ARC, RAP },
         { TGT, HUM, "/cast [combat,nomod] 3045", AIM, ARC },
+        { TGT, HUM, RAP },   -- V5.2: a mob in melee (shots fail "too close"): Raptor Strike, a GSE Repeat step (layouts.json)
     } },
     { "Level 40-60", {
         { TGT, HUM, HAUTO, SNI, AIM, ARC },
@@ -484,6 +494,7 @@ local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
         { TGT, HUM, PATK, SNI, ARC },
         { HUM, HMK, AIM, ARC },
         { HUM, "/cast [nomod,combat] 3045", SNI, AIM, ARC },
+        { TGT, HUM, RAP },
     } },
 })
 local FHUN_SV = Flat("RoninFDPS_Hunter_Surv", 255,
@@ -590,26 +601,22 @@ local TCL   = "/cast [nomod] 6343"
 local AOE_NOTE = " AoE macro: use it on packs, the single-target macro on one enemy."
 
 local FPAL_AOE = Flat("RoninFDPS_Paladin_Ret_AoE", 70,
-    "Retribution Paladin AoE for WoW: Forever. Consecration on cooldown, Judgement, Holy Strike, Hammer of Wrath on low targets. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Consecration is expensive: on long fights watch your mana." .. AOE_NOTE,
+    "Retribution Paladin AoE for WoW: Forever. Consecration on cooldown, Judgement, Holy Strike, the seal on the first press of every fight and again after every third Holy Strike (Seal of Righteousness up to 40, Seal of Command from 40), Exorcism on Undead and Demons, Hammer of Wrath below 20 %. Your melee swing starts by itself. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Consecration is expensive: on long fights watch your mana." .. AOE_NOTE,
     {
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", CONSA, "/cast 679" },
-        { TGT, PMA, PSQA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, PMA, "/cast 20271", CONSA },
     } },
     { "Level 10-40", {
-        { TGT, PMA, "/cast 20271", CONSA, "/cast 679" },
-        { TGT, PMA, "/cast 20271", CONSA, "/cast [nomod]24275", "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PMA, PSQB, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRC, SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, PMA, "/cast 20271", CONSA },
+        { TGT, SRA, PMA, "/cast 20271", SRC },
     } },
     { "Level 40-60", {
-        { TGT, PM, "/cast 20271", CONSA, "/cast 679" },
-        { TGT, PM, "/cast 20271", CONSA, "/cast [nomod]24275", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PM, PSQB, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", SRC, SRA },
+        { TGT, SRA, PM, "/cast 20271", PSQB },
+        { TGT, SRA, PM, "/cast 20271", CONSA },
+        { TGT, SRA, PM, "/cast 20271", SRC },
+        { TGT, SRA, PM, "/cast 20271", "/cast [nomod]24275" },
     } },
 })
 
@@ -629,7 +636,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384" },
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
-        { BATTLE, WM, BSH, CLV },
+        { BATTLE, WM, CLV },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
@@ -637,7 +644,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384" },
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
-        { BATTLE, WM, BSH, CLV },
+        { BATTLE, WM, CLV },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
 })
@@ -653,14 +660,14 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
     { "Level 10-40", {
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 7384" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", TCL },
-        { TGT, BATTLE, WM, BSH, CLV },
+        { TGT, BATTLE, WM, CLV },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
         { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881" },
         { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 5308" },
         { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 1680" },
-        { TGT, BERS, WM, BSH, CLV },
+        { TGT, BERS, WM, CLV },
         { BERS, WM, BSR, "/cast [nomod] 78" },
     } },
 })
@@ -679,19 +686,19 @@ local FENH_AOE = Flat("RoninFDPS_Shaman_Enh_AoE", 263,
     "Enhancement Shaman AoE for WoW: Forever. Magma Totem (again every 20 seconds), Fire Nova, Flame Shock on your target, Stormstrike, Earth Shock; Rage of the Farseer from 40. Keys: Shift = Healing Wave, Ctrl = Earth Shock, Alt = Strength of Earth Totem (from 40: Windfury Totem). Lightning Bolt at 5 Maelstrom Weapon stacks stays yours to press." .. AOE_NOTE,
     {
     { "Level 1-10", {
-        { TGT, SMA, "/cast [nomod] 403" },
-        { TGT, SMA, "/cast [nomod] 8042", "/cast [nomod] 403" },
+        { TGT, "/startattack", SMA, "/cast [nomod] 403" },
+        { TGT, "/startattack", SMA, "/cast [nomod] 8042", "/cast [nomod] 403" },
     } },
     { "Level 10-40", {
-        { TGT, SMX, SST, FNV, ESH },
+        { TGT, "/startattack", SMX, SST, FNV, ESH },
         { TGT, SMX, MAGMA, FNV, SST },
-        { TGT, SMX, FSHK, FNV, SST },
+        { TGT, "/startattack", SMX, FSHK, FNV, SST },
     } },
     { "Level 40-60", {
-        { TGT, SMW, SST, FNV, ESH },
+        { TGT, "/startattack", SMW, SST, FNV, ESH },
         { TGT, SMW, MAGMA, FNV, SST },
-        { TGT, SMW, FSHK, FNV, SST },
-        { TGT, SMW, "/cast [combat,nomod] 425336", SST, FNV },
+        { TGT, "/startattack", SMW, FSHK, FNV, SST },
+        { TGT, "/startattack", SMW, "/cast [combat,nomod] 425336", SST, FNV },
     } },
 })
 
@@ -978,29 +985,24 @@ Ronin.ForeverDPSSequences = {
     RoninFDPS_Paladin_Ret = FPAL,
     RoninFDPS_Paladin_Shock = FPAL_SHOCK,
     RoninFDPS_Paladin_Shock_AoE = Flat("RoninFDPS_Paladin_Shock_AoE", 70,
-    "Shockadin AoE for WoW: Forever (packs), built to save mana: Consecration by itself about every 10 seconds, Holy Shock, Judgement and Holy Strike on cooldown, the seal once per round (on the first press of a fight, then about every 25-30 seconds in long fights), Exorcism on undead and demons, Hammer of Wrath on low targets, Divine Favor with its talent. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike leads. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
+    "Shockadin AoE for WoW: Forever (packs), built to save mana: Consecration about every 10 seconds, Holy Shock and Judgement on cooldown, Holy Strike, Seal of Righteousness on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds), Exorcism on Undead and Demons, Hammer of Wrath below 20 %, Divine Favor with its talent. Your melee swing starts by itself. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike plays. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
-    -- 4.9.0 (18 Dec 2026, player: "seal recast every 4 seconds"; Ron1n: "like Protection, once per round"): no [nocombat]
-    -- pull seal any more (GSE resets the sequence to step 1 when combat ends, so the refresh step = the first press of every
-    -- fight), the seal step is a GSE Repeat block once per round (x/structsim/layouts.json), every step leads a core spell.
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, PMA, "/cast 20271", CONSA_SH },
     } },
     { "Level 10-40", {
-        { TGT, PMA, "/cast 20271", SHD, SHK, "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast 679" },
-        { TGT, PMA, "/cast 20271", CONSA_SH, "/cast 679" },
-        { TGT, PMA, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PMA, "/cast 20271", SRA },
+        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, PMA, "/cast 20271", SHD, SHK },
+        { TGT, SRA, PMA, "/cast 20271", CONSA_SH },
+        { TGT, SRA, PMA, "/cast 20271", SRC },
     } },
-    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh)
-        { TGT, PM, "/cast 20271", SHD, SHK, "/cast 679" },
-        { TGT, PM, PSQA, "/cast 20271", "/cast 679" },
-        { TGT, PM, "/cast 20271", CONSA_SH, "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]24275", "/cast 679" },
-        { TGT, PM, "/cast 20271", "/cast [nomod]879", "/cast 679" },
-        { TGT, PM, "/cast 20271", SRA },
+    { "Level 40-60", {
+        { TGT, SRA, PM, "/cast 20271", "/castsequence reset=combat 20154, 679, 679, 679" },
+        { TGT, SRA, PM, "/cast 20271", SHD, SHK },
+        { TGT, SRA, PM, "/cast 20271", CONSA_SH },
+        { TGT, SRA, PM, "/cast 20271", SRC },
+        { TGT, SRA, PM, "/cast 20271", "/cast [nomod]24275" },
     } },
 }),
     RoninFDPS_Warrior     = FWAR,

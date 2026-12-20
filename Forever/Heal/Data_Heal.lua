@@ -118,23 +118,21 @@ local FH_PRIEST = Flat("RoninFHeal_Priest", 257,
 })
 
 local FH_PALADIN_DMG = Flat("RoninFHeal_Paladin_Damage", 65,
-    "Holy Paladin DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Seal of Righteousness once per round (on the first press of a fight, then about every 25-30 seconds in long fights), Judgement in every step, Holy Strike, Holy Shock and Exorcism when you have them, Hammer of Wrath on low targets. Keys: Shift = Holy Light (Flash of Light from 40) on yourself, Ctrl = Hammer of Justice. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
+    "Holy Paladin DAMAGE for WoW: Forever (solo, leveling). Levels 1-10, 10-40, 40-60. Seal of Righteousness on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds), Judgement in every press, Holy Strike, Holy Shock when you have it, Exorcism on Undead and Demons, Hammer of Wrath below 20 %. Your melee swing starts by itself. Keys: Shift = Holy Light (Flash of Light from 40) on yourself, Ctrl = Hammer of Justice. Damage macro for solo and leveling: it attacks your target. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.",
     {
     { "Level 1-10", {
-        { FHPX, "/targetenemy [noexists][dead]", "/cast 20271", "/cast 679" },
-        { FHPX, "/targetenemy [noexists][dead]", "/cast 20271", "/cast [nomod]20154" },
+        { FHPX, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/castsequence reset=combat 20154, 679, 679, 679" },
     } },
     { "Level 10-40", {
-        { FHPX, "/targetenemy [noexists][dead]", "/cast 20271", "/cast 679" },
-        { FHPX, "/targetenemy [noexists][dead]", "/cast 20271", "/cast [nomod] 1311606", "/cast 679" },
-        { FHPX, "/targetenemy [noexists][dead]", "/cast 20271", "/cast 679", "/cast [nomod] 879" },
-        { FHPX, "/targetenemy [noexists][dead]", "/cast 20271", "/cast [nomod]20154" },
+        { FHPX, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/castsequence reset=combat 20154, 679, 679, 679" },
+        { FHPX, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/cast [nomod] 1311606" },
+        { FHPX, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/cast [nomod] 879" },
     } },
     { "Level 40-60", {
-        { FHPY, "/targetenemy [noexists][dead]", "/cast 20271", "/cast 679" },
-        { FHPY, "/targetenemy [noexists][dead]", "/cast 20271", "/cast [nomod] 1311606", "/cast [nomod] 24275", "/cast 679" },
-        { FHPY, "/targetenemy [noexists][dead]", "/cast 20271", "/cast 679", "/cast [nomod] 879" },
-        { FHPY, "/targetenemy [noexists][dead]", "/cast 20271", "/cast [nomod]20154" },
+        { FHPY, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/castsequence reset=combat 20154, 679, 679, 679" },
+        { FHPY, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/cast [nomod] 1311606" },
+        { FHPY, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/cast [nomod] 879" },
+        { FHPY, "/targetenemy [noexists][dead]", "/startattack", "/cast 20271", "/cast [nomod] 24275" },
     } },
 })
 

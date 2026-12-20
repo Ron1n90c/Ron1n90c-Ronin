@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.0.1"
+local ADDON_VERSION = "5.1.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.0.1",
+        key = "forever", world = "forever", name = "Forever", version = "5.1.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2993,13 +2993,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.0.1", headline = "Real energy for Rogues", feedback = "Send your /ronin report: ron1n.cc/report (anonymous).", items = {
-    { "Real energy", "Ronin Simulation fills Rogue and Cat energy like the game" },
-    { "Subtlety Rogue fix", "Ghostly Strike about 3 times a minute again, at any pace" },
-    { "WoW: Forever spell data", "Energy costs, Shank energy and Adrenaline Rush from the game data" },
-    { "Every Rogue + Cat macro", "Calculated again at every level range" },
-    { "Spell data check", "Every release now checks the game's spell data for changes" },
-    { "Report button", "/ronin report: anonymous, helps every player of your class" }
+Ronin.NEWS = { version = "5.1.0", headline = "Seals that never hang", feedback = "Send your /ronin report: ron1n.cc/report (anonymous).", items = {
+    { "New: seals timed by Holy Strike", "One seal per pull, a fresh one before 30 s in long fights" },
+    { "No more blocked presses", "Exorcism, Hammer of Wrath, Execute, Overpower tried, never stuck" },
+    { "Your swing starts by itself", "Warrior, Paladin, Enhancement: /startattack" },
+    { "Battle Shout", "Only in long fights: your first rage goes into damage" },
+    { "Hunter in melee", "Raptor Strike when a mob reaches you" },
+    { "Every sequence calculated", "Spell by spell, every level range, game data" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

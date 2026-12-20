@@ -1,4 +1,4 @@
--- Ronin Forever V5.0.1 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V5.1.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -53,30 +53,27 @@ local PM  = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- step that GSE repeats (layouts.json "reps"): a castsequence reset=28 never reset while you press. 4.9.0 (18 Dec 2026):
 -- GSE resets a sequence to step 1 when combat ends, so pull line + refresh = the seal twice per mob: the pull lines are
 -- gone, the refresh step (GSE Repeat at the start of the round) is the first press of every fight.
-local PSEQ1 = "/cast [nocombat,nomod]20154"
-local PSEQ  = "/cast [nocombat,nomod]1311649"
-local SR1   = "/cast [nomod]20154"
-local SRF   = "/cast [nomod]1311649"
-local function P(m, ...) return { TGT, m, ... } end
+-- V5.2 (20 Dec 2026, Ron1n + a player: "Seal of Fury over and over", "the seal hangs in long fights"): the seal is timed by
+-- Holy Strike: one castsequence "seal, Holy Strike x3", reset=combat.
+-- First press of every fight = the seal, then it comes back after the third (fourth) Holy Strike, before the 30 s run
+-- out, at any press speed; never twice on a short pull. /startattack: seals and Judgement do not start the swing.
+local PSEQ1 = "/castsequence reset=combat 20154, 679, 679, 679"
+local PSEQ  = "/castsequence reset=combat 1311649, 679, 679, 679"
+local SR1   = PSEQ   -- 40-60: the same chain (four Holy Strikes do not fit 255 letters in German)
+local SRF   = "/cast [nomod]20925"
+local function P(m, ...) return { TGT, "/startattack", m, ... } end
 
-local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal on the first press of every fight and once per round in long fights, Judgement in every step, Holy Strike, Holy Shield and Holy Shock when you have them. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
+local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal of Fury (Seal of Righteousness below 10) on the first press of every fight and again after every third Holy Strike, so it never runs out in long pulls and is not recast for nothing; Judgement in every press, Holy Strike, Holy Shield when you have it. Your melee swing starts by itself. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
     { "Level 1-10", {
-        P(PM1, "/cast 20271", "/cast 679"),
-        P(PM1, "/cast 20271", SR1),
+        { TGT, PM1, "/cast 20271", PSEQ1 },   -- no /startattack here (255 letters in German): Holy Strike starts the swing
     } },
     { "Level 10-40", {
-        P(PM1, "/cast 20271", "/cast 679"),
-        P(PM1, "/cast 20271", "/cast [nomod]20925", "/cast 679"),
-        P(PM1, "/cast 20271", "/cast 679", "/cast [nomod]1311606"),
+        P(PM1, "/cast 20271", PSEQ),
         P(PM1, "/cast 20271", SRF),
     } },
-    { "Level 40-60", {   -- 40-60 keeps its 4.8.10 steps (pull seal + refresh)
-        P(PM, PSEQ, "/cast 20271", "/cast 679"),
-        P(PM, "/cast 20271", "/cast [nomod]20925", "/cast 679"),
-        P(PM, "/cast 20271", "/cast [nomod]1311606", "/cast 679"),
-        P(PM, "/cast 20271", "/cast 679", "/cast [nomod]20925"),
-        P(PM, PSEQ, "/cast 20271", "/cast 679"),
+    { "Level 40-60", {
+        P(PM, "/cast 20271", SR1),
         P(PM, "/cast 20271", SRF),
     } },
 }, NOTE_PAL)
@@ -183,27 +180,20 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
 local HS = "/cast 679"
 local J  = "/cast 20271"
 local CONS = "/cast [nomod]26573"
-local NOTE_PAL_AOE = "Protection Paladin AoE for WoW: Forever, for packs. Consecration on cooldown, Judgement, Holy Shield, Holy Strike, Holy Shock (30). Consecration costs a lot of mana. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
+local NOTE_PAL_AOE = "Protection Paladin AoE for WoW: Forever, for packs. Consecration on cooldown, Judgement, Holy Shield, Holy Strike, the seal on the first press of every fight and again after every third Holy Strike. Consecration costs a lot of mana. Your melee swing starts by itself. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     { "Level 1-10", {
-        P(PM1, J, CONS, HS),
-        P(PM1, J, HS),
-        P(PM1, "/cast 20271", SR1),
+        { TGT, PM1, J, PSEQ1 },
     } },
     { "Level 10-40", {
-        P(PM1, J, CONS, HS),
-        P(PM1, J, "/cast [nomod]20925", CONS, HS),
-        P(PM1, J, CONS, HS),
-        P(PM1, PSEQ, J, HS),
-        P(PM1, "/cast 20271", SRF),
+        P(PM1, J, CONS),
+        P(PM1, J, PSEQ),
+        P(PM1, J, SRF),
     } },
     { "Level 40-60", {
-        P(PM, J, CONS, HS),
-        P(PM, J, "/cast [nomod]20925", CONS, HS),
-        P(PM, J, "/cast [nomod]1311606", CONS, HS),
-        P(PM, J, CONS, "/cast [nomod]20925", HS),
-        P(PM, PSEQ, J, HS),
-        P(PM, "/cast 20271", SRF),
+        P(PM, J, CONS),
+        P(PM, J, SR1),
+        P(PM, J, SRF),
     } },
 }, NOTE_PAL_AOE)
 
