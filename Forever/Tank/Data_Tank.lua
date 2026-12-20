@@ -1,4 +1,4 @@
--- Ronin Forever V5.1.0 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V5.2.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -145,6 +145,10 @@ local ROAR   = "/castsequence [nomod] reset=target/25 99, null"
 local FAERIE = "/castsequence [nomod] reset=target/30 770, null"
 local BREF   = "/castsequence [nomod] 99, 770"   -- 4.8: refresh step for long fights (last step, about every 30 presses)
 local function B(...) return { TGT, BEAR, DM, ... } end
+-- V5.3 (20 Dec 2026, player log: "Maul: Must be in Bear Form"): Maul is trained at 10, Bear Form comes from the class quest.
+-- Until then a press did nothing; now Wrath as a caster (a Bear press never reaches it: [noform] is false in Bear Form).
+local CWR = "/cast [noform,nomod] 5176"
+local function B10(...) local t = { TGT, BEAR, DM, ... }; t[#t + 1] = CWR; return t end
 local function D(...) return { TGT, DIRE, DM4, ... } end
 
 local NOTE_DRU = "Bear tank for WoW: Forever, single target. The Bear steps start once you have Bear Form (druid class quest at level 10): until then the macro casts Moonfire and Wrath. Caster until Bear Form (level 10), then Primal Bite, Lacerate, Maul, Faerie Fire and Demoralizing Roar; Dire Bear Form from 40. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. Feral Charge goes on its own key. Packs: RoninForever_Druid_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
@@ -154,12 +158,12 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
         { TGT, DM1, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        B("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
-        B("/cast [nomod] 1328617", "/cast [nomod] 6807"),
-        B(FAERIE, "/cast [nomod] 1328617"),
-        B("/cast [nomod] 6807"),
-        B(ROAR, "/cast [nomod] 1328617"),
-        B(BREF, "/cast [nomod] 6807"),
+        B10("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
+        B10("/cast [nomod] 1328617", "/cast [nomod] 6807"),
+        B10(FAERIE, "/cast [nomod] 1328617"),
+        B10("/cast [nomod] 6807"),
+        B(ROAR, "/cast [nomod] 1328617"),   -- V5.3: no Wrath line here (German length)
+        B10(BREF, "/cast [nomod] 6807"),
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
@@ -239,12 +243,12 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         { TGT, DM1, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        B("/cast [nomod] 407995", SWIPE, MAUL),
-        { BEAR, DM, ROAR, SWIPE, MAUL },
-        B(SWIPE, "/cast [nomod] 1328617"),
-        B("/cast [nomod] 1328617", SWIPE),
-        { BEAR, DM, FAERIE, SWIPE, MAUL },
-        { TGT, BEAR, DM, BREF, MAUL },
+        B10("/cast [nomod] 407995", SWIPE, MAUL),
+        { BEAR, DM, ROAR, SWIPE, MAUL },   -- V5.3: no Wrath line here (German length)
+        B10(SWIPE, "/cast [nomod] 1328617"),
+        B10("/cast [nomod] 1328617", SWIPE),
+        { BEAR, DM, FAERIE, SWIPE, MAUL, CWR },
+        { TGT, BEAR, DM, BREF, MAUL, CWR },
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", SWIPE, MAUL),

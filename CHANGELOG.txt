@@ -1,3 +1,18 @@
+RONIN - GSE SUITE 5.2.0 - 2026-12-20   (Retail pack 7.14.0, WoW: Forever pack 5.2.0)
+WoW: Forever: Ronin Simulation goes further: it now sees your MANA, level by level.
+- Ronin Simulation now uses the real mana of WoW: Forever characters at every level (mana pool, regeneration while
+  casting, the cost of the exact spell rank you have), from an open WoW: Forever combat engine and a real level 1
+  combat log. Every caster macro (Mage, Warlock, Shaman, Priest, Balance, Hunter) was checked with it at every level
+  range: on a normal mob no caster runs out of mana; on long boss fights everyone does, also the best rotations of
+  that engine, so drink, Life Tap or the Wand macros are still yours to use.
+- Spell data checked against the same engine: Wrack is a 6 second channel, Arcane Blast 1.5 s, Aimed Shot 2 s,
+  Sniper Shot 4 s. Every WoW: Forever sequence was calculated again spell by spell, at every level range.
+- FIX Arcane Mage (1-10, player log: "Fire Blast: Out of range"): Fire Blast reaches only 20 yards. It no longer
+  starts a main step: it is tried every few presses, so from range your presses keep casting Frostbolt.
+- FIX Feral Cat (player log: "Claw: Must be in Cat Form"): from Bear Form the macro now shifts you into Cat Form.
+- FIX Bear tank and Bear AoE (10-40, player log: "Maul: Must be in Bear Form"): before the Bear Form quest the
+  macro casts Wrath instead of doing nothing. In Bear Form nothing changes.
+
 RONIN - GSE SUITE 5.1.0 - 2026-12-20   (Retail pack 7.14.0, WoW: Forever pack 5.1.0)
 WoW: Forever: seals that never hang, no more blocked presses, the melee swing starts by itself.
 Ronin tried to find the best balance between leveling, long dungeon fights and trains of mobs, and this is the best

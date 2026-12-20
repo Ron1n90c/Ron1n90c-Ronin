@@ -156,7 +156,9 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
 -- DRUID CAT (made from RoninForever_Druid): caster below the Cat Form, then Claw, Rake, Rip, Ferocious Bite (short chains: finishers in short fights too).
 local CM  = "/cast [mod:shift,@player]5185;[mod:ctrl]1238122"
 -- 4.4.3: [noform] only (form numbers count only the forms you HAVE: without Aquatic Form, Cat is 2 and [noform:3] toggled you out)
-local CAT = "/cast [noform] 768"
+-- V5.3 (20 Dec 2026, player log: "Claw: Must be in Cat Form" x80, the druid was in Bear Form): [form:1] = Bear / Dire Bear
+-- (always the first form, level 10), so the macro also shifts Bear -> Cat.
+local CAT = "/cast [noform][form:1] 768"
 local CMA = "/cast [mod:shift,@player]5185;[mod:alt]339"
 -- Claw in Cat Form, Wrath before you have it (one line, so a press never does nothing)
 local CLAWW = "/cast [form,nomod] 1082; [nomod] 5176"
