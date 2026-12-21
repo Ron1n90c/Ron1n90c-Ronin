@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.3.1"
+local ADDON_VERSION = "5.3.2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.3.1",
+        key = "forever", world = "forever", name = "Forever", version = "5.3.2",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -3016,13 +3016,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.3.1", headline = "Polished keys", feedback = "Happy holidays! Reports and combat logs: ron1n.cc/report (anonymous).", items = {
-    { "New: keys for every level", "Shift, Ctrl and Alt do something useful while you level" },
-    { "Warrior: Ctrl = Hamstring", "Runners stay with you (Fury 40-60: Pummel)" },
-    { "Warlock: Ctrl = Fear", "From level 8; Death Coil from 40" },
-    { "Combat Rogue: Cheap Shot", "Shift from Stealth, from 26, works from any side" },
-    { "Muscle memory safe", "Every other key stays the same" },
-    { "Checked spell by spell", "Every level range, against 5.3.0" }
+Ronin.NEWS = { version = "5.3.2", headline = "More rage for warriors", feedback = "Happy holidays! Reports and combat logs: ron1n.cc/report (anonymous).", items = {
+    { "New: Bloodrage in the macro", "Arms and Fury, from level 10, off the global cooldown" },
+    { "More core spells", "Mortal Strike, Bloodthirst, Whirlwind, Cleave come more often" },
+    { "Checked with real rage", "No spell comes less often, 40 fights per macro" },
+    { "Single target 40-60 unchanged", "Execute stays as strong as before" },
+    { "Polished keys from 5.3.1", "Hamstring, Fear and Cheap Shot stay" },
+    { "The last surprise of the year", "Happy holidays, see you in January" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

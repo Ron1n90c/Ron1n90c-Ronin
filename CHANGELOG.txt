@@ -1,3 +1,13 @@
+RONIN - GSE SUITE 5.3.2 - 2026-12-21   (Retail pack 7.14.0, WoW: Forever pack 5.3.2)
+The last holiday surprise: more rage for WoW: Forever warriors.
+- Arms and Fury Warrior (single target 10-40, AoE 10-40 and 40-60): Bloodrage (level 10) is now part of the macro. It
+  costs no global cooldown and gives rage at the start of a fight, so Mortal Strike, Bloodthirst, Whirlwind, Cleave and
+  Thunder Clap come more often. Ronin Simulation (real rage) checked every spell: none comes less often. Bloodrage costs
+  a little health, like always.
+- Arms and Fury single target 40-60 stay as they were: there Bloodrage would make Execute come a little less, and Ronin
+  never ships a macro that makes a core spell rarer.
+- That was the last surprise of the year. Happy holidays, see you in January!
+
 RONIN - GSE SUITE 5.3.1 - 2026-12-21   (Retail pack 7.14.0, WoW: Forever pack 5.3.1)
 A little holiday surprise: polished Shift / Ctrl / Alt keys for WoW: Forever.
 Ronin wanted to surprise you with keys that do something useful at every level. We believe they will help you a lot

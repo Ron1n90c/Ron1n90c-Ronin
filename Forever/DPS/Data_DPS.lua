@@ -104,10 +104,13 @@ local WM  = "/startattack\n/cast [mod:shift]402927;[mod:ctrl]1715;[mod:alt]5246"
 local BATTLE = "/cast [nostance:1] 2457"
 -- V5.2 (two players: "Fury spams only Battle Shout"): no Battle Shout at the start of every fight any more (the first
 -- rage of every mob went into it, the shout lasts 2 minutes): only the refresh step BSR, once per round in long fights.
+-- V5.3.2 (Ron1n, 21 Dec 2026): Bloodrage (level 10, off the GCD, 60 s) as a line behind the lead in one step per range,
+-- only where Ronin Simulation (real rage, 40 seeds) showed every spell cast as often or more (not Arms / Fury single
+-- target 40-60: Execute would come a little less).
 local BSH = "/cast [nomod] 78"
 local BSR = "/cast [nomod] 6673"   -- 4.8: refresh step (last step, about every 90 presses, layouts.json "loops"): Battle Shout comes back in long fights
 local FWAR = Flat("RoninFDPS_Warrior", 71,
-    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Hamstring (slows a target that runs away), Alt = Intimidating Shout.",
+    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Bloodrage (from 10, off the global cooldown) gives rage at 10-40. Keys: Shift = Victory Rush, Ctrl = Hamstring (slows a target that runs away), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -118,7 +121,7 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 78" },   -- V5.2: after a dodge (Repeat step)
-        { TGT, BATTLE, WM, "/cast [nomod] 78" },
+        { TGT, BATTLE, WM, "/cast [nomod] 78", "/cast [combat,nomod] 2687" },
     } },
     { "Level 40-60", {
         -- V5.2: Mortal Strike leads (Overpower first ended every press without a dodge); Overpower / Execute are
@@ -136,7 +139,7 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
 -- WARRIOR FURY (Berserker Stance from level 30 up; below that it fights like the Arms macro).
 local BERS = "/cast [nostance:3] 2458"
 local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
-    "Fury Warrior DPS for WoW: Forever. Levels 1-10, 10-40 (Battle Stance until you learn Berserker Stance), 40-60 (Berserker Stance: Whirlwind, Bloodthirst, Execute). Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout.",
+    "Fury Warrior DPS for WoW: Forever. Levels 1-10, 10-40 (Battle Stance until you learn Berserker Stance), 40-60 (Berserker Stance: Whirlwind, Bloodthirst, Execute). Bloodrage (from 10, off the global cooldown) gives rage at 10-40. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -146,7 +149,7 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
         { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 5308", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 78" },
-        { BATTLE, WM, BSR, "/cast [nomod] 78" },
+        { BATTLE, WM, BSR, "/cast [nomod] 78", "/cast [combat,nomod] 2687" },
     } },
     { "Level 40-60", {
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
@@ -633,7 +636,7 @@ local FPAL_AOE = Flat("RoninFDPS_Paladin_Ret_AoE", 70,
 -- queue on EVERY press behind the lead (off the GCD), so in every step they ate the rage that Bloodthirst, Whirlwind and
 -- Mortal Strike need. They stay only in the shout / Rend steps (rage dump when there is spare rage, Class Book).
 local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
-    "Arms Warrior AoE for WoW: Forever, Battle Stance. Sweeping Strikes, Thunder Clap, Cleave as the rage dump, Mortal Strike, Overpower, Execute, Rend on your target. Cleave comes at 20 (before that the macro uses Thunder Clap and Heroic Strike only at 1-10). Keys: Shift = Victory Rush, Ctrl = Hamstring, Alt = Intimidating Shout." .. AOE_NOTE,
+    "Arms Warrior AoE for WoW: Forever, Battle Stance. Sweeping Strikes, Thunder Clap, Cleave as the rage dump, Mortal Strike, Overpower, Execute, Rend on your target. Cleave comes at 20 (before that the macro uses Thunder Clap and Heroic Strike only at 1-10). Bloodrage (from 10, off the global cooldown) for more rage. Keys: Shift = Victory Rush, Ctrl = Hamstring, Alt = Intimidating Shout." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, WM, TCL, "/cast [nomod] 78" },
@@ -641,7 +644,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { TGT, WM, "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
-        { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL },
+        { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL, "/cast [combat,nomod] 2687" },
         { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384" },
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
@@ -652,14 +655,14 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL },
         { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384" },
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308" },
-        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV },
+        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV, "/cast [nomod] 2687" },   -- [combat] left out: 250 letters
         { BATTLE, WM, CLV },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
 })
 
 local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
-    "Fury Warrior AoE for WoW: Forever. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout." .. AOE_NOTE,
+    "Fury Warrior AoE for WoW: Forever. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Bloodrage (from 10, off the global cooldown) for more rage. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, WM, TCL, "/cast [nomod] 78" },
@@ -667,7 +670,7 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
         { TGT, WM, "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
-        { TGT, BATTLE, WM, TCL, "/cast [nomod] 7384" },
+        { TGT, BATTLE, WM, TCL, "/cast [nomod] 7384", "/cast [combat,nomod] 2687" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", TCL },
         { TGT, BATTLE, WM, CLV },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
@@ -676,7 +679,7 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 5308" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 1680" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", CLV },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", CLV, "/cast [combat,nomod] 2687" },
         { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 78" },
     } },
 })
