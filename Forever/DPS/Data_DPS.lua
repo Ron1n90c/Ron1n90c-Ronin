@@ -98,14 +98,16 @@ local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
 
 -- WARRIOR (Battle Stance DPS): Rend per target, Mortal Strike, Overpower, Execute, Heroic Strike.
 -- V5.2 (Ron1n, 20 Dec 2026: the "no /startattack" rule is gone): every Warrior step starts the melee swing.
-local WM  = "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246"
+-- V5.3.1 (Ron1n, 21 Dec 2026): Ctrl = Hamstring (Pummel is learned at 38 and needs Berserker Stance: in Battle Stance Ctrl did
+-- nothing); Fury 40-60 fights in Berserker Stance, so Ctrl stays Pummel there.
+local WM  = "/startattack\n/cast [mod:shift]402927;[mod:ctrl]1715;[mod:alt]5246"
 local BATTLE = "/cast [nostance:1] 2457"
 -- V5.2 (two players: "Fury spams only Battle Shout"): no Battle Shout at the start of every fight any more (the first
 -- rage of every mob went into it, the shout lasts 2 minutes): only the refresh step BSR, once per round in long fights.
 local BSH = "/cast [nomod] 78"
 local BSR = "/cast [nomod] 6673"   -- 4.8: refresh step (last step, about every 90 presses, layouts.json "loops"): Battle Shout comes back in long fights
 local FWAR = Flat("RoninFDPS_Warrior", 71,
-    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Pummel (needs Berserker Stance, change the stance yourself), Alt = Intimidating Shout.",
+    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Keys: Shift = Victory Rush, Ctrl = Hamstring (slows a target that runs away), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -122,7 +124,7 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
         -- V5.2: Mortal Strike leads (Overpower first ended every press without a dodge); Overpower / Execute are
         -- GSE Repeat steps tried every few clicks (layouts.json).
         { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 1240193" },
-        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
+        { "/targetenemy [noharm][dead]", BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
         { TGT, BATTLE, WM, "/cast [nomod] 1240193", "/cast [nomod] 12294" },   -- V5.2: Slam leads a step (it was never cast)
         { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 1240193" },
         { BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 78" },
@@ -134,7 +136,7 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
 -- WARRIOR FURY (Berserker Stance from level 30 up; below that it fights like the Arms macro).
 local BERS = "/cast [nostance:3] 2458"
 local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
-    "Fury Warrior DPS for WoW: Forever. Levels 1-10, 10-40 (Battle Stance until you learn Berserker Stance), 40-60 (Berserker Stance: Whirlwind, Bloodthirst, Execute). Keys: Shift = Victory Rush, Ctrl = Pummel, Alt = Intimidating Shout.",
+    "Fury Warrior DPS for WoW: Forever. Levels 1-10, 10-40 (Battle Stance until you learn Berserker Stance), 40-60 (Berserker Stance: Whirlwind, Bloodthirst, Execute). Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -147,11 +149,11 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
-        { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881" },
-        { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 5308" },
-        { TGT, BERS, WM, "/cast [nomod] 5308" },
-        { TGT, BERS, WM, "/cast [nomod] 78" },
-        { BERS, WM, BSR, "/cast [nomod] 5308", "/cast [nomod] 78" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 5308" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 5308" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 78" },
+        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 5308", "/cast [nomod] 78" },
     } },
 })
 
@@ -237,10 +239,11 @@ local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
 })
 
 -- WARLOCK (Affliction, Demonology, Destruction) and MAGE (Arcane, Fire, Frost). Written from scratch for Ronin.
--- Warlock keys: Shift = Drain Life, Ctrl = Death Coil (level 42), Alt = Rain of Fire at your cursor.
+-- Warlock keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, level 42), Alt = Rain of Fire at your cursor.
 -- Mage keys: Shift = Evocation, Ctrl = Counterspell, Alt = Frost Nova. No wand lines (Shoot is a toggle): use your wand by hand.
 -- DoTs are single-spell castsequences with a fallback cast, so they never stall on a spell you have not learned yet.
-local WLM  = "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740"
+-- V5.3.1 (Ron1n, 21 Dec 2026): Ctrl = Fear below 40 (Death Coil comes at 42, Ctrl did nothing before), Death Coil from 40.
+local WLM  = "/cast [mod:shift]689;[mod:ctrl]5782;[mod:alt,@cursor]5740"
 local WRK  = "/cast [nomod] 1316697"
 local LCH  = "/stopmacro [channeling]"
 local PETA = "/cast [nopet,nodead]688"
@@ -248,7 +251,7 @@ local PETB = "/cast [nopet,nodead]697"
 local PATK = "/petattack"
 local MGM  = "/cast [mod:shift]12051;[mod:ctrl]2139;[mod:alt]122"
 local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
-    "Affliction Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in. Wrack (the Forever filler, a channel) is used when you know it, otherwise Shadow Bolt. Use your wand and Life Tap by hand.",
+    "Affliction Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, learned at 42), Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in. Wrack (the Forever filler, a channel) is used when you know it, otherwise Shadow Bolt. Use your wand and Life Tap by hand.",
     {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
@@ -264,16 +267,16 @@ local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
         { LCH, TGT, WLM, PETB, PATK, WRK, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/18 172, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/24 980, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/60 440892, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, PETB, PATK, WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/18 172, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/24 980, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/60 440892, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, WRK, "/cast [nomod] 686" },
     } },
 })
 local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
-    "Demonology Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in; swap the summon line for your Succubus after 20 if you prefer. Soul Link is refreshed out of combat.",
+    "Demonology Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, learned at 42), Alt = Rain of Fire (at your cursor). The macro summons your Imp (1-10) or Voidwalker and sends it in; swap the summon line for your Succubus after 20 if you prefer. Soul Link is refreshed out of combat.",
     {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
@@ -289,15 +292,15 @@ local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
         { TGT, WLM, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
-        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
-        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
-        { TGT, WLM, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
     } },
 })
 local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
-    "Destruction Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor). Shadowburn from 20, Conflagrate from 25, Incinerate from 40. The macro summons your Imp (1-10) or Voidwalker and sends it in.",
+    "Destruction Warlock for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, learned at 42), Alt = Rain of Fire (at your cursor). Shadowburn from 20, Conflagrate from 25, Incinerate from 40. The macro summons your Imp (1-10) or Voidwalker and sends it in.",
     {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
@@ -312,11 +315,11 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
         { TGT, WLM, PETB, PATK, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { WLM, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { TGT, WLM, PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { WLM, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/cast [nomod] 412758", "/cast [nomod] 686" },
     } },
 })
 -- 4.6.1 (Ron1n, 9 Dec 2026): Warlock WAND macros for leveling (Affliction, Demonology). DoTs once per target, the demon
@@ -326,7 +329,7 @@ local WANDW = {}   -- one local only (Lua: max 200 locals in the file)
 do
 local WWND = "/cast [nomod,equipped:Wands]!5019;[nomod]686"
 local TGTW = "/targetenemy [noharm][dead]"
-local WLW  = "/cast [mod:shift]689;[mod:ctrl]6789"   -- shorter keys: German names must fit 255 (no Rain of Fire in a wand macro)
+local WLW  = "/cast [mod:shift]689;[mod:ctrl]5782"   -- shorter keys: German names must fit 255 (no Rain of Fire in a wand macro)
 local WDC  = "/castsequence [nomod] reset=target/18 172, null"
 local WDA  = "/castsequence [nomod] reset=target/24 980, null"
 local WDI  = "/castsequence [nomod] reset=target/15 348, null"
@@ -337,7 +340,7 @@ local WD1 = { "Level 1-10", {
         { TGTW, WLW, PATK, WDA, WWND },
     } }
 WANDW.aff = Flat("RoninFDPS_Warlock_Aff_Wand", 265,
-    "Affliction Warlock WAND for WoW: Forever (leveling, saves mana). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil. Corruption, Bane of Agony and Siphon Life once per target, your demon on it, then your wand (Shadow Bolt if you have no wand). Life Tap by hand. For faster kills use the normal Affliction macro.",
+    "Affliction Warlock WAND for WoW: Forever (leveling, saves mana). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, learned at 42). Corruption, Bane of Agony and Siphon Life once per target, your demon on it, then your wand (Shadow Bolt if you have no wand). Life Tap by hand. For faster kills use the normal Affliction macro.",
     {
     WD1,
     { "Level 10-40", {
@@ -347,15 +350,15 @@ WANDW.aff = Flat("RoninFDPS_Warlock_Aff_Wand", 265,
         { LCH, TGTW, WLW, PETB, PATK, WWND },
     } },
     { "Level 40-60", {
-        { LCH, TGTW, WLW, WDC, WWND },
-        { LCH, TGTW, WLW, WDA, WWND },
-        { LCH, TGTW, WLW, "/castsequence [nomod] reset=target/30 18265, null", WWND },
-        { LCH, TGTW, WLW, "/castsequence [nomod] reset=target/60 440892, null", WWND },
-        { LCH, TGTW, WLW, PETB, PATK, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", WDC, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", WDA, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", "/castsequence [nomod] reset=target/30 18265, null", WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", "/castsequence [nomod] reset=target/60 440892, null", WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", PETB, PATK, WWND },
     } },
 })
 WANDW.demo = Flat("RoninFDPS_Warlock_Demo_Wand", 266,
-    "Demonology Warlock WAND for WoW: Forever (leveling, saves mana). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Death Coil. Corruption, Immolate and Bane of Agony once per target, your Voidwalker on it, then your wand (Shadow Bolt if you have no wand). Soul Link is refreshed out of combat. Life Tap by hand. For faster kills use the normal Demonology macro.",
+    "Demonology Warlock WAND for WoW: Forever (leveling, saves mana). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, learned at 42). Corruption, Immolate and Bane of Agony once per target, your Voidwalker on it, then your wand (Shadow Bolt if you have no wand). Soul Link is refreshed out of combat. Life Tap by hand. For faster kills use the normal Demonology macro.",
     {
     WD1,
     { "Level 10-40", {
@@ -366,11 +369,11 @@ WANDW.demo = Flat("RoninFDPS_Warlock_Demo_Wand", 266,
         { LCH, TGTW, WLW, "/castsequence [nomod] reset=combat 19028, null", WWND },
     } },
     { "Level 40-60", {
-        { LCH, TGTW, WLW, PATK, WDC, WWND },
-        { LCH, TGTW, WLW, PETB, PATK, WWND },
-        { LCH, TGTW, WLW, PATK, WDI, WWND },
-        { LCH, TGTW, WLW, PATK, WDA, WWND },
-        { LCH, TGTW, WLW, "/castsequence [nomod] reset=combat 19028, null", WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", PATK, WDC, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", PETB, PATK, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", PATK, WDI, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", PATK, WDA, WWND },
+        { LCH, TGTW, "/cast [mod:shift]689;[mod:ctrl]6789", "/castsequence [nomod] reset=combat 19028, null", WWND },
     } },
 })
 end
@@ -630,7 +633,7 @@ local FPAL_AOE = Flat("RoninFDPS_Paladin_Ret_AoE", 70,
 -- queue on EVERY press behind the lead (off the GCD), so in every step they ate the rage that Bloodthirst, Whirlwind and
 -- Mortal Strike need. They stay only in the shout / Rend steps (rage dump when there is spare rage, Class Book).
 local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
-    "Arms Warrior AoE for WoW: Forever, Battle Stance. Sweeping Strikes, Thunder Clap, Cleave as the rage dump, Mortal Strike, Overpower, Execute, Rend on your target. Cleave comes at 20 (before that the macro uses Thunder Clap and Heroic Strike only at 1-10). Keys: Shift = Victory Rush, Ctrl = Pummel, Alt = Intimidating Shout." .. AOE_NOTE,
+    "Arms Warrior AoE for WoW: Forever, Battle Stance. Sweeping Strikes, Thunder Clap, Cleave as the rage dump, Mortal Strike, Overpower, Execute, Rend on your target. Cleave comes at 20 (before that the macro uses Thunder Clap and Heroic Strike only at 1-10). Keys: Shift = Victory Rush, Ctrl = Hamstring, Alt = Intimidating Shout." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, WM, TCL, "/cast [nomod] 78" },
@@ -656,7 +659,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
 })
 
 local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
-    "Fury Warrior AoE for WoW: Forever. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Keys: Shift = Victory Rush, Ctrl = Pummel, Alt = Intimidating Shout." .. AOE_NOTE,
+    "Fury Warrior AoE for WoW: Forever. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, WM, TCL, "/cast [nomod] 78" },
@@ -670,11 +673,11 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
-        { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 23881" },
-        { TGT, BERS, WM, "/cast [nomod] 1680", "/cast [nomod] 5308" },
-        { TGT, BERS, WM, "/cast [nomod] 23881", "/cast [nomod] 1680" },
-        { TGT, BERS, WM, CLV },
-        { BERS, WM, BSR, "/cast [nomod] 78" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 5308" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 1680" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", CLV },
+        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 78" },
     } },
 })
 
@@ -792,7 +795,7 @@ local FHUN_SV_AOE = Flat("RoninFDPS_Hunter_Surv_AoE", 255,
 local HELL = "/cast [nomod] 1949"
 local WLK_AOE_NOTE = " Hellfire (from 30) is channelled while you stand in the pack and it also burns you: watch your health (Shift = Drain Life). If standing in the pack is too dangerous, hold Alt for Rain of Fire at your mouse cursor." .. AOE_NOTE
 local function WLK_AOE(name, spec, head, dot1, dot2)
-    return Flat(name, spec, head .. " Keys: Shift = Drain Life, Ctrl = Death Coil, Alt = Rain of Fire (at your cursor)." .. WLK_AOE_NOTE, {
+    return Flat(name, spec, head .. " Keys: Shift = Drain Life, Ctrl = Fear (from 40: Death Coil, learned at 42), Alt = Rain of Fire (at your cursor)." .. WLK_AOE_NOTE, {
     { "Level 1-10", {
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
         { TGT, WLM, PETA, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
@@ -805,10 +808,10 @@ local function WLK_AOE(name, spec, head, dot1, dot2)
         { CHN, WLM, PETB, PATK, HELL, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { CHN, TGT, WLM, HELL, "/cast [nomod] 686" },
-        { CHN, WLM, dot1, HELL, "/cast [nomod] 686" },
-        { CHN, WLM, dot2, HELL, "/cast [nomod] 686" },
-        { CHN, WLM, PETB, PATK, HELL, "/cast [nomod] 686" },
+        { CHN, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", HELL, "/cast [nomod] 686" },
+        { CHN, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", dot1, HELL, "/cast [nomod] 686" },
+        { CHN, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", dot2, HELL, "/cast [nomod] 686" },
+        { CHN, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, HELL, "/cast [nomod] 686" },
     } },
     })
 end
@@ -907,6 +910,8 @@ local FBAL_AOE = Flat("RoninFDPS_Druid_Balance_AoE", 102,
 local RTM1 = "/cast [mod:shift]53;[mod:ctrl]1776;[mod:alt]5277"
 local RTMG = "/cast [mod:shift]703;[mod:ctrl]1766;[mod:alt]5277"
 local RTMA = "/cast [mod:shift]8676;[mod:ctrl]1766;[mod:alt]5277"
+-- V5.3.1 (Ron1n, 21 Dec 2026): Combat Shift = Cheap Shot from Stealth (level 26, works from the front, not only from
+-- behind like Garrote). 10-40: Cheap Shot in step 1, Garrote in the Blade Flurry step (before 26 Shift = Garrote; 250 letters).
 local RCH1 = "/castsequence [nomod] reset=target 1752, 1752, 1752, 2098"
 local RCH2 = "/castsequence [nomod] reset=target 1752, 1752, 5171, 1752, 1752, 1752, 2098"
 local RCHM = "/castsequence [nomod] reset=target 399956, 5171, 399956, 399956, 1943, 399956, 399956, 2098"
@@ -932,17 +937,17 @@ local function RLV2(extra)
 end
 local RNOTE = " No AoE: rogues hit one target (Combat: Blade Flurry hits a second one). Keys: Shift = opener from Stealth, Ctrl = Kick (Gouge at 1-10), Alt = Evasion; hold the key, it fires within a few presses. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot and the poisons stay in your hands. Below 10: Sinister Strike x3, Eviscerate; from 10: Slice and Dice at 2 combo points, Eviscerate at 3. The combo chain starts again on every new target."
 local FROG_C = Flat("RoninFDPS_Rogue_Combat", 260,
-    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Sinister Strike builds, Slice and Dice at 2 combo points, Eviscerate at 3 (a fixed chain keeps Slice and Dice up more often than waiting for 5), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Garrote from Stealth (behind the target)." .. RNOTE,
+    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Sinister Strike builds, Slice and Dice at 2 combo points, Eviscerate at 3 (a fixed chain keeps Slice and Dice up more often than waiting for 5), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Cheap Shot from Stealth (from 26, works from the front; Garrote from behind before 26)." .. RNOTE,
     {
     RLV1,
     { "Level 10-40", {
-        { RTMG, RCH2, RSS },
+        { "/cast [mod:shift]1833;[mod:ctrl]1766;[mod:alt]5277", RCH2, RSS },
         { TGT, RSH, RCH2, RSS },
         { TGT, RRIP, RCH2, RSS },
-        { RBF, RCH2, RSS },
+        { "/cast [mod:shift]703", RBF, RCH2, RSS },
     } },
     { "Level 40-60", {
-        { RTMG, RCH2, RSS },
+        { "/cast [mod:shift]1833;[mod:ctrl]1766;[mod:alt]5277", RCH2, RSS },
         { TGT, RSH, RCH2, RSS },
         { TGT, RRIP, RCH2, RSS },
         { RBF, RCH2, RSS },

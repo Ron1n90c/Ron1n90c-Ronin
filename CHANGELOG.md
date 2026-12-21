@@ -1,3 +1,17 @@
+RONIN - GSE SUITE 5.3.1 - 2026-12-21   (Retail pack 7.14.0, WoW: Forever pack 5.3.1)
+A little holiday surprise: polished Shift / Ctrl / Alt keys for WoW: Forever.
+Ronin wanted to surprise you with keys that do something useful at every level. We believe they will help you a lot
+while leveling, and in Azeroth in general.
+- Arms and Fury Warrior: Ctrl = Hamstring (level 8), so a mob that runs away at low health stays with you. Before, Ctrl
+  was Pummel, which you learn only at 38 and which works only in Berserker Stance. Fury 40-60 fights in Berserker
+  Stance, so there Ctrl stays Pummel (interrupt).
+- Warlock (all macros, Wand macros too): Ctrl = Fear (level 8) below 40. Death Coil comes at 42, so Ctrl did nothing
+  for most of your leveling. From 40 Ctrl is Death Coil as before.
+- Combat Rogue: Shift = Cheap Shot from Stealth (level 26). It works from any side, Garrote only from behind. Before 26
+  Shift stays Garrote. Pick Pocket stays yours to press (it fails on beasts, and Ronin never lets a press fail).
+- Every other key stays the same: your muscle memory is safe. Every changed macro was checked again spell by spell, at
+  every level range, against 5.3.0.
+
 RONIN - GSE SUITE 5.3.0 - 2026-12-21   (Retail pack 7.14.0, WoW: Forever pack 5.3.0)
 Every press does something. The holiday release.
 - NEW: a check before every release finds every WoW: Forever step that starts with a spell which can fail in normal play
