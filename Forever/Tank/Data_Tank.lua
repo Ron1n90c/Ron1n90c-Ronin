@@ -1,4 +1,4 @@
--- Ronin Forever V5.2.0 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V5.3.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -48,6 +48,7 @@ end
 -- Righteous Fury: you press it yourself.
 -- ---------------------------------------------------------------------------
 local PM1 = "/cast [mod:shift,@player]635;[mod:ctrl]853;[mod:alt]26573"
+local PM0 = "/cast [mod:shift,@player]635;[mod:ctrl]853"   -- V5.3: levels 1-10 (no Consecration before 20)
 local PM  = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- In Forever Judgement no longer uses up the seal. 4.7.8 (13 Dec 2026): seal before the pull ([nocombat]) and a refresh
 -- step that GSE repeats (layouts.json "reps"): a castsequence reset=28 never reset while you press. 4.9.0 (18 Dec 2026):
@@ -66,7 +67,7 @@ local function P(m, ...) return { TGT, "/startattack", m, ... } end
 local NOTE_PAL = "Protection Paladin tank for WoW: Forever, single target. Seal of Fury (Seal of Righteousness below 10) on the first press of every fight and again after every third Holy Strike, so it never runs out in long pulls and is not recast for nothing; Judgement in every press, Holy Strike, Holy Shield when you have it. Your melee swing starts by itself. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury is yours to press. Packs: RoninForever_Paladin_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
     { "Level 1-10", {
-        { TGT, PM1, "/cast 20271", PSEQ1 },   -- no /startattack here (255 letters in German): Holy Strike starts the swing
+        { TGT, "/startattack", PM0, "/cast 20271", PSEQ1 },   -- V5.3: /startattack (Holy Strike only comes at 6); 1-10 has no Consecration (trainer 20): no Alt line
     } },
     { "Level 10-40", {
         P(PM1, "/cast 20271", PSEQ),
@@ -85,6 +86,9 @@ local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
 -- Heroic Strike is NOT used from 10 on (rage goes to threat spells).
 -- ---------------------------------------------------------------------------
 local WM  = "/cast [mod:shift]402927;[mod:ctrl]72;[mod:alt]12809"
+-- V5.3 (Ron1n, 20 Dec 2026: a low-level character "never attacked"): a warrior starts with no rage, Heroic Strike
+-- fails, nothing starts the swing. /startattack in the 1-10 Protection steps (from 10 the tank gets rage from hits).
+local WMS = "/startattack\n" .. WM
 local STANCE  = "/cast [nostance:2] 71"
 local DEMO = "/castsequence [nomod] reset=combat/28 1160, null"
 local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
@@ -100,10 +104,10 @@ local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defen
 local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     -- below 10 there is no Defensive Stance: Battle Stance fighting
     { "Level 1-10", {
-        { TGT, WM, "/cast [nomod] 78" },
-        { TGT, WM, "/cast [nomod] 6343", "/cast [nomod] 78" },
-        { TGT, WM, "/castsequence [nomod] reset=combat 6673, null", "/cast [nomod] 78" },
-        { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
+        { TGT, WMS, "/cast [nomod] 78" },
+        { TGT, WMS, "/cast [nomod] 6343", "/cast [nomod] 78" },
+        { TGT, WMS, "/castsequence [nomod] reset=combat 6673, null", "/cast [nomod] 78" },
+        { TGT, WMS, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
         W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
@@ -187,7 +191,7 @@ local CONS = "/cast [nomod]26573"
 local NOTE_PAL_AOE = "Protection Paladin AoE for WoW: Forever, for packs. Consecration on cooldown, Judgement, Holy Shield, Holy Strike, the seal on the first press of every fight and again after every third Holy Strike. Consecration costs a lot of mana. Your melee swing starts by itself. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     { "Level 1-10", {
-        { TGT, PM1, J, PSEQ1 },
+        { TGT, "/startattack", PM0, J, PSEQ1 },
     } },
     { "Level 10-40", {
         P(PM1, J, CONS),
@@ -208,9 +212,9 @@ local REV = "/cast [nomod] 6572"
 local NOTE_WAR_AOE = "Protection Warrior AoE for WoW: Forever, for packs. Thunder Clap, Shield Slam, Revenge, Shield Block, Sunder Armor, Cleave with spare rage, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
     { "Level 1-10", {
-        { TGT, WM, TC, "/cast [nomod] 78" },
-        { TGT, WM, "/castsequence [nomod] reset=combat 6673, null", "/cast [nomod] 78" },
-        { TGT, WM, "/cast [nomod] 78" },
+        { TGT, WMS, TC, "/cast [nomod] 78" },
+        { TGT, WMS, "/castsequence [nomod] reset=combat 6673, null", "/cast [nomod] 78" },
+        { TGT, WMS, "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
         W(TC, SSL, SUN),

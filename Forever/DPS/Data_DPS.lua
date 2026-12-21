@@ -27,6 +27,8 @@ end
 
 -- PALADIN RETRIBUTION (made from RoninForever_Paladin)
 local PMA  = "/cast [mod:shift,@player]635;[mod:ctrl]853;[mod:alt]26573"
+-- V5.3: levels 1-10 have no Consecration (trainer 20): the 1-10 seal steps leave the Alt line out, so /startattack fits in
+-- German (inline string: the main chunk is at Lua's 200-local limit)
 local PM   = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- Judgement no longer uses up the seal in Forever. 4.7.8 (player report + Ron1n, 13 Dec 2026): a castsequence
 -- "reset=28" only resets after 28 s WITHOUT a press, so in a long boss fight the seal ran out and never came back.
@@ -43,7 +45,7 @@ local PM   = "/cast [mod:shift,@player]19750;[mod:ctrl]853;[mod:alt]26573"
 -- Exorcism (Undead / Demon only) and Hammer of Wrath (target below 20 %) are GSE Repeat steps tried every few clicks
 -- (layouts.json): on any other target they ended the press ("Invalid target" in 15 % of the presses of Ron1n's log).
 -- /startattack (V5.2, Ron1n: the old "no /startattack" rule is gone): seals and Judgement never start the melee swing.
-local PSQA = "/castsequence reset=combat 20154, 679, 679, 679"   -- steps with it skip /startattack (255 letters in German): Holy Strike starts the swing
+local PSQA = "/castsequence reset=combat 20154, 679, 679, 679"   -- V5.3 (Ron1n, level 2 Paladin: "it never attacked"): Holy Strike comes at 6, so these steps get /startattack too (German 251 of 255)
 local PSQB = "/castsequence reset=combat 20375, 679, 679, 679"
 local SRA  = "/startattack"
 local SRC  = "/cast [nomod]879"
@@ -51,7 +53,7 @@ local FPAL = Flat("RoninFDPS_Paladin_Ret", 70,
     "Retribution Paladin for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. The seal comes on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds), so it never runs out in long fights and trains and is not recast for nothing: Seal of Righteousness up to level 40, Seal of Command (the Retribution talent) from 40. Judgement in every press, Exorcism on Undead and Demons, Hammer of Wrath below 20 %. Your melee swing starts by itself. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, "/cast [mod:shift,@player]635;[mod:ctrl]853", "/cast 20271", PSQA },
     } },
     { "Level 10-40", {
         { TGT, PMA, "/cast 20271", PSQA },
@@ -76,7 +78,7 @@ local FPAL_SHOCK = Flat("RoninFDPS_Paladin_Shock", 70,
     -- V5.2: the seal comes from the Holy Strike chain (see Retribution above); Holy Shock leads its own step (without it
     -- the step plays the chain); Exorcism / Hammer of Wrath are GSE Repeat steps (layouts.json).
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, "/cast [mod:shift,@player]635;[mod:ctrl]853", "/cast 20271", PSQA },
     } },
     { "Level 10-40", {
         { TGT, PMA, "/cast 20271", PSQA },
@@ -158,7 +160,9 @@ local CM  = "/cast [mod:shift,@player]5185;[mod:ctrl]1238122"
 -- 4.4.3: [noform] only (form numbers count only the forms you HAVE: without Aquatic Form, Cat is 2 and [noform:3] toggled you out)
 -- V5.3 (20 Dec 2026, player log: "Claw: Must be in Cat Form" x80, the druid was in Bear Form): [form:1] = Bear / Dire Bear
 -- (always the first form, level 10), so the macro also shifts Bear -> Cat.
-local CAT = "/cast [noform][form:1] 768"
+-- V5.3b (20 Dec 2026, Ron1n): "!" = never cancel Cat Form. A druid without Bear Form has Cat as form 1, so [form:1]
+-- would toggle Cat off; with "!" a press in Cat Form simply stays in Cat.
+local CAT = "/cast [noform][form:1] !768"
 local CMA = "/cast [mod:shift,@player]5185;[mod:alt]339"
 -- Claw in Cat Form, Wrath before you have it (one line, so a press never does nothing)
 local CLAWW = "/cast [form,nomod] 1082; [nomod] 5176"
@@ -606,7 +610,7 @@ local FPAL_AOE = Flat("RoninFDPS_Paladin_Ret_AoE", 70,
     "Retribution Paladin AoE for WoW: Forever. Consecration on cooldown, Judgement, Holy Strike, the seal on the first press of every fight and again after every third Holy Strike (Seal of Righteousness up to 40, Seal of Command from 40), Exorcism on Undead and Demons, Hammer of Wrath below 20 %. Your melee swing starts by itself. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration. Consecration is expensive: on long fights watch your mana." .. AOE_NOTE,
     {
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, "/cast [mod:shift,@player]635;[mod:ctrl]853", "/cast 20271", PSQA },
         { TGT, SRA, PMA, "/cast 20271", CONSA },
     } },
     { "Level 10-40", {
@@ -990,7 +994,7 @@ Ronin.ForeverDPSSequences = {
     "Shockadin AoE for WoW: Forever (packs), built to save mana: Consecration about every 10 seconds, Holy Shock and Judgement on cooldown, Holy Strike, Seal of Righteousness on the first press of every fight and again after every third Holy Strike (about every 25-30 seconds), Exorcism on Undead and Demons, Hammer of Wrath below 20 %, Divine Favor with its talent. Your melee swing starts by itself. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Holy Shock and Divine Favor need their talents; until then Holy Strike plays. Keys: Shift = Holy Light / Flash of Light, Ctrl = Hammer of Justice, Alt = Consecration.",
     {
     { "Level 1-10", {
-        { TGT, PMA, "/cast 20271", PSQA },
+        { TGT, SRA, "/cast [mod:shift,@player]635;[mod:ctrl]853", "/cast 20271", PSQA },
         { TGT, SRA, PMA, "/cast 20271", CONSA_SH },
     } },
     { "Level 10-40", {

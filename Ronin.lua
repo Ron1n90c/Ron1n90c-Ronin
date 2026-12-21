@@ -27,7 +27,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.2.0"
+local ADDON_VERSION = "5.3.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -144,7 +144,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.2.0",
+        key = "forever", world = "forever", name = "Forever", version = "5.3.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -2236,6 +2236,19 @@ Ronin.TalentNodes = TalentNodes
 Ronin.TalentDiff = TalentDiff
 
 -- returns { {name=, hero=, missing={...}, checked=n}, ... }, header text
+-- V5.3: WoW: Forever druid spells that exist only in one form ("bear" / "cat")
+local DRUID_FORM_SPELL = { Maul = "bear", ["Demoralizing Roar"] = "bear", Swipe = "bear", Bash = "bear", Growl = "bear",
+    Enrage = "bear", Lacerate = "bear", ["Frenzied Regeneration"] = "bear", ["Primal Bite"] = "bear",
+    Claw = "cat", Rake = "cat", Rip = "cat", ["Ferocious Bite"] = "cat", Shred = "cat", ["Tiger's Fury"] = "cat",
+    Prowl = "cat", Ravage = "cat", Pounce = "cat", ["Shifting Power"] = "cat" }
+local function DruidForm()
+    if type(GetShapeshiftFormID) ~= "function" then return nil end
+    local ok, f = pcall(GetShapeshiftFormID)
+    if not ok then return nil end
+    if f == 1 then return "cat" elseif f == 5 or f == 8 then return "bear" end
+    return "none"
+end
+Ronin.DruidForm = DruidForm
 function Ronin.Check()
     local res = {}
     local ftal
@@ -2267,8 +2280,18 @@ function Ronin.Check()
                 end
                 shown = shown or eng or tostring(sp)
                 local info = (not retail) and ForeverSpellInfo(sp, shown, ftal) or nil
-                if info then
+                -- V5.3 (Ron1n's /ronin check, 20 Dec 2026: "Maul, Demoralizing Roar not learned yet" at level 20 while his
+                -- Ronin log counted 40 Maul presses): the game hides Bear spells outside Bear Form and Cat spells outside
+                -- Cat Form, so they look "not learned". Checked only in their own form.
+                local fneed = (not retail) and DRUID_FORM_SPELL[shown]
+                if fneed and DruidForm() ~= fneed then
+                    info = nil; shown = nil
+                elseif info then
                     opt[#opt + 1] = shown                                   -- talent / rune: the macro skips it
+                end
+                if not shown then
+                    -- a Bear / Cat spell while you are in the other form: not checked here
+                elseif info then
                 elseif not retail and lvl and lvl < 60 then
                     later[#later + 1] = shown                               -- trainer or a later level
                 else
@@ -2993,13 +3016,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.1.0", headline = "Seals that never hang", feedback = "Send your /ronin report: ron1n.cc/report (anonymous).", items = {
-    { "New: seals timed by Holy Strike", "One seal per pull, a fresh one before 30 s in long fights" },
-    { "No more blocked presses", "Exorcism, Hammer of Wrath, Execute, Overpower tried, never stuck" },
-    { "Your swing starts by itself", "Warrior, Paladin, Enhancement: /startattack" },
-    { "Battle Shout", "Only in long fights: your first rage goes into damage" },
-    { "Hunter in melee", "Raptor Strike when a mob reaches you" },
-    { "Every sequence calculated", "Spell by spell, every level range, game data" }
+Ronin.NEWS = { version = "5.3.0", headline = "Every press does something", feedback = "Happy holidays! Reports and combat logs: ron1n.cc/report (anonymous).", items = {
+    { "New: no press is lost", "Steps never start with a spell that can fail" },
+    { "Low levels attack by themselves", "Paladin and Warrior start the swing from level 1" },
+    { "Send your combat log", "On ron1n.cc/report, names removed in your browser" },
+    { "Clear my log", "New button in the Report panel (/ronin log reset)" },
+    { "Feral Druid", "Bear and Cat on two buttons, /ronin check fixed" },
+    { "A cleaner ron1n.cc", "Every class with its own guide and changes" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3042,9 +3065,9 @@ function Ronin.HelpText()
     return table.concat({
         GOLD .. "Help make Ronin even better|r", "",
         WHITE_T .. "Ronin learns from real fights. Every combat log and /ronin report you send makes the simulator sharper, for your class and for everyone.|r", "",
-        GOLD .. "01|r   " .. WHITE_T .. "Type /combatlog, play a fight with your Ronin macro, type /combatlog again.|r",
+        GOLD .. "01|r   " .. WHITE_T .. "Type /ronin log reset and /combatlog, play 10 or more fights with your Ronin macro, type /combatlog again.|r",
         GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report, press Open my report and copy the box (add how it felt, 1-10).|r",
-        GOLD .. "03|r   " .. WHITE_T .. "Send both to me on Discord: |r" .. GOLD .. Ronin.DISCORD_NAME .. "|r" .. WHITE_T .. " (the log file is in your World of Warcraft folder, Logs). You can also find me on the GSE Discord.|r", "",
+        GOLD .. "03|r   " .. WHITE_T .. "Send both on |r" .. GOLD .. "ron1n.cc/report|r" .. WHITE_T .. " (tabs Report and Combat log, anonymous: your browser removes every name). The log file is WoWCombatLog in the Logs folder of your game. Or send them to me on Discord: |r" .. GOLD .. Ronin.DISCORD_NAME .. "|r" .. WHITE_T .. ".|r", "",
         DIM .. "Ronin is made by one person in his free time. Kind words and honest feedback help a lot; please keep it friendly. Thank you!|r", "",
         GOLD .. "Discord name|r   " .. WHITE_T .. Ronin.DISCORD_NAME .. "|r      " .. GOLD .. "GSE Discord|r   " .. DIM .. "copy the link below (Ctrl+C)|r",
     }, "\n")
@@ -3081,16 +3104,24 @@ end
 -- Anonymous: the report text has no character or realm name; the player pastes it on the site himself.
 Ronin.REPORT_LINK = "https://ron1n.cc/report"
 function Ronin.ReportPanelText()
+    -- 5.3.0 (Ron1n, 21 Dec 2026): many players do not know /ronin log reset or /combatlog: the guide says both
     return table.concat({
         GOLD .. "Help make your macro better|r", "",
         WHITE_T .. "Your report shows how your Ronin macro really plays. It is anonymous and it helps every player of your class.|r", "",
-        GOLD .. "01|r   " .. WHITE_T .. "Play a few fights with your Ronin macro.|r",
-        GOLD .. "02|r   " .. WHITE_T .. "Press |r" .. GOLD .. "Open my report|r" .. WHITE_T .. " below, then Ctrl+C.|r",
-        GOLD .. "03|r   " .. WHITE_T .. "Paste it on the page below (Ctrl+V), add a few words and send. You get a report code to follow it.|r", "",
+        GOLD .. "01|r   " .. WHITE_T .. "After an update press |r" .. GOLD .. "Clear my log|r" .. WHITE_T .. " (= /ronin log reset): the log counts until you clear it, so old errors go away.|r",
+        GOLD .. "02|r   " .. WHITE_T .. "Play 10 or more fights with your Ronin macro.|r",
+        GOLD .. "03|r   " .. WHITE_T .. "Press |r" .. GOLD .. "Open my report|r" .. WHITE_T .. " below, then Ctrl+C.|r",
+        GOLD .. "04|r   " .. WHITE_T .. "Paste it on the page below (Ctrl+V), add a few words and send. You get a code to follow it.|r", "",
+        GOLD .. "Even better: your combat log|r",
+        WHITE_T .. "Type |r" .. GOLD .. "/combatlog|r" .. WHITE_T .. " before you play (again to stop). The game writes the file WoWCombatLog in the Logs folder of your game. Send it on the same page, tab Combat log: your browser removes every name before it is sent.|r", "",
         DIM .. "No character name, no realm, no account: only the macro, your talents and what the game refused in combat.|r", "",
         WHITE_T .. "This is how we take Ronin to the next level: the good macros become great, and the great ones stay that way. When everyone helps, things move faster and get better, just like a good group in Azeroth.|r", "",
         GOLD .. "Report page|r   " .. DIM .. "copy the link (Ctrl+C) and open it in your browser|r",
     }, "\n")
+end
+function Ronin.ClearLog()
+    if DB then DB.log = {} end
+    Print(GREEN .. "Ronin log cleared. Play a few fights, then /ronin report.|r")
 end
 function Ronin.ShowReportPanel()
     local f = ShowCopy("Report", "Anonymous. Helps every player of your class.", "")
@@ -3116,11 +3147,14 @@ function Ronin.ShowReportPanel()
         f.repLink = e
         f.repOpen = MakeButton(f, "Open my report", 160, 30, true)
         f.repOpen:SetScript("OnClick", function() Ronin.ShowReport() end)
+        f.repClear = MakeButton(f, "Clear my log", 140, 30, false)
+        f.repClear:SetScript("OnClick", function() Ronin.ClearLog() end)
     end
     local e = f.repLink
     e:ClearAllPoints(); e:SetPoint("TOPLEFT", f.info, "BOTTOMLEFT", 0, -12); e:SetPoint("RIGHT", -20, 0)
     e:SetText(Ronin.REPORT_LINK); e:Show(); e:SetFocus(); e:HighlightText()
     f.repOpen:ClearAllPoints(); f.repOpen:SetPoint("TOPLEFT", e, "BOTTOMLEFT", 0, -12); f.repOpen:Show()
+    f.repClear:ClearAllPoints(); f.repClear:SetPoint("LEFT", f.repOpen, "RIGHT", 10, 0); f.repClear:Show()
     f.reportPanel = true
     FitInfo(f, 100)
     return f
@@ -3680,7 +3714,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     end
     if msg == "log" then Ronin.ShowLog(); return end
     if msg == "log debug" then Ronin.LogHookButtons(); ShowCopy("Ronin log debug", "Send this to Ron1n if /ronin log stays empty.", Ronin.LogDebug()); return end
-    if msg == "log reset" then DB.log = {}; Print(GREEN .. "Ronin log cleared.|r"); return end
+    if msg == "log reset" then Ronin.ClearLog(); return end
     if msg == "log hide" then DB.logHide = true; Print("Ronin log: no more chat messages. It still counts in the background (/ronin log shows it, /ronin log show brings the messages back)."); return end
     if msg == "log show" then DB.logHide = nil; Print("Ronin log: chat messages " .. GREEN .. "ON|r again."); return end
     if msg == "log off" then DB.logOff = true; Print("Ronin log " .. RED .. "OFF|r (/ronin log on starts it again)."); return end

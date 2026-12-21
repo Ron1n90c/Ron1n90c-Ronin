@@ -1,3 +1,18 @@
+RONIN - GSE SUITE 5.3.0 - 2026-12-21   (Retail pack 7.14.0, WoW: Forever pack 5.3.0)
+Every press does something. The holiday release.
+- NEW: a check before every release finds every WoW: Forever step that starts with a spell which can fail in normal play
+  (out of range for a caster, wrong form or stance, only below 20 %, only after a dodge). Those spells are tried every
+  few presses instead, or kept where Ronin Simulation shows they play better (each case written down with its reason).
+- FIX Paladin and Protection Warrior, levels 1-10 (player report: "it never attacked"): every step now starts your melee
+  swing. Seals, Judgement and Heroic Strike without rage do not do that, and Holy Strike only comes at level 6.
+- FIX Fury and Arms AoE 10-40: Overpower and Execute are tried every few presses, so a press never waits on them.
+- FIX Feral Cat: pressing the Cat macro in Cat Form never cancels the form (a druid without Bear Form).
+- FIX /ronin check for Druids: Bear spells in Cat Form (and Cat spells in Bear Form) are no longer shown as "not learned".
+- Report panel: a new "Clear my log" button (= /ronin log reset) and a short guide to /combatlog. Your combat log can now
+  be sent on ron1n.cc/report: your browser removes every name before it is sent.
+- Website: a cleaner ron1n.cc, every class page with its own guide, what changed and quality check.
+- Ronin is on holiday until the next release in January. Reports and combat logs on ron1n.cc/report are still welcome.
+
 RONIN - GSE SUITE 5.2.0 - 2026-12-20   (Retail pack 7.14.0, WoW: Forever pack 5.2.0)
 WoW: Forever: Ronin Simulation goes further: it now sees your MANA, level by level.
 - Ronin Simulation now uses the real mana of WoW: Forever characters at every level (mana pool, regeneration while
