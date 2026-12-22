@@ -1,3 +1,9 @@
+RONIN - GSE SUITE 5.4.1 - 2026-12-22   (Retail pack 7.15.0, WoW: Forever pack 5.4.0)
+Small fix for the /ronin window. No macro changed: if you already pressed Update for 5.4.0, there is nothing more to do.
+- FIX: in long lists some class and hero names were cut off. Every name has room now. In a small window the list is one
+  column (scroll with the mouse wheel); drag the bottom right corner wider and you get two columns.
+- FIX: in a tall window the message above the buttons touched the last row.
+
 RONIN - GSE SUITE 5.4.0 - 2026-12-22   (Retail pack 7.15.0, WoW: Forever pack 5.4.0)
 Powered by Rust. Happy holidays!
 - Ronin decided to use RUST: Ronin Simulation, our own simulator, is rebuilt in this very fast programming language. It is

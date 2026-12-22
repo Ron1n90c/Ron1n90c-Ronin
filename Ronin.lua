@@ -28,7 +28,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.4.0"
+local ADDON_VERSION = "5.4.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -1673,8 +1673,12 @@ local function LayoutInstall(page, w, h)
     local top = headerH + 10
     local bottom = 112                       -- buttons + the message line stay free
     local viewH = math.max(80, h - top - bottom)
-    local cols = (n > 4 and w >= 640) and 2 or 1
     local gap, colGap = 6, 10
+    -- 5.4.1: two columns only when every name fits next to the Talents button and the status, otherwise one wide column
+    local hasTal = false
+    for _, r in ipairs(rows) do if r.talBtn then hasTal = true end end
+    local needW = hasTal and (98 + 118 + 74 + 236) or (98 + 118 + 258)
+    local cols = (n > 4 and (w - 58 - colGap) / 2 >= needW) and 2 or 1
     local perCol = math.ceil(n / cols)
     local rh = clamp(viewH / perCol - gap, 44, 56)
     local contentH = perCol * (rh + gap) - gap
@@ -1724,7 +1728,7 @@ local function Layout()
     UI.wlogo:SetPoint("CENTER", UI.welcome, "CENTER", -125, h * 0.05)
 
     for _, p in pairs(UI.pages) do
-        if p.pack then LayoutInstall(p, w, h) end
+        if p.pack then LayoutInstall(p, w - 12, h - 12) end   -- 5.4.1: the page is 12 px smaller than the window
         if p.roleOf then LayoutRoles(p, w, h) end
     end
 end
