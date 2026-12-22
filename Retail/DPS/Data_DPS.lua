@@ -1,3 +1,4 @@
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Ronin DPS - Retail (Midnight) + WoW: Forever.
 -- Built from OUR tank packs, in the same style: Priority loop, small steps, every step
 -- <= 250 characters once compiled, no trinkets, no big defensives.
@@ -1369,3 +1370,4 @@ Retail.RoninDPS_Arc_Sun_AoE = DPS("RoninDPS_Arc_Sun_AoE", 62, C_MAGE, {
 Ronin.RetailDPSSequences = Retail
 
 -- ---------------------------------------------------------------------------
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.

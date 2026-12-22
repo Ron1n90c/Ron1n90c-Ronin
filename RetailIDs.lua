@@ -1,3 +1,4 @@
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Ronin 4.5.1: Retail macros in EVERY client language.
 -- GSE translates only between the client's own language and spell IDs: an English spell NAME cannot be read by a
 -- Chinese, German, Russian... client. So, like WoW: Forever, every Retail spell goes to GSE as its spell ID and GSE

@@ -1,3 +1,4 @@
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 --[[
     Ronin - one add-on for both worlds (Retail + WoW: Forever)
     Ronin - GSE SUITE: Tank, DPS and Heal macros for GSE. Type /ronin to open the installer.
@@ -27,7 +28,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.3.2"
+local ADDON_VERSION = "5.4.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -80,14 +81,15 @@ local LINKS = {
     { "Patreon", "https://www.patreon.com/RON1N90C" },
 }
 
-local THANKS = "|cfff0bb5cHi, I'm Ron1n. Thank you for playing Ronin.|r\n"
-    .. "Ronin started as my own project: as a tank I wanted to give my best in every fight. Then I thought: why keep it to myself? "
-    .. "So I shared it, step by step: first tanks, then DPS, then healers. It all came from one wish: to help.\n\n"
-    .. "|cfff0bb5cMore than sequences you import and forget.|r\n"
-    .. "Ronin has a simulator that plays as close as possible to the real game and to how a real player presses, "
-    .. "so the macros feel smooth, strong and natural.\n"
-    .. "No macro plays the game for you: mechanics and positioning are still yours.\n\n"
-    .. "These macros are free. A coffee, a follow or a share keeps the updates coming.\n\n"
+local THANKS = "|cfff0bb5cHi, I'm Ron1n. Thank you for playing Ronin!|r\n"
+    .. "Ronin started with one tank who wanted to give his best in every fight. Then I thought: why keep this to myself? "
+    .. "So I shared it, step by step: tanks, DPS, healers. It all came from one wish: to help.\n\n"
+    .. "|cfff0bb5cPowered by Rust.|r\n"
+    .. "Ronin has its own simulator. Every macro plays thousands of fights before it reaches you, with real "
+    .. "cooldowns, rage, energy and mana, so it feels smooth and natural when you press it.\n"
+    .. "Mechanics and positioning stay yours, and that is where you shine.\n\n"
+    .. "|cfff0bb5cAlways free, for everyone.|r\n"
+    .. "No paywall, no locked macros. If Ronin helps you, share it with your friends. A coffee is a thank-you, never a must.\n\n"
     .. "|cff45b1ffP.S.|r In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am."
 
 local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
@@ -129,7 +131,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.14.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.15.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -144,7 +146,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.3.2",
+        key = "forever", world = "forever", name = "Forever", version = "5.4.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -209,6 +211,7 @@ SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Arcane Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Arcane", "RoninFDPS_Mage_Arcane_AoE" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
             { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
             { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
+            { name = "Mage Wand (any tree)", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (leveling, saves mana)", seqs = { "RoninFDPS_Mage_Wand" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
             { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
             { name = "Shockadin Paladin", color = "|cfff48cba", sub = "All In  |  Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Shock", "RoninFDPS_Paladin_Shock_AoE" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
             { name = "Priest (Damage)", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
@@ -848,12 +851,31 @@ local function FadeIn(frame)
     return ag
 end
 
+-- 5.4 (Ron1n, 22 Dec 2026: "a revamp of the whole UI"): one look for every window. Fights.tga = simulated fights as thin blue
+-- lines, the best one is gold (the picture of ron1n.cc); Sheen.tga = soft light on buttons and cards. Textures only: no
+-- clicks, no layout, nothing that can break an import.
+function Ronin.Sheen(f)
+    local t = f:CreateTexture(nil, "BORDER")
+    t:SetTexture(MEDIA .. "Sheen.tga")
+    t:SetPoint("TOPLEFT", 1, -1)
+    t:SetPoint("BOTTOMRIGHT", -1, 1)
+    return t
+end
+function Ronin.Fights(f, alpha)
+    local t = f:CreateTexture(nil, "BORDER")
+    t:SetTexture(MEDIA .. "Fights.tga")
+    t:SetPoint("TOPLEFT", 2, -2)
+    t:SetPoint("BOTTOMRIGHT", -2, 2)
+    t:SetAlpha(alpha or 0.18)
+    return t
+end
+
 local function MakeButton(parent, text, w, h, primary)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     b:SetSize(w, h)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     local base  = primary and { 0.94, 0.73, 0.36, 1 } or { 0.08, 0.13, 0.26, 1 }
-    local hover = primary and { 1.00, 0.82, 0.48, 1 } or { 0.16, 0.13, 0.27, 1 }
+    local hover = primary and { 1.00, 0.82, 0.48, 1 } or { 0.10, 0.19, 0.38, 1 }
     local edge  = primary and C.gold or C.cyanDim
     b:SetBackdropColor(unpack(base))
     b:SetBackdropBorderColor(unpack(edge))
@@ -862,11 +884,21 @@ local function MakeButton(parent, text, w, h, primary)
     fs:SetText(text)
     fs:SetTextColor(primary and 0.027 or 0.93, primary and 0.043 or 0.91, primary and 0.094 or 0.96)
     b.label = fs
+    Ronin.Sheen(b)
+    local lit = b:CreateTexture(nil, "ARTWORK")   -- soft glow under the mouse
+    lit:SetTexture(MEDIA .. "Spark.tga")
+    lit:SetBlendMode("ADD")
+    lit:SetVertexColor(0.27, 0.69, 1.00, primary and 0.20 or 0.32)
+    lit:SetPoint("TOPLEFT", 1, -1)
+    lit:SetPoint("BOTTOMRIGHT", -1, 1)
+    lit:Hide()
     b:SetScript("OnEnter", function(self)
+        lit:Show()
         self:SetBackdropColor(unpack(hover))
         self:SetBackdropBorderColor(0.27, 0.69, 1.00, 1)
     end)
     b:SetScript("OnLeave", function(self)
+        lit:Hide()
         self:SetBackdropColor(unpack(base))
         self:SetBackdropBorderColor(unpack(edge))
     end)
@@ -1001,7 +1033,7 @@ local function ShowPage(name)
         elseif needs > 0 then
             SetMsg(p, GOLD .. needs .. " row(s) can be installed.|r " .. DIM .. "Tick them and press Import Selected.|r")
         else
-            SetMsg(p, GREEN .. "Everything here is up to date.|r")
+            SetMsg(p, GREEN .. "Everything here is up to date. Have fun!|r")
         end
     end
 end
@@ -1054,6 +1086,7 @@ local function MakeWorldCard(parent, pack)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     b:SetBackdropColor(unpack(C.row))
     b:SetBackdropBorderColor(0.25, 0.36, 0.60, 1)
+    Ronin.Sheen(b)
 
     local halo = MakeHalo(b, pack)
     halo:SetSize(130, 130)
@@ -1137,6 +1170,7 @@ local function MakeRoleCard(parent, pack, role, page)
     local r, g, bl = unpack(role.color)
     b.baseBorder = { r * 0.35, g * 0.35, bl * 0.35, 1 }
     b:SetBackdropBorderColor(unpack(b.baseBorder))
+    Ronin.Sheen(b)
 
     local halo = b:CreateTexture(nil, "BACKGROUND")
     halo:SetTexture(MEDIA .. "Spark.tga")
@@ -1163,7 +1197,7 @@ local function MakeRoleCard(parent, pack, role, page)
     local sub = b:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     sub:SetPoint("TOP", name, "BOTTOM", 0, -6)
     if ready then
-        sub:SetText(DIM .. (role.key == "tank" and "Ready  -  Priority macros" or "Ready") .. "|r")
+        sub:SetText(DIM .. (role.key == "tank" and "Hold the line" or (role.key == "dps" and "Bring the damage" or "Keep them standing")) .. "|r")
     else
         sub:SetText(GOLD .. "More to come|r")
     end
@@ -1205,7 +1239,7 @@ local function BuildRolePage(inner, pack)
 
     local title = page:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     title:SetPoint("TOP", art, "BOTTOM", 0, -16)
-    title:SetText(GOLD .. "Choose your role|r")
+    title:SetText(GOLD .. "How do you want to play?|r")
     local sub = page:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     sub:SetPoint("TOP", title, "BOTTOM", 0, -4)
     sub:SetText(DIM .. "Ronin " .. pack.name .. "  -  " .. pack.sub .. "|r")
@@ -1229,7 +1263,7 @@ local function BuildRolePage(inner, pack)
 
     local more = page:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     more:SetPoint("BOTTOMRIGHT", page, "BOTTOMRIGHT", -34, 26)
-    more:SetText(DIM .. "More to come...|r")
+    more:SetText(DIM .. "Tested in Ronin Simulation, powered by Rust|r")
     Pulse(more, 0.45, 1.0, 2.4)
     return page
 end
@@ -1254,6 +1288,7 @@ local function BuildThanks()
     t:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     t:SetBackdropColor(0.027, 0.043, 0.094, 0.985)
     t:SetBackdropBorderColor(unpack(C.gold))
+    Ronin.Fights(t, 0.22)
     t:EnableMouse(true)
     t:Hide()
     t.fade = FadeIn(t)
@@ -1506,7 +1541,7 @@ local function BuildInstallPage(inner, pack)
         RefreshStatus(page)
         local keys = page.updKeys or {}
         if #keys == 0 then
-            SetMsg(page, GREEN .. "Everything here is up to date.|r"); return
+            SetMsg(page, GREEN .. "Everything here is up to date. Have fun!|r"); return
         end
         -- 4.4.3: a sequence that only needs the level range: fix GSE's stored copy (no import dialog)
         local lvl = {}
@@ -1557,7 +1592,8 @@ local function BuildInstallPage(inner, pack)
         end
     end)
 
-    importBtn:SetScript("OnClick", function()
+    -- 5.4: the Import Selected code is page.doImport, so Quick Start imports exactly the same way
+    page.doImport = function()
         if not EnsureGSE() then
             SetMsg(page, RED .. "GSE is not loaded or too old.|r"); return
         end
@@ -1610,7 +1646,9 @@ local function BuildInstallPage(inner, pack)
             SetMsg(page, RED .. "Import failed: " .. tostring(err) .. "|r")
             Print(RED .. "Import failed: " .. tostring(err))
         end
-    end)
+    end
+    importBtn:SetScript("OnClick", function() page.doImport() end)
+    page.importBtn = importBtn
 
     return page
 end
@@ -1723,6 +1761,7 @@ local function CreateFrameUI()
     inner:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     inner:SetBackdropColor(0.020, 0.030, 0.070, 0.55)
     inner:SetBackdropBorderColor(0.16, 0.42, 0.70, 0.40)
+    Ronin.Fights(inner, 0.16)   -- 5.4: behind every page
 
     local close = MakeButton(frame, "X", 24, 24, false)
     close:SetPoint("TOPRIGHT", -12, -12)
@@ -1736,14 +1775,30 @@ local function CreateFrameUI()
     UI.welcome = welcome
     UI.pages.welcome = welcome
 
+    local wf = Ronin.Fights(welcome, 0.80)   -- 5.4: strong on the welcome screen, slowly breathing
+    Pulse(wf, 0.55, 0.95, 3.2)
     UI.wlogo = BuildLogo(welcome)
+
+    -- 5.4: the badge of the new simulator
+    local rust = CreateFrame("Frame", nil, welcome, "BackdropTemplate")
+    rust:SetSize(176, 24)
+    rust:SetPoint("BOTTOM", welcome, "BOTTOM", -125, 108)
+    rust:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+    rust:SetBackdropColor(0.94, 0.73, 0.36, 1)
+    rust:SetBackdropBorderColor(1.00, 0.85, 0.54, 1)
+    Ronin.Sheen(rust)
+    local rtxt = rust:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
+    rtxt:SetPoint("CENTER", 0, 0)
+    rtxt:SetText("Powered by Rust")
+    rtxt:SetTextColor(0.027, 0.043, 0.094)
+    UI.rustBadge = rust
 
     local wtitle = welcome:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     wtitle:SetPoint("BOTTOM", welcome, "BOTTOM", -125, 78)
-    wtitle:SetText(ACCENT .. "Welcome|r")
+    wtitle:SetText(ACCENT .. "Welcome to Ronin|r")
     local wsub = welcome:CreateFontString(nil, "OVERLAY", FONT_TEXT)
     wsub:SetPoint("TOP", wtitle, "BOTTOM", 0, -6)
-    wsub:SetText(DIM .. "GSE SUITE  -  Tank, DPS + Heal, both worlds  -  V" .. ADDON_VERSION .. "|r")
+    wsub:SetText(GOLD .. "The first GSE add-on with its own simulator|r " .. DIM .. " -  V" .. ADDON_VERSION .. "|r")
 
     local cardForever = MakeWorldCard(welcome, PACKS.forever)
     local cardRetail  = MakeWorldCard(welcome, PACKS.retail)
@@ -1752,7 +1807,15 @@ local function CreateFrameUI()
 
     local pick = welcome:CreateFontString(nil, "OVERLAY", FONT_NORMAL)
     pick:SetPoint("BOTTOM", cardForever, "TOP", 0, 10)
-    pick:SetText(GOLD .. "Choose your world|r")
+    pick:SetText(GOLD .. "Where do you play today?|r")
+    -- 5.4 (Ron1n, 21 Dec 2026): Quick Start, the macro for your character in one click
+    local wquick = MakeButton(welcome, "Quick Start", 220, 38, true)
+    wquick:SetPoint("TOP", cardRetail, "BOTTOM", 0, -16)
+    wquick:SetScript("OnClick", function() Ronin.QuickStart() end)
+    local qhint = welcome:CreateFontString(nil, "OVERLAY", FONT_SMALL)
+    qhint:SetPoint("TOP", wquick, "BOTTOM", 0, -5)
+    qhint:SetText(DIM .. "Your macro, one click, ready to play|r")
+    UI.quickBtn = wquick
 
     local skip = CreateFrame("CheckButton", nil, welcome, "UICheckButtonTemplate")
     skip:SetSize(24, 24)
@@ -1789,7 +1852,7 @@ local function CreateFrameUI()
     whelp:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText("Help make Ronin better", 0.94, 0.73, 0.36)
-        GameTooltip:AddLine("Discord: " .. Ronin.DISCORD_NAME .. ". Send me your combat log + /ronin report.", 0.93, 0.91, 0.96, true)
+        GameTooltip:AddLine("Discord: " .. Ronin.DISCORD_NAME .. ". One report from you can make a macro better for your whole class.", 0.93, 0.91, 0.96, true)
         GameTooltip:Show()
     end)
     whelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2453,6 +2516,7 @@ local function CopyBox()
     f:SetScript("OnDragStart", f.StartMoving); f:SetScript("OnDragStop", f.StopMovingOrSizing)
     f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 2 })
     f:SetBackdropColor(unpack(C.bg)); f:SetBackdropBorderColor(unpack(C.gold))
+    Ronin.Fights(f, 0.16)
     tinsert(UISpecialFrames, "RoninCopyBox")
     f.title = f:CreateFontString(nil, "OVERLAY", FONT_TITLE)
     f.title:SetPoint("TOPLEFT", 16, -14)
@@ -2714,6 +2778,163 @@ local function MarkForYou(page)
     return first
 end
 Ronin.MarkForYou = MarkForYou
+
+-- 5.4 (Ron1n, 21 Dec 2026): QUICK START. Retail: your spec (and hero tree) names the macro, it is imported directly.
+-- WoW: Forever: the talent tree is only known once you have talents, so Ronin shows ONLY the macros of your class
+-- (every role) and ticks the one of your talent tree; you confirm or pick. Nothing is ever imported on a guess.
+do   -- 5.4: own block, the main chunk is at Lua's 200-local limit
+local QS_ROLE = { retail = "Tank", retail_dps = "DPS", retail_heal = "Heal", forever = "Tank", forever_dps = "DPS", forever_heal = "Heal" }
+function Ronin.QuickStartPlan()
+    local retail = IsRetailClient()
+    local world = retail and "retail" or "forever"
+    local list = {}
+    local classTag = type(UnitClass) == "function" and select(2, UnitClass("player"))
+    local cls = FOREVER_CLASS[classTag or ""]
+    local spec = PlayerSpec()
+    local hero = PlayerHero()
+    for _, pk in ipairs({ world, world .. "_dps", world .. "_heal" }) do
+        local p = UI.pages[pk]
+        if p and p.rows then
+            MarkForYou(p)
+            for _, r in ipairs(p.rows) do
+                local g = r.group
+                local mine = false
+                if retail then
+                    mine = (spec ~= nil and g.specID == spec)
+                elseif cls then
+                    for _, key in ipairs(g.seqs or {}) do if key:find(cls, 1, true) then mine = true end end
+                end
+                if mine then
+                    local pre = r.forYou and true or false
+                    if retail and hero then
+                        pre = false
+                        for _, key in ipairs(g.seqs or {}) do local m = META[key]; if m and m.hero == hero then pre = true end end
+                    end
+                    list[#list + 1] = { page = p, key = pk, row = r, pre = pre, label = (QS_ROLE[pk] or "") .. ": " .. (g.name or "?") }
+                end
+            end
+        end
+    end
+    local npre = 0
+    for _, e in ipairs(list) do if e.pre then npre = npre + 1 end end
+    local mode = "pick"
+    if #list == 0 then mode = "none" elseif retail and npre == 1 then mode = "direct" end
+    return { mode = mode, rows = list, retail = retail, npre = npre }
+end
+
+local function QuickImport(entries)
+    local first = entries[1]
+    local fresh, upd = 0, 0
+    for _, e in ipairs(entries) do
+        for _, key in ipairs(e.row.group.seqs or {}) do
+            local st = StatusOf(key)
+            if st == "none" then fresh = fresh + 1 elseif st == "old" or st == "level" or st == "mineold" then upd = upd + 1 end
+        end
+    end
+    ShowPage(first.key)
+    if fresh == 0 then
+        local t = GREEN .. "Already installed.|r " .. DIM .. (upd > 0 and "Press Update for the new Ronin version." or "Bind it in GSE (type /gse) and press it in every fight.") .. "|r"
+        SetMsg(first.page, t); Print("Quick Start: " .. t)
+        return "installed"
+    end
+    local byPage, order = {}, {}
+    for _, e in ipairs(entries) do
+        if not byPage[e.page] then byPage[e.page] = {}; order[#order + 1] = e.page end
+        table.insert(byPage[e.page], e.row)
+    end
+    for _, p in ipairs(order) do
+        for _, r in ipairs(p.rows) do r.cb:SetChecked(false) end
+        for _, r in ipairs(byPage[p]) do r.cb:SetChecked(true) end
+        p.doImport()
+    end
+    local names = {}
+    for _, e in ipairs(entries) do names[#names + 1] = e.row.group.name or "?" end
+    Print(GOLD .. "Quick Start:|r " .. table.concat(names, ", ") .. ". " .. DIM .. "Bind it to a key in GSE (type /gse), put it on your bar and press it in every fight. One button is enough: Shift, Ctrl and Alt are optional.|r")
+    return "imported"
+end
+Ronin.QuickImport = QuickImport
+
+local QP
+local function ShowQuickPick(plan)
+    if not QP then
+        QP = CreateFrame("Frame", "RoninQuickPick", UIParent, "BackdropTemplate")
+        QP:SetSize(460, 200)
+        QP:SetPoint("CENTER")
+        QP:SetFrameStrata("FULLSCREEN_DIALOG")
+        QP:EnableMouse(true)
+        QP:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 2 })
+        QP:SetBackdropColor(unpack(C.bg))
+        QP:SetBackdropBorderColor(unpack(C.gold))
+        Ronin.Fights(QP, 0.20)
+        tinsert(UISpecialFrames, "RoninQuickPick")
+        QP.title = QP:CreateFontString(nil, "OVERLAY", FONT_TITLE)
+        QP.title:SetPoint("TOPLEFT", 22, -18)
+        QP.title:SetText(GOLD .. "Quick Start|r")
+        QP.sub = QP:CreateFontString(nil, "OVERLAY", FONT_TEXT)
+        QP.sub:SetPoint("TOPLEFT", 22, -42)
+        QP.sub:SetWidth(416)
+        QP.sub:SetJustifyH("LEFT")
+        QP.checks = {}
+        QP.go = MakeButton(QP, "Import", 140, 34, true)
+        QP.go:SetPoint("BOTTOMRIGHT", -18, 16)
+        QP.cancel = MakeButton(QP, "Cancel", 110, 34, false)
+        QP.cancel:SetPoint("RIGHT", QP.go, "LEFT", -12, 0)
+        QP.cancel:SetScript("OnClick", function() QP:Hide() end)
+    end
+    for i, e in ipairs(plan.rows) do
+        local c = QP.checks[i]
+        if not c then
+            c = CreateFrame("CheckButton", nil, QP, "UICheckButtonTemplate")
+            c:SetSize(24, 24)
+            c.t = QP:CreateFontString(nil, "OVERLAY", FONT_TEXT)
+            c.t:SetPoint("LEFT", c, "RIGHT", 4, 1)
+            QP.checks[i] = c
+        end
+        c:ClearAllPoints()
+        c:SetPoint("TOPLEFT", 22, -76 - (i - 1) * 28)
+        c:SetChecked(e.pre)
+        c.t:SetText(e.label .. (e.pre and ("   " .. GOLD .. "For you|r") or ""))
+        c:Show(); c.t:Show()
+    end
+    for i = #plan.rows + 1, #QP.checks do QP.checks[i]:Hide(); QP.checks[i].t:Hide() end
+    QP:SetHeight(140 + #plan.rows * 28)
+    if plan.retail then
+        QP.sub:SetText(DIM .. "Pick the macro of your hero tree (the one you play is ticked when Ronin knows it).|r")
+    elseif plan.npre > 0 then
+        QP.sub:SetText(DIM .. "The macros of your class. The one of your talent tree is ticked: press Import, or pick another.|r")
+    else
+        QP.sub:SetText(DIM .. "The macros of your class. No talents yet, so Ronin cannot know your role: pick the one you want.|r")
+    end
+    QP.go:SetScript("OnClick", function()
+        local chosen = {}
+        for i, e in ipairs(plan.rows) do if QP.checks[i]:GetChecked() then chosen[#chosen + 1] = e end end
+        if #chosen == 0 then QP.sub:SetText(RED .. "Tick at least one macro.|r"); return end
+        QP:Hide()
+        QuickImport(chosen)
+    end)
+    QP.plan = plan
+    QP:Show()
+    return QP
+end
+Ronin.ShowQuickPick = ShowQuickPick
+
+function Ronin.QuickStart()
+    local f = CreateFrameUI()
+    if not f:IsShown() then f:Show() end
+    if not EnsureGSE() then Print(RED .. "GSE is not loaded or too old. Install/enable GSE first.|r"); return "nogse" end
+    if InCombatLockdown() then Print(RED .. "Quick Start: leave combat first.|r"); return "combat" end
+    local plan = Ronin.QuickStartPlan()
+    if plan.mode == "none" then
+        Print(GOLD .. "Quick Start:|r " .. DIM .. "Ronin has no macro for your class here yet. Pick one on the role pages.|r")
+        return "none"
+    end
+    if plan.mode == "direct" then
+        for _, e in ipairs(plan.rows) do if e.pre then return QuickImport({ e }) end end
+    end
+    ShowQuickPick(plan)
+    return "pick", plan
+end
+end
 MarkForYouRef = MarkForYou
 
 
@@ -3016,13 +3237,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.3.2", headline = "More rage for warriors", feedback = "Happy holidays! Reports and combat logs: ron1n.cc/report (anonymous).", items = {
-    { "New: Bloodrage in the macro", "Arms and Fury, from level 10, off the global cooldown" },
-    { "More core spells", "Mortal Strike, Bloodthirst, Whirlwind, Cleave come more often" },
-    { "Checked with real rage", "No spell comes less often, 40 fights per macro" },
-    { "Single target 40-60 unchanged", "Execute stays as strong as before" },
-    { "Polished keys from 5.3.1", "Hamstring, Fear and Cheap Shot stay" },
-    { "The last surprise of the year", "Happy holidays, see you in January" }
+Ronin.NEWS = { version = "5.4.0", headline = "Powered by Rust", feedback = "Reports and combat logs: ron1n.cc/report (anonymous).", items = {
+    { "Simulator in Rust", "About 50 times faster: 10 million fights in one search" },
+    { "Big Retail update", "95 macros: core skills first, far fewer empty presses" },
+    { "New: Quick Start", "Type /ronin, press one button, your macro is there" },
+    { "New: Mage Wand", "WoW: Forever: two bolts, then the wand, saves mana" },
+    { "Check your macro", "Paste any GSE string on ron1n.cc/check.html" },
+    { "Happy holidays", "Thank you for every report and combat log" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3610,21 +3831,24 @@ end
 -- ---------------------------------------------------------------------------
 local GUIDE = {
     { "1 / 4   Pick your macro",
-      "Choose " .. ACCENT .. "Retail|r or " .. ACCENT .. "WoW: Forever|r, then your role (Tank, DPS, Heal).\n\n" ..
-      "The row with the " .. GOLD .. "gold border|r (" .. GOLD .. "For you|r) fits your spec and hero tree. Tick it and press " .. GREEN .. "Import|r.\n\n" ..
-      "Out of combat only: GSE saves the macro a few seconds later." },
-    { "2 / 4   Put it on your bar",
-      "Type " .. WHITE_T .. "/gse|r. Find the Ronin macro (its name starts with Ronin) and set a key bind for it, or drag its icon to an action bar.\n\n" ..
-      "Then " .. GOLD .. "press that one key|r in every fight. Ronin macros are made to be pressed again and again." },
-    { "3 / 4   The right version",
-      GOLD .. "WoW: Forever:|r nothing to do. \"All levels (auto)\" switches by your level, stance and form by itself.\n\n" ..
-      GOLD .. "Retail:|r Mythic+ and Raid are picked by GSE in dungeons and raids. Delve, Beginner and Leveling: pick them in GSE " ..
-      "(the version list of the macro).\n\n" .. GOLD .. "Talents:|r the Talents button in /ronin copies the build the macro is made for." },
-    { "4 / 4   Keep it working",
-      WHITE_T .. "/ronin check|r  your spells and talents next to the macro\n" ..
-      WHITE_T .. "/ronin update|r  new Ronin versions (your binds stay)\n" ..
-      WHITE_T .. "/ronin log|r  what the game refused and which spells waited\n" ..
-      WHITE_T .. "/ronin report|r  anonymous report for ron1n.cc/report (report off / on: the weekly chat line)\n\n" ..
+      "Press " .. GREEN .. "Quick Start|r on the welcome screen and Ronin finds the macro for your character.\n\n" ..
+      "Prefer to choose? Pick " .. ACCENT .. "Retail|r or " .. ACCENT .. "WoW: Forever|r, then Tank, DPS or Heal. " ..
+      "The row with the " .. GOLD .. "gold border|r fits you best: tick it and press " .. GREEN .. "Import|r.\n\n" ..
+      DIM .. "Do this out of combat. GSE saves the macro a few seconds later.|r" },
+    { "2 / 4   One key, that's it",
+      "Type " .. WHITE_T .. "/gse|r, find your macro (its name starts with Ronin) and give it a key, or drag its icon to your bar.\n\n" ..
+      "Then press " .. GOLD .. "that one key|r again and again in every fight. Ronin plays the next right spell.\n\n" ..
+      GOLD .. "One button is enough.|r Shift, Ctrl and Alt can heal, interrupt or do something extra, whenever you feel ready for them." },
+    { "3 / 4   It grows with you",
+      GOLD .. "WoW: Forever:|r nothing to do. The macro follows your level from 1 to 60, new spells join in as you learn them.\n\n" ..
+      GOLD .. "Retail:|r in dungeons and raids GSE picks the right version. For Delves, a calm start or leveling, choose it in the " ..
+      "version list of the macro.\n\n" .. GOLD .. "Talents:|r the Talents button copies the exact build your macro is made for." },
+    { "4 / 4   We keep it sharp together",
+      WHITE_T .. "/ronin check|r  do your spells and talents fit the macro?\n" ..
+      WHITE_T .. "/ronin update|r  get the newest version, your keys stay\n" ..
+      WHITE_T .. "/ronin log|r  what the game refused in your fights\n" ..
+      WHITE_T .. "/ronin report|r  send it, anonymous, on ron1n.cc/report\n\n" ..
+      "One hunter's report made dozens of macros better. Yours can be the next. " .. GOLD .. "Have fun in Azeroth!|r\n\n" ..
       DIM .. "/ronin guide shows these pages again.|r" },
 }
 -- 4.6: Auto Self Cast off while a Ronin heal macro is imported (heals then wait for a target instead of healing you)
@@ -3652,6 +3876,7 @@ function Ronin.ShowGuide(page)
         g:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 2 })
         g:SetBackdropColor(unpack(C.bg))
         g:SetBackdropBorderColor(unpack(C.gold))
+        Ronin.Fights(g, 0.30)
         g.head = g:CreateFontString(nil, "OVERLAY", FONT_GSTEP)
         g.head:SetPoint("TOPLEFT", 48, -44)
         g.title = g:CreateFontString(nil, "OVERLAY", FONT_GTITLE)
@@ -3702,6 +3927,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "retail" or msg == "forever" then Toggle("roles_" .. msg); return end
     if msg == "check" then Ronin.ShowCheck(); return end
     if msg == "report" then Ronin.ShowReportPanel(); return end
+    if msg == "quick" or msg == "quick start" or msg == "start" then Ronin.QuickStart(); return end
     if msg == "report text" then Ronin.ShowReport(); return end
     if msg == "report off" then DB.reportAskOff = true; Print("Ronin: no more weekly report line (/ronin report on brings it back)."); return end
     if msg == "report on" then DB.reportAskOff = nil; Print("Ronin: the weekly report line is on."); return end

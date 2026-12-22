@@ -1,3 +1,34 @@
+RONIN - GSE SUITE 5.4.0 - 2026-12-22   (Retail pack 7.15.0, WoW: Forever pack 5.4.0)
+Powered by Rust. Happy holidays!
+- Ronin decided to use RUST: Ronin Simulation, our own simulator, is rebuilt in this very fast programming language. It is
+  about 50 times faster, so one search for WoW: Forever plays more than 10 million fights, at slow and fast presses. The
+  new and the old simulator are compared fight by fight before every release: 1,920 fights, 0 differences.
+- BIG Retail update, thanks to a hunter's report and combat log on ron1n.cc: the log showed that our Retail simulation
+  misread one macro condition and did not know a few spells by their name (Multi-Shot, Final Verdict). In game these
+  macros had pauses we did not see. Fixed, and every Retail macro was searched again.
+- Core skills first: every core spell of your spec got a step of its own wherever it plays better. Some leveling macros
+  never reached a core spell before (Fracture, Blackout Kick, Demonbolt, Overpower...): now they do.
+- Together: 297 versions of 95 Retail macros have a new step order. In simulation (SimulationCraft, at press speeds the
+  search never used) half of them gain more than a third in damage, because more of your presses cast something. Nothing
+  got weaker. The biggest steps: Hunter (Marksmanship), Mage (Arcane, Frost), all Warlocks, Demon Hunter, Windwalker, Arms
+  AoE, Unholy, Elemental, Rogue AoE and leveling for almost every spec. Your keys (Shift, Ctrl, Alt) stay the same.
+- WoW: Forever: smoother steps for Combat Rogue 40-60 (Riposte more often), Survival Hunter AoE 10-40 (Mongoose Bite about
+  a fifth more often) and Arms Warrior 10-40 (Execute more often). All other macros were already in the best order found.
+- WoW: Forever level 1-10: Ctrl works now on Mage (Polymorph) and Protection Warrior (Hamstring), both from level 8.
+  Before, Ctrl was a spell you learn much later. From level 10 the keys are as before.
+- NEW look for /ronin: the fights of the simulator in the background, softer buttons and cards, friendlier texts.
+- NEW Quick Start: type /ronin and press Quick Start on the welcome screen (or /ronin quick). Retail: the macro for
+  your spec is imported right away. WoW: Forever: you see only the macros of your class; the one of your talent tree
+  is already ticked once you have talents (before that you pick). Ronin never imports on a guess. Then bind it in GSE.
+- NEW WoW: Forever Mage Wand macro (any talent tree): two bolts on every new target, then your wand. In Ronin
+  Simulation with real mana it never runs dry, also in long fights. The normal Mage macros stay for faster kills.
+- FIX: the AoE macros of Feral (Druid of the Claw) and Rogue now have their talent strings in the Talents button and in
+  /ronin check.
+- One button is enough: Shift, Ctrl and Alt are optional. The guide in /ronin and the website now say it clearly.
+- NEW on ron1n.cc: Check your macro. Paste any GSE string and see what can cost you a press. It runs in your browser.
+- Copyright: Ronin is free to play, but not free to copy, sell or publish under another name (LICENSE.txt).
+Please press Update in /ronin after this version. Happy holidays, and thank you for every report!
+
 RONIN - GSE SUITE 5.3.2 - 2026-12-21   (Retail pack 7.14.0, WoW: Forever pack 5.3.2)
 The last holiday surprise: more rage for WoW: Forever warriors.
 - Arms and Fury Warrior (single target 10-40, AoE 10-40 and 40-60): Bloodrage (level 10) is now part of the macro. It

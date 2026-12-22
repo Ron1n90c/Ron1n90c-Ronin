@@ -1,4 +1,5 @@
--- Ronin Forever V5.3.2 - Tank macros for WoW: Forever (GSE)
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
+-- Ronin Forever V5.4.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -81,14 +82,14 @@ local PALADIN = Flat("RoninForever_Paladin", 66, 1, {
 
 -- ---------------------------------------------------------------------------
 -- PROTECTION WARRIOR (Defensive Stance from level 10; no Devastate in Forever)
--- Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow.
+-- Shift = Victory Rush, Ctrl = Shield Bash (1-10: Hamstring), Alt = Concussion Blow.
 -- Shield Slam first, Revenge as the fallback in the same step (whichever is ready).
 -- Heroic Strike is NOT used from 10 on (rage goes to threat spells).
 -- ---------------------------------------------------------------------------
 local WM  = "/cast [mod:shift]402927;[mod:ctrl]72;[mod:alt]12809"
 -- V5.3 (Ron1n, 20 Dec 2026: a low-level character "never attacked"): a warrior starts with no rage, Heroic Strike
 -- fails, nothing starts the swing. /startattack in the 1-10 Protection steps (from 10 the tank gets rage from hits).
-local WMS = "/startattack\n" .. WM
+local WMS = "/startattack\n/cast [mod:shift]402927;[mod:ctrl]1715;[mod:alt]12809"  -- 5.4: Shield Bash is 12, so 1-10 has Hamstring (8, Battle Stance)
 local STANCE  = "/cast [nostance:2] 71"
 local DEMO = "/castsequence [nomod] reset=combat/28 1160, null"
 local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
@@ -100,7 +101,7 @@ local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
 local WREF = "/castsequence [nomod] 1160, 1160, 6673"
 local function W(...) return { TGT, STANCE, WM, ... } end
 
-local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
+local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash (1-10: Hamstring), Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     -- below 10 there is no Defensive Stance: Battle Stance fighting
     { "Level 1-10", {
@@ -209,7 +210,7 @@ local TC = "/cast [nomod] 6343"
 local SUN = "/cast [nomod] 7386"
 local SSL = "/cast [nomod] 23922"
 local REV = "/cast [nomod] 6572"
-local NOTE_WAR_AOE = "Protection Warrior AoE for WoW: Forever, for packs. Thunder Clap, Shield Slam, Revenge, Shield Block, Sunder Armor, Cleave with spare rage, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash, Alt = Concussion Blow. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
+local NOTE_WAR_AOE = "Protection Warrior AoE for WoW: Forever, for packs. Thunder Clap, Shield Slam, Revenge, Shield Block, Sunder Armor, Cleave with spare rage, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash (1-10: Hamstring), Alt = Concussion Blow. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
     { "Level 1-10", {
         { TGT, WMS, TC, "/cast [nomod] 78" },

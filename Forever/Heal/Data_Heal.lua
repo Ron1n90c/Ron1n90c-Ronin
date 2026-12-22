@@ -1,3 +1,4 @@
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Ronin Heal for WoW: Forever. Written from scratch for Ronin.
 -- Heal target: the friend under your mouse, otherwise YOU. Levels 1-10, 10-40, 40-60.
 -- Shift = emergency heal, Ctrl = interrupt / stun, Alt = dispel or totem. No [buff] conditions in Forever.

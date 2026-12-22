@@ -1,8 +1,29 @@
 RONIN - GSE SUITE
 Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved.
 
-You may use these macros and share the unmodified add-on, with credit to "Ronin - GSE SUITE by Ron1n"
-and a link to https://ron1n.cc.
-You may NOT resell them, publish them or any part of them (including exported GSE strings) under another
-name, or remove the author information.
+This covers everything in Ronin: the add-on, its macros and exported GSE strings, Ronin Simulation, Ronin Analyzer,
+the website https://ron1n.cc, the texts, the images and the Ronin logo.
+
+YOU MAY
+- play with Ronin, for free, on as many characters as you like;
+- change your own macros for your own play;
+- share the unmodified add-on, with credit to "Ronin - GSE SUITE by Ron1n" and a link to https://ron1n.cc;
+- show Ronin in videos and streams.
+
+YOU MAY NOT, WITHOUT WRITTEN PERMISSION FROM RON1N
+- sell Ronin or any part of it, or put it behind a paywall;
+- publish the macros, exported GSE strings, code, texts or images, changed or not, under another name or in another
+  package;
+- remove or change the author information or the Ronin signature in a macro;
+- use the name "Ronin - GSE SUITE" or the Ronin logo for another product.
+
+NOT OURS
+World of Warcraft and all spell names belong to Blizzard Entertainment. GSE is a separate add-on by its own authors.
+The Poppins font is under the SIL Open Font License. This license does not claim them.
+
+Ronin is provided "as is", without warranty of any kind.
+
 Original releases: https://www.curseforge.com/wow/addons/ronin and https://github.com/Ron1n90c/Ron1n90c-Ronin
+Permission: leave a comment on the CurseForge page.
+
+Author proof: RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A

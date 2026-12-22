@@ -1,3 +1,4 @@
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Ronin 4.5: ONE version for every level on WoW: Forever, chosen by GSE itself ("All levels (auto)").
 -- Pilot 4.4.5-beta1 (Forever Druid) tested in game by Ron1n and players on 3 Dec 2026; 4.5 extends it to every
 -- WoW: Forever sequence.

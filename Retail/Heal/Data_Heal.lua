@@ -1,3 +1,4 @@
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Ronin Heal - Retail (Midnight). Written from scratch in the Ronin tank style:
 -- Priority loop, small steps, every step <= 250 characters once compiled.
 -- Heal target: the friend under your mouse, otherwise YOU. Shift = emergency heal, Alt = CC.
