@@ -125,7 +125,7 @@ local Retail = {}
 
 Retail.RoninHeal_Mist_Conduit = Heal("RoninHeal_Mist_Conduit", 270, C_MWC, {
     { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Vivify"), S("Tiger Palm") },
+    { S("Rising Sun Kick"), R("/cast [@mouseover,help][]Vivify"), S("Tiger Palm") },
     { R("/cast [@mouseover,help][]Vivify"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Blackout Kick") },
     { R("/cast [@mouseover,help][]Enveloping Mist"), R("/cast [@mouseover,help][]Vivify") },
     { S("Rising Sun Kick"), S("Tiger Palm"), S("Blackout Kick") },
@@ -138,10 +138,10 @@ Retail.RoninHeal_Mist_Conduit = Heal("RoninHeal_Mist_Conduit", 270, C_MWC, {
 
 Retail.RoninHeal_Mist_Cond_AoE = Heal("RoninHeal_Mist_Cond_AoE", 270, C_MWC, {
     { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Tiger Palm") },
+    { S("Rising Sun Kick"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Tiger Palm") },
     { R("/cast [@mouseover,help][]Enveloping Mist"), S("Rising Sun Kick"), S("Blackout Kick") },
     { R("/cast [@mouseover,help][]Renewing Mist"), R("/cast [@mouseover,help][]Vivify") },
-    { S("Tiger Palm"), S("Blackout Kick"), S("Rushing Wind Kick") },
+    { S("Tiger Palm"), S("Blackout Kick"), S("Rising Sun Kick") },
     { S("Celestial Conduit", "c"), S("Invoke Chi-Ji, the Red Crane", "c"), S("Mana Tea", "c"), S("Tiger Palm") },
 }, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Conduit of the Celestials. Conduit of the Celestials hero tree (Celestial Conduit with the big cooldowns). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Enveloping Mist and Vivify as the spot heals. Keep a hostile target for the damage spells. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
     { R("/cast [@mouseover,help][]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },
@@ -151,7 +151,7 @@ Retail.RoninHeal_Mist_Cond_AoE = Heal("RoninHeal_Mist_Cond_AoE", 270, C_MWC, {
 
 Retail.RoninHeal_Mist_Harmony = Heal("RoninHeal_Mist_Harmony", 270, C_MW, {
     { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Vivify"), S("Tiger Palm") },
+    { S("Rising Sun Kick"), R("/cast [@mouseover,help][]Vivify"), S("Tiger Palm") },
     { R("/cast [@mouseover,help][]Vivify"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Blackout Kick") },
     { R("/cast [@mouseover,help][]Enveloping Mist"), R("/cast [@mouseover,help][]Vivify") },
     { S("Rising Sun Kick"), S("Tiger Palm"), S("Blackout Kick") },
@@ -164,10 +164,10 @@ Retail.RoninHeal_Mist_Harmony = Heal("RoninHeal_Mist_Harmony", 270, C_MW, {
 
 Retail.RoninHeal_Mist_Harm_AoE = Heal("RoninHeal_Mist_Harm_AoE", 270, C_MW, {
     { R("/cast [@mouseover,help][]Renewing Mist"), S("Thunder Focus Tea", "c"), S("Rising Sun Kick") },
-    { S("Rushing Wind Kick"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Tiger Palm") },
+    { S("Rising Sun Kick"), R("/cast [@mouseover,help][]Sheilun's Gift"), S("Tiger Palm") },
     { R("/cast [@mouseover,help][]Enveloping Mist"), S("Rising Sun Kick"), S("Blackout Kick") },
     { R("/cast [@mouseover,help][]Renewing Mist"), R("/cast [@mouseover,help][]Vivify") },
-    { S("Tiger Palm"), S("Blackout Kick"), S("Rushing Wind Kick") },
+    { S("Tiger Palm"), S("Blackout Kick"), S("Rising Sun Kick") },
     { S("Invoke Chi-Ji, the Red Crane", "c"), S("Invoke Yu'lon, the Jade Serpent", "c"), S("Mana Tea", "c"), S("Tiger Palm") },
 }, { S("Fortifying Brew", "c"), S("Tiger Palm") }, "Mistweaver Monk, Master of Harmony. Master of Harmony hero tree (Thunder Focus Tea gives Harmonic Surge charges, spent by Tiger Palm and Vivify). Hover a frame and hold the key: Renewing Mist on cooldown on the friend under your mouse, Rising Sun Kick and Thunder Focus Tea on cooldown, Vivify as the spot heal. Keep a hostile target for the damage spells. AoE macro: use it when the whole group takes damage. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Heals go to the friend under your mouse, otherwise your friendly target, otherwise you (Auto Self Cast on). Keys: Shift = Vivify (friend under the mouse, otherwise you), Alt = Leg Sweep. Interrupt: bind it on a separate key. Versions: Mythic+ (cooldowns right at the pull), Raid (big healing cooldowns left to you, for the damage moments), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90). Emergency cooldowns are never in the macro: use them by hand.", {
     { R("/cast [@mouseover,help][]Renewing Mist"), S("Rising Sun Kick"), S("Tiger Palm") },

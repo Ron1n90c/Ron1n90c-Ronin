@@ -28,7 +28,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.4.1"
+local ADDON_VERSION = "5.4.2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -131,7 +131,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.15.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.16.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -2977,7 +2977,24 @@ local function LogSpellName(id)
     end
     return "#" .. id
 end
+-- 5.4.2 (a Protection Paladin's report): "Not enough Holy Power" of Shield of the Righteous (off the GCD, tried first, harmless)
+-- was written next to the spell that failed in the same frame (Avenger's Shield...). A spell that does not cost that
+-- resource cannot be the one: the line then stands without a spell name.
+local LOG_POWER = { ERR_OUT_OF_MANA = 0, ERR_OUT_OF_RAGE = 1, ERR_OUT_OF_FOCUS = 2, ERR_OUT_OF_ENERGY = 3, ERR_OUT_OF_COMBO_POINTS = 4,
+    ERR_OUT_OF_RUNES = 5, ERR_OUT_OF_RUNIC_POWER = 6, ERR_OUT_OF_SOUL_SHARDS = 7, ERR_OUT_OF_LUNAR_POWER = 8, ERR_OUT_OF_HOLY_POWER = 9,
+    ERR_OUT_OF_MAELSTROM = 11, ERR_OUT_OF_CHI = 12, ERR_OUT_OF_INSANITY = 13, ERR_OUT_OF_FURY = 17, ERR_OUT_OF_PAIN = 18 }
+local function LogCosts(msg, spellID)   -- false only when the game says this spell does not cost the resource of the message
+    local ok, r = pcall(function()
+        local kind
+        for g, k in pairs(LOG_POWER) do if _G[g] == msg then kind = k end end
+        if not kind or type(C_Spell) ~= "table" or type(C_Spell.GetSpellPowerCost) ~= "function" then return true end
+        for _, c in ipairs(C_Spell.GetSpellPowerCost(spellID) or {}) do if c.type == kind then return true end end
+        return false
+    end)
+    return not ok or r
+end
 local function LogIssue(msg, spellID)
+    if spellID and not LogCosts(msg, spellID) then spellID = nil end
     local key = logLast.key
     if not key or Now() - logLast.t > 0.5 then return end
     local b = LogBucket(key)
@@ -3241,13 +3258,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.4.0", headline = "Powered by Rust", feedback = "Reports and combat logs: ron1n.cc/report (anonymous).", items = {
-    { "Simulator in Rust", "About 50 times faster: 10 million fights in one search" },
-    { "Big Retail update", "95 macros: core skills first, far fewer empty presses" },
-    { "New: Quick Start", "Type /ronin, press one button, your macro is there" },
-    { "New: Mage Wand", "WoW: Forever: two bolts, then the wand, saves mana" },
-    { "Check your macro", "Paste any GSE string on ron1n.cc/check.html" },
-    { "Happy holidays", "Thank you for every report and combat log" }
+Ronin.NEWS = { version = "5.4.2", headline = "Your reports at work", feedback = "Reports and combat logs: ron1n.cc/report (anonymous).", items = {
+    { "Balance Druid", "No more stop on Eclipse, fewer empty presses" },
+    { "Arms and Protection", "Colossus: Demolish no longer holds up the macro" },
+    { "Convoke the Spirits", "Balance and Feral: only used when you have it" },
+    { "Healers checked again", "Paladin, Monk, Druid, Shaman lose fewer presses" },
+    { "Grazie mille!", "An Italian player's report helped all of you" },
+    { "Planned for 2027", "PvP macros: WoW: Forever first, then Retail" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

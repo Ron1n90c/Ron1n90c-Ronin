@@ -835,7 +835,7 @@ Retail.RoninDPS_Feral_Wildstalker = DPS("RoninDPS_Feral_Wildstalker", 103, C_FER
     { R("/castsequence reset=6 Shred, Shred, Shred, Rip"), S("Ferocious Bite"), S("Shred") },
     { S("Ferocious Bite"), S("Shred") },
     { S("Rake", "s"), S("Chomp"), S("Shred") },
-    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), S("Convoke the Spirits", "c"), S("Tiger's Fury", "c"), S("Shred") },
+    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Tiger's Fury", "c"), S("Shred") },
 }, { S("Barkskin", "c"), S("Shred") }, "Feral Druid, Wildstalker. Raid: Wildstalker (Unseen Predator, Patient Custodian). Mythic+: Wildstalker AoE (Rampant Ferocity, Hunger for Battle). The macro shifts into Cat Form by itself. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Rake", "s"), S("Shred") },
     { R("/castsequence reset=8 Shred, Shred, Shred, Rip, Shred, Shred, Shred, Ferocious Bite"), S("Shred") },
@@ -848,7 +848,7 @@ Retail.RoninDPS_Feral_Wild_AoE = DPS("RoninDPS_Feral_Wild_AoE", 103, C_FERAL, {
     { R("/castsequence reset=6 Swipe, Swipe, Primal Wrath"), S("Ferocious Bite"), S("Swipe") },
     { S("Ferocious Bite"), S("Swipe") },
     { S("Chomp"), S("Swipe") },
-    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), S("Convoke the Spirits", "c"), S("Tiger's Fury", "c"), S("Swipe") },
+    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Tiger's Fury", "c"), S("Swipe") },
 }, { S("Barkskin", "c"), S("Swipe") }, "Feral Druid, Wildstalker. Raid: Wildstalker (Unseen Predator, Patient Custodian). Mythic+: Wildstalker AoE (Rampant Ferocity, Hunger for Battle). The macro shifts into Cat Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Feral_Wildstalker (Talents button in /ronin). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Rake", "s"), S("Swipe") },
     { R("/castsequence reset=8 Swipe, Swipe, Swipe, Primal Wrath"), S("Swipe") },
@@ -861,7 +861,7 @@ Retail.RoninDPS_Feral_Claw = DPS("RoninDPS_Feral_Claw", 103, C_FERAL, {
     { R("/castsequence reset=6 Shred, Shred, Shred, Rip"), S("Ferocious Bite"), S("Shred") },
     { S("Ferocious Bite"), S("Shred") },
     { S("Rake", "s"), S("Shred") },
-    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), S("Convoke the Spirits", "c"), S("Tiger's Fury", "c"), S("Shred") },
+    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Tiger's Fury", "c"), S("Shred") },
 }, { S("Barkskin", "c"), S("Shred") }, "Feral Druid, Druid of the Claw. Mythic+ and Raid: Druid of the Claw (Ravage replaces Ferocious Bite when it procs, Frantic Frenzy, Primal Wrath on packs). The macro shifts into Cat Form by itself. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Rake", "s"), S("Shred") },
     { R("/castsequence reset=8 Shred, Shred, Shred, Rip, Shred, Shred, Shred, Ferocious Bite"), S("Shred") },
@@ -874,7 +874,7 @@ Retail.RoninDPS_Feral_Claw_AoE = DPS("RoninDPS_Feral_Claw_AoE", 103, C_FERAL, {
     { R("/castsequence reset=6 Swipe, Swipe, Primal Wrath"), S("Ferocious Bite"), S("Swipe") },
     { S("Ferocious Bite"), S("Swipe") },
     { S("Primal Wrath"), S("Swipe") },
-    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), S("Convoke the Spirits", "c"), S("Tiger's Fury", "c"), S("Swipe") },
+    { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Tiger's Fury", "c"), S("Swipe") },
 }, { S("Barkskin", "c"), S("Swipe") }, "Feral Druid, Druid of the Claw. Mythic+ and Raid: Druid of the Claw (Ravage replaces Ferocious Bite when it procs, Frantic Frenzy, Primal Wrath on packs). The macro shifts into Cat Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Feral_Claw (Talents button in /ronin). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Rake", "s"), S("Swipe") },
     { R("/castsequence reset=8 Swipe, Swipe, Swipe, Primal Wrath"), S("Swipe") },
@@ -887,7 +887,7 @@ Retail.RoninDPS_Balance_Keeper = DPS("RoninDPS_Balance_Keeper", 102, C_BAL, {
     { S("Solar Eclipse"), S("Starsurge"), S("Wrath") },
     { S("Starsurge"), S("Wrath") },
     { S("Solar Eclipse"), S("Wrath") },
-    { S("Celestial Alignment", "c"), S("Convoke the Spirits", "c"), S("Wrath") },
+    { S("Celestial Alignment", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Wrath") },
 }, { S("Barkskin", "c"), S("Wrath") }, "Balance Druid, Keeper of the Grove. Raid single target: Keeper of the Grove (Force of Nature, Fury of Elune, Starsurge). The macro shifts into Moonkin Form by itself. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
     { S("Solar Eclipse"), S("Lunar Eclipse"), S("Starsurge"), S("Wrath") },
@@ -900,7 +900,7 @@ Retail.RoninDPS_Bal_Keeper_AoE = DPS("RoninDPS_Bal_Keeper_AoE", 102, C_BAL, {
     { S("Solar Eclipse"), S("Starfall"), S("Wrath") },
     { S("Moonfire", "s"), S("Starfall"), S("Wrath") },
     { S("Starfall"), S("Wrath") },
-    { S("Celestial Alignment", "c"), S("Convoke the Spirits", "c"), S("Starfall"), S("Starfire") },
+    { S("Celestial Alignment", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Starfall"), S("Starfire") },
 }, { S("Barkskin", "c"), S("Starfire") }, "Balance Druid, Keeper of the Grove. Raid single target: Keeper of the Grove (Force of Nature, Fury of Elune, Starsurge). The macro shifts into Moonkin Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Balance_Keeper (Talents button in /ronin). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Sunfire", "s"), S("Moonfire", "s"), S("Starfire") },
     { S("Solar Eclipse"), S("Lunar Eclipse"), S("Starfall"), S("Starfire") },
@@ -913,7 +913,7 @@ Retail.RoninDPS_Balance_Elune = DPS("RoninDPS_Balance_Elune", 102, C_BAL, {
     { S("Lunar Eclipse"), S("Starsurge"), S("Starfire") },
     { S("Starsurge"), S("Starfire") },
     { S("Lunar Eclipse"), S("Starfire") },
-    { S("Incarnation: Chosen of Elune", "c"), S("Convoke the Spirits", "c"), S("Starfire") },
+    { S("Incarnation: Chosen of Elune", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Starfire") },
 }, { S("Barkskin", "c"), S("Wrath") }, "Balance Druid, Elune's Chosen. Mythic+ and Delve: Elune's Chosen (Lunar Calling, Ascendant Eclipses, Fury of Elune). The macro shifts into Moonkin Form by itself. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Moonfire", "s"), S("Sunfire", "s"), S("Wrath") },
     { S("Solar Eclipse"), S("Lunar Eclipse"), S("Starsurge"), S("Wrath") },
@@ -926,7 +926,7 @@ Retail.RoninDPS_Bal_Elune_AoE = DPS("RoninDPS_Bal_Elune_AoE", 102, C_BAL, {
     { S("Lunar Eclipse"), S("Starfall"), S("Starfire") },
     { S("Moonfire", "s"), S("Starfall"), S("Starfire") },
     { S("Starfall"), S("Starfire") },
-    { S("Incarnation: Chosen of Elune", "c"), S("Convoke the Spirits", "c"), S("Starfall"), S("Starfire") },
+    { S("Incarnation: Chosen of Elune", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Starfall"), S("Starfire") },
 }, { S("Barkskin", "c"), S("Starfire") }, "Balance Druid, Elune's Chosen. Mythic+ and Delve: Elune's Chosen (Lunar Calling, Ascendant Eclipses, Fury of Elune). The macro shifts into Moonkin Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Balance_Elune (Talents button in /ronin). Keys: Shift = Regrowth, Alt = Mighty Bash. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive), Beginner (one defensive included, cooldowns later), Leveling (basic spells, pick it by hand while you level to 90).", {
     { S("Sunfire", "s"), S("Moonfire", "s"), S("Starfire") },
     { S("Solar Eclipse"), S("Lunar Eclipse"), S("Starfall"), S("Starfire") },

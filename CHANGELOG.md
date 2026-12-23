@@ -1,3 +1,18 @@
+RONIN - GSE SUITE 5.4.2 - 2026-12-23   (Retail pack 7.16.0, WoW: Forever pack 5.4.0)
+Fixed thanks to two player reports from ron1n.cc. Retail only: press Update in /ronin.
+- FIX, Balance Druid: the macro stopped on Lunar / Solar Eclipse while Eclipse was already active. New step order.
+- FIX, Arms and Protection Warrior (Colossus): the same problem with Demolish on cooldown. Colossus Smash and Thunder Clap
+  now have their own place.
+- FIX, Balance and Feral Druid: Convoke the Spirits is only used when you have the talent ("You are in the wrong zone").
+- Healers checked again: Holy Paladin no longer waits on Word of Glory, Eternal Flame or Light of Dawn without Holy Power,
+  Mistweaver uses Rising Sun Kick and Thunder Focus Tea in every build, Restoration Druid and Shaman lose fewer presses.
+- Ronin log: "Not enough Holy Power" (or rage, energy ...) is no longer written next to a spell that does not cost it.
+- Grazie mille to our Italian Balance Druid! Your report found the first three fixes and helps many other players. / Grazie
+  mille al nostro druido italiano: la tua segnalazione ha aiutato tanti altri giocatori. Buone feste!
+- Please use ron1n.cc/report: every report makes Ronin better, and a combat log helps the most. It is anonymous, and Ronin
+  listens to every single one.
+- Planned for 2027: PvP macros. First for WoW: Forever, then for Retail with the new season.
+
 RONIN - GSE SUITE 5.4.1 - 2026-12-22   (Retail pack 7.15.0, WoW: Forever pack 5.4.0)
 Small fix for the /ronin window. No macro changed: if you already pressed Update for 5.4.0, there is nothing more to do.
 - FIX: in long lists some class and hero names were cut off. Every name has room now. In a small window the list is one
