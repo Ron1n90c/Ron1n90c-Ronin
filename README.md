@@ -1,10 +1,10 @@
 # Ronin - GSE SUITE
 
 **One add-on, two worlds: Retail and WoW: Forever.**
-Tank, DPS and Heal macros for GSE, all made by Ronin and tested in game.
+Tank, DPS, Heal and PvP macros for GSE, all made by Ronin and tested in game.
 
 - **Retail (Midnight):** Tank, DPS and Heal, with versions for Mythic+, Raid, Delve, Beginner and Leveling
-- **WoW: Forever:** Tank, DPS and Heal from level 1 to 60
+- **WoW: Forever:** Tank, DPS and Heal from level 1 to 60, and PvP for every damage spec (new in 5.6)
 - **Easy installer:** `/ronin`, pick your world and role, import, done. One click on **Update** keeps your macros current
 - **Ronin Simulation, powered by Rust:** every macro is played by our own simulator before a release
 - **Always free**
