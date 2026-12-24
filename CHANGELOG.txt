@@ -1,3 +1,33 @@
+RONIN - GSE SUITE 5.6.1 - 2026-12-24   (Retail pack 7.18.1, WoW: Forever pack 5.5.0)
+A repair for Retail, with an apology. Please press Update in /ronin.
+- We are sorry. In many Retail macros a damage over time spell (Moonfire, Sunfire, Rake, Agony, Garrote and more) was cast once
+  per target and never came back while you kept pressing. Our simulator thought it does, so our own check did not see it.
+- Thank you, grazie! A player with a Balance Druid sent his report and his combat log. In 223 seconds of fighting there was one
+  Moonfire and one Sunfire. That log showed us the real reason, for all classes, not only for the Druid.
+- FIX, Retail: these spells now come back by themselves. The macro counts your casts, for example Moonfire and Sunfire again
+  after every five Starfire. Balance, Feral, Affliction, Destruction, Assassination, and Elemental where Flame Shock was lost.
+- FIX, Elemental Shaman while leveling: Voltaic Blaze, Lava Burst and Lightning Bolt have their own steps now. With the Voltaic Blaze
+  talent Flame Shock never came back, and in AoE Lava Burst was missing. In our simulator +15 to 25 % damage.
+- FIX, healers: Restoration Druid casts Lifebloom again after every Swiftmend (before: once per fight), Moonfire and Sunfire come
+  back too. Restoration Shaman (Totemic and Damage): Flame Shock comes back.
+- What it means in our simulator, against 5.6.0, at level 90: Affliction +21 to 36 %, Balance +14 to 31 %, Destruction Hellcaller
+  +16 to 29 %, Assassination +15 to 27 % on one target and about +50 % in AoE, Feral up to +22 %, Elemental in Raid +8 to 13 %.
+  These numbers are high because the mistake was big. The Balance numbers we wrote for 5.6.0 were too good, sorry for that too.
+- FIX, Paladin (Retribution, Protection, Holy), thanks to a second report: during Avenging Wrath the game turns Judgment into
+  Hammer of Wrath and refused the press ("spell not learned"). Now Hammer of Wrath comes first.
+- FIX, Delve and Beginner versions: the defensive spell we promise there was missing in many macros (Shield Wall, Barkskin,
+  Survival of the Fittest and others). It is back in every version, at almost no cost in damage.
+- Shift, Ctrl and Alt: the same player told us that they change from step to step. He was right: long steps left out a key. Now
+  460 of 620 Retail versions have all their keys in every step (before: 244). In the others one or two full steps still go without
+  Ctrl or Alt, and your next press has it.
+- NEW checks before every release: every one of these spells is played and has to come back, the simulator has to cast what the game cast in
+  a real fight of a player, and no step of a version may get lost. This mistake cannot go out again.
+- The combat log upload on ron1n.cc showed "No connection" for long notes. That was our error, and it is repaired.
+- WoW: Forever: nothing changed, all macros are the same as in 5.6.0.
+- We do everything we can, but one real fight shows more than a thousand simulations. If you want to help: send your combat log on
+  ron1n.cc/report. The best is a long one, at least 5 minutes with the same macro: a boss, a dungeon or a training dummy. Your name is
+  removed first. A /ronin report takes ten seconds and helps too. Two reports today made this version. Thank you!
+
 RONIN - GSE SUITE 5.6.0 - 2026-12-24   (Retail pack 7.18.0, WoW: Forever pack 5.5.0)
 My Christmas present for everyone who plays WoW: Forever: PvP, for the first time in Ronin. Merry Christmas!
 Many of you are playing WoW: Forever right now. Enjoy Azeroth to the fullest over the holidays, in battlegrounds too.

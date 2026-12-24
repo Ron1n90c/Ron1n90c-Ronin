@@ -28,7 +28,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.6.0"
+local ADDON_VERSION = "5.6.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -133,7 +133,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.18.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.18.1",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -3329,13 +3329,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.6.0", headline = "PvP comes to WoW: Forever", feedback = "First PvP version: please send combat logs and reports on ron1n.cc.", items = {
-    { "PvP button", "First time in Ronin: 21 macros, one per damage spec" },
-    { "One key", "Single target, level 10 to 60 in one macro" },
-    { "Safe for your team", "No area damage: Polymorph and Sap stay on" },
-    { "Trinkets", "Forever damage macros use the lower slot from 40" },
-    { "Your reports", "Retail: Balance Druid and Subtlety Rogue fixed" },
-    { "Ronin Tools", "ron1n.cc/tools: check any GSE macro yourself" }
+Ronin.NEWS = { version = "5.6.1", headline = "Retail repair, thanks to you", feedback = "Please send combat logs of 5 minutes or more on ron1n.cc/report.", items = {
+    { "DoTs come back", "Retail: Moonfire, Rake, Agony and more return by themselves" },
+    { "Healers too", "Lifebloom after every Swiftmend, Flame Shock renewed" },
+    { "Defensives", "Back in every Delve and Beginner version" },
+    { "Paladin", "Hammer of Wrath during Avenging Wrath" },
+    { "Shift, Ctrl, Alt", "The same keys in many more steps" },
+    { "We are sorry", "And thank you: a player's combat log showed us" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3673,6 +3673,8 @@ function Ronin.FitLocale(seq, limit)
                     end
                 end
             end
+            -- 5.6.1: first make room in this language too, so Shift, Ctrl and Alt stay in as many steps as possible
+            Ronin.MakeRoom(steps, spec, limit, v.Label == "Leveling", LocalLetters, K)
             for i, l in ipairs(Ronin.FitKeys(steps, spec, limit, LocalLetters, K)) do
                 local t = steps[i].before .. l .. steps[i].after
                 if t ~= at[i].macro then at[i].macro = t; keys = keys + 1 end

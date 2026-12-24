@@ -1,5 +1,5 @@
 -- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
--- Ronin Retail V7.18.0 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.18.1 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -106,7 +106,49 @@ function Ronin.FitKeys(steps, specID, limit, letters, K)
     end
     return out
 end
-function Ronin.KeyedLoop(loop, specID, trinkets)   -- "@KEYS" = the place of the key line
+-- 5.6.1 (a player: "Shift, Ctrl and Alt vary through the whole macro"): a step too long for all three keys gets shorter first. Nothing that
+-- plays is lost: the form line stays in at least two steps and wherever it has room, the spell a DoT chain counts is in the chain already,
+-- and one /stopmacro [channeling] behind the keys does the work of [nochanneling] on every line.
+function Ronin.MakeRoom(steps, specID, limit, keepfill, letters, K)   -- letters, K: the client's language (Ronin.FitLocale)
+    local full = (K or Ronin.KEYLINES[specID])[1]
+    letters = letters or Ronin.GSELen
+    local function long(s) return letters(s.before .. full .. s.after) > limit end
+    -- the target line of a full step moves to the steps with room (more of them have it then, so the next enemy comes even faster)
+    for _, s in ipairs(steps) do
+        local T = s.before:match("/targetenemy[^\n]*\n")
+        if T and long(s) then
+            local to, has = {}, 0
+            for _, x in ipairs(steps) do
+                if x ~= s and x.before:find(T, 1, true) then has = has + 1
+                elseif x ~= s and not long({ before = T .. x.before, after = x.after }) then to[#to + 1] = x end
+            end
+            if #to + has >= 2 then
+                for _, x in ipairs(to) do x.before = T .. x.before end
+                local a, b = s.before:find(T, 1, true); s.before = s.before:sub(1, a - 1) .. s.before:sub(b + 1)
+            end
+        end
+    end
+    for i, s in ipairs(steps) do
+        local form = s.before:match("/cast %[noform%][^\n]*\n"); local more = 0
+        for _, x in ipairs(steps) do if form and x ~= s and x.before:find(form, 1, true) then more = more + 1 end end
+        if long(s) and more > 1 then s.before = s.before:gsub("/cast %[noform%][^\n]*\n", "") end
+        if long(s) and not keepfill and specID ~= 105 then   -- Restoration builds without Sunfire need the filler behind the chain
+            local count = s.after:match("reset=target/combat [^\n]*, ([^,\n]+)")
+            local last = s.after:match("\n([^\n]*)$")
+            if count and last and not s.after:find("noknown", 1, true) and last:gsub("%[[^%]]*%]", "") == "/cast " .. count then s.after = s.after:sub(1, #s.after - #last - 1) end
+        end
+        if long(s) then
+            local n, all = 0, true
+            for l in s.after:gmatch("[^\n]+") do
+                if l:find("[%[,]nochanneling[%],]") then n = n + 1 elseif not l:find("nocombat", 1, true) then all = false end   -- a pet line outside combat needs no gate
+            end
+            if all and n > 1 then
+                s.after = "\n/stopmacro [channeling]" .. s.after:gsub("%[nochanneling%]", ""):gsub(",nochanneling", ""):gsub("nochanneling,", "")
+            end
+        end
+    end
+end
+function Ronin.KeyedLoop(loop, specID, trinkets, keepfill)   -- "@KEYS" = the place of the key line
     local steps = {}
     for i, a in ipairs(loop) do
         local x, y = a.macro:find("@KEYS", 1, true)
@@ -120,6 +162,7 @@ function Ronin.KeyedLoop(loop, specID, trinkets)   -- "@KEYS" = the place of the
             t.after = "\n/use [" .. c .. "]" .. slot .. t.after
         end
     end
+    Ronin.MakeRoom(steps, specID, 250, keepfill)
     for i, l in ipairs(Ronin.FitKeys(steps, specID, 250)) do loop[i].macro = steps[i].before .. l .. steps[i].after end
     return { loop }
 end
@@ -259,7 +302,7 @@ local PAL_TEMPLAR = {
     { S("Shield of the Righteous"), S("Avenger's Shield"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
     { S("Hammer of Light"), S("Hammer of Wrath"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
     { S("Consecration", "c"), S("Avenger's Shield"), S("Blessed Hammer"), S("Hammer of the Righteous") },
-    { S("Shield of the Righteous"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
+    { S("Shield of the Righteous"), S("Hammer of Wrath"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },   -- 5.6.1: during Avenging Wrath the game refuses "Judgment", it is Hammer of Wrath then
     { S("Avenging Wrath", "c"), S("Divine Toll", "c"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
 }
 
@@ -319,7 +362,8 @@ local BREW_SHADOPAN_M = NoKeg(BREW_SHADOPAN)
 -- 7 steps. Moonfire is the once-per-target castsequence (flag "s") and sits FIRST in
 -- steps 1, 2 and 7: after it has been cast on a target it is stuck on "Null",
 -- so it costs no GCD, and it can no longer be starved by Mangle / Thrash.
--- reset=12/target recasts it about every 12 s and on every new target.
+-- 5.6.1: once per target is right here: Galactic Guardian puts Moonfire on the target about 8 times a minute
+-- (simulated, every build). Casting it again by hand cost up to 10 % damage.
 local DRU_ELUNE = {
     { S("Ironfur"), S("Moonfire", "s"), S("Mangle"), S("Thrash"), S("Moonfire") },   -- 4.6.2: Ironfur also in steps 1-2 (realsim: up 64 -> 85%)
     { S("Ironfur"), S("Moonfire", "s"), S("Thrash"), S("Mangle"), S("Moonfire") },
