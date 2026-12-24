@@ -8,12 +8,66 @@ local _, Ronin = ...
 -- ---------------------------------------------------------------------------
 local TGT = "/targetenemy [noexists][dead]"
 
+-- 5.6 (Ron1n, 24 Dec 2026): trinkets. Every damage macro uses the LOWER trinket (slot 14) from level 40, in combat, off the global
+-- cooldown. Never the upper one: there sits the Insignia of a PvP player, and that press is his. Step numbers: tools/forever_trinkets.py.
+Ronin.FTR = { --@@FTR@@
+    RoninFDPS_Druid_Balance = 2,
+    RoninFDPS_Druid_Balance_AoE = 2,
+    RoninFDPS_Druid_Cat = 1,
+    RoninFDPS_Hunter = 4,
+    RoninFDPS_Hunter_AoE = 2,
+    RoninFDPS_Hunter_MM = 6,
+    RoninFDPS_Hunter_MM_AoE = 4,
+    RoninFDPS_Hunter_Surv = 6,
+    RoninFDPS_Hunter_Surv_AoE = 5,
+    RoninFDPS_Mage_Arcane = 4,
+    RoninFDPS_Mage_Arcane_AoE = 3,
+    RoninFDPS_Mage_Fire = 4,
+    RoninFDPS_Mage_Fire_AoE = 4,
+    RoninFDPS_Mage_Frost = 3,
+    RoninFDPS_Mage_Frost_AoE = 3,
+    RoninFDPS_Mage_Wand = 2,
+    RoninFDPS_Paladin_Ret = 2,
+    RoninFDPS_Paladin_Ret_AoE = 3,
+    RoninFDPS_Paladin_Shock = 3,
+    RoninFDPS_Paladin_Shock_AoE = 4,
+    RoninFDPS_Priest = 3,
+    RoninFDPS_Rogue_Assassin = 3,
+    RoninFDPS_Rogue_Combat = 5,
+    RoninFDPS_Rogue_Subtlety = 2,
+    RoninFDPS_Shaman_Ele = 2,
+    RoninFDPS_Shaman_Ele_AoE = 3,
+    RoninFDPS_Shaman_Enh = 4,
+    RoninFDPS_Shaman_Enh_AoE = 1,
+    RoninFDPS_Warlock_Aff = 6,
+    RoninFDPS_Warlock_Aff_AoE = 1,
+    RoninFDPS_Warlock_Aff_Wand = 5,
+    RoninFDPS_Warlock_Demo = 5,
+    RoninFDPS_Warlock_Demo_AoE = 1,
+    RoninFDPS_Warlock_Demo_Wand = 2,
+    RoninFDPS_Warlock_Destro = 3,
+    RoninFDPS_Warlock_Destro_AoE = 1,
+    RoninFDPS_Warrior = 5,
+    RoninFDPS_Warrior_AoE = 5,
+    RoninFDPS_Warrior_Fury = 3,
+    RoninFDPS_Warrior_Fury_AoE = 4,
+}
 local function Flat(name, specID, notes, versions)
     local v = {}
     for i, x in ipairs(versions) do
         local loop = { Type = "Loop", StepFunction = "Priority", Repeat = "1" }
         local seen = {}
-        for _, m in ipairs(x[2]) do
+        for n, m in ipairs(x[2]) do
+            if x[1] == "Level 40-60" and Ronin.FTR[name] == n then   -- 5.6: the lower trinket, right behind the key line
+                local c, key = {}, false   -- right behind the key line; a step without keys: before its first spell
+                for _, l in ipairs(m) do if l:find("[mod:", 1, true) then key = true end end
+                for _, l in ipairs(m) do
+                    if not key and not c.t and l:sub(1, 5) == "/cast" then c.t = true; c[#c + 1] = "/use [combat]14" end
+                    c[#c + 1] = l
+                    if key and not c.t and l:find("[mod:", 1, true) then c.t = true; c[#c + 1] = "/use [combat]14" end
+                end
+                m = c
+            end
             local text = table.concat(m, "\n")
             if not seen[text] then seen[text] = true; loop[#loop + 1] = { Type = "Action", type = "macro", macro = text } end
         end
@@ -219,7 +273,7 @@ local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
         { TGT, "/startattack", SM, TOTB, "/cast [nomod] 17364", "/cast [nomod] 8042" },
         { SM, "/startattack", TOTB, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
         { SM, "/startattack", TOTB, "/cast [combat] 425336", "/cast [nomod] 17364", "/cast [nomod] 408341" },
-        { TGT, "/startattack", SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] 408341" },
+        { "/startattack", SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] 408341" },
     } },
 })
 local FELE = Flat("RoninFDPS_Shaman_Ele", 262,
@@ -277,7 +331,7 @@ local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
         { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
         { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/60 440892, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, WRK, "/cast [nomod] 686" },
+        { LCH, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, WRK, "/cast [nomod] 686" },
     } },
 })
 local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
@@ -391,9 +445,9 @@ local FARC = Flat("RoninFDPS_Mage_Arcane", 62,
         { TGT, "/cast [mod:shift]12051;[mod:ctrl]118;[mod:alt]122", "/cast [nomod] 116", "/cast [nomod] 133" },
     } },
     { "Level 10-40", {
-        { TGT, MGM, "/cast [nomod] 400574", "/cast [nomod] 5143", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 400574", "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 400574", "/cast [nomod] 116" },
+        { "/stopmacro [channeling,nomod]", TGT, MGM, "/cast [nomod] 400574", "/cast [nomod] 5143", "/cast [nomod] 116" },
+        { "/stopmacro [channeling,nomod]", TGT, MGM, "/cast [nomod] 5143", "/cast [nomod] 400574", "/cast [nomod] 116" },
+        { "/stopmacro [channeling,nomod]", TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 400574", "/cast [nomod] 116" },
     } },
     { "Level 40-60", {
         { TGT, MGM, "/cast [nomod] 400574", "/cast [nomod] 5143" },

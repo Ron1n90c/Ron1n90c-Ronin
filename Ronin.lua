@@ -28,7 +28,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.5.0"
+local ADDON_VERSION = "5.6.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -105,6 +105,8 @@ local KEYS_FOREVER = "|cff45b1ffYour keys (WoW: Forever)|r\n"
     .. "|cfff0bb5cShift|r  heal (Rogue: opener from Stealth)\n"
     .. "|cfff0bb5cCtrl|r  interrupt (Paladin: Hammer of Justice, Warrior: Shield Bash / Pummel, Bear: Bash, Rogue: Kick)\n"
     .. "|cfff0bb5cAlt|r  class extra (Consecration, Swipe for packs, totems, Concussion Blow, Rain of Fire, Frost Nova, Rogue: Evasion)\n"
+    .. "|cfff0bb5cTrinkets|r  damage macros use your lower trinket from level 40. The upper slot is yours: Insignia there.\n"
+    .. "|cfff0bb5cPvP|r  its own macro for every damage spec: bind it to a third key, for battlegrounds and duels.\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
     .. "Every macro plays |cfff0bb5cAll levels (auto)|r: GSE switches to the steps of your level by itself, out of combat "
     .. "(level 10 and 40, new stances and forms). The level versions 1-10, 10-40, 40-60 stay in GSE if you want to pick one."
@@ -131,7 +133,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.17.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.18.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -146,7 +148,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.4.0",
+        key = "forever", world = "forever", name = "Forever", version = "5.5.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -231,6 +233,29 @@ SubPack(PACKS.forever, "heal", "Heal", Ronin.ForeverHealSequences, {
             { name = "Holy Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Paladin", "RoninFHeal_Paladin_Damage" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
             { name = "Holy / Discipline Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
             { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
+})
+SubPack(PACKS.forever, "pvp", "PvP", Ronin.ForeverPvPSequences, {   -- 5.6: one PvP macro per damage spec
+            { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Druid_Cat" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
+            { name = "Balance Druid", color = "|cffff7c0a", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Druid_Balance" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
+            { name = "Beast Mastery Hunter", color = "|cffaad372", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Hunter_BM" }, icon = "Interface\\Icons\\Ability_Hunter_BeastTaming" },
+            { name = "Marksmanship Hunter", color = "|cffaad372", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Hunter_MM" }, icon = "Interface\\Icons\\Ability_Marksmanship" },
+            { name = "Survival Hunter", color = "|cffaad372", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Hunter_Surv" }, icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike" },
+            { name = "Arcane Mage", color = "|cff3fc7eb", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Mage_Arcane" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
+            { name = "Fire Mage", color = "|cff3fc7eb", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Mage_Fire" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
+            { name = "Frost Mage", color = "|cff3fc7eb", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Mage_Frost" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
+            { name = "Retribution Paladin", color = "|cfff48cba", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Paladin_Ret" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
+            { name = "Shockadin Paladin", color = "|cfff48cba", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Paladin_Shock" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
+            { name = "Shadow Priest", color = "|cffffffff", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Priest_Shadow" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
+            { name = "Assassination Rogue", color = "|cfffff468", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Rogue_Assassin" }, icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
+            { name = "Combat Rogue", color = "|cfffff468", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Rogue_Combat" }, icon = "Interface\\Icons\\Ability_BackStab" },
+            { name = "Subtlety Rogue", color = "|cfffff468", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Rogue_Subtlety" }, icon = "Interface\\Icons\\Ability_Stealth" },
+            { name = "Enhancement Shaman", color = "|cff0070dd", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Shaman_Enh" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
+            { name = "Elemental Shaman", color = "|cff0070dd", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Shaman_Ele" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
+            { name = "Affliction Warlock", color = "|cff8788ee", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Warlock_Aff" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
+            { name = "Demonology Warlock", color = "|cff8788ee", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Warlock_Demo" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
+            { name = "Destruction Warlock", color = "|cff8788ee", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Warlock_Destro" }, icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
+            { name = "Arms Warrior", color = "|cffc69b6d", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Warrior_Arms" }, icon = "Interface\\Icons\\Ability_Warrior_OffensiveStance" },
+            { name = "Fury Warrior", color = "|cffc69b6d", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Warrior_Fury" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
 })
 
 Ronin.Sequences = {}
@@ -1037,6 +1062,7 @@ local function ShowPage(name)
         else
             SetMsg(p, GREEN .. "Everything here is up to date. Have fun!|r")
         end
+        if p.pack.key == "forever_pvp" and not wrongWorld and Ronin.TrinketIssue() then SetMsg(p, GOLD .. Ronin.TrinketIssue() .. "|r") end
     end
 end
 
@@ -1139,6 +1165,8 @@ local ROLES = {
       icon = "Interface\\Icons\\Ability_DualWield", coords = { 0.296875, 0.59375, 0.296875, 0.59375 } },
     { key = "heal", name = "Heal", role = "HEALER",  color = { 0.30, 1.00, 0.55 }, hex = "|cff62dc8c",
       icon = "Interface\\Icons\\Spell_Holy_FlashHeal", coords = { 0.296875, 0.59375, 0.0, 0.296875 } },
+    -- 5.6: PvP, own picture (two crossed swords, Media\\Swords.tga); WoW: Forever only until the Retail macros exist
+    { key = "pvp",  name = "PvP",  color = { 1.00, 0.74, 0.30 }, hex = "|cfff6c469", own = "Swords", world = "forever" },
 }
 
 local function RoleReady(pack, role)
@@ -1148,6 +1176,7 @@ local function RoleReady(pack, role)
 end
 
 local function SetRoleIcon(tex, role)
+    if role.own then tex:SetTexture(MEDIA .. role.own .. ".tga"); return end
     local ok = false
     if type(GetTexCoordsForRole) == "function" then
         local good, l, r, tp, b = pcall(GetTexCoordsForRole, role.role)
@@ -1199,7 +1228,7 @@ local function MakeRoleCard(parent, pack, role, page)
     local sub = b:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     sub:SetPoint("TOP", name, "BOTTOM", 0, -6)
     if ready then
-        sub:SetText(DIM .. (role.key == "tank" and "Hold the line" or (role.key == "dps" and "Bring the damage" or "Keep them standing")) .. "|r")
+        sub:SetText(DIM .. (role.key == "tank" and "Hold the line" or (role.key == "dps" and "Bring the damage" or role.key == "pvp" and "New: battlegrounds, duels" or "Keep them standing")) .. "|r")
     else
         sub:SetText(GOLD .. "More to come|r")
     end
@@ -1260,7 +1289,7 @@ local function BuildRolePage(inner, pack)
 
     page.cards = {}
     for _, role in ipairs(ROLES) do
-        page.cards[#page.cards + 1] = MakeRoleCard(page, pack, role, page)
+        if not role.world or role.world == pack.key then page.cards[#page.cards + 1] = MakeRoleCard(page, pack, role, page) end
     end
 
     local more = page:CreateFontString(nil, "OVERLAY", FONT_SMALL)
@@ -1271,10 +1300,11 @@ local function BuildRolePage(inner, pack)
 end
 
 local function LayoutRoles(page, w, h)
-    local cw = clamp((w - 140) / 3 - 18, 170, 260)
+    local n = #page.cards   -- 5.6: three cards on Retail, four on WoW: Forever
+    local gap = n > 3 and 14 or 22
+    local cw = clamp((w - (n > 3 and 70 or 140)) / n - (n > 3 and 14 or 18), 120, 260)
     local ch = clamp(cw * 1.18, 200, 300)
-    local gap = 22
-    local total = 3 * cw + 2 * gap
+    local total = n * cw + (n - 1) * gap
     for i, c in ipairs(page.cards) do
         c:SetSize(cw, ch)
         c:ClearAllPoints()
@@ -1384,6 +1414,11 @@ local function BuildInstallPage(inner, pack)
     local ver = header:CreateFontString(nil, "OVERLAY", FONT_SMALL)
     ver:SetPoint("BOTTOMLEFT", 16, 8)
     ver:SetText(DIM .. "Ronin " .. pack.name .. "  V" .. pack.version .. "|r")
+    if pack.key == "forever_pvp" then   -- 5.6: said honestly, on the page itself
+        local first = header:CreateFontString(nil, "OVERLAY", FONT_SMALL)
+        first:SetPoint("BOTTOMRIGHT", -16, 8)
+        first:SetText(GOLD .. "First PvP of Ronin.|r " .. DIM .. "Send us a battleground log: ron1n.cc/tools|r")
+    end
 
     local back = CreateFrame("Button", nil, page)
     back:SetSize(36, 36)
@@ -2071,12 +2106,20 @@ local FOREVER_TREES = {
     HUNTER  = { { "Beast Mastery", "RoninFDPS_Hunter" }, { "Marksmanship", "RoninFDPS_Hunter_MM" }, { "Survival", "RoninFDPS_Hunter_Surv" } },
     ROGUE   = { { "Assassination", "RoninFDPS_Rogue_Assassin" }, { "Combat", "RoninFDPS_Rogue_Combat" }, { "Subtlety", "RoninFDPS_Rogue_Subtlety" } },
 }
+-- 5.6: the PvP macro of the same tree
+Ronin.PVP_OF = { RoninFDPS_Paladin_Ret = "Paladin_Ret", RoninFDPS_Warrior = "Warrior_Arms", RoninFDPS_Warrior_Fury = "Warrior_Fury",
+    RoninFDPS_Druid_Balance = "Druid_Balance", RoninFDPS_Druid_Cat = "Druid_Cat", RoninFDPS_Shaman_Ele = "Shaman_Ele", RoninFDPS_Shaman_Enh = "Shaman_Enh",
+    RoninFDPS_Priest = "Priest_Shadow", RoninFDPS_Mage_Arcane = "Mage_Arcane", RoninFDPS_Mage_Fire = "Mage_Fire", RoninFDPS_Mage_Frost = "Mage_Frost",
+    RoninFDPS_Warlock_Aff = "Warlock_Aff", RoninFDPS_Warlock_Demo = "Warlock_Demo", RoninFDPS_Warlock_Destro = "Warlock_Destro",
+    RoninFDPS_Hunter = "Hunter_BM", RoninFDPS_Hunter_MM = "Hunter_MM", RoninFDPS_Hunter_Surv = "Hunter_Surv",
+    RoninFDPS_Rogue_Assassin = "Rogue_Assassin", RoninFDPS_Rogue_Combat = "Rogue_Combat", RoninFDPS_Rogue_Subtlety = "Rogue_Subtlety" }
 -- WoW: Forever: spells our macros use as runes / Forever spells (the macro skips them when you do not have them).
 -- Talents are found in the game itself (your talent window), so this list stays short.
 local FOREVER_RUNE = {
     [402927] = true, [407995] = true, [1316697] = true, [412758] = true, [400574] = true, [1326079] = true,
     [401502] = true, [402174] = true, [401859] = true, [408120] = true, [1322605] = true, [1293241] = true, [408521] = true,
     [425336] = true, [16166] = true, [408341] = true, [1328617] = true, [1311606] = true,
+    [1310222] = true, [18223] = true, [1312002] = true, [12328] = true, [19577] = true, [14278] = true,   -- 5.6: talents in the PvP macros
     ["Arcane Blast"] = true, ["Frostfire Bolt"] = true, ["Penance"] = true, ["Circle of Healing"] = true,
     ["Prayer of Mending"] = true, ["Riptide"] = true, ["Lifebloom"] = true, ["Incinerate"] = true, ["Fire Nova"] = true,
     ["Bane of Agony"] = true, ["Wrack"] = true, ["Lightning Mastery"] = true, ["Rage of the Farseer"] = true,
@@ -2226,7 +2269,7 @@ local function MySequences()
         elseif not retail and not isRetail then
             local cls = FOREVER_CLASS[classTag or ""]
             -- 4.4.1: the AoE / Damage macros of a row use the same spells, so check reads the main macro only
-            if cls and name:find(cls, 1, true) and not name:find("_AoE$") and not name:find("_Damage$") then
+            if cls and name:find(cls, 1, true) and not name:find("_AoE$") and not name:find("_Damage$") and not name:find("^RoninFPVP") then
                 list[#list + 1] = name
             end
         end
@@ -2239,6 +2282,13 @@ local function MySequences()
                 for k = 2, #tree do if tree[k] == n then keep[#keep + 1] = n end end
             end
             if #keep > 0 then list = keep end
+        end
+        -- 5.6: the PvP macros are checked once you have them in GSE
+        local cls = FOREVER_CLASS[classTag or ""]
+        for name in pairs(Ronin.ForeverPvPSequences or {}) do
+            local mine = not tree
+            for k = 2, tree and #tree or 0 do if Ronin.PVP_OF[tree[k]] and name == "RoninFPVP_" .. Ronin.PVP_OF[tree[k]] then mine = true end end
+            if cls and mine and name:find(cls, 1, true) and Ronin.StatusOf(name) ~= "none" then list[#list + 1] = name end
         end
     end
     table.sort(list)
@@ -2329,7 +2379,7 @@ function Ronin.Check()
         if retail then
             need = m and m.need or {}
         else
-            need = VersionSpells(Ronin.Sequences[name], ForeverLabel())
+            need = VersionSpells(Ronin.Sequences[name], (name:find("^RoninFPVP") and ForeverLabel() == "Level 1-10") and "Level 10-40" or ForeverLabel())
         end
         local miss, opt, later = {}, {}, {}
         local lvl = UnitLevel and UnitLevel("player")
@@ -2405,6 +2455,20 @@ local function MaxLevel()
     end
     return IsRetailClient() and 90 or 60
 end
+-- 5.6: the WoW: Forever damage macros use the LOWER trinket (slot 14), never the upper one. Two trinkets do not belong there:
+-- the Insignia (its press is yours) and a transporter (10 second cast). Item IDs: WoW: Forever client data.
+do
+local INSIGNIA, TRANSPORT = {}, {}
+for _, i in ipairs({ 18438, 18834, 18845, 18846, 18849, 18850, 18851, 18852, 18853, 18854, 18856, 18857, 18858, 18859, 18862, 18863, 18864, 209611, 209612, 209613, 209614, 209615, 209616, 209617, 209618, 209619, 209620, 209621, 209622, 209623, 209624, 209625, 209626, 274444, 274445 }) do INSIGNIA[i] = true end
+for _, i in ipairs({ 18984, 18986, 260819, 260820, 260821 }) do TRANSPORT[i] = true end
+function Ronin.TrinketIssue()
+    if IsRetailClient() or type(GetInventoryItemID) ~= "function" then return nil end
+    local ok, id = pcall(GetInventoryItemID, "player", 14)
+    if not ok or not id then return nil end
+    if INSIGNIA[id] then return "Your Insignia is in the lower trinket slot: Ronin macros would use it. Put it in the upper slot." end
+    if TRANSPORT[id] then return "A transporter is in your lower trinket slot: Ronin macros would start it. Wear another trinket there." end
+end
+end
 -- plain = text for the report (no icons)
 local function CheckText(plain)
     local res, hero = Ronin.Check()
@@ -2457,6 +2521,8 @@ local function CheckText(plain)
                 lines[#lines + 1] = okI .. "GSE plays " .. LevelLabel(Ronin.Sequences[r.name], have) .. " (your level)"
             end
         end
+        local tri = Ronin.TrinketIssue()
+        if tri then lines[#lines + 1] = noI .. tri end
         if #miss == 0 and #later == 0 then
             lines[#lines + 1] = okI .. "Spells: all learned"
         end
@@ -2748,7 +2814,10 @@ local function MarkForYou(page)
         local _, tname = ForeverTree()
         if tname then
             fset = {}
-            for _, n in ipairs(MySequences()) do fset[n] = true end
+            for _, n in ipairs(MySequences()) do
+                if not n:find("^RoninFPVP") then fset[n] = true end
+                if Ronin.PVP_OF[n] then fset["RoninFPVP_" .. Ronin.PVP_OF[n]] = true end
+            end
             flabel = tname .. " - " .. ForeverLabel()
         end
     end
@@ -2789,7 +2858,7 @@ Ronin.MarkForYou = MarkForYou
 -- WoW: Forever: the talent tree is only known once you have talents, so Ronin shows ONLY the macros of your class
 -- (every role) and ticks the one of your talent tree; you confirm or pick. Nothing is ever imported on a guess.
 do   -- 5.4: own block, the main chunk is at Lua's 200-local limit
-local QS_ROLE = { retail = "Tank", retail_dps = "DPS", retail_heal = "Heal", forever = "Tank", forever_dps = "DPS", forever_heal = "Heal" }
+local QS_ROLE = { retail = "Tank", retail_dps = "DPS", retail_heal = "Heal", forever = "Tank", forever_dps = "DPS", forever_heal = "Heal", forever_pvp = "PvP" }
 function Ronin.QuickStartPlan()
     local retail = IsRetailClient()
     local world = retail and "retail" or "forever"
@@ -2798,7 +2867,7 @@ function Ronin.QuickStartPlan()
     local cls = FOREVER_CLASS[classTag or ""]
     local spec = PlayerSpec()
     local hero = PlayerHero()
-    for _, pk in ipairs({ world, world .. "_dps", world .. "_heal" }) do
+    for _, pk in ipairs({ world, world .. "_dps", world .. "_heal", world .. "_pvp" }) do
         local p = UI.pages[pk]
         if p and p.rows then
             MarkForYou(p)
@@ -2811,7 +2880,7 @@ function Ronin.QuickStartPlan()
                     for _, key in ipairs(g.seqs or {}) do if key:find(cls, 1, true) then mine = true end end
                 end
                 if mine then
-                    local pre = r.forYou and true or false
+                    local pre = (r.forYou and pk ~= "forever_pvp") and true or false   -- PvP is offered, never ticked for you
                     if retail and hero then
                         pre = false
                         for _, key in ipairs(g.seqs or {}) do local m = META[key]; if m and m.hero == hero then pre = true end end
@@ -3260,13 +3329,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.5.0", headline = "Retail, checked from A to Z", feedback = "Reports and combat logs: ron1n.cc/report (anonymous).", items = {
-    { "Ctrl = interrupt", "New on every Retail macro. Healers: dispel" },
-    { "Alt always works", "Crowd control you really have in your build" },
-    { "Trinkets", "Every DPS macro uses both with your cooldowns" },
-    { "In your language", "Every step fits in all client languages" },
-    { "Talents", "Compared with today's best players, six updated" },
-    { "New website", "ron1n.cc: one page per class, talents to copy" }
+Ronin.NEWS = { version = "5.6.0", headline = "PvP comes to WoW: Forever", feedback = "First PvP version: please send combat logs and reports on ron1n.cc.", items = {
+    { "PvP button", "First time in Ronin: 21 macros, one per damage spec" },
+    { "One key", "Single target, level 10 to 60 in one macro" },
+    { "Safe for your team", "No area damage: Polymorph and Sap stay on" },
+    { "Trinkets", "Forever damage macros use the lower slot from 40" },
+    { "Your reports", "Retail: Balance Druid and Subtlety Rogue fixed" },
+    { "Ronin Tools", "ron1n.cc/tools: check any GSE macro yourself" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

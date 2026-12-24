@@ -1,3 +1,29 @@
+RONIN - GSE SUITE 5.6.0 - 2026-12-24   (Retail pack 7.18.0, WoW: Forever pack 5.5.0)
+My Christmas present for everyone who plays WoW: Forever: PvP, for the first time in Ronin. Merry Christmas!
+Many of you are playing WoW: Forever right now. Enjoy Azeroth to the fullest over the holidays, in battlegrounds too.
+- NEW, WoW: Forever: a PvP button in /ronin, two crossed swords next to Tank, DPS and Heal. One macro for every damage spec,
+  21 together, from level 10 to 60 in one macro. Bind it to its own key: your DPS and AoE macros stay as they are.
+- What a Ronin PvP macro does: single target only, so it never breaks your team's Polymorph, Sap or roots. You choose the
+  target. A slow for the specs that have one, instant spells between the casts because everybody runs, Mortal Strike on
+  cooldown. Ctrl is your interrupt or stun, Shift your heal or shield, Alt your escape: every macro lists its keys.
+- What it leaves to you: Insignia, Divine Shield, Vanish, Ice Block, Polymorph. Those presses win fights, and they are yours.
+- This is the first time Ronin does PvP. It is played thousands of times in our simulator (running, stuns, enemies out of
+  reach), but real battlegrounds are different. So we need you: send your combat log and your Ronin report. Your name is
+  removed first, and every fight makes the next version better for everyone.
+- NEW, WoW: Forever: every damage macro uses your LOWER trinket from level 40, in combat. The upper slot is yours: a PvP
+  player wears the Insignia there. /ronin check tells you when the Insignia or a transporter is in the wrong slot.
+- Retail, Balance Druid, thanks to a player report (Astral Power always full): new step orders for Elune's Chosen (one target
+  and AoE) and Keeper of the Grove (one target), in the versions where they are better. In the simulator about 1 to 8 % more
+  damage, Elune's Chosen on one target in Delves 11 to 15 %, and less Astral Power is lost (AoE in Mythic+: 30 % before, 3 % now).
+- Retail, Subtlety Rogue, thanks to a player report ("Must be in Stealth"): Shadowstrike is only pressed in Stealth and Shadow
+  Dance now, outside the press goes to the next spell. New step orders for Trickster AoE (all versions) and Deathstalker leveling.
+- WoW: Forever, Arcane Mage 10-40: the macro no longer cuts Arcane Missiles short. Every macro with a channeled spell is checked now.
+- WoW: Forever, all other macros: compared spell by spell with 5.5.0, at every level range. No spell comes less often.
+- Tank and Heal PvP macros for WoW: Forever come next, then Retail with the new season.
+- NEW on the website: Ronin Tools (ron1n.cc/tools). Paste any GSE macro, watch it press by press, compare two macros, or open
+  your combat log. Made for players and for content creators. Nothing leaves your computer until you press Send.
+- See how honest our simulator is: ron1n.cc shows it next to real combat logs, also where it is still wrong.
+
 RONIN - GSE SUITE 5.5.0 - 2026-12-24   (Retail pack 7.17.0, WoW: Forever pack 5.4.0)
 Retail, checked from A to Z: every macro, every key, every talent build. Press Update in /ronin.
 - NEW Ctrl key on Retail: your interrupt, like in WoW: Forever. Healers: dispel (friend under the mouse, otherwise you),

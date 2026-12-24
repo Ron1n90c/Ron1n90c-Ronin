@@ -22,6 +22,7 @@ local function CastLine(e, nomod, gate)
     local conds = {}
     if gate then conds[#conds + 1] = gate end
     if e.flags:find("c", 1, true) then conds[#conds + 1] = "combat" end
+    if e.spell == "Shadowstrike" then conds[#conds + 1] = "bonusbar:1" end   -- 5.6 (two player reports): only in Stealth / Shadow Dance, no lost press outside
     if e.flags:find("p", 1, true) then conds[#conds + 1] = "@player" end
     if #conds == 0 then return "/cast " .. e.spell end
     return "/cast [" .. table.concat(conds, ",") .. "]" .. e.spell

@@ -1,5 +1,5 @@
 RONIN - GSE SUITE                                                    V4.8.6
-Tank, DPS and Heal macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
+Tank, DPS, Heal and PvP macros for GSE (Gnome Sequencer Enhanced). Retail AND WoW: Forever in one add-on.
 Website: https://ron1n.cc   |   CurseForge: https://www.curseforge.com/wow/addons/ronin
 Ko-fi: https://ko-fi.com/ron1n90c   |   Patreon: https://www.patreon.com/RON1N90C
 
@@ -7,12 +7,12 @@ REQUIRES: GSE.
 
 START
  1. Install GSE, then Ronin (the "Ronin" folder goes in Interface\AddOns, same folder for both games).
- 2. Type /ronin, pick your world (Retail or Forever), then Tank, DPS or Heal.
+ 2. Type /ronin, pick your world (Retail or Forever), then Tank, DPS, Heal or PvP (WoW: Forever).
  3. Tick your classes and press "Import Selected". Every row shows Up to date / Update available / Not installed.
  4. In GSE: bind the sequence and put the macro on your bar.
 
 FOLDERS
- Retail\Tank, Retail\DPS, Retail\Heal and Forever\Tank, Forever\DPS, Forever\Heal hold the macros of each world and role.
+ Retail\Tank, Retail\DPS, Retail\Heal and Forever\Tank, Forever\DPS, Forever\Heal, Forever\PvP hold the macros of each world and role.
 
 HELP RONIN
  Send your combat log + /ronin report to Ron1n on Discord: ron1nsoul (Help Ronin button on the welcome screen).
@@ -39,7 +39,7 @@ RETAIL V7.7.0 (Midnight)
  Keys: Shift = heal, Ctrl = interrupt (healers: dispel), Alt = crowd control. Demon Hunter DPS: Shift or Ctrl = Disrupt.
  Trinkets: both trinkets are used with your big cooldowns in every DPS macro.
 
-FOREVER V4.4.1 (WoW: Forever)
+FOREVER (WoW: Forever)
  TANK : Paladin, Warrior, Druid (Bear). One single target and one AoE macro each.
  DPS  : Paladin, Warrior (Arms, Fury), Druid (Cat, Balance), Hunter, Shaman (Enhancement, Elemental), Warlock, Mage,
         Priest (damage), Rogue (Assassination, Combat, Subtlety). One single target and one AoE macro (Cat: the Bear
@@ -47,9 +47,12 @@ FOREVER V4.4.1 (WoW: Forever)
         Warlock Affliction / Demonology also have a WAND macro for leveling.
  HEAL : Paladin, Druid, Shaman, Priest. A HEAL macro (one friend and the group) and a DAMAGE macro.
         Hover a frame and hold the key: it heals the friend under your mouse, otherwise you.
+ PVP  : one macro for every damage spec (first version, 5.6). Single target, for battlegrounds, duels and world PvP.
+        Insignia in the UPPER trinket slot: that press stays yours.
  One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself.
  Keys: Shift = heal, Ctrl = interrupt / stun, Alt = class extra (Heal macros: Shift = big heal, Alt = dispel;
- Rogue: Shift = opener from Stealth, Ctrl = Kick, Alt = Evasion).
+ Rogue: Shift = opener from Stealth, Ctrl = Kick, Alt = Evasion). Every PvP macro lists its own keys in its notes.
+ Trinkets: from level 40 the damage macros use your lower trinket in combat.
  Every spell is a spell ID: the macros work in every client language.
 
 WHY RONIN

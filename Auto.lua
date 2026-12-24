@@ -23,6 +23,13 @@ local GATE = {
     RoninFDPS_Rogue_Subtlety     = { [3] = 16511 },             -- Hemorrhage
     RoninFDPS_Priest             = { [3] = 15407 },             -- Mind Flay
     RoninFDPS_Mage_Arcane        = { [3] = 400574 },            -- Arcane Blast
+    -- 5.6: the PvP macros have two ranges: 10-40 and 40-60
+    RoninFPVP_Warrior_Fury       = { [2] = 2458 },
+    RoninFPVP_Rogue_Assassin     = { [2] = 399956 },
+    RoninFPVP_Rogue_Subtlety     = { [2] = 16511 },
+    RoninFPVP_Priest_Shadow      = { [2] = 15407 },
+    RoninFPVP_Mage_Arcane        = { [2] = 400574 },
+    RoninFPVP_Druid_Cat          = { [2] = 768 },               -- Cat Form
 }
 
 -- Proven in the pilot (keep exactly): the druid forms decide, not the level.
