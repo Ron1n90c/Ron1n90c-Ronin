@@ -36,7 +36,8 @@ RETAIL V7.7.0 (Midnight)
         Hover a frame and hold the key: it heals the friend under your mouse, otherwise your friendly target, otherwise you.
  Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target; Heal: big cooldowns are yours),
            Delve (solo: cooldowns early + one defensive), Beginner (one defensive), Leveling (basic spells).
- Keys: Shift = heal, Alt = crowd control, interrupt on its own key.
+ Keys: Shift = heal, Ctrl = interrupt (healers: dispel), Alt = crowd control. Demon Hunter DPS: Shift or Ctrl = Disrupt.
+ Trinkets: both trinkets are used with your big cooldowns in every DPS macro.
 
 FOREVER V4.4.1 (WoW: Forever)
  TANK : Paladin, Warrior, Druid (Bear). One single target and one AoE macro each.
@@ -56,7 +57,7 @@ WHY RONIN
  of their class and enjoy Azeroth. Ronin takes care of the rotation. Mechanics and positioning are still yours.
 
 RULES OF THE PACK
- No /startattack, no trinkets, ONE defensive at most in the loop. Every step stays under GSE's 255-character limit.
+ ONE defensive at most in the loop. Every step stays under the 255-character limit, in every client language.
 
 License: free to use. Share the unmodified add-on with credit; do not resell or republish it (or exported strings)
 under another name. See LICENSE.txt. World of Warcraft is a trademark of Blizzard Entertainment.

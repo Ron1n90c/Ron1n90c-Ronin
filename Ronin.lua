@@ -28,7 +28,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.4.2"
+local ADDON_VERSION = "5.5.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -94,8 +94,8 @@ local THANKS = "|cfff0bb5cHi, I'm Ron1n. Thank you for playing Ronin!|r\n"
 
 local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
     .. "|cfff0bb5cShift|r  heal / self-sustain\n"
-    .. "|cfff0bb5cAlt|r  crowd control (stun)\n"
-    .. "Interrupt: bind it on a separate key.\n"
+    .. "|cfff0bb5cCtrl|r  interrupt (healers: dispel)\n"
+    .. "|cfff0bb5cAlt|r  crowd control\n"
     .. "DPS and Heal: every spec also has a separate AoE macro.\n"
     .. "Versions: Mythic+ = cooldowns at the pull, Raid = keeps your target (Heal: big cooldowns are yours), Delve = solo + one defensive, Beginner = one defensive + calmer cooldowns, Leveling = basic spells.\n"
     .. "Heal: hover a frame and hold the key, it heals the friend under your mouse, otherwise you. Emergency cooldowns stay in your hands.\n"
@@ -131,7 +131,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.16.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.17.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -704,6 +704,7 @@ local function Prepare(key)
     local src = Ronin.Sequences[key]
     if not src then return nil end
     local seq = DeepCopy(src)
+    if type(Ronin.FitLocale) == "function" then pcall(Ronin.FitLocale, seq) end   -- 5.5: every step fits in your language
     if MyLevelSeq(key) then   -- 4.4.4: another class keeps the shipped Default (its own login sets it)
         local d = LevelVersion(seq)
         if d then
@@ -724,6 +725,7 @@ local function Prepare(key)
     return seq
 end
 Ronin.Prepare = Prepare
+Ronin.CopySeq = DeepCopy
 
 -- 4.6: UPDATE WITHOUT A CLEAN INSTALL. An import onto a sequence GSE already has goes to GSE's compare window, and its
 -- default answer MERGE adds the new versions next to the old ones (4.5.1: every macro twice). So Update writes the new
@@ -3258,13 +3260,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.4.2", headline = "Your reports at work", feedback = "Reports and combat logs: ron1n.cc/report (anonymous).", items = {
-    { "Balance Druid", "No more stop on Eclipse, fewer empty presses" },
-    { "Arms and Protection", "Colossus: Demolish no longer holds up the macro" },
-    { "Convoke the Spirits", "Balance and Feral: only used when you have it" },
-    { "Healers checked again", "Paladin, Monk, Druid, Shaman lose fewer presses" },
-    { "Grazie mille!", "An Italian player's report helped all of you" },
-    { "Planned for 2027", "PvP macros: WoW: Forever first, then Retail" }
+Ronin.NEWS = { version = "5.5.0", headline = "Retail, checked from A to Z", feedback = "Reports and combat logs: ron1n.cc/report (anonymous).", items = {
+    { "Ctrl = interrupt", "New on every Retail macro. Healers: dispel" },
+    { "Alt always works", "Crowd control you really have in your build" },
+    { "Trinkets", "Every DPS macro uses both with your cooldowns" },
+    { "In your language", "Every step fits in all client languages" },
+    { "Talents", "Compared with today's best players, six updated" },
+    { "New website", "ron1n.cc: one page per class, talents to copy" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3496,7 +3498,7 @@ Ronin.LogFlush = LogFlush
 -- ---------------------------------------------------------------------------
 local function LocalName(tok)
     local id = tonumber(tok)
-    if not id then return nil end
+    if not id or id < 20 then return nil end   -- 13 / 14 = your trinkets, not spells
     if type(C_Spell) == "table" and type(C_Spell.GetSpellName) == "function" then
         local ok, n = pcall(C_Spell.GetSpellName, id); if ok and type(n) == "string" and n ~= "" then return n end
     end
@@ -3511,8 +3513,10 @@ local function Letters(text)
         if not line:match("^%s*%-%-") then keep[#keep + 1] = line end
     end
     local body = table.concat(keep, "\n")
-    if type(strlenutf8) == "function" then return strlenutf8(body) end
-    return select(2, body:gsub("[^\128-\191]", ""))
+    -- GSE writes one space after the conditions and after every ;
+    local more = select(2, body:gsub("%][^%s%[]", "")) + select(2, body:gsub(";%S", ""))
+    if type(strlenutf8) == "function" then return strlenutf8(body) + more end
+    return select(2, body:gsub("[^\128-\191]", "")) + more
 end
 -- the step as your client writes it: every spell ID in /cast, /castsequence, /use lines becomes its local name
 function Ronin.LocalText(macro)
@@ -3542,6 +3546,83 @@ local function Steps(node, out)
     table.sort(ks)
     for _, k in ipairs(ks) do Steps(node[k], out) end
     return out
+end
+-- 5.5: A STEP THAT FITS IN YOUR LANGUAGE (a player's report: 255 of 5,202 steps were too long in Italian). Before a Retail
+-- sequence goes to GSE, every version is measured in the client's language: first the key line gets shorter (one Alt spell,
+-- then no Ctrl), then a step that is still too long goes without its key line (the next press has it), and only then the
+-- least used spell line (the last one before the filler) is left out. The rotation stays the same. English: no change.
+do
+local function StepNodes(node, out)
+    if type(node) ~= "table" then return out end
+    if type(node.macro) == "string" then out[#out + 1] = node end
+    for _, v in ipairs(node) do StepNodes(v, out) end
+    return out
+end
+local function LocalLetters(text) return Letters(Ronin.LocalText(text)) end
+local KEYIDS
+local function KeyLinesOf(spec)
+    if KEYIDS and KEYIDS[spec] then return KEYIDS[spec] end
+    local K = Ronin.KEYLINES and Ronin.KEYLINES[spec]
+    if not K then return nil end
+    KEYIDS = KEYIDS or {}
+    local t = {}
+    for i, l in ipairs(K) do t[i] = type(Ronin.MacroToIDs) == "function" and Ronin.MacroToIDs(l) or l end
+    KEYIDS[spec] = t
+    return t
+end
+-- the line to leave out: the last spell line before the filler that is not a big cooldown, a key, a sequence or the pet
+local function Spare(lines)
+    local casts = {}
+    for i, l in ipairs(lines) do
+        if l:find("^/cast") and not l:find("%[mod:") then casts[#casts + 1] = i end
+    end
+    for k = #casts - 1, 2, -1 do
+        local l = lines[casts[k]]
+        if l:find("^/cast ") and not l:find("combat", 1, true) and not l:find("form", 1, true) and not l:find("pet", 1, true) then return casts[k] end
+    end
+    return nil
+end
+function Ronin.FitLocale(seq, limit)
+    limit = limit or 255
+    local M = type(seq) == "table" and type(seq.MetaData) == "table" and seq.MetaData or {}
+    local spec = Ronin.KEYLINES and Ronin.KEYLINES[M.Name] and M.Name or tonumber(M.SpecID)
+    local K = spec and KeyLinesOf(spec)
+    if not K or type(seq.Versions) ~= "table" then return 0, 0, 0 end
+    local keys, cut, spells = 0, 0, 0
+    for _, v in pairs(seq.Versions) do
+        local nodes, over = type(v) == "table" and StepNodes(v.Actions, {}) or {}, false
+        for _, a in ipairs(nodes) do if LocalLetters(a.macro) > limit then over = true break end end
+        if over then
+            local steps, at = {}, {}
+            for _, a in ipairs(nodes) do
+                for _, l in ipairs(K) do
+                    local x, y = a.macro:find(l, 1, true)
+                    if x and (a.macro:sub(y + 1, y + 1) == "\n" or y == #a.macro) then
+                        steps[#steps + 1] = { before = a.macro:sub(1, x - 1), after = a.macro:sub(y + 1) }
+                        at[#at + 1] = a
+                        break
+                    end
+                end
+            end
+            for i, l in ipairs(Ronin.FitKeys(steps, spec, limit, LocalLetters, K)) do
+                local t = steps[i].before .. l .. steps[i].after
+                if t ~= at[i].macro then at[i].macro = t; keys = keys + 1 end
+            end
+            for _, a in ipairs(nodes) do
+                while LocalLetters(a.macro) > limit do
+                    local lines, d = {}, nil
+                    for l in (a.macro .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = l end
+                    -- the rotation comes first: this one step goes without its key line (your next press has it)
+                    for i, l in ipairs(lines) do if l:find("%[mod:") and not l:find("castsequence", 1, true) then d = i break end end
+                    if not d then d = Spare(lines); if d then spells = spells + 1 end end
+                    if not d then break end
+                    table.remove(lines, d); a.macro = table.concat(lines, "\n"); cut = cut + 1
+                end
+            end
+        end
+    end
+    return keys, cut, spells
+end
 end
 -- 4.8.6 (Ron1n, 15 Dec 2026): the modifier keys of a macro, read from its OWN lines ([mod:shift] / [mod:ctrl] /
 -- [mod:alt] -> spell), so the tooltip can never disagree with what the macro does. Spells as IDs are shown in the
@@ -3615,6 +3696,7 @@ function Ronin.LocaleCheck(limit)
     table.sort(keys)
     for _, key in ipairs(keys) do
         local seq = Ronin.Sequences[key]
+        if type(seq) == "table" and Ronin.CopySeq then seq = Ronin.CopySeq(seq); pcall(Ronin.FitLocale, seq) end   -- as GSE gets it
         for _, v in ipairs(type(seq) == "table" and seq.Versions or {}) do
             if type(v) == "table" and not v.Auto then
                 for i, m in ipairs(Steps(v.Actions, {})) do

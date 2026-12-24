@@ -1,3 +1,27 @@
+RONIN - GSE SUITE 5.5.0 - 2026-12-24   (Retail pack 7.17.0, WoW: Forever pack 5.4.0)
+Retail, checked from A to Z: every macro, every key, every talent build. Press Update in /ronin.
+- NEW Ctrl key on Retail: your interrupt, like in WoW: Forever. Healers: dispel (friend under the mouse, otherwise you),
+  Restoration Shaman: Wind Shear. Warlock: your demon's spell. Demon Hunter DPS: Disrupt stays on Shift and is on Ctrl too.
+- FIX Alt key: in some builds Alt did nothing because the talent was not taken. Now Alt is a spell you really have. Druid:
+  Ursol's Vortex at your mouse. Death Knight: Asphyxiate or Death Grip. Hunter: Intimidation or Freezing Trap. Every key of
+  every macro is now checked against every talent build in /ronin before a release. Shift stays the same.
+- NEW trinkets: every DPS macro uses both trinkets together with your big cooldowns, only in combat. Nothing to set up.
+- NEW in your language: a macro step can hold 255 letters, and Italian, French, Spanish, German, Portuguese and Russian
+  spell names are longer. Ronin now measures every step in your language and fits it by itself. The rotation stays the same;
+  a full step only goes without Ctrl or without its key line, and your next press has it.
+- FIX Retribution Paladin (Delve, Beginner): the defensive did nothing, because Shield of Vengeance is no longer a spell you press.
+  Now it is Divine Protection, which also brings Shield of Vengeance when you have the talent. These versions also have a better
+  step order now: in the simulator about 10 to 35 % more damage and more casts.
+- Talents compared with what the best players of every spec use today, each build played with our macros in the simulator.
+  New builds where they were better: Fury (Mountain Thane), Affliction (Hellcaller), Destruction (Diabolist), Outlaw and
+  Subtlety (Trickster), and a small change for Restoration Druid (Keeper). All others are still the right ones: talents are
+  in /ronin, button Talents.
+- Affliction (Hellcaller), one target: a new step order for Mythic+, Delve and Beginner, about 1 to 5 % more damage in the
+  simulator and more casts at slow and fast presses. For the other changed builds today's order is still the best we found.
+- The simulator uses the newest game data, and new step orders are now tested with and without raid buffs.
+- Thank you to our Italian Balance Druid: the Alt key, the trinkets and the long steps all came from your second report.
+- New website: ron1n.cc has a page for every class, with your keys and the talent tree to copy.
+
 RONIN - GSE SUITE 5.4.2 - 2026-12-23   (Retail pack 7.16.0, WoW: Forever pack 5.4.0)
 Fixed thanks to two player reports from ron1n.cc. Retail only: press Update in /ronin.
 - FIX, Balance Druid: the macro stopped on Lunar / Solar Eclipse while Eclipse was already active. New step order.

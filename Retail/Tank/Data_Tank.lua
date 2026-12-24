@@ -1,5 +1,5 @@
 -- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
--- Ronin Retail V7.16.0 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.17.0 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -46,13 +46,91 @@ local function CastLine(e, nomod, gate)
     return "/cast [" .. table.concat(conds, ",") .. "]" .. e.spell
 end
 
+-- @@KEYS_BEGIN
+-- 5.5: the keys by specialization, written by tools/retail_keys.py: all choices, the same without Ctrl, only the
+-- last Alt spell (every build has it), without Ctrl. A version uses ONE Alt spell in all its steps; Ctrl is left out of a step that is full.
+Ronin.KEYLINES = {
+    [102] = { "/cast [mod:shift,@player]Regrowth;[mod:ctrl]Solar Beam;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth;[mod:ctrl]Solar Beam;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth" },
+    [103] = { "/cast [mod:shift,@player]Regrowth;[mod:ctrl]Skull Bash;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth;[mod:ctrl]Skull Bash;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@player]Regrowth" },
+    [104] = { "/cast [mod:shift]Frenzied Regeneration;[mod:ctrl]Skull Bash;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift]Frenzied Regeneration;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift]Frenzied Regeneration;[mod:ctrl]Skull Bash;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift]Frenzied Regeneration;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift]Frenzied Regeneration" },
+    [105] = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:ctrl,@mouseover,help][mod:ctrl,@player]Nature's Cure;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:ctrl,@mouseover,help][mod:ctrl,@player]Nature's Cure;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth;[mod:alt,@cursor]Ursol's Vortex", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Regrowth" },
+    [1480] = { "/cast [mod:shift][mod:ctrl]Disrupt;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Disrupt;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift][mod:ctrl]Disrupt;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Disrupt;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Disrupt" },
+    [250] = { "/cast [mod:shift]Death Strike;[mod:ctrl]Mind Freeze;[mod:alt,known:221562]Asphyxiate;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:alt,known:221562]Asphyxiate;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:ctrl]Mind Freeze;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike" },
+    [251] = { "/cast [mod:shift]Death Strike;[mod:ctrl]Mind Freeze;[mod:alt,known:221562]Asphyxiate;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:alt,known:221562]Asphyxiate;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:ctrl]Mind Freeze;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike" },
+    [252] = { "/cast [mod:shift]Death Strike;[mod:ctrl]Mind Freeze;[mod:alt,known:221562]Asphyxiate;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:alt,known:221562]Asphyxiate;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:ctrl]Mind Freeze;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike;[mod:alt]Death Grip", "/cast [mod:shift]Death Strike" },
+    [253] = { "/cast [mod:shift]Exhilaration;[mod:ctrl]Counter Shot;[mod:alt,known:19577]Intimidation;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration;[mod:alt,known:19577]Intimidation;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration;[mod:ctrl]Counter Shot;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration" },
+    [254] = { "/cast [mod:shift]Exhilaration;[mod:ctrl]Counter Shot;[mod:alt,@cursor]Binding Shot", "/cast [mod:shift]Exhilaration;[mod:alt,@cursor]Binding Shot", "/cast [mod:shift]Exhilaration;[mod:ctrl]Counter Shot;[mod:alt,@cursor]Binding Shot", "/cast [mod:shift]Exhilaration;[mod:alt,@cursor]Binding Shot", "/cast [mod:shift]Exhilaration" },
+    [255] = { "/cast [mod:shift]Exhilaration;[mod:ctrl]Muzzle;[mod:alt,known:19577]Intimidation;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration;[mod:alt,known:19577]Intimidation;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration;[mod:ctrl]Muzzle;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration;[mod:alt,@cursor]Freezing Trap", "/cast [mod:shift]Exhilaration" },
+    [259] = { "/cast [mod:shift]Crimson Vial;[mod:ctrl]Kick;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:ctrl]Kick;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial" },
+    [260] = { "/cast [mod:shift]Crimson Vial;[mod:ctrl]Kick;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:ctrl]Kick;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial" },
+    [261] = { "/cast [mod:shift]Crimson Vial;[mod:ctrl]Kick;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:ctrl]Kick;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial;[mod:alt]Kidney Shot", "/cast [mod:shift]Crimson Vial" },
+    [262] = { "/cast [mod:shift,@player]Healing Surge;[mod:ctrl]Wind Shear;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge;[mod:ctrl]Wind Shear;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge" },
+    [263] = { "/cast [mod:shift,@player]Healing Surge;[mod:ctrl]Wind Shear;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge;[mod:ctrl]Wind Shear;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge;[mod:alt,@cursor]Capacitor Totem", "/cast [mod:shift,@player]Healing Surge" },
+    [264] = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave;[mod:ctrl]Wind Shear;[mod:alt,known:192058,@cursor]Capacitor Totem;[mod:alt,@cursor]Earthbind Totem", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave;[mod:alt,known:192058,@cursor]Capacitor Totem;[mod:alt,@cursor]Earthbind Totem", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave;[mod:ctrl]Wind Shear;[mod:alt,@cursor]Earthbind Totem", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave;[mod:alt,@cursor]Earthbind Totem", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Healing Wave" },
+    [265] = { "/cast [mod:shift]Drain Life;[mod:ctrl]Command Demon;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life;[mod:ctrl]Command Demon;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life" },
+    [266] = { "/cast [mod:shift]Drain Life;[mod:ctrl]Command Demon;[mod:alt,@cursor]Shadowfury", "/cast [mod:shift]Drain Life;[mod:alt,@cursor]Shadowfury", "/cast [mod:shift]Drain Life;[mod:ctrl]Command Demon;[mod:alt,@cursor]Shadowfury", "/cast [mod:shift]Drain Life;[mod:alt,@cursor]Shadowfury", "/cast [mod:shift]Drain Life" },
+    [267] = { "/cast [mod:shift]Drain Life;[mod:ctrl]Command Demon;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life;[mod:ctrl]Command Demon;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life;[mod:alt]Mortal Coil", "/cast [mod:shift]Drain Life" },
+    [268] = { "/cast [mod:shift,@player]Vivify;[mod:ctrl]Spear Hand Strike;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify;[mod:ctrl]Spear Hand Strike;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify" },
+    [269] = { "/cast [mod:shift,@player]Vivify;[mod:ctrl]Spear Hand Strike;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify;[mod:ctrl]Spear Hand Strike;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify;[mod:alt]Leg Sweep", "/cast [mod:shift,@player]Vivify" },
+    [270] = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Vivify;[mod:ctrl,@mouseover,help][mod:ctrl,@player]Detox;[mod:alt]Leg Sweep", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Vivify;[mod:alt]Leg Sweep", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Vivify;[mod:ctrl,@mouseover,help][mod:ctrl,@player]Detox;[mod:alt]Leg Sweep", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Vivify;[mod:alt]Leg Sweep", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Vivify" },
+    [577] = { "/cast [mod:shift][mod:ctrl]Disrupt;[mod:alt]Chaos Nova", "/cast [mod:shift]Disrupt;[mod:alt]Chaos Nova", "/cast [mod:shift][mod:ctrl]Disrupt;[mod:alt]Chaos Nova", "/cast [mod:shift]Disrupt;[mod:alt]Chaos Nova", "/cast [mod:shift]Disrupt" },
+    [581] = { "/cast [mod:shift]Soul Cleave;[mod:ctrl]Disrupt;[mod:alt,known:179057]Chaos Nova;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Soul Cleave;[mod:alt,known:179057]Chaos Nova;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Soul Cleave;[mod:ctrl]Disrupt;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Soul Cleave;[mod:alt,@cursor]Sigil of Misery", "/cast [mod:shift]Soul Cleave" },
+    [62] = { "/cast [mod:shift,@player]Prismatic Barrier;[mod:ctrl]Counterspell;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Prismatic Barrier;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Prismatic Barrier;[mod:ctrl]Counterspell;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Prismatic Barrier;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Prismatic Barrier" },
+    [63] = { "/cast [mod:shift,@player]Blazing Barrier;[mod:ctrl]Counterspell;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Blazing Barrier;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Blazing Barrier;[mod:ctrl]Counterspell;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Blazing Barrier;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Blazing Barrier" },
+    [64] = { "/cast [mod:shift,@player]Ice Barrier;[mod:ctrl]Counterspell;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Ice Barrier;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Ice Barrier;[mod:ctrl]Counterspell;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Ice Barrier;[mod:alt]Frost Nova", "/cast [mod:shift,@player]Ice Barrier" },
+    [65] = { "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light;[mod:ctrl,@mouseover,help][mod:ctrl,@player]Cleanse;[mod:alt]Hammer of Justice", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light;[mod:alt]Hammer of Justice", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light;[mod:ctrl,@mouseover,help][mod:ctrl,@player]Cleanse;[mod:alt]Hammer of Justice", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light;[mod:alt]Hammer of Justice", "/cast [mod:shift,@mouseover,help][mod:shift,@player]Flash of Light" },
+    [66] = { "/cast [mod:shift,@player]Word of Glory;[mod:ctrl]Rebuke;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory;[mod:ctrl]Rebuke;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory" },
+    [70] = { "/cast [mod:shift,@player]Word of Glory;[mod:ctrl]Rebuke;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory;[mod:ctrl]Rebuke;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory;[mod:alt]Hammer of Justice", "/cast [mod:shift,@player]Word of Glory" },
+    [71] = { "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory" },
+    [72] = { "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory;[mod:alt]Storm Bolt", "/cast [mod:shift]Impending Victory" },
+    [73] = { "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt,known:46968]Shockwave;[mod:alt]Taunt", "/cast [mod:shift]Impending Victory;[mod:alt,known:46968]Shockwave;[mod:alt]Taunt", "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Taunt", "/cast [mod:shift]Impending Victory;[mod:alt]Taunt", "/cast [mod:shift]Impending Victory" },
+    ["RoninDPS_Fury_Thane"] = { "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory" },
+    ["RoninDPS_Fury_Thane_AoE"] = { "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory;[mod:ctrl]Pummel;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory;[mod:alt]Shockwave", "/cast [mod:shift]Impending Victory" },
+}
+-- GSE writes one space after the conditions and after every ; : count the text as GSE does
+function Ronin.GSELen(text)
+    return #text + select(2, text:gsub("%][^%s%[]", "")) + select(2, text:gsub(";%S", ""))
+end
+-- steps = { { before = text, after = text }, ... }; returns the key line of every step
+function Ronin.FitKeys(steps, specID, limit, letters, K)
+    local out = {}
+    K = K or Ronin.KEYLINES[specID]
+    letters = letters or Ronin.GSELen
+    local first = 1
+    for _, s in ipairs(steps) do
+        s.n = letters(s.before .. s.after)
+        if s.n + letters(K[2]) > limit then first = 3 end
+    end
+    for i, s in ipairs(steps) do   -- Ctrl first, then Alt is left out of a step that is full
+        out[i] = (s.n + letters(K[first]) <= limit) and K[first] or (s.n + letters(K[first + 1]) <= limit) and K[first + 1] or K[5]
+    end
+    return out
+end
+function Ronin.KeyedLoop(loop, specID, trinkets)   -- "@KEYS" = the place of the key line
+    local steps = {}
+    for i, a in ipairs(loop) do
+        local x, y = a.macro:find("@KEYS", 1, true)
+        steps[i] = { before = a.macro:sub(1, x - 1), after = a.macro:sub(y + 1) }
+    end
+    -- 5.5: both trinkets with the big cooldowns, in the step tools/retail_trinkets.py chose (DPS only)
+    for slot = 14, 13, -1 do
+        local t = trinkets and steps[trinkets[slot - 12]]
+        if t then
+            local c = t.after:find("nochanneling", 1, true) and "combat,nochanneling" or "combat"
+            t.after = "\n/use [" .. c .. "]" .. slot .. t.after
+        end
+    end
+    for i, l in ipairs(Ronin.FitKeys(steps, specID, 250)) do loop[i].macro = steps[i].before .. l .. steps[i].after end
+    return { loop }
+end
+-- @@KEYS_END
 local function BuildMacro(ctx, spec, tier, list)
     local lines = {}
     if tier == 1 then
         lines[#lines + 1] = ctx == "raid" and "/targetenemy [noexists]" or "/targetenemy [noharm][dead]"
         for _, p in ipairs(spec.pre or {}) do lines[#lines + 1] = p end
     end
-    for _, u in ipairs(spec.util) do lines[#lines + 1] = u end
+    lines[#lines + 1] = "@KEYS"   -- 5.5: the key line comes from tools/retail_keys.py, by specialization
     if spec.stop ~= false then lines[#lines + 1] = spec.stop or "/stopmacro [mod]" end
 
     local hasFiller = false
@@ -72,7 +150,7 @@ local function BuildActions(ctx, spec, tiers)
     for i, list in ipairs(tiers) do
         loop[i] = { Type = "Action", type = "macro", macro = BuildMacro(ctx, spec, i, list) }
     end
-    return { loop }
+    return Ronin.KeyedLoop(loop, Ronin.KEYSPEC)
 end
 
 -- Mythic+: the step that holds the big cooldowns (2+ entries with the "c" flag) moves to step 2,
@@ -102,23 +180,25 @@ end
 
 -- @@NOTES_BEGIN
 local NOTES = {
-    RoninPaladin_Lightsmith = "Protection Paladin, Lightsmith. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Alt = Hammer of Justice; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninPaladin_Templar = "Protection Paladin, Templar. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Alt = Hammer of Justice; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninBrewmaster_Harmony = "Brewmaster Monk, Master of Harmony. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify, Alt = Leg Sweep; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninBrewmaster_ShadoPan = "Brewmaster Monk, Shado-Pan. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify, Alt = Leg Sweep; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDruid_Elune = "Guardian Druid, Elune's Chosen (Lunar Beam, Red Moon). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Frenzied Regeneration, Alt = Mighty Bash; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDruid_Claw = "Guardian Druid, Druid of the Claw (Ravage). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Frenzied Regeneration, Alt = Mighty Bash; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninWarrior_Thane = "Protection Warrior, Mountain Thane (Thunder Blast). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Impending Victory, Alt = Shockwave; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninWarrior_Colossus = "Protection Warrior, Colossus (Demolish). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Impending Victory, Alt = Shockwave; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDH_Vengeance_Aldrachi = "Vengeance Demon Hunter, Aldrachi Reaver (Reaver's Glaive). Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Soul Cleave, Alt = Chaos Nova; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDH_Vengeance_Annihil = "Vengeance Demon Hunter, Annihilator. Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Soul Cleave, Alt = Chaos Nova; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDK_Blood_Deathbringer = "Blood Death Knight, Deathbringer (Reaper's Mark). Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Death Strike, Alt = Asphyxiate; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDK_Blood_Sanlayn = "Blood Death Knight, San'layn. Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Death Strike, Alt = Asphyxiate; put your interrupt on its own key. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninPaladin_Lightsmith = "Protection Paladin, Lightsmith. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninPaladin_Templar = "Protection Paladin, Templar. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninBrewmaster_Harmony = "Brewmaster Monk, Master of Harmony. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify, Ctrl = Spear Hand Strike, Alt = Leg Sweep. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninBrewmaster_ShadoPan = "Brewmaster Monk, Shado-Pan. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify, Ctrl = Spear Hand Strike, Alt = Leg Sweep. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninDruid_Elune = "Guardian Druid, Elune's Chosen (Lunar Beam, Red Moon). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Frenzied Regeneration, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninDruid_Claw = "Guardian Druid, Druid of the Claw (Ravage). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Frenzied Regeneration, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninWarrior_Thane = "Protection Warrior, Mountain Thane (Thunder Blast). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninWarrior_Colossus = "Protection Warrior, Colossus (Demolish). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninDH_Vengeance_Aldrachi = "Vengeance Demon Hunter, Aldrachi Reaver (Reaver's Glaive). Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Soul Cleave, Ctrl = Disrupt, Alt = Chaos Nova. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninDH_Vengeance_Annihil = "Vengeance Demon Hunter, Annihilator. Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Soul Cleave, Ctrl = Disrupt, Alt = Chaos Nova. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninDK_Blood_Deathbringer = "Blood Death Knight, Deathbringer (Reaper's Mark). Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninDK_Blood_Sanlayn = "Blood Death Knight, San'layn. Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
 }
 -- @@NOTES_END
 
 -- Seq(name, specID, spec, mythic, raid [, delve])  -- each = { tierA, tierB, tierC }
+local SPEC_OF = {}
 local function Seq(name, specID, spec, mythic, raid, delve, allin, def)
+    Ronin.KEYSPEC = specID; SPEC_OF[name] = specID
     local seq = {
         MetaData = {
             Name = name, Author = "Ronin", SpecID = specID, Default = 1,
@@ -441,5 +521,6 @@ local LEVELING = {
 local BREW_DEF = DEF_BREW
 for name, x in pairs(LEVELING) do
     local list = x[3] and Beginner(x[2], x[3]) or Beginner(x[2], BREW_DEF)
+    Ronin.KEYSPEC = SPEC_OF[name]
     Ronin.RetailSequences[name].Versions[5] = { Label = "Leveling", Actions = BuildActions("group", x[1], list), InbuiltVariables = { Combat = true } }
 end
