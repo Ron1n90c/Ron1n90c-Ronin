@@ -1,3 +1,15 @@
+RONIN - GSE SUITE 5.7.1 - 2026-12-27   (Retail pack 7.19.0, WoW: Forever pack 5.6.0)
+A small release with one big wish: please play with the Ronin Client. Your macros are the same as in 5.7.0, you do not need to install them again.
+- NEW on the start page of /ronin: the button "Best experience with Ronin Client". One click and you can copy the link.
+- PLEASE USE THE RONIN CLIENT: ron1n.cc/client.html. It is a small free program for Windows and Linux. You play, you close WoW, and your
+  fights and your /ronin report come to us by themselves. It sends nothing before you say yes, it removes every name, and it reads
+  nothing while you play.
+- Why it matters: a simulator knows a lot, but it does not know your fight. The fights of players show us what we have to repair next, and
+  the repair is for everyone. Thank you to everyone who has it already, you are a big part of Ronin.
+- What you get: you see how you played, every fight with your spells, and a small message tells you when we answer your report.
+- STILL OPEN, Retribution Paladin: "Judgment: spell not learned" is not solved yet. A player still sees it in 5.7.0. We are working on it, and
+  a fight with Avenging Wrath, sent with the Ronin Client, helps us most.
+
 RONIN - GSE SUITE 5.7.0 - 2026-12-27   (Retail pack 7.19.0, WoW: Forever pack 5.6.0)
 Checked from top to bottom and rebuilt almost from zero. Please press Update in /ronin.
 - A BIG STEP. Ronin got new rules, and every macro went through them again: guides first, core spells first, then the good extras. The

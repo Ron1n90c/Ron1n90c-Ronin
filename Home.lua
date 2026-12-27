@@ -664,6 +664,10 @@ function Ronin.BuildHome(inner)
         if p:IsShown() then p:Hide() else p:Show() end
     end
     page.news = box:CreateFontString(nil, "OVERLAY", SMALL); page.news:SetPoint("BOTTOMLEFT", 0, 16)
+    -- Ron1n, 27 Dec 2026: one quiet button for the Ronin Client, only here in our own window: no chat line, no pop-up
+    local cl = K.MakeButton(box, "Best experience with Ronin Client", 292, 36, false); cl:SetPoint("BOTTOMRIGHT", 0, 4); cl.label:SetFontObject(TXT); cl.label:ClearAllPoints(); cl.label:SetPoint("LEFT", 44, 0); cl.label:SetTextColor(0.94, 0.73, 0.36)
+    local ci = cl:CreateTexture(nil, "ARTWORK"); ci:SetTexture(K.MEDIA .. "H_rep.tga"); ci:SetSize(20, 20); ci:SetPoint("LEFT", 14, 0); ci:SetVertexColor(0.94, 0.73, 0.36, 1); page.client = cl
+    cl:SetScript("OnClick", function() Ronin.ShowCopy("Ronin Client", "Free, for Windows and Linux. It sends your fights after you play, without names, and tells you when we answer. Ctrl+C copies the link.", "https://ron1n.cc/client.html") end)
 
     function page.RowClick(r)
         if r.act == "add" then

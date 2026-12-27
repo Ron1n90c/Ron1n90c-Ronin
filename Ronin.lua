@@ -29,7 +29,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.7.0"
+local ADDON_VERSION = "5.7.1"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -3406,13 +3406,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.7.0", headline = "Rebuilt almost from zero", feedback = "Please install the Ronin Client: ron1n.cc/client.html. It helps every player.", items = {
-    { "Ronin Client", "Free for Windows and Linux: your fights build better macros" },
-    { "New rules, new order", "Every macro checked again, core spells first" },
-    { "Better simulator", "It learned from your combat logs" },
-    { "New /ronin window", "One start page, your keys, three skins" },
-    { "Alt does nothing?", "Options, Combat: set Self Cast Key to None" },
-    { "New website", "ron1n.cc: one look, Your reports, reviews" }
+Ronin.NEWS = { version = "5.7.1", headline = "A small release, one big wish", feedback = "Please install the Ronin Client: ron1n.cc/client.html. Your next fight can repair a macro for everyone. Thank you!", items = {
+    { "Please use the Ronin Client", "Free, for Windows and Linux. It makes your macros better" },
+    { "You play, it does the rest", "Your fights go to Ronin after you close WoW, without names" },
+    { "We answer you", "A small message tells you when your report has an answer" },
+    { "See how you played", "Every fight with your spells, right after your session" },
+    { "So light", "You will not notice it, and it reads nothing while you play" },
+    { "New button on Home", "One click and you have the link. Your macros stay as they are" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
