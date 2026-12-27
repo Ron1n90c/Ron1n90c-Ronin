@@ -11,7 +11,7 @@ local addonName, Ronin = ...
 -- WoW loads SavedVariables AFTER this file runs, so DB is bound to RoninDB on ADDON_LOADED.
 local DB = {}
 do
-    local f = CreateFrame("Frame")
+    local f = Ronin.CF("Frame")
     f:RegisterEvent("ADDON_LOADED")
     f:SetScript("OnEvent", function(self, event, name)
         if name ~= addonName then return end
@@ -24,11 +24,12 @@ do
             end
         end
         DB = RoninDB
+        if Ronin.Skins then Ronin.Skins.Apply(DB.skin or "ronin") end
         self:UnregisterEvent("ADDON_LOADED")
     end)
 end
 
-local ADDON_VERSION = "5.6.1"
+local ADDON_VERSION = "5.7.0"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -51,7 +52,7 @@ local F_BOLD = USE_RONIN_FONT and (FONT_DIR .. "Poppins-Bold.ttf") or GAME_FONT
 local F_MED  = USE_RONIN_FONT and (FONT_DIR .. "Poppins-Medium.ttf") or GAME_FONT
 local function RoninFont(name, file, size, r, g, b)
     if type(CreateFont) ~= "function" then return "GameFontNormal" end
-    local fo = _G[name] or CreateFont(name)
+    local fo = Ronin.SkinFont(_G[name] or CreateFont(name))
     fo:SetFont(file, size, "")
     if r then fo:SetTextColor(r, g, b) end
     return name
@@ -76,9 +77,7 @@ local C = {
 
 local LINKS = {
     { "CurseForge", "https://www.curseforge.com/wow/addons/ronin" },
-    { "Ko-fi",   "https://ko-fi.com/ron1n90c" },
     { "Website", "https://ron1n.cc" },
-    { "Patreon", "https://www.patreon.com/RON1N90C" },
 }
 
 local THANKS = "|cfff0bb5cHi, I'm Ron1n. Thank you for playing Ronin!|r\n"
@@ -89,7 +88,7 @@ local THANKS = "|cfff0bb5cHi, I'm Ron1n. Thank you for playing Ronin!|r\n"
     .. "cooldowns, rage, energy and mana, so it feels smooth and natural when you press it.\n"
     .. "Mechanics and positioning stay yours, and that is where you shine.\n\n"
     .. "|cfff0bb5cAlways free, for everyone.|r\n"
-    .. "No paywall, no locked macros. If Ronin helps you, share it with your friends. A coffee is a thank-you, never a must.\n\n"
+    .. "No paywall, no locked macros. If Ronin helps you, share it with your friends.\n\n"
     .. "|cff45b1ffP.S.|r In real life I work as a nurse in a hospital operating room. Helping people is simply part of who I am."
 
 local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
@@ -97,9 +96,9 @@ local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
     .. "|cfff0bb5cCtrl|r  interrupt (healers: dispel)\n"
     .. "|cfff0bb5cAlt|r  crowd control\n"
     .. "DPS and Heal: every spec also has a separate AoE macro.\n"
-    .. "Versions: Mythic+ = cooldowns at the pull, Raid = keeps your target (Heal: big cooldowns are yours), Delve = solo + one defensive, Beginner = one defensive + calmer cooldowns, Leveling = basic spells.\n"
+    .. "Versions: Mythic+ = cooldowns at the pull, Raid = keeps your target (Heal: big cooldowns are yours), Delve = solo + one defensive.\n"
     .. "Heal: hover a frame and hold the key, it heals the friend under your mouse, otherwise you. Emergency cooldowns stay in your hands.\n"
-    .. "Leveling: every macro has a |cfff0bb5cLeveling|r version for the way to 90 (pick it in GSE).\n\n"
+    .. "The macros are made for max level.\n\n"
     .. "Hold the button: the Priority list picks the spell."
 local KEYS_FOREVER = "|cff45b1ffYour keys (WoW: Forever)|r\n"
     .. "|cfff0bb5cShift|r  heal (Rogue: opener from Stealth)\n"
@@ -109,7 +108,7 @@ local KEYS_FOREVER = "|cff45b1ffYour keys (WoW: Forever)|r\n"
     .. "|cfff0bb5cPvP|r  its own macro for every damage spec: bind it to a third key, for battlegrounds and duels.\n"
     .. "Tank and DPS for every class, Heal for Paladin, Druid, Shaman and Priest (hover a frame and hold the key, it heals the friend under your mouse, otherwise you). "
     .. "Every macro plays |cfff0bb5cAll levels (auto)|r: GSE switches to the steps of your level by itself, out of combat "
-    .. "(level 10 and 40, new stances and forms). The level versions 1-10, 10-40, 40-60 stay in GSE if you want to pick one."
+    .. "(level 10 and 40, new stances and forms). One version, from level 1 to 60."
 local BLESS = "|cfff0bb5cFrom one tank to another:|r\nmay Azeroth watch over you, may your cooldowns be ready\nand may every pull end with the whole group standing.\n\n"
 local THANKS_BY = {
     retail  = BLESS .. KEYS_RETAIL,
@@ -133,7 +132,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.18.1",
+        key = "retail", world = "retail", name = "Retail", version = "7.19.0",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -148,15 +147,15 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.5.0",
+        key = "forever", world = "forever", name = "Forever", version = "5.6.0",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
         art = "infinity",
         groups = {
-            { name = "Protection Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninForever_Warrior", "RoninForever_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
-            { name = "Protection Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninForever_Paladin", "RoninForever_Paladin_AoE" }, icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
-            { name = "Feral Druid (Bear)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninForever_Druid", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Racial_BearForm" },
+            { name = "Protection Warrior", color = "|cffc69b6d", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Warrior", "RoninForever_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
+            { name = "Protection Paladin", color = "|cfff48cba", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Paladin", "RoninForever_Paladin_AoE" }, icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
+            { name = "Feral Druid (Bear)", color = "|cffff7c0a", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Druid", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Racial_BearForm" },
         },
     },
 }
@@ -205,34 +204,34 @@ SubPack(PACKS.retail, "heal", "Heal", Ronin.RetailHealSequences, {
             { name = "Restoration Shaman", color = "|cff0070dd", sub = "Farseer  |  Totemic  (+ AoE, + Damage)", seqs = { "RoninHeal_RShaman_Farseer", "RoninHeal_RSham_Far_AoE", "RoninHeal_RShaman_Totemic", "RoninHeal_RSham_Tot_AoE", "RoninHeal_RShaman_Damage" }, specID = 264 },
 })
 SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
-            { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE in Bear)", seqs = { "RoninFDPS_Druid_Cat", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
-            { name = "Balance Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Druid_Balance", "RoninFDPS_Druid_Balance_AoE" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
-            { name = "Beast Mastery Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter", "RoninFDPS_Hunter_AoE" }, icon = "Interface\\Icons\\Ability_Hunter_BeastTaming" },
-            { name = "Marksmanship Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter_MM", "RoninFDPS_Hunter_MM_AoE" }, icon = "Interface\\Icons\\Ability_Marksmanship" },
-            { name = "Survival Hunter", color = "|cffaad372", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Hunter_Surv", "RoninFDPS_Hunter_Surv_AoE" }, icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike" },
-            { name = "Arcane Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Arcane", "RoninFDPS_Mage_Arcane_AoE" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
-            { name = "Fire Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
-            { name = "Frost Mage", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
-            { name = "Mage Wand (any tree)", color = "|cff3fc7eb", sub = "Level 1-10  |  10-40  |  40-60  (leveling, saves mana)", seqs = { "RoninFDPS_Mage_Wand" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
-            { name = "Retribution Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
-            { name = "Shockadin Paladin", color = "|cfff48cba", sub = "All In  |  Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Shock", "RoninFDPS_Paladin_Shock_AoE" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
-            { name = "Priest (Damage)", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
-            { name = "Assassination Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Assassin" }, icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
-            { name = "Combat Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Combat" }, icon = "Interface\\Icons\\Ability_BackStab" },
-            { name = "Subtlety Rogue", color = "|cfffff468", sub = "Level 1-10  |  10-40  |  40-60", seqs = { "RoninFDPS_Rogue_Subtlety" }, icon = "Interface\\Icons\\Ability_Stealth" },
-            { name = "Enhancement Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Enh", "RoninFDPS_Shaman_Enh_AoE" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
-            { name = "Elemental Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Ele", "RoninFDPS_Shaman_Ele_AoE" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
-            { name = "Affliction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE, + Wand)", seqs = { "RoninFDPS_Warlock_Aff", "RoninFDPS_Warlock_Aff_AoE", "RoninFDPS_Warlock_Aff_Wand" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
-            { name = "Demonology Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE, + Wand)", seqs = { "RoninFDPS_Warlock_Demo", "RoninFDPS_Warlock_Demo_AoE", "RoninFDPS_Warlock_Demo_Wand" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
-            { name = "Destruction Warlock", color = "|cff8788ee", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Destro", "RoninFDPS_Warlock_Destro_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
-            { name = "Arms Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior", "RoninFDPS_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_OffensiveStance" },
-            { name = "Fury Warrior", color = "|cffc69b6d", sub = "Level 1-10  |  10-40  |  40-60  (+ AoE)", seqs = { "RoninFDPS_Warrior_Fury", "RoninFDPS_Warrior_Fury_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
+            { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "All levels, 1 to 60  (+ AoE in Bear)", seqs = { "RoninFDPS_Druid_Cat", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
+            { name = "Balance Druid", color = "|cffff7c0a", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Druid_Balance", "RoninFDPS_Druid_Balance_AoE" }, icon = "Interface\\Icons\\Spell_Nature_StarFall" },
+            { name = "Beast Mastery Hunter", color = "|cffaad372", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Hunter", "RoninFDPS_Hunter_AoE" }, icon = "Interface\\Icons\\Ability_Hunter_BeastTaming" },
+            { name = "Marksmanship Hunter", color = "|cffaad372", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Hunter_MM", "RoninFDPS_Hunter_MM_AoE" }, icon = "Interface\\Icons\\Ability_Marksmanship" },
+            { name = "Survival Hunter", color = "|cffaad372", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Hunter_Surv", "RoninFDPS_Hunter_Surv_AoE" }, icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike" },
+            { name = "Arcane Mage", color = "|cff3fc7eb", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Mage_Arcane", "RoninFDPS_Mage_Arcane_AoE" }, icon = "Interface\\Icons\\Spell_Holy_MagicalSentry" },
+            { name = "Fire Mage", color = "|cff3fc7eb", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Mage_Fire", "RoninFDPS_Mage_Fire_AoE" }, icon = "Interface\\Icons\\Spell_Fire_FlameBolt" },
+            { name = "Frost Mage", color = "|cff3fc7eb", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Mage_Frost", "RoninFDPS_Mage_Frost_AoE" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
+            { name = "Mage Wand (any tree)", color = "|cff3fc7eb", sub = "All levels, 1 to 60  (leveling, saves mana)", seqs = { "RoninFDPS_Mage_Wand" }, icon = "Interface\\Icons\\Spell_Frost_FrostBolt02" },
+            { name = "Retribution Paladin", color = "|cfff48cba", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Ret", "RoninFDPS_Paladin_Ret_AoE" }, icon = "Interface\\Icons\\Spell_Holy_AuraOfLight" },
+            { name = "Shockadin Paladin", color = "|cfff48cba", sub = "All In  |  All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Paladin_Shock", "RoninFDPS_Paladin_Shock_AoE" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
+            { name = "Priest (Damage)", color = "|cffffffff", sub = "All levels, 1 to 60", seqs = { "RoninFDPS_Priest" }, icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain" },
+            { name = "Assassination Rogue", color = "|cfffff468", sub = "All levels, 1 to 60", seqs = { "RoninFDPS_Rogue_Assassin" }, icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
+            { name = "Combat Rogue", color = "|cfffff468", sub = "All levels, 1 to 60", seqs = { "RoninFDPS_Rogue_Combat" }, icon = "Interface\\Icons\\Ability_BackStab" },
+            { name = "Subtlety Rogue", color = "|cfffff468", sub = "All levels, 1 to 60", seqs = { "RoninFDPS_Rogue_Subtlety" }, icon = "Interface\\Icons\\Ability_Stealth" },
+            { name = "Enhancement Shaman", color = "|cff0070dd", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Enh", "RoninFDPS_Shaman_Enh_AoE" }, icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
+            { name = "Elemental Shaman", color = "|cff0070dd", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Shaman_Ele", "RoninFDPS_Shaman_Ele_AoE" }, icon = "Interface\\Icons\\Spell_Nature_Lightning" },
+            { name = "Affliction Warlock", color = "|cff8788ee", sub = "All levels, 1 to 60  (+ AoE, + Wand)", seqs = { "RoninFDPS_Warlock_Aff", "RoninFDPS_Warlock_Aff_AoE", "RoninFDPS_Warlock_Aff_Wand" }, icon = "Interface\\Icons\\Spell_Shadow_DeathCoil" },
+            { name = "Demonology Warlock", color = "|cff8788ee", sub = "All levels, 1 to 60  (+ AoE, + Wand)", seqs = { "RoninFDPS_Warlock_Demo", "RoninFDPS_Warlock_Demo_AoE", "RoninFDPS_Warlock_Demo_Wand" }, icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis" },
+            { name = "Destruction Warlock", color = "|cff8788ee", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Warlock_Destro", "RoninFDPS_Warlock_Destro_AoE" }, icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
+            { name = "Arms Warrior", color = "|cffc69b6d", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Warrior", "RoninFDPS_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_OffensiveStance" },
+            { name = "Fury Warrior", color = "|cffc69b6d", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninFDPS_Warrior_Fury", "RoninFDPS_Warrior_Fury_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
 })
 SubPack(PACKS.forever, "heal", "Heal", Ronin.ForeverHealSequences, {
-            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Druid", "RoninFHeal_Druid_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
-            { name = "Holy Paladin", color = "|cfff48cba", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Paladin", "RoninFHeal_Paladin_Damage" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
-            { name = "Holy / Discipline Priest", color = "|cffffffff", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
-            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Level 1-10  |  10-40  |  40-60  (+ Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
+            { name = "Restoration Druid", color = "|cffff7c0a", sub = "All levels, 1 to 60  (+ Damage)", seqs = { "RoninFHeal_Druid", "RoninFHeal_Druid_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
+            { name = "Holy Paladin", color = "|cfff48cba", sub = "All levels, 1 to 60  (+ Damage)", seqs = { "RoninFHeal_Paladin", "RoninFHeal_Paladin_Damage" }, icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
+            { name = "Holy / Discipline Priest", color = "|cffffffff", sub = "All levels, 1 to 60  (+ Damage)", seqs = { "RoninFHeal_Priest", "RoninFHeal_Priest_Damage" }, icon = "Interface\\Icons\\Spell_Holy_FlashHeal" },
+            { name = "Restoration Shaman", color = "|cff0070dd", sub = "All levels, 1 to 60  (+ Damage)", seqs = { "RoninFHeal_Shaman", "RoninFHeal_Shaman_Damage" }, icon = "Interface\\Icons\\Spell_Nature_HealingWaveGreater" },
 })
 SubPack(PACKS.forever, "pvp", "PvP", Ronin.ForeverPvPSequences, {   -- 5.6: one PvP macro per damage spec
             { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "PvP, level 10-60  |  first version", seqs = { "RoninFPVP_Druid_Cat" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
@@ -270,6 +269,7 @@ end
 if type(Ronin.ApplyLayouts) == "function" then Ronin.ApplyLayouts(Ronin.Sequences) end   -- 4.7.1: GSE structure per version
 if type(Ronin.RetailToIDs) == "function" then Ronin.RetailToIDs(Ronin.Sequences) end   -- 4.5.1: every client language
 if type(Ronin.AddAutoVersions) == "function" then Ronin.AddAutoVersions(Ronin.Sequences) end
+if type(Ronin.TrimVersions) == "function" then Ronin.TrimVersions(Ronin.Sequences) end   -- 5.7: one version on WoW: Forever, three on Retail
 
 -- ---------------------------------------------------------------------------
 -- Finding what GSE already has (GSE changed how it stores sequences, so every
@@ -886,6 +886,7 @@ function Ronin.Sheen(f)
     t:SetTexture(MEDIA .. "Sheen.tga")
     t:SetPoint("TOPLEFT", 1, -1)
     t:SetPoint("BOTTOMRIGHT", -1, 1)
+    Ronin.Skins.Hand(function(bright) t:SetAlpha(bright and 0.35 or 1) end)
     return t
 end
 function Ronin.Fights(f, alpha)
@@ -898,7 +899,7 @@ function Ronin.Fights(f, alpha)
 end
 
 local function MakeButton(parent, text, w, h, primary)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    local b = Ronin.CF("Button", nil, parent, "BackdropTemplate")
     b:SetSize(w, h)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     local base  = primary and { 0.94, 0.73, 0.36, 1 } or { 0.08, 0.13, 0.26, 1 }
@@ -953,6 +954,8 @@ local function MakeArt(parent, pack, layer)
         t:SetTexture(MEDIA .. "Infinity.tga")
         t.ratio = 2
     end
+    local night = parent:CreateTexture(nil, "BORDER"); night:SetTexture(WHITE); night:SetVertexColor(0.03, 0.05, 0.11, 1); night:SetAllPoints(t)   -- light needs a night behind it
+    Ronin.Skins.Hand(function(bright) night:SetShown(bright and true or false) end)
     return t
 end
 
@@ -1043,7 +1046,9 @@ local function ShowPage(name)
     local p = UI.pages[name]
     if not p then return end
     p:Show()
+    if Ronin.SideMark then Ronin.SideMark(name) end
     PlayGroup(p.fade)
+    if p.Refresh then p.Refresh() end
     if p.pack then
         if p.SetScroll then p.scrollPos = 0; p.SetScroll(0) end
         DB.last = p.pack.key
@@ -1072,7 +1077,7 @@ local SPARKS = {
 }
 
 local function BuildLogo(parent)
-    local box = CreateFrame("Frame", nil, parent)
+    local box = Ronin.CF("Frame", nil, parent)
     box:SetSize(200, 200)
 
     local halo = box:CreateTexture(nil, "BACKGROUND", nil, 0)
@@ -1109,7 +1114,7 @@ end
 
 -- a clickable card on the welcome screen: art + name + version
 local function MakeWorldCard(parent, pack)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    local b = Ronin.CF("Button", nil, parent, "BackdropTemplate")
     b:SetSize(230, 104)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     b:SetBackdropColor(unpack(C.row))
@@ -1194,7 +1199,7 @@ end
 
 local function MakeRoleCard(parent, pack, role, page)
     local ready = RoleReady(pack, role)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    local b = Ronin.CF("Button", nil, parent, "BackdropTemplate")
     b:SetSize(200, 236)
     b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     b:SetBackdropColor(unpack(C.row))
@@ -1252,7 +1257,7 @@ local function MakeRoleCard(parent, pack, role, page)
 end
 
 local function BuildRolePage(inner, pack)
-    local page = CreateFrame("Frame", nil, inner)
+    local page = Ronin.CF("Frame", nil, inner)
     page:SetAllPoints(inner)
     page.fade = FadeIn(page)
     page.roleOf = pack
@@ -1275,7 +1280,7 @@ local function BuildRolePage(inner, pack)
     sub:SetPoint("TOP", title, "BOTTOM", 0, -4)
     sub:SetText(DIM .. "Ronin " .. pack.name .. "  -  " .. pack.sub .. "|r")
 
-    local back = CreateFrame("Button", nil, page)
+    local back = Ronin.CF("Button", nil, page)
     back:SetSize(36, 36)
     back:SetPoint("TOPLEFT", 10, -8)
     back:SetNormalTexture("Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Up")
@@ -1313,7 +1318,7 @@ local function LayoutRoles(page, w, h)
 end
 
 local function BuildThanks()
-    local t = CreateFrame("Frame", nil, frame, "BackdropTemplate")
+    local t = Ronin.CF("Frame", nil, frame, "BackdropTemplate")
     t:SetPoint("TOPLEFT", 14, -14)
     t:SetPoint("BOTTOMRIGHT", -14, 14)
     t:SetFrameLevel(frame:GetFrameLevel() + 30)
@@ -1352,7 +1357,7 @@ local function BuildThanks()
         lab:SetText(ACCENT .. l[1] .. "|r")
         lab:SetWidth(64); lab:SetJustifyH("LEFT")
 
-        local eb = CreateFrame("EditBox", nil, t, "BackdropTemplate")
+        local eb = Ronin.CF("EditBox", nil, t, "BackdropTemplate")
         eb:SetAutoFocus(false)
         eb:SetFontObject(FONT_SMALLTX)
         eb:SetHeight(26)
@@ -1392,13 +1397,13 @@ end
 
 -- one installer page per world
 local function BuildInstallPage(inner, pack)
-    local page = CreateFrame("Frame", nil, inner)
+    local page = Ronin.CF("Frame", nil, inner)
     page:SetAllPoints(inner)
     page.fade = FadeIn(page)
     page.pack = pack
     page.rows = {}
 
-    local header = CreateFrame("Frame", nil, page)
+    local header = Ronin.CF("Frame", nil, page)
     header:SetPoint("TOPLEFT", 0, 0)
     header:SetPoint("TOPRIGHT", 0, 0)
     header:SetHeight(130)
@@ -1420,7 +1425,7 @@ local function BuildInstallPage(inner, pack)
         first:SetText(GOLD .. "First PvP of Ronin.|r " .. DIM .. "Send us a battleground log: ron1n.cc/tools|r")
     end
 
-    local back = CreateFrame("Button", nil, page)
+    local back = Ronin.CF("Button", nil, page)
     back:SetSize(36, 36)
     back:SetPoint("TOPLEFT", 10, -8)
     back:SetNormalTexture("Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Up")
@@ -1435,9 +1440,9 @@ local function BuildInstallPage(inner, pack)
     sep:SetHeight(1)
 
     -- the class rows live in a scroll area (mouse wheel), laid out in 2 columns when there are many
-    local scroll = CreateFrame("ScrollFrame", nil, page)
+    local scroll = Ronin.CF("ScrollFrame", nil, page)
     pcall(scroll.SetClipsChildren, scroll, true)
-    local content = CreateFrame("Frame", nil, scroll)
+    local content = Ronin.CF("Frame", nil, scroll)
     content:SetSize(10, 10)
     scroll:SetScrollChild(content)
     scroll:EnableMouseWheel(true)
@@ -1462,13 +1467,13 @@ local function BuildInstallPage(inner, pack)
     scroll:SetScript("OnMouseWheel", function(_, delta) SetScroll((page.scrollPos or 0) - delta * 60) end)
 
     for _, g in ipairs(pack.groups) do
-        local row = CreateFrame("Button", nil, content, "BackdropTemplate")
+        local row = Ronin.CF("Button", nil, content, "BackdropTemplate")
         row:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
         row:SetBackdropColor(unpack(C.row))
         row:SetBackdropBorderColor(unpack(C.edge))
         row.group = g
 
-        local cb = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
+        local cb = Ronin.CF("CheckButton", nil, row, "UICheckButtonTemplate")
         cb:SetSize(26, 26)
         cb:SetPoint("LEFT", 8, 0)
         cb:SetChecked(true)
@@ -1529,7 +1534,7 @@ local function BuildInstallPage(inner, pack)
     end
 
     -- bottom bar
-    local bar = CreateFrame("Frame", nil, page)
+    local bar = Ronin.CF("Frame", nil, page)
     bar:SetPoint("BOTTOMLEFT", 0, 0)
     bar:SetPoint("BOTTOMRIGHT", 0, 0)
     bar:SetHeight(92)
@@ -1608,6 +1613,7 @@ local function BuildInstallPage(inner, pack)
             keys = rest
             if #keys == 0 then
                 SetMsg(page, GREEN .. "Updated " .. nrep .. " sequence(s).|r " .. GOLD .. "Type /reload|r " .. DIM .. "so GSE reads them. Your binds stay the same.|r")
+                Ronin.needReload = true
                 Print(GREEN .. "Updated " .. nrep .. " sequence(s) in place.|r Type |cffffffff/reload|r so GSE reads them. Your binds stay the same.")
                 RefreshStatus(page); return
             end
@@ -1663,6 +1669,7 @@ local function BuildInstallPage(inner, pack)
                 selected = rest
                 if #selected == 0 then
                     SetMsg(page, GREEN .. "Replaced " .. nrep .. " sequence(s).|r " .. GOLD .. "Type /reload|r " .. DIM .. "so GSE reads them. Your binds stay the same.|r")
+                    Ronin.needReload = true
                     Print(GREEN .. "Replaced " .. nrep .. " sequence(s) in place.|r Type |cffffffff/reload|r so GSE reads them.")
                     RefreshStatus(page); return
                 end
@@ -1756,7 +1763,7 @@ end
 
 local function Layout()
     if not frame then return end
-    local w, h = frame:GetWidth(), frame:GetHeight()
+    local w, h = frame:GetWidth() - (Ronin.SIDE or 0), frame:GetHeight()
 
     -- welcome: logo on the left of centre, two world cards on the right
     local ls = clamp(math.min((w - 300) * 0.80, h * 0.56), 150, 440)
@@ -1773,8 +1780,8 @@ end
 local function CreateFrameUI()
     if frame then return frame end
 
-    frame = CreateFrame("Frame", "RoninFrame", UIParent, "BackdropTemplate")
-    frame:SetSize(840, 620)
+    frame = Ronin.CF("Frame", "RoninFrame", UIParent, "BackdropTemplate")
+    frame:SetSize(840 + (Ronin.SIDE or 0), 620)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("DIALOG")
     frame:SetMovable(true)
@@ -1790,19 +1797,26 @@ local function CreateFrameUI()
     tinsert(UISpecialFrames, "RoninFrame") -- Esc closes it
 
     if frame.SetResizeBounds then
-        frame:SetResizeBounds(780, 540, 1200, 900)
+        frame:SetResizeBounds(780 + (Ronin.SIDE or 0), 540, 1200 + (Ronin.SIDE or 0), 900)
     else
-        if frame.SetMinResize then frame:SetMinResize(780, 540) end
-        if frame.SetMaxResize then frame:SetMaxResize(1200, 900) end
+        if frame.SetMinResize then frame:SetMinResize(780 + (Ronin.SIDE or 0), 540) end
+        if frame.SetMaxResize then frame:SetMaxResize(1200 + (Ronin.SIDE or 0), 900) end
     end
 
-    local inner = CreateFrame("Frame", nil, frame, "BackdropTemplate")
+    local inner = Ronin.CF("Frame", nil, frame, "BackdropTemplate")
     inner:SetPoint("TOPLEFT", 6, -6)
     inner:SetPoint("BOTTOMRIGHT", -6, 6)
     inner:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
     inner:SetBackdropColor(0.020, 0.030, 0.070, 0.55)
     inner:SetBackdropBorderColor(0.16, 0.42, 0.70, 0.40)
     Ronin.Fights(inner, 0.16)   -- 5.4: behind every page
+    -- 26 Dec 2026 (Ron1n: "like the client, everywhere"): the way through Ronin on the left, the living sky behind every page
+    if Ronin.BuildSide then
+        if Ronin.Sky then Ronin.Sky(inner) end
+        local all = inner
+        inner = Ronin.CF("Frame", nil, all); inner:SetPoint("TOPLEFT", Ronin.SIDE, 0); inner:SetPoint("BOTTOMRIGHT", 0, 0)
+        UI.side = Ronin.BuildSide(all, ShowPage)
+    end
 
     local close = MakeButton(frame, "X", 24, 24, false)
     close:SetPoint("TOPRIGHT", -12, -12)
@@ -1810,7 +1824,7 @@ local function CreateFrameUI()
     close:SetScript("OnClick", function() frame:Hide() end)
 
     ---------------------------------------------------------------- WELCOME
-    local welcome = CreateFrame("Frame", nil, inner)
+    local welcome = Ronin.CF("Frame", nil, inner)
     welcome:SetAllPoints(inner)
     welcome.fade = FadeIn(welcome)
     UI.welcome = welcome
@@ -1821,7 +1835,7 @@ local function CreateFrameUI()
     UI.wlogo = BuildLogo(welcome)
 
     -- 5.4: the badge of the new simulator
-    local rust = CreateFrame("Frame", nil, welcome, "BackdropTemplate")
+    local rust = Ronin.CF("Frame", nil, welcome, "BackdropTemplate")
     rust:SetSize(176, 24)
     rust:SetPoint("BOTTOM", welcome, "BOTTOM", -125, 108)
     rust:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
@@ -1858,7 +1872,7 @@ local function CreateFrameUI()
     qhint:SetText(DIM .. "Your macro, one click, ready to play|r")
     UI.quickBtn = wquick
 
-    local skip = CreateFrame("CheckButton", nil, welcome, "UICheckButtonTemplate")
+    local skip = Ronin.CF("CheckButton", nil, welcome, "UICheckButtonTemplate")
     skip:SetSize(24, 24)
     skip:SetPoint("BOTTOMLEFT", 20, 18)
     skip:SetChecked(DB.skipWelcome and true or false)
@@ -1868,42 +1882,21 @@ local function CreateFrameUI()
     skipTxt:SetTextColor(0.62, 0.69, 0.80)
     skipTxt:SetText("Skip this screen next time")
 
-    local wthanks = MakeButton(welcome, "Thank you", 120, 34, false)
-    wthanks:SetPoint("BOTTOMRIGHT", -30, 18)
-    wthanks:SetScript("OnClick", function() OpenThanks(nil) end)
-    -- 4.6.2: News, what is new in this version (gold NEW mark until you open it once)
-    local wnews = MakeButton(welcome, "News", 100, 34, false)
-    wnews:SetPoint("RIGHT", wthanks, "LEFT", -12, 0)
-    wnews:SetScript("OnClick", function() Ronin.ShowNews() end)
-    local nb = welcome:CreateFontString(nil, "OVERLAY", FONT_SMALL)
-    nb:SetPoint("BOTTOM", wnews, "TOP", 0, 4)
-    nb:SetText(GOLD .. "NEW|r")
-    UI.newsBtn, UI.newsBadge = wnews, nb
+    -- 26 Dec 2026 (Ron1n): Report, News, Thank you and the chat button are gone from here, all of it stands on the left. The gold NEW mark too.
     Ronin.NewsBadge = function()
-        if Ronin.NewsUnseen() then nb:Show() else nb:Hide() end
+        local n = Ronin.Side and Ronin.Side.items.news
+        if n and n.new then n.new:SetShown(Ronin.NewsUnseen() and true or false) end
     end
-    Ronin.NewsBadge()
-    -- 4.7.7 (Ron1n, 11 Dec 2026): small chat button, how to send combat logs + /ronin report to Ron1n on Discord
-    local whelp = MakeButton(welcome, "", 34, 34, false)
-    whelp:SetPoint("RIGHT", wnews, "LEFT", -12, 0)
-    local hi = whelp:CreateTexture(nil, "ARTWORK")
-    hi:SetPoint("CENTER"); hi:SetSize(24, 24)
-    hi:SetTexture(MEDIA .. "Chat.tga")   -- 4.7.8: own chat icon in the Discord colour
-    whelp:SetScript("OnClick", function() Ronin.ShowHelpRonin() end)
-    whelp:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_TOP")
-        GameTooltip:SetText("Help make Ronin better", 0.94, 0.73, 0.36)
-        GameTooltip:AddLine("Discord: " .. Ronin.DISCORD_NAME .. ". One report from you can make a macro better for your whole class.", 0.93, 0.91, 0.96, true)
-        GameTooltip:Show()
-    end)
-    whelp:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    UI.helpBtn = whelp
-    -- 5.0 (Ron1n): Report button, opens the anonymous report panel
-    local wrep = MakeButton(welcome, "Report", 100, 34, false)
-    wrep:SetPoint("RIGHT", whelp, "LEFT", -12, 0)
-    wrep:SetScript("OnClick", function() Ronin.ShowReportPanel() end)
-    UI.reportBtn = wrep
 
+    if Ronin.BuildHome then   -- prototype: the new first page (Home.lua); this old page is "All classes and specs" there
+        UI.pages.home = Ronin.BuildHome(inner)
+        UI.pages.links = Ronin.BuildLinks(inner)
+        local bk = MakeButton(welcome, "Back", 80, 30, true)
+        bk:SetPoint("TOPLEFT", 16, -14)
+        bk:SetScript("OnClick", function() ShowPage("home") end)
+        if Ronin.BuildSide then bk:Hide() end   -- Home stands on the left
+        skip:Hide(); skipTxt:Hide()
+    end
     ---------------------------------------------------------------- INSTALLER PAGES
     UI.pages.roles_retail  = BuildRolePage(inner, PACKS.retail)
     UI.pages.roles_forever = BuildRolePage(inner, PACKS.forever)
@@ -1916,7 +1909,7 @@ local function CreateFrameUI()
     UI.thanks = BuildThanks()
 
     ---------------------------------------------------------------- RESIZE GRIP
-    local grip = CreateFrame("Button", nil, frame)
+    local grip = Ronin.CF("Button", nil, frame)
     grip:SetSize(20, 20)
     grip:SetPoint("BOTTOMRIGHT", -3, 3)
     grip:SetFrameLevel(frame:GetFrameLevel() + 40)
@@ -1931,6 +1924,8 @@ local function CreateFrameUI()
         Layout()
         if UI.wanted then
             ShowPage(UI.wanted); UI.wanted = nil
+        elseif UI.pages.home then
+            ShowPage("home")
         elseif DB.skipWelcome then
             local last = DB.last
             if not (last and UI.pages[last]) then last = IsRetailClient() and "roles_retail" or "roles_forever" end
@@ -1939,13 +1934,16 @@ local function CreateFrameUI()
             ShowPage("welcome")
         end
         -- 4.6: the first time ever, the short guide opens next to the installer
-        if not DB.guideSeen and Ronin.ShowGuide and not frame.guideOpening then Ronin.ShowGuide(1) end
+        if not UI.pages.home and not DB.guideSeen and Ronin.ShowGuide and not frame.guideOpening then Ronin.ShowGuide(1) end
     end)
     Layout()
     frame:Hide()
     return frame
 end
 
+Ronin.Kit = { Print = function(t) Print(t) end, DB = function() return DB end, frame = function() return frame end, C = C, WHITE = WHITE, MEDIA = MEDIA, VERSION = ADDON_VERSION, F_BOLD = F_BOLD, F_MED = F_MED,
+    Font = RoninFont, MakeButton = MakeButton, FadeIn = FadeIn, ShowPage = ShowPage, IsRetail = IsRetailClient, EnsureGSE = EnsureGSE, PACKS = PACKS, PACK_OF = PACK_OF,
+    Snapshot = Snapshot, RecordImport = RecordImport, AfterImportCheck = AfterImportCheck }
 local function Toggle(which)
     local f = CreateFrameUI()
     if which then
@@ -1993,6 +1991,8 @@ local function PlayerHero()
     if type(C_ClassTalents) ~= "table" or type(C_ClassTalents.GetActiveHeroTalentSpec) ~= "function" then return nil end
     local ok, sub = pcall(C_ClassTalents.GetActiveHeroTalentSpec)
     if not ok or not sub then return nil end
+    -- the id of the hero tree is the same in every client language (the name is not)
+    if Ronin.HERO_NAMES and Ronin.HERO_NAMES[sub] then return Ronin.HERO_NAMES[sub] end
     if type(C_Traits) == "table" and type(C_Traits.GetSubTreeInfo) == "function" and type(C_ClassTalents.GetActiveConfigID) == "function" then
         local okc, cfg = pcall(C_ClassTalents.GetActiveConfigID)
         if okc and cfg then
@@ -2050,9 +2050,26 @@ local function Known(spell)
             if r[1] and r[2] then return true end
         end
     end
+    -- 5.7: the same for clients that only have C_Spell (a level 57 Druid read "Not learned yet: Claw, Rake, Rip" while casting them):
+    -- a name finds a spell only when it stands in your spellbook, with any rank
+    if not IsRetailClient() and type(C_Spell) == "table" and type(C_Spell.GetSpellInfo) == "function" then
+        local ok, info = pcall(C_Spell.GetSpellInfo, id)
+        if ok and type(info) == "table" and type(info.name) == "string" and info.name ~= "" then
+            local ok2, mine = pcall(C_Spell.GetSpellInfo, info.name)
+            if ok2 and type(mine) == "table" and mine.spellID then return true end
+        end
+    end
     return false
 end
 Ronin.Known = Known
+
+-- 5.7: WoW's own Self Cast Key. On Alt (or Ctrl, Shift) the game casts on YOU while the key is held, so the macro's spell for an enemy does nothing.
+function Ronin.SelfCastKey()
+    if type(GetModifiedClick) ~= "function" then return nil end
+    local ok, k = pcall(GetModifiedClick, "SELFCAST")
+    if ok and type(k) == "string" and k ~= "" and k:upper() ~= "NONE" then return k:upper() end
+    return nil
+end
 
 -- spells used by one macro text (names or IDs), conditions and resets removed
 local function MacroSpells(text, out, seen)
@@ -2188,6 +2205,8 @@ local function ForeverTree()
     return best, trees[best][1], bestPts, trees[best]
 end
 Ronin.ForeverTree = ForeverTree
+Ronin.Kit.ForeverTree, Ronin.Kit.PlayerSpec, Ronin.Kit.PlayerHero = ForeverTree, PlayerSpec, PlayerHero
+Ronin.Kit.ForeverClass = function(tag) return FOREVER_CLASS[tag or ""] end
 
 -- 4.4.3: WoW: Forever keeps talents in C_ClassTalents / C_Traits (Ron1n's dumps, 2 Dec 2026: GetTalentInfo is nil,
 -- GetTalentTabInfo / GetNumTalentTabs / GetSpecialization return nothing, GetActiveConfigID returns an id).
@@ -2379,7 +2398,7 @@ function Ronin.Check()
         if retail then
             need = m and m.need or {}
         else
-            need = VersionSpells(Ronin.Sequences[name], (name:find("^RoninFPVP") and ForeverLabel() == "Level 1-10") and "Level 10-40" or ForeverLabel())
+            need = VersionSpells({ Versions = Ronin.AllVersions(name) }, (name:find("^RoninFPVP") and ForeverLabel() == "Level 1-10") and "Level 10-40" or ForeverLabel())
         end
         local miss, opt, later = {}, {}, {}
         local lvl = UnitLevel and UnitLevel("player")
@@ -2498,6 +2517,11 @@ local function CheckText(plain)
         if #r.missing > 0 then bad[#bad + 1] = r else known = known + 1 end
     end
     local waitI = plain and "~ " or WAIT_ICON
+    local sck = Ronin.SelfCastKey()
+    if sck then
+        local K = sck:sub(1, 1) .. sck:sub(2):lower()
+        lines[#lines + 1] = noI .. "The game uses " .. K .. " as its own Self Cast Key, so " .. K .. " in your macro may do nothing. Options, Combat: set Self Cast Key to None, then /reload"
+    end
     if not retail then
         -- WoW: Forever: one list for your macro(s): trainer, later levels, talents / runes
         local function union(key)
@@ -2580,7 +2604,7 @@ Ronin.CheckText = CheckText
 local copyBox
 local function CopyBox()
     if copyBox then return copyBox end
-    local f = CreateFrame("Frame", "RoninCopyBox", UIParent, "BackdropTemplate")
+    local f = Ronin.CF("Frame", "RoninCopyBox", UIParent, "BackdropTemplate")
     f:SetSize(780, 420)
     f:SetPoint("CENTER", 0, 40)
     f:SetFrameStrata("FULLSCREEN_DIALOG")
@@ -2599,10 +2623,10 @@ local function CopyBox()
     close:SetPoint("TOPRIGHT", -10, -10)
     close:SetScript("OnClick", function() f:Hide() end)
     f.tabs = {}
-    local sf = CreateFrame("ScrollFrame", "RoninCopyScroll", f, "UIPanelScrollFrameTemplate")
+    local sf = Ronin.CF("ScrollFrame", "RoninCopyScroll", f, "UIPanelScrollFrameTemplate")
     sf:SetPoint("TOPLEFT", 16, -96)
     sf:SetPoint("BOTTOMRIGHT", -34, 16)
-    local eb = CreateFrame("EditBox", nil, sf)
+    local eb = Ronin.CF("EditBox", nil, sf)
     eb:SetMultiLine(true); eb:SetAutoFocus(false); eb:SetFontObject(FONT_EDIT)
     eb:SetWidth(700)
     eb:SetScript("OnEscapePressed", function() f:Hide() end)
@@ -2649,7 +2673,7 @@ local function ShowCopy(title, hint, text, choices)
     end
     local top = 62
     if choices and #choices > 0 then
-        -- rows: one per hero tree (group), buttons: Mythic+, Delve, Raid, Leveling
+        -- rows: one per hero tree (group), buttons: Mythic+, Delve, Raid
         local rows, order = {}, {}
         for _, c in ipairs(choices) do
             local g = c.group or ""
@@ -2705,7 +2729,7 @@ local function TalentChoices(keys)
             end
         end
     end
-    -- your hero tree first, the order inside a hero tree stays (Mythic+, Delve, Raid, Leveling)
+    -- your hero tree first, the order inside a hero tree stays (Mythic+, Delve, Raid)
     local mineL, other = {}, {}
     for _, c in ipairs(list) do if c.mine then mineL[#mineL + 1] = c else other[#other + 1] = c end end
     for _, c in ipairs(other) do mineL[#mineL + 1] = c end
@@ -2775,12 +2799,16 @@ function Ronin.ReportText()
     lines[#lines + 1] = "Ronin sequences: " .. (#st > 0 and table.concat(st, ", ") or "-")
     local text = CheckText(true)
     lines[#lines + 1] = "Check: " .. text:gsub("\n+", " | ")
-    lines[#lines + 1] = "Log (what the game refused in combat): " .. (Ronin.LogText and Ronin.LogText(3) or "-"):gsub("\n", " | ")
+    lines[#lines + 1] = "This is not a list of bugs. A macro tries spells all the time, sometimes the game says: not now. The next press goes on. The numbers help us to make Ronin better."
+    lines[#lines + 1] = "How your macros ran: " .. (Ronin.LogText and Ronin.LogText(3) or "-"):gsub("\n", " | ")
     lines[#lines + 1] = "Log: " .. (DB.logOff and "OFF" or "on") .. " | fight summary: " .. (DB.logSummary and "on" or "off") ..
         " | talent warning: " .. (DB.talWarnOff and "off" or "on")
-    if Ronin.LocaleText then lines[#lines + 1] = (Ronin.LocaleText()) end
+    if Ronin.LocaleText then lines[#lines + 1] = (Ronin.LocaleText(mine)) end   -- your own macros only: fast
+    if Ronin.Rhythm then lines[#lines + 1] = Ronin.Rhythm.ReportLine() end
+    if Ronin.CombatLog then lines[#lines + 1] = Ronin.CombatLog.ReportLine() end
+    lines[#lines + 1] = "Self Cast Key: " .. (Ronin.SelfCastKey() or "none")
     if type(GetCVar) == "function" then lines[#lines + 1] = "Auto Self Cast: " .. ((GetCVar("autoSelfCast") == "0") and "OFF" or "on") end
-    lines[#lines + 1] = "Which version (Mythic+ / Raid / Delve / Beginner / Leveling): "
+    lines[#lines + 1] = "Which version (Mythic+ / Raid / Delve): "
     lines[#lines + 1] = "What happens: "
     return table.concat(lines, "\n")
 end
@@ -2932,7 +2960,7 @@ Ronin.QuickImport = QuickImport
 local QP
 local function ShowQuickPick(plan)
     if not QP then
-        QP = CreateFrame("Frame", "RoninQuickPick", UIParent, "BackdropTemplate")
+        QP = Ronin.CF("Frame", "RoninQuickPick", UIParent, "BackdropTemplate")
         QP:SetSize(460, 200)
         QP:SetPoint("CENTER")
         QP:SetFrameStrata("FULLSCREEN_DIALOG")
@@ -2959,7 +2987,7 @@ local function ShowQuickPick(plan)
     for i, e in ipairs(plan.rows) do
         local c = QP.checks[i]
         if not c then
-            c = CreateFrame("CheckButton", nil, QP, "UICheckButtonTemplate")
+            c = Ronin.CF("CheckButton", nil, QP, "UICheckButtonTemplate")
             c:SetSize(24, 24)
             c.t = QP:CreateFontString(nil, "OVERLAY", FONT_TEXT)
             c.t:SetPoint("LEFT", c, "RIGHT", 4, 1)
@@ -3016,7 +3044,7 @@ MarkForYouRef = MarkForYou
 -- 4.4.2: Ronin log (combat journal). While a Ronin sequence is pressed in combat it counts the game's OWN error
 -- messages ("Not enough rage", "You can't do that yet", out of range ...) with the spell that failed, so players can
 -- tell us what really goes wrong in game (/ronin log, /ronin report). Stored only in RoninDB; nothing is sent anywhere.
--- The GSE executor button is named like the sequence (GSE Storage: CreateFrame("Button", name, ...)): we only HOOK its
+-- The GSE executor button is named like the sequence (GSE Storage: Ronin.CF("Button", name, ...)): we only HOOK its
 -- OnClick (no attribute is touched, so no taint) and only out of combat.
 local LOG_IGNORE = {}
 for _, g in ipairs({ "ERR_SPELL_COOLDOWN", "ERR_ABILITY_COOLDOWN", "SPELL_FAILED_NOT_READY", "SPELL_FAILED_SPELL_IN_PROGRESS",
@@ -3160,7 +3188,8 @@ local function LogKeyOf(btn)
     return nil
 end
 local function LogPress(btn, fromHook)
-    if not LogOn() or not InCombatLockdown() then return end
+    local testing = Ronin.Rhythm and Ronin.Rhythm.on   -- the rhythm test counts out of combat too
+    if not testing and (not LogOn() or not InCombatLockdown()) then return end
     local key = LogKeyOf(btn)
     if not key then return end
     local raw = nil
@@ -3172,6 +3201,8 @@ local function LogPress(btn, fromHook)
     elseif fromHook == "icon" then
         return   -- old GSE: icon refreshes are not presses, the OnClick hook counts
     end
+    if testing then Ronin.Rhythm.Press(key) end
+    if not LogOn() or not InCombatLockdown() then return end
     Ronin.RnpSample(key)
     logLast.key, logLast.t = key, Now()
     local bk = LogBucket(key)
@@ -3191,8 +3222,8 @@ local function LogHookGSE()
         logGSEHooked = true
     end
 end
-local function LogHookButtons()
-    if not LogOn() or InCombatLockdown() then return end
+local function LogHookButtons(force)
+    if (not LogOn() and force ~= true) or InCombatLockdown() then return end
     LogHookGSE()
     for key in pairs(Ronin.Sequences) do
         local b = LogButtonFor(key)
@@ -3229,6 +3260,52 @@ function Ronin.LogDebug()
     return table.concat(out, "\n")
 end
 Ronin.LogHookButtons = LogHookButtons
+-- 5.7 (Ron1n, 26 Dec 2026): the raw words of the game ("Invalid target", "You can't do that yet") look like bugs to a player. We store them as they
+-- are and show them in plain words, one phrase for one kind, so we still know exactly what it was. The names of the globals are the same in every
+-- client language; a message we do not know stays as the game wrote it.
+do
+local SOFT = {
+    { "had another kind of target", { "SPELL_FAILED_BAD_TARGETS", "SPELL_FAILED_TARGET_FRIENDLY", "SPELL_FAILED_BAD_IMPLICIT_TARGETS", "ERR_GENERIC_NO_VALID_TARGETS" }, { "invalid target" } },
+    { "had no target", { "ERR_GENERIC_NO_TARGET", "SPELL_FAILED_NO_VALID_TARGETS", "ERR_NO_ATTACK_TARGET" }, { "nothing to attack", "no target" } },
+    { "came after the target died", { "SPELL_FAILED_TARGETS_DEAD" }, { "target is dead" } },
+    { "waited for its moment", { "SPELL_FAILED_CASTER_AURASTATE", "SPELL_FAILED_TARGET_AURASTATE", "SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW" }, { "can't do that yet", "can't do that right now" } },
+    { "was still cooling down", { "SPELL_FAILED_NOT_READY", "ERR_ABILITY_COOLDOWN", "ERR_SPELL_COOLDOWN", "ERR_ITEM_COOLDOWN" }, { "not ready", "not yet recovered" } },
+    { "was too far away", { "SPELL_FAILED_OUT_OF_RANGE", "ERR_OUT_OF_RANGE", "ERR_SPELL_OUT_OF_RANGE", "ERR_USE_TOO_FAR", "ERR_BADATTACKPOS" }, { "out of range", "too far away" } },
+    { "was too close", { "SPELL_FAILED_TOO_CLOSE" }, { "too close" } },
+    { "needed you to face the target", { "SPELL_FAILED_UNIT_NOT_INFRONT", "SPELL_FAILED_NOT_INFRONT", "ERR_BADATTACKFACING" }, { "in front of you", "facing" } },
+    { "had no free line to the target", { "SPELL_FAILED_LINE_OF_SIGHT" }, { "line of sight" } },
+    { "needed you to stand still", { "SPELL_FAILED_MOVING" }, { "while moving" } },
+    { "waited for mana", { "ERR_OUT_OF_MANA" }, { "enough mana" } },
+    { "waited for rage", { "ERR_OUT_OF_RAGE" }, { "enough rage" } },
+    { "waited for energy", { "ERR_OUT_OF_ENERGY" }, { "enough energy" } },
+    { "waited for focus", { "ERR_OUT_OF_FOCUS" }, { "enough focus" } },
+    { "waited for runes", { "ERR_OUT_OF_RUNES" }, { "enough runes" } },
+    { "waited for runic power", { "ERR_OUT_OF_RUNIC_POWER" }, { "enough runic power" } },
+    { "waited for fury", { "ERR_OUT_OF_FURY" }, { "enough fury" } },
+    { "waited for holy power", { "ERR_OUT_OF_HOLY_POWER" }, { "enough holy power" } },
+    { "waited for combo points", { "ERR_OUT_OF_COMBO_POINTS", "SPELL_FAILED_NO_COMBO_POINTS" }, { "combo points" } },
+}
+local softOf
+local function Bare(t) return (tostring(t):lower():gsub("[%.!%s]+$", "")) end
+function Ronin.SoftIssue(issue)
+    if not softOf then
+        softOf = {}
+        for _, e in ipairs(SOFT) do for _, g in ipairs(e[2]) do local t = _G[g]; if type(t) == "string" and t ~= "" and not t:find("%", 1, true) then softOf[Bare(t)] = softOf[Bare(t)] or e[1] end end end
+    end
+    local sp, msg = tostring(issue):match("^(.-): (.+)$"); if not sp then msg = tostring(issue) end
+    local b = Bare(msg); local w = softOf[b]
+    if not w then for _, e in ipairs(SOFT) do for _, k in ipairs(e[3]) do if b:find(k, 1, true) then w = e[1]; break end end if w then break end end end
+    return sp, w or msg, w ~= nil
+end
+function Ronin.SoftList(top)
+    local out = {}
+    for _, t in ipairs(top) do
+        local issue, n = t:match("^(.*) x(%d+)$"); local sp, w, known = Ronin.SoftIssue(issue or t)
+        out[#out + 1] = (sp and (sp .. (known and " " or ": ")) or (known and "a spell " or "")) .. w .. " x" .. (n or "?")
+    end
+    return table.concat(out, "; ")
+end
+end
 local function LogTop(issues, n)
     local list = {}
     for k, v in pairs(issues or {}) do list[#list + 1] = { k, v } end
@@ -3252,8 +3329,8 @@ function Ronin.FightSummary(issues, presses, secs)
     local top = LogTop(all, 1)[1]
     if top then
         local issue, n = top:match("^(.*) x(%d+)$")
-        local sp, msg = (issue or ""):match("^(.-): (.+)$")
-        line = line .. " \194\183 " .. (n or "?") .. "x " .. (msg and (msg .. " (" .. sp .. ")") or (issue or top))
+        local sp, msg = Ronin.SoftIssue(issue or top)
+        line = line .. " \194\183 " .. (n or "?") .. "x " .. (sp and (sp .. " ") or "") .. msg
     end
     return line
 end
@@ -3269,9 +3346,9 @@ function Ronin.LogText(maxIssues)
         local b = DB.log[k]
         local top, total = LogTop(b.issues, maxIssues or 6)
         lines[#lines + 1] = k .. ": " .. (b.presses or 0) .. " presses in " .. (b.fights or 0) .. " fights" ..
-            (total == 0 and ", no game errors" or (", game errors: " .. table.concat(top, "; ") .. (total > #top and " ..." or "")))
+            (total == 0 and ", every press went through" or (". Skipped presses (normal): " .. Ronin.SoftList(top) .. (total > #top and " ..." or "")))
         local rnp = Ronin.RnpText and Ronin.RnpText(k, 3)
-        if rnp then lines[#lines] = lines[#lines] .. " | ready but not pressed: " .. rnp end
+        if rnp then lines[#lines] = lines[#lines] .. " | could come more often: " .. rnp end
     end
     return table.concat(lines, "\n")
 end
@@ -3294,12 +3371,12 @@ function Ronin.LogRich(maxIssues, maxSeq)
         for issue, n in pairs(b.issues or {}) do list[#list + 1] = { issue, n } end
         table.sort(list, function(x, y) if x[2] ~= y[2] then return x[2] > y[2] end return x[1] < y[1] end)
         local rnp = Ronin.RnpText and Ronin.RnpText(k, 3)
-        if rnp then lines[#lines + 1] = "      " .. GOLD .. "Ready but not pressed:|r " .. WHITE_T .. rnp .. "|r" end
-        if #list == 0 then lines[#lines + 1] = "      " .. OK_ICON .. GREEN .. "no game errors|r" end
+        if rnp then lines[#lines + 1] = "      " .. GOLD .. "Could come more often:|r " .. WHITE_T .. rnp .. "|r" end
+        if #list == 0 then lines[#lines + 1] = "      " .. OK_ICON .. GREEN .. "every press went through|r" end
         for j = 1, math.min(maxIssues or 6, #list) do
             local issue, n = list[j][1], list[j][2]
-            local sp, msg = issue:match("^(.-): (.+)$")
-            lines[#lines + 1] = "      " .. LOG_BAR .. (sp and (ACCENT .. sp .. ":|r " .. WHITE_T .. msg) or (WHITE_T .. issue)) ..
+            local sp, msg = Ronin.SoftIssue(issue)
+            lines[#lines + 1] = "      " .. LOG_BAR .. (sp and (ACCENT .. sp .. "|r " .. WHITE_T .. msg) or (WHITE_T .. msg)) ..
                 "|r  " .. GOLD .. "x" .. n .. "|r"
         end
         if #list > (maxIssues or 6) then lines[#lines + 1] = "      " .. DIM .. "+" .. (#list - (maxIssues or 6)) .. " more|r" end
@@ -3308,7 +3385,7 @@ function Ronin.LogRich(maxIssues, maxSeq)
     return table.concat(lines, "\n")
 end
 function Ronin.ShowLog()
-    local f = ShowCopy("Ronin log", "What the game refused while your Ronin macros ran, in your client language. /ronin log hide: no chat messages. /ronin log reset clears it, /ronin log off stops it.", "")
+    local f = ShowCopy("Ronin log", "Skipped presses are normal, the next press goes on. /ronin log show: in the chat. /ronin log reset clears it.", "")
     f.text = nil; f.eb:ClearFocus()
     f.sf:Hide()
     if not f.info then
@@ -3320,7 +3397,7 @@ function Ronin.ShowLog()
         f.logCopy = MakeButton(f, "Copy text", 110, 24, true)
         f.logCopy:SetPoint("BOTTOMRIGHT", -14, 14)
         f.logCopy:SetScript("OnClick", function()
-            ShowCopy("Ronin log", "Ctrl+C and paste it in a CurseForge comment.", Ronin.LogText(8))
+            ShowCopy("Ronin log", "Ctrl+C copies it. With the Ronin Client you do not need this: it sends it by itself after you play.", Ronin.LogText(8))
         end)
     end
     f.info:SetText(Ronin.LogRich(5, 6)); f.info:Show()
@@ -3329,13 +3406,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.6.1", headline = "Retail repair, thanks to you", feedback = "Please send combat logs of 5 minutes or more on ron1n.cc/report.", items = {
-    { "DoTs come back", "Retail: Moonfire, Rake, Agony and more return by themselves" },
-    { "Healers too", "Lifebloom after every Swiftmend, Flame Shock renewed" },
-    { "Defensives", "Back in every Delve and Beginner version" },
-    { "Paladin", "Hammer of Wrath during Avenging Wrath" },
-    { "Shift, Ctrl, Alt", "The same keys in many more steps" },
-    { "We are sorry", "And thank you: a player's combat log showed us" }
+Ronin.NEWS = { version = "5.7.0", headline = "Rebuilt almost from zero", feedback = "Please install the Ronin Client: ron1n.cc/client.html. It helps every player.", items = {
+    { "Ronin Client", "Free for Windows and Linux: your fights build better macros" },
+    { "New rules, new order", "Every macro checked again, core spells first" },
+    { "Better simulator", "It learned from your combat logs" },
+    { "New /ronin window", "One start page, your keys, three skins" },
+    { "Alt does nothing?", "Options, Combat: set Self Cast Key to None" },
+    { "New website", "ron1n.cc: one look, Your reports, reviews" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3370,48 +3447,21 @@ function Ronin.ShowNews()
     if DB and N.version then DB.newsSeen = N.version end
     if Ronin.NewsBadge then Ronin.NewsBadge() end
 end
--- 4.7.7.1 (Ron1n, 11 Dec 2026): how players can help Ronin learn: logs + /ronin report to Ron1n on the GSE Discord
--- (the link is shown in a copy box: links cannot be clicked in game)
-Ronin.HELP_LINK = "https://discord.com/invite/gseunited"
-Ronin.DISCORD_NAME = "ron1nsoul"   -- 4.7.8 (Ron1n, 13 Dec 2026): his Discord name is back, logs + /ronin report go to him
-function Ronin.HelpText()
-    return table.concat({
-        GOLD .. "Help make Ronin even better|r", "",
-        WHITE_T .. "Ronin learns from real fights. Every combat log and /ronin report you send makes the simulator sharper, for your class and for everyone.|r", "",
-        GOLD .. "01|r   " .. WHITE_T .. "Type /ronin log reset and /combatlog, play 10 or more fights with your Ronin macro, type /combatlog again.|r",
-        GOLD .. "02|r   " .. WHITE_T .. "Type /ronin report, press Open my report and copy the box (add how it felt, 1-10).|r",
-        GOLD .. "03|r   " .. WHITE_T .. "Send both on |r" .. GOLD .. "ron1n.cc/report|r" .. WHITE_T .. " (tabs Report and Combat log, anonymous: your browser removes every name). The log file is WoWCombatLog in the Logs folder of your game. Or send them to me on Discord: |r" .. GOLD .. Ronin.DISCORD_NAME .. "|r" .. WHITE_T .. ".|r", "",
-        DIM .. "Ronin is made by one person in his free time. Kind words and honest feedback help a lot; please keep it friendly. Thank you!|r", "",
-        GOLD .. "Discord name|r   " .. WHITE_T .. Ronin.DISCORD_NAME .. "|r      " .. GOLD .. "GSE Discord|r   " .. DIM .. "copy the link below (Ctrl+C)|r",
-    }, "\n")
-end
-function Ronin.ShowHelpRonin()
-    local f = ShowCopy("Help Ronin", "Your fights make Ronin better.", "")
-    f.text = nil; f.eb:ClearFocus()
-    f.sf:Hide()
-    if not f.info then
-        f.info = f:CreateFontString(nil, "OVERLAY", FONT_TEXT)
-        f.info:SetPoint("TOPLEFT", 20, -70); f.info:SetPoint("RIGHT", -20, 0)
-        f.info:SetJustifyH("LEFT"); f.info:SetJustifyV("TOP"); f.info:SetSpacing(6)
-    end
-    f.info:SetText(Ronin.HelpText()); f.info:Show()
-    if not f.gseInvite then
-        local e = CreateFrame("EditBox", nil, f, "BackdropTemplate")
-        e:SetAutoFocus(false); e:SetFontObject(FONT_EDIT); e:SetHeight(28)
-        e:SetTextInsets(10, 10, 0, 0)
-        if e.SetBackdrop then
-            e:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
-            e:SetBackdropColor(0.04, 0.07, 0.15, 0.95); e:SetBackdropBorderColor(0.94, 0.73, 0.36, 0.9)
-        end
-        e:SetScript("OnEscapePressed", function() f:Hide() end)
-        e:SetScript("OnTextChanged", function(self, user) if user then self:SetText(Ronin.HELP_LINK); self:HighlightText() end end)
-        e:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
-        f.gseInvite = e
-    end
-    local e = f.gseInvite
-    e:ClearAllPoints(); e:SetPoint("TOPLEFT", f.info, "BOTTOMLEFT", 0, -12); e:SetPoint("RIGHT", -20, 0)
-    e:SetText(Ronin.HELP_LINK); e:Show(); e:SetFocus(); e:HighlightText()
-    FitInfo(f, 56)
+-- 26 Dec 2026 (Ron1n): a plain page with the name Links, only pictures and links, no words that ask for anything (Blizzard's add-on rules, point 5: no
+-- requests for donations in the game). Links cannot be clicked in game, so they stand in a box to copy. How to send fights stands on the Report page.
+Ronin.DISCORD_NAME = "ron1nsoul"
+Ronin.LINKS = {
+    { pic = "Icon", name = "Website", link = "https://ron1n.cc" },
+    { pic = "H_rep", name = "Ronin Client", link = "https://ron1n.cc/client.html" },
+    { pic = "Get", name = "CurseForge", link = "https://www.curseforge.com/wow/addons/ronin" },
+    { pic = "Say", name = "Discord", link = Ronin.DISCORD_NAME },
+    { pic = "Cup", name = "Ko-fi", link = "https://ko-fi.com/ron1n90c" },
+    { pic = "Heart", name = "Patreon", link = "https://www.patreon.com/RON1N90C" },
+}
+function Ronin.ShowLinks()
+    CreateFrameUI()
+    if not UI.pages.links then return end
+    if frame:IsShown() then ShowPage("links") else UI.wanted = "links"; frame:Show() end
 end
 -- 5.0 (Ron1n, 19 Dec 2026): the Report panel (/ronin report, the Report button, the weekly chat line).
 -- Anonymous: the report text has no character or realm name; the player pastes it on the site himself.
@@ -3421,13 +3471,13 @@ function Ronin.ReportPanelText()
     return table.concat({
         GOLD .. "Help make your macro better|r", "",
         WHITE_T .. "Your report shows how your Ronin macro really plays. It is anonymous and it helps every player of your class.|r", "",
-        GOLD .. "01|r   " .. WHITE_T .. "After an update press |r" .. GOLD .. "Clear my log|r" .. WHITE_T .. " (= /ronin log reset): the log counts until you clear it, so old errors go away.|r",
+        GOLD .. "01|r   " .. WHITE_T .. "After an update press |r" .. GOLD .. "Clear my log|r" .. WHITE_T .. " (= /ronin log reset): the log counts until you clear it, so old numbers go away.|r",
         GOLD .. "02|r   " .. WHITE_T .. "Play 10 or more fights with your Ronin macro.|r",
         GOLD .. "03|r   " .. WHITE_T .. "Press |r" .. GOLD .. "Open my report|r" .. WHITE_T .. " below, then Ctrl+C.|r",
         GOLD .. "04|r   " .. WHITE_T .. "Paste it on the page below (Ctrl+V), add a few words and send. You get a code to follow it.|r", "",
         GOLD .. "Even better: your combat log|r",
         WHITE_T .. "Type |r" .. GOLD .. "/combatlog|r" .. WHITE_T .. " before you play (again to stop). The game writes the file WoWCombatLog in the Logs folder of your game. Send it on the same page, tab Combat log: your browser removes every name before it is sent.|r", "",
-        DIM .. "No character name, no realm, no account: only the macro, your talents and what the game refused in combat.|r", "",
+        DIM .. "No character name, no realm, no account: only the macro, your talents and how your macros ran.|r", "",
         WHITE_T .. "This is how we take Ronin to the next level: the good macros become great, and the great ones stay that way. When everyone helps, things move faster and get better, just like a good group in Azeroth.|r", "",
         GOLD .. "Report page|r   " .. DIM .. "copy the link (Ctrl+C) and open it in your browser|r",
     }, "\n")
@@ -3447,7 +3497,7 @@ function Ronin.ShowReportPanel()
     end
     f.info:SetText(Ronin.ReportPanelText()); f.info:Show()
     if not f.repLink then
-        local e = CreateFrame("EditBox", nil, f, "BackdropTemplate")
+        local e = Ronin.CF("EditBox", nil, f, "BackdropTemplate")
         e:SetAutoFocus(false); e:SetFontObject(FONT_EDIT); e:SetHeight(28)
         e:SetTextInsets(10, 10, 0, 0)
         if e.SetBackdrop then
@@ -3497,7 +3547,7 @@ do
         pcall(hooksecurefunc, "SetItemRef", OnLink)
     end
 end
-local logFrame = CreateFrame("Frame")
+local logFrame = Ronin.CF("Frame")
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "UI_ERROR_MESSAGE" }) do
     logFrame:RegisterEvent(ev)
 end
@@ -3533,12 +3583,12 @@ local function LogEvent(_, event, a1, a2, a3)
         for key, issues in pairs(logFight) do
             local top, total = LogTop(issues, 1)
             local _, cnt = next(issues)
-            if total > 0 and not logHinted[key] and not DB.logHide then   -- 4.6.1: /ronin log hide = no chat lines
+            if total > 0 and not logHinted[key] and DB.logChat then   -- Ron1n, 25 Dec 2026: no chat lines unless /ronin log show
                 local worst = 0
                 for _, v in pairs(issues) do if v > worst then worst = v end end
                 if worst >= 3 then
                     logHinted[key] = true
-                    Print(GOLD .. "Ronin log|r " .. key .. ": " .. top[1] .. ". Type |cffffffff/ronin log|r (copy it for a CurseForge comment), |cffffffff/ronin log hide|r stops these messages.")
+                    Print(GOLD .. "Ronin log|r " .. key .. ": " .. top[1] .. ". See all: |cffffffff/ronin log|r. No more chat lines: |cffffffff/ronin log hide|r.")
                 end
             end
         end
@@ -3759,14 +3809,15 @@ do
     end
 end
 -- every step over the limit in this client's language: { key, label, step, letters }
-function Ronin.LocaleCheck(limit)
+function Ronin.LocaleCheck(limit, only)   -- only = a list of macros; all 178 at once hold the game for half a second
     limit = limit or 255
     local over, n, worst = {}, 0, 0
     local keys = {}
-    for k in pairs(Ronin.Sequences) do keys[#keys + 1] = k end
+    if only then for _, k in ipairs(only) do keys[#keys + 1] = k end else for k in pairs(Ronin.Sequences) do keys[#keys + 1] = k end end
     table.sort(keys)
     for _, key in ipairs(keys) do
         local seq = Ronin.Sequences[key]
+        if type(seq) == "table" and Ronin.LEVELS[key] then seq = { MetaData = seq.MetaData, Versions = Ronin.LEVELS[key] } end
         if type(seq) == "table" and Ronin.CopySeq then seq = Ronin.CopySeq(seq); pcall(Ronin.FitLocale, seq) end   -- as GSE gets it
         for _, v in ipairs(type(seq) == "table" and seq.Versions or {}) do
             if type(v) == "table" and not v.Auto then
@@ -3781,8 +3832,17 @@ function Ronin.LocaleCheck(limit)
     return over, n, worst
 end
 local function ClientLocale() return type(GetLocale) == "function" and GetLocale() or "?" end
-function Ronin.LocaleText()
-    local over, n, worst = Ronin.LocaleCheck(255)
+Ronin.lenKnown = {}   -- the answer for the same macros does not change until the next login
+function Ronin.LocaleText(only)
+    if only then
+        local k = table.concat(only, " ")
+        if not Ronin.lenKnown[k] then Ronin.lenKnown[k] = (Ronin.LocaleTextNow(only)) end
+        return Ronin.lenKnown[k]
+    end
+    return Ronin.LocaleTextNow()
+end
+function Ronin.LocaleTextNow(only)
+    local over, n, worst = Ronin.LocaleCheck(255, only)
     if #over == 0 then
         return "Length (" .. ClientLocale() .. "): all " .. n .. " steps fit (longest " .. worst .. " of 255 letters)", 0
     end
@@ -3819,7 +3879,7 @@ local function RnpList(key)
     local seq = Ronin.Sequences[key]
     local out, seen = {}, {}
     if type(seq) == "table" then
-        for _, v in ipairs(seq.Versions or {}) do
+        for _, v in ipairs(Ronin.AllVersions(key)) do
             for _, m in ipairs(Steps(type(v) == "table" and v.Actions or {}, {})) do
                 for line in (m .. "\n"):gmatch("(.-)\n") do
                     local cmd, body = line:match("^%s*/(%a+)%s+(.*)$")
@@ -4020,7 +4080,7 @@ local GUIDE = {
     { "4 / 4   We keep it sharp together",
       WHITE_T .. "/ronin check|r  do your spells and talents fit the macro?\n" ..
       WHITE_T .. "/ronin update|r  get the newest version, your keys stay\n" ..
-      WHITE_T .. "/ronin log|r  what the game refused in your fights\n" ..
+      WHITE_T .. "/ronin log|r  how your macros ran in your fights\n" ..
       WHITE_T .. "/ronin report|r  send it, anonymous, on ron1n.cc/report\n\n" ..
       "One hunter's report made dozens of macros better. Yours can be the next. " .. GOLD .. "Have fun in Azeroth!|r\n\n" ..
       DIM .. "/ronin guide shows these pages again.|r" },
@@ -4043,7 +4103,7 @@ function Ronin.ShowGuide(page)
     if not main:IsShown() then main.guideOpening = true; main:Show(); main.guideOpening = nil end
     local g = main.guide
     if not g then
-        g = CreateFrame("Frame", nil, main, "BackdropTemplate")
+        g = Ronin.CF("Frame", nil, main, "BackdropTemplate")
         g:SetAllPoints(main)
         g:SetFrameLevel(main:GetFrameLevel() + 30)
         g:EnableMouse(true)
@@ -4105,9 +4165,12 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "report text" then Ronin.ShowReport(); return end
     if msg == "report off" then DB.reportAskOff = true; Print("Ronin: no more weekly report line (/ronin report on brings it back)."); return end
     if msg == "report on" then DB.reportAskOff = nil; Print("Ronin: the weekly report line is on."); return end
+    if msg == "combatlog" and Ronin.CombatLog then Ronin.CombatLog.Toggle(); return end
+    if msg == "rhythm" and Ronin.Rhythm then CreateFrameUI(); Ronin.Rhythm.Show(); return end
     if msg == "guide" then Ronin.ShowGuide(1); return end
+    if msg == "skin" or msg == "skins" then CreateFrameUI(); ShowPage("home"); frame:Show(); if Ronin.ShowSkins then Ronin.ShowSkins() end; return end
     if msg == "news" then Ronin.ShowNews(); return end
-    if msg == "help ronin" or msg == "send" then Ronin.ShowHelpRonin(); return end
+    if msg == "links" or msg == "help ronin" or msg == "send" then Ronin.ShowLinks(); return end
     if msg == "lang" or msg == "length" then
         local t, n = Ronin.LocaleText()
         Print((n == 0 and GREEN or GOLD) .. t .. "|r"); return
@@ -4115,8 +4178,8 @@ SlashCmdList["RONIN"] = function(msg, editbox)
     if msg == "log" then Ronin.ShowLog(); return end
     if msg == "log debug" then Ronin.LogHookButtons(); ShowCopy("Ronin log debug", "Send this to Ron1n if /ronin log stays empty.", Ronin.LogDebug()); return end
     if msg == "log reset" then Ronin.ClearLog(); return end
-    if msg == "log hide" then DB.logHide = true; Print("Ronin log: no more chat messages. It still counts in the background (/ronin log shows it, /ronin log show brings the messages back)."); return end
-    if msg == "log show" then DB.logHide = nil; Print("Ronin log: chat messages " .. GREEN .. "ON|r again."); return end
+    if msg == "log hide" then DB.logChat = nil; Print("Ronin log: no more chat messages. It still counts in the background (/ronin log shows it, /ronin log show brings the messages back)."); return end
+    if msg == "log show" then DB.logChat = true; Print("Ronin log: chat messages " .. GREEN .. "ON|r again."); return end
     if msg == "log off" then DB.logOff = true; Print("Ronin log " .. RED .. "OFF|r (/ronin log on starts it again)."); return end
     if msg == "log summary on" then DB.logSummary = true; Print("Ronin fight summary " .. GREEN .. "ON|r: one chat line after every fight of 20 s or more with a Ronin macro (/ronin log summary off)."); return end
     if msg == "log summary off" then DB.logSummary = nil; Print("Ronin fight summary " .. RED .. "OFF|r."); return end
@@ -4130,7 +4193,7 @@ SlashCmdList["RONIN"] = function(msg, editbox)
         return
     end
     if msg == "help" then
-        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string (talents warn off / on)  |  /ronin report  anonymous report for ron1n.cc/report (report off / on)  |  /ronin log  what the game refused and which spells waited (log hide / show / on / off / reset)  |  /ronin log summary on  one line after each fight (off by default)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
+        Print("/ronin  open the installer  |  /ronin update  |  /ronin check  spells you miss  |  /ronin talents  copy the talent string (talents warn off / on)  |  /ronin report  anonymous report for ron1n.cc/report (report off / on)  |  /ronin log  how your macros ran and which spells waited (log hide / show / on / off / reset)  |  /ronin log summary on  one line after each fight (off by default)  |  /ronin lang  step length in your language  |  /ronin news  what is new  |  /ronin guide  |  /ronin retail  |  /ronin forever")
         return
     end
     Toggle(nil)
@@ -4173,6 +4236,7 @@ function Ronin.UpdateAll()
         local repl = {}
         for _, k in ipairs(keys) do if not isRest[k] then repl[#repl + 1] = k end end
         RecordImport(repl, before0)
+        Ronin.needReload = true
         Print(GREEN .. "Updated " .. nrep .. " sequence(s) in place.|r Type |cffffffff/reload|r so GSE reads them. Your binds stay the same.")
         for reg, list in pairs(byReg) do
             local keep = {}
@@ -4190,7 +4254,7 @@ function Ronin.UpdateAll()
     end
 end
 
-local loginCheck = CreateFrame("Frame")
+local loginCheck = Ronin.CF("Frame")
 loginCheck:RegisterEvent("PLAYER_LOGIN")
 loginCheck:SetScript("OnEvent", function()
     if type(C_Timer) ~= "table" or not C_Timer.After then return end
@@ -4217,7 +4281,7 @@ loginCheck:SetScript("OnEvent", function()
 end)
 
 -- WoW: Forever: at level 10 and 40 the macros get the next level range (Update sets it)
-local levelCheck = CreateFrame("Frame")
+local levelCheck = Ronin.CF("Frame")
 levelCheck:RegisterEvent("PLAYER_LEVEL_UP")
 -- 4.4.4: learning Bear Form (quest) / Dire Bear Form opens the next range of the Bear macros
 pcall(levelCheck.RegisterEvent, levelCheck, "LEARNED_SPELL_IN_TAB")
@@ -4258,7 +4322,7 @@ end)
 -- there the line comes when your talent tree now points to another Ronin macro than the one you imported.
 -- /ronin talents warn off | on.
 do
-    local W = { frame = CreateFrame("Frame"), ready = false, pending = false, waiting = false, last = nil }
+    local W = { frame = Ronin.CF("Frame"), ready = false, pending = false, waiting = false, last = nil }
     for _, ev in ipairs({ "PLAYER_LOGIN", "PLAYER_REGEN_ENABLED", "PLAYER_SPECIALIZATION_CHANGED", "ACTIVE_PLAYER_SPECIALIZATION_CHANGED",
         "TRAIT_CONFIG_UPDATED", "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED" }) do
         pcall(W.frame.RegisterEvent, W.frame, ev)
@@ -4338,6 +4402,6 @@ function Ronin.LoginLine()
     return ACCENT .. "Ronin V" .. ADDON_VERSION .. "|r loaded (" .. seqCount .. " sequences: Retail V" .. PACKS.retail.version ..
         ", Forever V" .. PACKS.forever.version .. "). Type |cffffffff/ronin|r"
 end
-local loginLine = CreateFrame("Frame")
+local loginLine = Ronin.CF("Frame")
 loginLine:RegisterEvent("PLAYER_LOGIN")
 loginLine:SetScript("OnEvent", function() print(Ronin.LoginLine()) end)

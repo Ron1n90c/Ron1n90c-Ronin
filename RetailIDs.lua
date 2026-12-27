@@ -177,6 +177,7 @@ Ronin.RETAIL_IDS = {
     ["Cull"] = 1245453,
     ["Dancing Rune Weapon"] = 49028,
     ["Dark Harvest"] = 1257052,
+    ["Dark Pact"] = 108416,
     ["Dark Transformation"] = 325554,
     ["Death Coil"] = 47541,
     ["Death Grip"] = 49576,

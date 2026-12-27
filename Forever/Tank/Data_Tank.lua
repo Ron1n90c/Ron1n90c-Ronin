@@ -1,5 +1,5 @@
 -- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
--- Ronin Forever V5.5.0 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V5.6.0 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -123,8 +123,8 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
         W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
         W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
         W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
-        { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
-        W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
+        { STANCE, WM, DEMO, "/cast [nomod] 23922", "/cast [nomod] 7386" },   -- 26 Dec 2026: Shield Slam (guide: main threat) before Sunder Armor: 2.9 -> 5.4 a minute
+        { STANCE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 23922", "/cast [combat,nomod] 7386" },
         { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
         { STANCE, WM, WREF, "/cast [combat,nomod] 7386" },
     } },
@@ -172,7 +172,7 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
-        D("/cast [nomod] 1328617", "/cast [nomod] 6807"),
+        D("/cast [nomod] 407995", "/cast [nomod] 1328617"),   -- 26 Dec 2026, guide: Primal Bite before the Lacerate filler (0.9 -> about 4 a minute)
         D(FAERIE, "/cast [nomod] 1328617"),
         D("/cast [nomod] 6807"),
         D(ROAR, "/cast [nomod] 1328617"),
@@ -231,7 +231,7 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
         W("/cast [combat,nomod] 2565", REV, SUN),
         W(REV, TC, SUN),
         W(SSL, REV, SUN),
-        { STANCE, WM, DEMO, SUN },
+        { STANCE, WM, DEMO, SSL, SUN },
         W("/cast [nomod] 845", SUN),
         { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
         { STANCE, WM, WREF, SUN },
@@ -256,10 +256,10 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         { TGT, BEAR, DM, BREF, MAUL, CWR },
     } },
     { "Level 40-60", {
-        D("/cast [nomod] 407995", SWIPE, MAUL),
-        { DIRE, DM4, ROAR, SWIPE, MAUL },
+        D("/cast [nomod] 407995", SWIPE),   -- 26 Dec 2026, guide: Swipe before Maul; Maul in every step left no rage for Swipe
+        { DIRE, DM4, ROAR, SWIPE },
         D(SWIPE, "/cast [nomod] 1328617"),
-        D("/cast [nomod] 1328617", SWIPE),
+        D(SWIPE),
         { DIRE, DM4, FAERIE, SWIPE, MAUL },
         { TGT, DIRE, DM4, BREF, MAUL },
     } },

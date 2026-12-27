@@ -6,7 +6,7 @@
 -- after the event) and again on level up, new spells, talent changes and login. So the If below picks the steps by what
 -- the character IS and KNOWS (level, stance, form). Nothing is decided in combat: that stays with Blizzard's macro
 -- conditionals. The branches are exactly the level versions (1-10, 10-40, 40-60), so every Ronin check of those
--- versions still covers them. The level versions stay in the sequence as a fallback (pick them in GSE by hand).
+-- versions still covers them. Since 5.7 GSE gets only the auto version (Ronin.TrimVersions); the level steps stay here for the checks.
 local _, Ronin = ...
 
 Ronin.AUTO_LABEL = "All levels (auto)"
@@ -112,4 +112,43 @@ function Ronin.AddAutoVersions(seqs)
         end
     end
     return added
+end
+
+-- 5.7 (Ron1n, 25 Dec 2026: "quality, not quantity"): what GSE gets.
+-- WoW: Forever = ONE version, "All levels (auto)"; its If blocks hold the steps of every level.
+-- Retail = Mythic+, Raid and Delve. An old Default that pointed to a version that is gone cannot stay: Update writes the
+-- whole macro new, with the Default of this package.
+Ronin.LEVELS = Ronin.LEVELS or {}
+local KEEP = { ["Mythic+"] = true, ["Mythic"] = true, ["Raid"] = true, ["Delve"] = true }
+function Ronin.TrimVersions(seqs)
+    local gone = 0
+    for key, seq in pairs(type(seqs) == "table" and seqs or {}) do
+        if type(seq) == "table" and type(seq.Versions) == "table" and not Ronin.LEVELS[key] then
+            local all, auto, new, map = seq.Versions, nil, {}, {}
+            for _, v in ipairs(all) do if type(v) == "table" and v.Auto then auto = v end end
+            for i, v in ipairs(all) do
+                if (auto and v == auto) or (not auto and KEEP[v.Label]) then
+                    if v.Label == "Mythic" then v.Label = "Mythic+" end                -- the tank macros said Mythic for the same thing
+                    new[#new + 1] = v; map[i] = #new
+                end
+            end
+            if #new > 0 and #new < #all then
+                Ronin.LEVELS[key] = all
+                gone = gone + #all - #new
+                seq.Versions = new
+                for k, v in pairs(type(seq.MetaData) == "table" and seq.MetaData or {}) do
+                    if type(v) == "number" and (k == "Default" or k == "MythicPlus" or k == "Heroic" or k == "Dungeon" or k == "Timewalking"
+                        or k == "Mythic" or k == "PVP" or k == "Raid" or k == "Scenario" or k == "Arena" or k == "Party") then
+                        seq.MetaData[k] = map[v] or 1
+                    end
+                end
+            end
+        end
+    end
+    return gone
+end
+-- every version of a macro, also the level steps that live inside the auto version
+function Ronin.AllVersions(key)
+    local seq = Ronin.Sequences and Ronin.Sequences[key]
+    return Ronin.LEVELS[key] or (type(seq) == "table" and seq.Versions) or {}
 end

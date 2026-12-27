@@ -1,5 +1,5 @@
 -- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
--- Ronin Retail V7.18.1 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.19.0 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -223,18 +223,18 @@ end
 
 -- @@NOTES_BEGIN
 local NOTES = {
-    RoninPaladin_Lightsmith = "Protection Paladin, Lightsmith. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninPaladin_Templar = "Protection Paladin, Templar. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninBrewmaster_Harmony = "Brewmaster Monk, Master of Harmony. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify, Ctrl = Spear Hand Strike, Alt = Leg Sweep. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninBrewmaster_ShadoPan = "Brewmaster Monk, Shado-Pan. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Vivify, Ctrl = Spear Hand Strike, Alt = Leg Sweep. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDruid_Elune = "Guardian Druid, Elune's Chosen (Lunar Beam, Red Moon). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Frenzied Regeneration, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDruid_Claw = "Guardian Druid, Druid of the Claw (Ravage). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Frenzied Regeneration, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninWarrior_Thane = "Protection Warrior, Mountain Thane (Thunder Blast). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninWarrior_Colossus = "Protection Warrior, Colossus (Demolish). Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDH_Vengeance_Aldrachi = "Vengeance Demon Hunter, Aldrachi Reaver (Reaver's Glaive). Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Soul Cleave, Ctrl = Disrupt, Alt = Chaos Nova. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDH_Vengeance_Annihil = "Vengeance Demon Hunter, Annihilator. Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Soul Cleave, Ctrl = Disrupt, Alt = Chaos Nova. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDK_Blood_Deathbringer = "Blood Death Knight, Deathbringer (Reaper's Mark). Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
-    RoninDK_Blood_Sanlayn = "Blood Death Knight, San'layn. Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid, Leveling). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4), Beginner (one defensive included), Leveling (basic spells, pick it by hand while you level).",
+    RoninPaladin_Lightsmith = "Protection Paladin, Lightsmith. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninPaladin_Templar = "Protection Paladin, Templar. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninBrewmaster_Harmony = "Brewmaster Monk, Master of Harmony. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Vivify, Ctrl = Spear Hand Strike, Alt = Leg Sweep. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninBrewmaster_ShadoPan = "Brewmaster Monk, Shado-Pan. Purifying Brew, Celestial Brew and Black Ox Brew stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Vivify, Ctrl = Spear Hand Strike, Alt = Leg Sweep. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninDruid_Elune = "Guardian Druid, Elune's Chosen (Lunar Beam, Red Moon). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Frenzied Regeneration, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninDruid_Claw = "Guardian Druid, Druid of the Claw (Ravage). Incarnation and Survival Instincts stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Frenzied Regeneration, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninWarrior_Thane = "Protection Warrior, Mountain Thane (Thunder Blast). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninWarrior_Colossus = "Protection Warrior, Colossus (Demolish). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninDH_Vengeance_Aldrachi = "Vengeance Demon Hunter, Aldrachi Reaver (Reaver's Glaive). Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Soul Cleave, Ctrl = Disrupt, Alt = Chaos Nova. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninDH_Vengeance_Annihil = "Vengeance Demon Hunter, Annihilator. Spirit Bomb before Soul Cleave, Fracture builds. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Soul Cleave, Ctrl = Disrupt, Alt = Chaos Nova. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninDK_Blood_Deathbringer = "Blood Death Knight, Deathbringer (Reaper's Mark). Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
+    RoninDK_Blood_Sanlayn = "Blood Death Knight, San'layn. Dancing Rune Weapon and Vampiric Blood stay in your hands. Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic+ (cooldowns right at the pull), Raid (keeps your target), Delve (solo: one defensive at step 4).",
 }
 -- @@NOTES_END
 
@@ -254,11 +254,6 @@ local function Seq(name, specID, spec, mythic, raid, delve, allin, def)
             [3] = { Label = "Delve",  Actions = BuildActions("group", spec, DelveOrder(delve or mythic, def)), InbuiltVariables = { Combat = true } },
         },
     }
-    -- Optional 4th version, not mapped to any content type in MetaData: you
-    -- simply pick it by hand in GSE.
-    if allin then
-        seq.Versions[4] = { Label = "Beginner", Actions = BuildActions("group", spec, allin), InbuiltVariables = { Combat = true } }
-    end
     return seq
 end
 
@@ -495,9 +490,9 @@ local function Beginner(list, def)
 end
 local DEF_PAL  = { S("Ardent Defender", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") }
 local DEF_DRU  = { S("Barkskin", "c"), S("Mangle"), S("Thrash"), S("Swipe") }
-local DEF_WAR  = { S("Shield Wall", "c"), S("Shield Slam"), S("Thunder Clap"), S("Revenge") }
+local DEF_WAR  = { S("Rallying Cry", "c"), S("Shield Slam"), S("Thunder Clap"), S("Revenge") }
 local DEF_DH   = { S("Fiery Brand", "c"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") }      -- Leveling only
-local DEF_DH_ALD = { S("Metamorphosis", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") }
+local DEF_DH_ALD = { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") }
 local DEF_DH_ANN = { S("Demon Spikes", "c"), S("Spirit Bomb"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave") }
 local DEF_BREW = { S("Celestial Brew", "c"), S("Celestial Infusion", "c"), S("Blackout Kick"), S("Breath of Fire"), S("Tiger Palm") }
 local DEF_DK   = { S("Vampiric Blood", "c"), S("Heart Strike"), S("Blood Boil") }
@@ -562,9 +557,4 @@ local LEVELING = {
     RoninDH_Vengeance_Aldrachi = { DEMONHUNTER, LV_DH, DEF_DH }, RoninDH_Vengeance_Annihil = { DEMONHUNTER, LV_DH, DEF_DH },
     RoninDK_Blood_Deathbringer = { DEATHKNIGHT, LV_DK, DEF_DK }, RoninDK_Blood_Sanlayn = { DEATHKNIGHT, LV_DK, DEF_DK },
 }
-local BREW_DEF = DEF_BREW
-for name, x in pairs(LEVELING) do
-    local list = x[3] and Beginner(x[2], x[3]) or Beginner(x[2], BREW_DEF)
-    Ronin.KEYSPEC = SPEC_OF[name]
-    Ronin.RetailSequences[name].Versions[5] = { Label = "Leveling", Actions = BuildActions("group", x[1], list), InbuiltVariables = { Combat = true } }
-end
+-- 5.7: Beginner and Leveling are gone (Mythic+, Raid, Delve only)

@@ -21,7 +21,7 @@ Ronin.FTR = { --@@FTR@@
     RoninFDPS_Hunter_Surv = 6,
     RoninFDPS_Hunter_Surv_AoE = 5,
     RoninFDPS_Mage_Arcane = 4,
-    RoninFDPS_Mage_Arcane_AoE = 3,
+    RoninFDPS_Mage_Arcane_AoE = 4,
     RoninFDPS_Mage_Fire = 4,
     RoninFDPS_Mage_Fire_AoE = 4,
     RoninFDPS_Mage_Frost = 3,
@@ -34,7 +34,7 @@ Ronin.FTR = { --@@FTR@@
     RoninFDPS_Priest = 3,
     RoninFDPS_Rogue_Assassin = 3,
     RoninFDPS_Rogue_Combat = 5,
-    RoninFDPS_Rogue_Subtlety = 2,
+    RoninFDPS_Rogue_Subtlety = 9,
     RoninFDPS_Shaman_Ele = 2,
     RoninFDPS_Shaman_Ele_AoE = 3,
     RoninFDPS_Shaman_Enh = 4,
@@ -69,7 +69,7 @@ local function Flat(name, specID, notes, versions)
                 m = c
             end
             local text = table.concat(m, "\n")
-            if not seen[text] then seen[text] = true; loop[#loop + 1] = { Type = "Action", type = "macro", macro = text } end
+            if x[2].ring or not seen[text] then seen[text] = true; loop[#loop + 1] = { Type = "Action", type = "macro", macro = text } end
         end
         v[i] = { Label = x[1], Actions = { loop }, InbuiltVariables = { Combat = true } }
     end
@@ -193,8 +193,10 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
 
 -- WARRIOR FURY (Berserker Stance from level 30 up; below that it fights like the Arms macro).
 local BERS = "/cast [nostance:3] 2458"
+local WANDW = {}   -- one local only (Lua: max 200 locals in the file)
+WANDW.dw = "/castsequence [nomod] reset=combat 12328, null"   -- 26 Dec 2026, guide: Fury has it (talent, 30)
 local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
-    "Fury Warrior DPS for WoW: Forever. Levels 1-10, 10-40 (Battle Stance until you learn Berserker Stance), 40-60 (Berserker Stance: Whirlwind, Bloodthirst, Execute). Bloodrage (from 10, off the global cooldown) gives rage at 10-40. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout.",
+    "Fury Warrior DPS for WoW: Forever. Death Wish once per fight when you have the talent. Levels 1-10, 10-40 (Battle Stance until you learn Berserker Stance), 40-60 (Berserker Stance: Whirlwind, Bloodthirst, Execute). Bloodrage (from 10, off the global cooldown) gives rage at 10-40. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -203,14 +205,14 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
     { "Level 10-40", {
         { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 5308", "/cast [nomod] 78" },
         { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
-        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 78" },
+        { BATTLE, WM, WANDW.dw, "/cast [nomod] 5308", "/cast [nomod] 78" },
         { BATTLE, WM, BSR, "/cast [nomod] 78", "/cast [combat,nomod] 2687" },
     } },
     { "Level 40-60", {
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 5308" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 5308" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 78" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", WANDW.dw, "/cast [nomod] 78" },
         { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 5308", "/cast [nomod] 78" },
     } },
 })
@@ -266,12 +268,12 @@ local FENH = Flat("RoninFDPS_Shaman_Enh", 263,
     } },
     { "Level 10-40", {
         { TGT, "/startattack", SM, TOTA, "/cast [nomod] 17364", "/cast [nomod] 8042" },
-        { SM, "/startattack", TOTA, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
+        { SM, "/startattack", TOTA, "/castsequence [nomod] reset=target 8050, 17364", "/cast [nomod] 17364" },
         { TGT, "/startattack", SM, TOTA, "/cast [nomod] 8042", "/cast [nomod] 17364" },
     } },
     { "Level 40-60", {
         { TGT, "/startattack", SM, TOTB, "/cast [nomod] 17364", "/cast [nomod] 8042" },
-        { SM, "/startattack", TOTB, "/castsequence [nomod] reset=target/12 8050, null", "/cast [nomod] 17364" },
+        { SM, "/startattack", TOTB, "/castsequence [nomod] reset=target 8050, 17364", "/cast [nomod] 17364" },
         { SM, "/startattack", TOTB, "/cast [combat] 425336", "/cast [nomod] 17364", "/cast [nomod] 408341" },
         { "/startattack", SM, TOTB, "/cast [nomod] 8042", "/cast [nomod] 408341" },
     } },
@@ -319,17 +321,17 @@ local FAFF = Flat("RoninFDPS_Warlock_Aff", 265,
         { TGT, WLM, PETA, PATK, "/cast [nomod] 686" },
     } },
     { "Level 10-40", {
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/18 172, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/24 980, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, WLM, PETB, PATK, WRK, "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target 172, 686, 686", "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target 980, 686", "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target 18265, 686", "/cast [nomod] 686" },
+        { LCH, TGT, WLM, "/castsequence [nomod] reset=target 348, 686", "/cast [nomod] 686" },
+        { LCH, TGT, WLM, PETB, PATK, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/18 172, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/24 980, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target 172, 1316697", WRK, "/cast [nomod] 686" },
+        { LCH, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target 980, 1316697", WRK, "/cast [nomod] 686" },
         { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/30 18265, null", WRK, "/cast [nomod] 686" },
-        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/15 348, null", WRK, "/cast [nomod] 686" },
+        { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target 348, 1316697", WRK, "/cast [nomod] 686" },
         { LCH, TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target/60 440892, null", WRK, "/cast [nomod] 686" },
         { LCH, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, WRK, "/cast [nomod] 686" },
     } },
@@ -344,16 +346,16 @@ local FDEM = Flat("RoninFDPS_Warlock_Demo", 266,
         { TGT, WLM, PETA, PATK, "/cast [nomod] 686" },
     } },
     { "Level 10-40", {
-        { TGT, WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
-        { TGT, WLM, PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target 172, 686", "/cast [nomod] 686" },
+        { WLM, PETB, PATK, "/castsequence [nomod] reset=target 348, 686", "/cast [nomod] 686" },
+        { TGT, WLM, PATK, "/castsequence [nomod] reset=target 980, 686", "/cast [nomod] 686" },
         { TGT, WLM, PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
         { TGT, WLM, PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
-        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target 172, 686, 686", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/castsequence [nomod] reset=target 348, 686", "/cast [nomod] 686" },
+        { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target 980, 686", "/cast [nomod] 686" },
         { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/15 5676, null", "/cast [nomod] 686" },
         { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=combat 19028, null", "/cast [nomod] 686" },
     } },
@@ -367,24 +369,22 @@ local FDES = Flat("RoninFDPS_Warlock_Destro", 267,
         { TGT, WLM, PETA, PATK, "/cast [nomod] 686" },
     } },
     { "Level 10-40", {
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 686" },
+        { WLM, PETB, PATK, "/castsequence [nomod] reset=target 348, 686", "/cast [nomod] 686" },
         { TGT, WLM, PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 686" },
-        { WLM, PETB, PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 686" },
-        { TGT, WLM, PETB, PATK, "/cast [nomod] 5676", "/cast [nomod] 686" },
+        { WLM, PETB, PATK, "/castsequence [nomod] reset=target 172, 686", "/cast [nomod] 686" },
         { TGT, WLM, PETB, PATK, "/cast [nomod] 686" },
     } },
     { "Level 40-60", {
-        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/15 348, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target 348, 412758", "/cast [nomod] 412758", "/cast [nomod] 686" },
         { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/cast [nomod] 1293817", "/cast [nomod] 17877", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/18 172, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
-        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PATK, "/castsequence [nomod] reset=target/24 980, null", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target 172, 412758", "/cast [nomod] 412758", "/cast [nomod] 686" },
+        { "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", "/castsequence [nomod] reset=target 980, 412758", "/cast [nomod] 412758", "/cast [nomod] 686" },
         { TGT, "/cast [mod:shift]689;[mod:ctrl]6789;[mod:alt,@cursor]5740", PETB, PATK, "/cast [nomod] 412758", "/cast [nomod] 686" },
     } },
 })
 -- 4.6.1 (Ron1n, 9 Dec 2026): Warlock WAND macros for leveling (Affliction, Demonology). DoTs once per target, the demon
 -- on the target, then the wand (Shadow Bolt when you have no wand): the classic mana-saving way to level a Warlock.
 -- Same keys as the main macro. The wand line keeps "!Shoot" so a press never stops the wand that is already firing.
-local WANDW = {}   -- one local only (Lua: max 200 locals in the file)
 do
 local WWND = "/cast [nomod,equipped:Wands]!5019;[nomod]686"
 local TGTW = "/targetenemy [noharm][dead]"
@@ -486,9 +486,9 @@ local FFRO = Flat("RoninFDPS_Mage_Frost", 64,
         { TGT, MGM, "/cast [nomod] 116" },
         { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116" },
     } },
-    { "Level 40-60", {
+    { "Level 40-60", { ring = true,   -- 26 Dec 2026: no Fire Blast from 40 (not in the guide, 1 to 4 % less damage with it, 20 yards)
         { TGT, MGM, "/cast [nomod] 116" },
-        { TGT, MGM, "/cast [nomod] 2136", "/cast [nomod] 116" },
+        { TGT, MGM, "/cast [nomod] 116" },
         { TGT, MGM, "/cast [combat,nomod] 11426", "/cast [nomod] 116" },
     } },
 })
@@ -559,7 +559,7 @@ local FHUN_MM = Flat("RoninFDPS_Hunter_MM", 254,
     { "Level 40-60", {
         { TGT, HUM, HAUTO, SNI, AIM, ARC },
         { HUM, HAUTO, HSS, AIM, ARC },
-        { TGT, HUM, PATK, SNI, ARC },
+        { TGT, HUM, PATK, ARC },
         { HUM, HMK, AIM, ARC },
         { HUM, "/cast [nomod,combat] 3045", SNI, AIM, ARC },
         { TGT, HUM, RAP },
@@ -597,7 +597,7 @@ local WANDO = "/cast [nomod,equipped:Wands]!5019"
 local TGTS = "/targetenemy [noharm][dead]"   -- 4.6: same as TGT, 2 letters shorter (no target = no harm)   -- 4.6: out of mana, the wand keeps the macro going
 local CHAN = "/stopmacro [channeling]"
 local FPRI = Flat("RoninFDPS_Priest", 258,
-    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain once per target, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay as soon as you have its talent (20), Shadow Word: Death from 40 (the wand when you run out of mana). The macro waits while Mind Flay channels.",
+    "Priest DAMAGE for WoW: Forever (leveling, solo). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = heal on yourself (Lesser Heal, Flash Heal from 40), Ctrl = Psychic Scream, Alt = Power Word: Shield on yourself. Shadow Word: Pain comes back by itself, Mind Blast on cooldown, wand to fill (Smite if you have no wand), Holy Fire and Penance when you have them, Mind Flay as soon as you have its talent (20), Shadow Word: Death from 40 (the wand when you run out of mana). The macro waits while Mind Flay channels.",
     {
     { "Level 1-10", {
         { TGT, PRA, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 585" },
@@ -606,7 +606,7 @@ local FPRI = Flat("RoninFDPS_Priest", 258,
     { "Level 10-40", {
         -- 4.8.1 (player report, level 20): Holy Fire stood behind Mind Blast in one step (a press only plays the first
         -- GCD spell it knows, so Holy Fire never came) and Mind Flay (talent, 20) was not in 10-40 at all.
-        { CHAN, PRA, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
+        { CHAN, PRA, "/castsequence [nomod] reset=target 589, 15407, 15407", "/cast 15407" },
         { CHAN, PRA, "/cast [nomod] 8092", WAND },
         { CHAN, PRA, "/cast [nomod] 14914", WAND },
         { CHAN, TGTS, PRA, "/cast [nomod] 402174", WAND },
@@ -615,10 +615,10 @@ local FPRI = Flat("RoninFDPS_Priest", 258,
     { "Level 40-60", {
         -- V5.0 (19 Dec 2026, corrected spell data): Mind Flay channels 3 s, so Mind Blast in one step only came about once
         -- a minute (ready but not pressed ~50 s/min). Mind Blast (8 s, core) now also leads the Vampiric Embrace step and the last step (German names: 255 letters).
-        { CHAN, TGTS, PRB, "/castsequence [nomod] reset=target/18 589, null", "/cast [nomod] 15407" },
-        { CHAN, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407", WANDO },
+        { CHAN, PRB, "/castsequence [nomod] reset=target 589, 15407, 15407", "/cast [nomod] 15407" },
+        { CHAN, TGTS, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407" },
         { CHAN, PRB, "/castsequence [nomod] reset=target/24 2944, null", "/cast [nomod] 15407" },
-        { CHAN, PRB, "/castsequence [nomod] reset=target/60 15286, null", "/cast [nomod] 8092", "/cast [nomod] 15407" },
+        { CHAN, PRB, "/castsequence [nomod] reset=target/60 15286, null", "/cast [nomod] 15407" },
         { CHAN, PRB, "/cast [nomod] 8092", "/cast [nomod] 15407", WANDO },
     } },
 })
@@ -635,21 +635,21 @@ local WSS = "/castsequence [nomod] reset=8 5176, 2912, 2912"
 -- 4.3.3: a castsequence always gets a plain fallback in the same step (Starfire fails while moving, then the chain waits)
 local WRF = "/cast [nomod] 5176"
 local FBAL = Flat("RoninFDPS_Druid_Balance", 102,
-    "Balance Druid for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Touch (Regrowth from 10) on yourself, Ctrl = Entangling Roots, Alt = Faerie Fire (from 40: Hurricane at your cursor). Moonfire, Faerie Fire and Insect Swarm go once on each target, then Wrath and two Starfire. From 40 the macro keeps Moonkin Form up (if you have the talent).",
+    "Balance Druid for WoW: Forever. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Keys: Shift = Healing Touch (Regrowth from 10) on yourself, Ctrl = Entangling Roots, Alt = Faerie Fire (from 40: Hurricane at your cursor). Faerie Fire goes once on each target, Moonfire and Insect Swarm come back by themselves, then Wrath and two Starfire. From 40 the macro keeps Moonkin Form up (if you have the talent).",
     {
     { "Level 1-10", {
         { TGT, BMA, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
         { TGT, BMA, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        { TGT, BMB, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target 8921, 5176", "/cast [nomod] 5176" },
         { TGT, BMB, "/castsequence [nomod] reset=target/40 770, null", "/cast [nomod] 5176" },
-        { TGT, BMB, "/castsequence [nomod] reset=target/12 5570, null", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target 5570, 5176", "/cast [nomod] 5176" },
         { TGT, BMB, "/castsequence [nomod] reset=8 5176, 2912, 2912", "/cast [nomod] 5176" },
     } },
     { "Level 40-60", {
-        { UNMK, BMC, "/castsequence [nomod] reset=target/12 5570, null", WRF },
-        { UNMK, BMC, "/castsequence [nomod] reset=target/12 8921, null", WRF },
+        { UNMK, BMC, "/castsequence [nomod] reset=target 5570, 5176", WRF },
+        { UNMK, BMC, "/castsequence [nomod] reset=target 8921, 5176", WRF },
         { TGT, UNMK, BMC, WSS, WRF },
         { TGT, UNMK, MKF, BMC, WRF },
         { UNMK, BMC, "/castsequence [nomod] reset=target/40 770, null", WRF },
@@ -718,7 +718,7 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
 })
 
 local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
-    "Fury Warrior AoE for WoW: Forever. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Bloodrage (from 10, off the global cooldown) for more rage. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout." .. AOE_NOTE,
+    "Fury Warrior AoE for WoW: Forever. Death Wish once per fight when you have the talent. 10-40 in Battle Stance: Thunder Clap, Overpower, Execute, Cleave. 40-60 in Berserker Stance: Whirlwind on cooldown, Bloodthirst between Whirlwinds, Execute, Cleave as the rage dump. Bloodrage (from 10, off the global cooldown) for more rage. Keys: Shift = Victory Rush, Ctrl = Hamstring (40-60 in Berserker Stance: Pummel), Alt = Intimidating Shout." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, WM, TCL, "/cast [nomod] 78" },
@@ -728,20 +728,20 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
     { "Level 10-40", {
         { TGT, BATTLE, WM, TCL, "/cast [nomod] 7384", "/cast [combat,nomod] 2687" },
         { TGT, BATTLE, WM, "/cast [nomod] 5308", TCL },
-        { TGT, BATTLE, WM, CLV },
+        { TGT, BATTLE, WM, WANDW.dw, CLV },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 5308" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 1680" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", CLV, "/cast [combat,nomod] 2687" },
+        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", WANDW.dw, CLV, "/cast [combat,nomod] 2687" },
         { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 78" },
     } },
 })
 
 local MAGMA = "/castsequence [nomod] reset=20 8190, null"
-local FSHK  = "/castsequence [nomod] reset=target/12 8050, null"
+local FSHK  = "/castsequence [nomod] reset=target 8050, 408341"
 -- AoE macros: Alt = one totem (Magma Totem is in the steps), so the steps stay short.
 local SMX  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8075"
 local SMW  = "/cast [mod:shift,@player]331;[mod:ctrl]8042;[mod:alt]8512"
@@ -760,12 +760,12 @@ local FENH_AOE = Flat("RoninFDPS_Shaman_Enh_AoE", 263,
     { "Level 10-40", {
         { TGT, "/startattack", SMX, SST, FNV, ESH },
         { TGT, SMX, MAGMA, FNV, SST },
-        { TGT, "/startattack", SMX, FSHK, FNV, SST },
+        { "/startattack", SMX, FSHK, FNV, SST },
     } },
     { "Level 40-60", {
         { TGT, "/startattack", SMW, SST, FNV, ESH },
         { TGT, SMW, MAGMA, FNV, SST },
-        { TGT, "/startattack", SMW, FSHK, FNV, SST },
+        { "/startattack", SMW, FSHK, FNV, SST },
         { TGT, "/startattack", SMW, "/cast [combat,nomod] 425336", SST, FNV },
     } },
 })
@@ -779,14 +779,16 @@ local FELE_AOE = Flat("RoninFDPS_Shaman_Ele_AoE", 262,
     } },
     { "Level 10-40", {
         { TGT, SMX, MAGMA, CHL, LBT },
-        { TGT, SMX, FSHK, FNV, LBT },
+        { TGT, SMX, "/castsequence [nomod] reset=target/12 8050, null", FNV, LBT },
         { TGT, SMX, CHL, FNV, LBT },
+        { TGT, SMX, LBT },   -- 26 Dec 2026: the filler led no step and never came
     } },
     { "Level 40-60", {
         { TGT, SMX, MAGMA, CHL, LBT },
-        { TGT, SMX, FSHK, FNV, LBT },
+        { TGT, SMX, "/castsequence [nomod] reset=target/12 8050, null", FNV, LBT },
         { TGT, SMX, "/cast [combat,nomod] 16166", CHL, LBT },
         { TGT, SMX, CHL, FNV, LBT },
+        { TGT, SMX, LBT },   -- 26 Dec 2026: the filler led no step and never came
     } },
 })
 
@@ -800,20 +802,20 @@ local FHUN_AOE = Flat("RoninFDPS_Hunter_AoE", 253,
         { TGT, HUM, HAUTO, MSH, ARC },
         { HUM, PETH, PATK, HAWK, MSH, ARC },
         { TGT, HUM, HAUTO, HTRAP, MSH, ARC },
-        { HUM, HMK, MSH, ARC },
+        { HUM, HMK, ARC },
         { TGT, HUM, "/cast [nomod] 1495", RAP, MSH },
     } },
     { "Level 40-60", {
         { CHN, TGT, HUM, HAUTO, MSH, VOLLEY },
-        { CHN, HUM, HTRAP, HAWK, VOLLEY },
-        { CHN, HUM, PETH, PATK, VOLLEY },
-        { CHN, HUM, HMK, VOLLEY },
+        { CHN, HUM, HTRAP, VOLLEY },
+        { CHN, HUM, PETH, PATK, HAWK, VOLLEY },
+        { CHN, HUM, HMK, ARC, VOLLEY },
         { CHN, HUM, "/cast [nomod] 1495", RAP, VOLLEY },
         { CHN, HUM, "/cast [nomod,combat] 19574", "/cast [nomod,combat] 3045", VOLLEY },
     } },
 })
 local FHUN_MM_AOE = Flat("RoninFDPS_Hunter_MM_AoE", 254,
-    "Marksmanship Hunter AoE for WoW: Forever. Multi-Shot on cooldown, Serpent Sting, Explosive Trap, Hunter's Mark, Rapid Fire; from 40 Sniper Shot and Volley at your mouse cursor (point the mouse at the pack). The macro never breaks Volley while it channels. 40-60 does not call a pet (Lone Wolf)." .. HKEYS .. AOE_NOTE,
+    "Marksmanship Hunter AoE for WoW: Forever. Multi-Shot on cooldown, Serpent Sting, Explosive Trap, Hunter's Mark, Rapid Fire; from 40 Volley at your mouse cursor (point the mouse at the pack). The macro never breaks Volley while it channels. 40-60 does not call a pet (Lone Wolf). Sniper Shot is in the single target macro." .. HKEYS .. AOE_NOTE,
     {
     HLV1,
     { "Level 10-40", {
@@ -825,9 +827,9 @@ local FHUN_MM_AOE = Flat("RoninFDPS_Hunter_MM_AoE", 254,
     } },
     { "Level 40-60", {
         { CHN, TGT, HUM, HAUTO, MSH, VOLLEY },
-        { CHN, HUM, HTRAP, SNI, VOLLEY },
+        { CHN, HUM, HTRAP, VOLLEY },
         { CHN, HUM, PATK, HSS, VOLLEY },
-        { CHN, HUM, HMK, VOLLEY },
+        { CHN, HUM, HMK, ARC, VOLLEY },
         { CHN, HUM, "/cast [nomod,combat] 3045", MSH, VOLLEY },
     } },
 })
@@ -884,8 +886,11 @@ local FDES_AOE = WLK_AOE("RoninFDPS_Warlock_Destro_AoE", 267, "Destruction Warlo
 local BLIZ = "/cast [nomod,@cursor] 10"
 local AEX  = "/cast [nomod] 1449"
 local FST  = "/cast [nomod,@cursor] 2120"
+-- 26 Dec 2026, guide: Flamestrike > Blizzard > Cone of Cold > Arcane Explosion. The two take turns; Flamestrike burns 8 s, Blizzard lasts 8 s.
+WANDW.fb = "/castsequence [nomod,@cursor] 2120, 10"
+WANDW.fo = "/castsequence [nomod,@cursor] reset=combat 2120, null"   -- Arcane: only before the pull (guide)
 local FFRO_AOE = Flat("RoninFDPS_Mage_Frost_AoE", 64,
-    "Frost Mage AoE for WoW: Forever. Cone of Cold on cooldown, Blizzard at your mouse cursor as the filler (point the mouse at the pack); Arcane Explosion before you learn Blizzard. The macro never breaks Blizzard while it channels. Keys: Shift = Evocation, Ctrl = Counterspell (1-10: Polymorph), Alt = Frost Nova." .. AOE_NOTE,
+    "Frost Mage AoE for WoW: Forever. Cone of Cold on cooldown, Flamestrike and Blizzard take turns at your mouse cursor (point the mouse at the pack); Arcane Explosion before you learn Blizzard. The macro never breaks Blizzard while it channels. Keys: Shift = Evocation, Ctrl = Counterspell (1-10: Polymorph), Alt = Frost Nova." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, "/cast [mod:shift]12051;[mod:ctrl]118;[mod:alt]122", "/cast [nomod] 116", "/cast [nomod] 133" },
@@ -893,11 +898,11 @@ local FFRO_AOE = Flat("RoninFDPS_Mage_Frost_AoE", 64,
     } },
     { "Level 10-40", {
         { CHN, TGT, MGM, "/cast [nomod] 120", BLIZ, "/cast [nomod] 116" },
-        { CHN, TGT, MGM, BLIZ, AEX, "/cast [nomod] 116" },
+        { CHN, TGT, MGM, WANDW.fb, AEX, "/cast [nomod] 116" },
     } },
     { "Level 40-60", {
         { CHN, TGT, MGM, "/cast [nomod] 120", BLIZ, "/cast [nomod] 116" },
-        { CHN, TGT, MGM, BLIZ, "/cast [nomod] 116" },
+        { CHN, TGT, MGM, WANDW.fb, "/cast [nomod] 116" },
         { CHN, TGT, MGM, "/cast [combat,nomod] 11426", BLIZ, "/cast [nomod] 116" },
     } },
 })
@@ -939,17 +944,19 @@ local FFIR_AOE = Flat("RoninFDPS_Mage_Fire_AoE", 63,
     } },
 })
 local FARC_AOE = Flat("RoninFDPS_Mage_Arcane_AoE", 62,
-    "Arcane Mage AoE for WoW: Forever. Arcane Explosion on the pack around you (stand in it, Frost Nova on Alt to hold them), Cone of Cold on cooldown, Arcane Power from 40; Frostbolt before you learn Arcane Explosion. Keys: Shift = Evocation, Ctrl = Counterspell (1-10: Polymorph), Alt = Frost Nova." .. AOE_NOTE,
+    "Arcane Mage AoE for WoW: Forever. One Flamestrike at your mouse cursor before the pull, then Arcane Explosion on the pack around you (stand in it, Frost Nova on Alt to hold them), Cone of Cold on cooldown, Arcane Power from 40; Frostbolt before you learn Arcane Explosion. Keys: Shift = Evocation, Ctrl = Counterspell (1-10: Polymorph), Alt = Frost Nova." .. AOE_NOTE,
     {
     { "Level 1-10", {
         { TGT, "/cast [mod:shift]12051;[mod:ctrl]118;[mod:alt]122", "/cast [nomod] 5143", "/cast [nomod] 116", "/cast [nomod] 133" },
         { TGT, "/cast [mod:shift]12051;[mod:ctrl]118;[mod:alt]122", "/cast [nomod] 116", "/cast [nomod] 133" },
     } },
     { "Level 10-40", {
+        { TGT, MGM, WANDW.fo, AEX, "/cast [nomod] 116" },
         { TGT, MGM, AEX, "/cast [nomod] 116" },
         { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] 116" },
     } },
     { "Level 40-60", {
+        { TGT, MGM, WANDW.fo, AEX, "/cast [nomod] 400574" },
         { TGT, MGM, AEX, "/cast [nomod] 400574" },
         { TGT, MGM, "/cast [nomod] 120", AEX, "/cast [nomod] 400574" },
         { TGT, MGM, "/cast [combat,nomod] 12042", AEX, "/cast [nomod] 400574" },
@@ -965,14 +972,14 @@ local FBAL_AOE = Flat("RoninFDPS_Druid_Balance_AoE", 102,
         { TGT, BMA, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        { TGT, BMB, "/castsequence [nomod] reset=target/12 8921, null", "/cast [nomod] 5176" },
-        { TGT, BMB, "/castsequence [nomod] reset=target/12 5570, null", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target 8921, 5176", "/cast [nomod] 5176" },
+        { TGT, BMB, "/castsequence [nomod] reset=target 5570, 5176", "/cast [nomod] 5176" },
         { TGT, BMB, "/cast [nomod] 5176" },
     } },
     { "Level 40-60", {
         { CHN, TGT, UNMK, BMB, HURR, WRF },
-        { CHN, UNMK, BMB, "/castsequence [nomod] reset=target/12 8921, null", WRF },
-        { CHN, UNMK, BMB, "/castsequence [nomod] reset=target/12 5570, null", WRF },
+        { CHN, UNMK, BMB, "/castsequence [nomod] reset=target 8921, 5176, 5176", WRF },
+        { CHN, UNMK, BMB, "/castsequence [nomod] reset=target 5570, 5176", WRF },
         { CHN, TGT, UNMK, MKF, BMB, WRF },
     } },
 })
@@ -1043,15 +1050,15 @@ local FROG_A = Flat("RoninFDPS_Rogue_Assassin", 259,
     } },
 })
 local FROG_S = Flat("RoninFDPS_Rogue_Subtlety", 261,
-    "Subtlety Rogue for WoW: Forever (daggers are best). Levels 1-10, 10-40 (Sinister Strike, Ghostly Strike), 40-60 (Hemorrhage, Slice and Dice, Hemorrhage x3, Rupture, Hemorrhage x3, Death Mark; needs the talents; Shank with Boot Knife and Ghostly Strike add combo points). Shank and Ghostly Strike on cooldown. Premeditation, Preparation and Vanish by hand. Shift = Garrote from Stealth (40-60: Ambush, needs a dagger, behind the target)." .. RNOTE,
+    "Subtlety Rogue for WoW: Forever (daggers are best). Levels 1-10, 10-40 (Sinister Strike, Ghostly Strike), 40-60 (Hemorrhage, Slice and Dice, Hemorrhage x3, Rupture, Hemorrhage x3, Death Mark; needs the talents; Shank with Boot Knife and Ghostly Strike add combo points). Shank and Ghostly Strike on cooldown; in the 7 seconds after Ghostly Strike the macro puts Garrote on (Dirty Deeds lets it hit from the front). Premeditation, Preparation and Vanish by hand. Shift = Garrote from Stealth (40-60: Ambush, needs a dagger, behind the target)." .. RNOTE,
     {
     RLV1,
     RLV2(RGS),
-    { "Level 40-60", {
-        { RTMA, RCHH, RHE },
-        { TGT, RSH, RCHH, RHE },
-        { TGT, RGS, RCHH, RHE },
-    } },
+    -- 26 Dec 2026: Garrote right after Ghostly Strike (Class Book), a ring of 29 steps in this order: H chain, S Shank, G Ghostly Strike, g Garrote (rust/rogue_ring.py)
+    { "Level 40-60", (function()
+        local st = { H = { RTMA, RCHH, RHE }, S = { TGT, RSH, RCHH, RHE }, G = { TGT, RGS, RCHH, RHE }, g = { TGT, "/cast [nomod] 703", RHE } }
+        local o = { ring = true }; for c in ("HHHHHGGSggSSSGgHgSSGSgHHgGHHg"):gmatch(".") do o[#o + 1] = st[c] end; return o
+    end)() },
 })
 
 Ronin.ForeverDPSSequences = {

@@ -1,3 +1,72 @@
+RONIN - GSE SUITE 5.7.0 - 2026-12-27   (Retail pack 7.19.0, WoW: Forever pack 5.6.0)
+Checked from top to bottom and rebuilt almost from zero. Please press Update in /ronin.
+- A BIG STEP. Ronin got new rules, and every macro went through them again: guides first, core spells first, then the good extras. The
+  simulator was improved too, because a macro is only as good as the tool that tests it. Every macro was then played against 5.6.1,
+  spell by spell. There is a lot of work behind this release, and your reports are behind it too.
+- THE NEW RONIN CLIENT IS THE MOST IMPORTANT NEWS. A small free program for Windows and Linux: ron1n.cc/client.html. You play, you close
+  WoW, and your fights show us what to repair. It sends nothing before you say yes, it removes the names, and it reads nothing while
+  you play. A simulator knows a lot, but it does not know your fight. Please install it: you help yourself and everyone else.
+- From now on reports are read through the Ronin Client and on ron1n.cc/report.html, not in the comments any more.
+- NEW WEBSITE, ron1n.cc: one look for every page, Your reports, Ronin Tools with six press speeds, and reviews.
+- IMPORTANT, ALT DOES NOTHING? WoW often uses Alt as its own Self Cast Key. While you hold Alt, the game tries to cast on you, and the
+  stun or grip for your enemy does not come. The macro is fine, it is one game option: Esc, Options, Combat, set Self Cast Key to
+  None. Leave Self Cast on Auto, the heal macros need it. Then type /reload. Found on Ron1n's own Death Knight.
+- Thank you to a player with a Demonology Warlock. His +12 combat log showed more casts than our simulator, and that is how we found
+  a mistake of our own. Some buttons turn into another spell for a moment (Hand of Gul'dan into Ruination, Stormstrike into
+  Windstrike, Chaos Strike into Annihilation). Our simulator thought the button is blocked then, and learned a wrong order from it.
+- FIX, Retail: some macros never pressed a big cooldown or a core spell. Fury Slayer in Raid: Recklessness. Havoc on one target:
+  Metamorphosis. Devourer Void-Scarred in Raid: Void Metamorphosis. Brewmaster Master of Harmony in Raid: Keg Smash. They do now.
+- NEW ORDER for the Retail damage and tank macros. Every macro was played next to the best play the simulator knows, and arranged
+  again. With the same talents the middle gain against 5.6.1 is about 6 % damage in our simulator. The biggest: Elemental Stormbringer, Devourer
+  Void-Scarred, Fury, Feral Druid of the Claw and Havoc. Your real numbers depend on gear, movement and the fight.
+- TALENTS: nine builds changed to better ones, for example Frost Mage, Frost Death Knight Rider of the Apocalypse, Feral
+  Wildstalker, Havoc Fel-Scarred and Demonology. Look at the Talents button in /ronin. The website shows the same builds.
+- QUALITY, NOT QUANTITY, Retail: Mythic+, Raid and Delve. Beginner and Leveling are gone. If you used one of them, Update sets your
+  macro to Mythic+.
+- QUALITY, NOT QUANTITY, WoW: Forever: only All levels (auto). The steps for every level are inside, GSE picks them by itself.
+- NEW /ronin window: one start page with your class, your macros and your keys. Everything else stands on the left, on every page.
+- NEW: three skins. Ronin (night blue and gold), Classic (like the windows of the game) and Light. /ronin, Skins, or type /ronin skin.
+  The stars behind the window turn slowly. The game itself turns the picture, no script runs for it. You can switch it off there too.
+- The report speaks plain words now. A skipped press is normal, it is not an error.
+- NEW check before every release: every important spell of every Retail macro really has to come.
+- FIX, Retail Feral AoE in Raid: that build has no Primal Wrath, and the macro had nothing in its place. Now it uses Rip there. In our
+  simulator about 25 % more damage for Druid of the Claw and 12 % for Wildstalker.
+- FIX, Retail Frost Mage, Frostfire AoE: the macro pressed Comet Storm, but that is no button of its own any more. Ray of Frost turns into
+  it, and the macro never pressed Ray of Frost. Now it does: 14 to 21 % more damage in our simulator.
+- FIX, Retail Havoc Fel-Scarred AoE: Felblade comes again, about four times a minute.
+- FIX, WoW: Forever, Marksmanship Hunter 40-60, thanks to a player: our simulator used a wrong cooldown for Sniper Shot (6 instead
+  of 15 seconds), so too many presses waited for it and Arcane Shot never came. Now Arcane Shot fills the time. Sniper Shot is in the
+  single target macro, stand still for its 4 second cast. It is not in the AoE macro, and in PvP you press it yourself.
+- FIX, WoW: Forever, damage over time spells: Corruption, Immolate, Bane of Agony, Moonfire, Insect Swarm, Shadow Word: Pain and the
+  Enhancement Flame Shock came only once per target. Against quest mobs you did not notice, against elites and bosses they were
+  missing. Now they come back by themselves. Warlock, Shadow Priest, Balance Druid and Enhancement Shaman, level 10 to 60.
+- FIX, WoW: Forever AoE: the Elemental Shaman never cast Lightning Bolt between Chain Lightnings, the Hunters never cast Arcane Shot at
+  40-60, and the Beast Mastery Hunter not Summon Hawk. They do now.
+- FIX, WoW: Forever, Subtlety Rogue 40-60, PvE and PvP, thanks to a player: Garrote now comes right after Ghostly Strike, in the seven
+  seconds where it works without Stealth. In our simulator that is +13 to +38 % damage in PvP and +12 to +27 % in PvE.
+- NEW, WoW: Forever: we read every guide line again next to every macro. Fury Warrior: Death Wish once per fight. Frost Mage AoE:
+  Flamestrike and Blizzard take turns. Arcane Mage AoE: one Flamestrike before the pull. Frost Mage on one target from level 40: no
+  Fire Blast any more, only Frostbolt, that is 1 to 4 % more damage.
+- What it means in our simulator, spell damage with real mana at level 60, 30 seconds and 2 minutes: Destruction +16 and +22 %, Priest
+  +10 and +17 %, Balance +8 and +5 %, Demonology +3 and +40 %, Affliction +2 and +13 %, Elemental AoE +44 and +28 %, Enhancement AoE
+  +33 and +49 %. Some leveling fights stay about the same.
+- FIX, WoW: Forever PvP, Arms and Fury Warrior, thanks to a player: Hamstring came too often. Now it only refreshes the slow, and Mortal
+  Strike gets the rage.
+- DELVE is simply Mythic+ with one good defensive now: the same order, the same talents. The biggest defensive stays with you for the
+  emergency. FIX: the defensive of Fury Slayer did nothing (the talent is not in the build). Warlocks have Dark Pact, Protection
+  Warriors Rallying Cry.
+- NEW CHECK, Retail: every macro is played at six press speeds, from slow to fast fingers. Demonology, Feral on one target, Windwalker
+  Shado-Pan AoE and Subtlety Deathstalker lost a lot at some speeds. They have a steady order now.
+- FIX, WoW: Forever, Protection Warrior from level 40: Shield Slam comes about twice as often, Sunder Armor less.
+- Retail, small ones: Balance Keeper of the Grove, AoE in Raid, presses Moonfire again (about 3 % more damage). Assassination AoE really
+  drinks Thistle Tea now, it stood behind Deathmark and never came.
+- Retail, Feral Wildstalker, AoE in Raid: at some press speeds the old order lost a lot and Rake almost never came. The new order is
+  steady from slow to fast fingers: up to 60 % more damage where it was weak, up to 6 % less where it was at its best.
+- WoW: Forever, Bear from level 40, as the guides say: Primal Bite comes about four times a minute now (before, once), and on packs Swipe
+  gets its rage before Maul. Bear below 40, Protection Paladin and Feral Cat stay exactly as they are.
+- FIX, WoW: Forever, /ronin check, thanks to a level 57 Druid: it said "not learned yet" for spells you have in a higher rank.
+- Thank you for your trust and for playing with Ronin. Less than two months ago this was a small pack for tanks. A happy new year to all of you!
+
 RONIN - GSE SUITE 5.6.1 - 2026-12-24   (Retail pack 7.18.1, WoW: Forever pack 5.5.0)
 A repair for Retail, with an apology. Please press Update in /ronin.
 - We are sorry. In many Retail macros a damage over time spell (Moonfire, Sunfire, Rake, Agony, Garrote and more) was cast once
