@@ -1,6 +1,6 @@
 --[[
-    Kata Builder: your own macros (29 December 2026, test build for Ron1n).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Kata Builder: your own macros (29 December 2026).
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     You build it yourself: a new Kata is empty, you click your own spells into its steps. Nothing of ours is in it (Ron1n, 29 December 2026).
     One click on a spell is the next press. A press can also be a row (castsequence) with its own reset.
     A Kata is { id, slot, name, class, spec, style, steps, opt }. A step is the text of one press with spell numbers, so it works in every language; opt holds what

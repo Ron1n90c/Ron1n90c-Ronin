@@ -1,6 +1,6 @@
 --[[
     More skins and their page (29 December 2026, Ron1n: skins in the style of the game, and modern ones).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     A skin says what each Ronin colour becomes. metal = the colour laid over the gold name and corners, side = behind the left side, font = the letters of the game.
 ]]
 local _, Ronin = ...

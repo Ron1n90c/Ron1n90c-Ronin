@@ -1,6 +1,6 @@
 --[[
-    Ronin plays its macros itself (29 December 2026, test build for Ron1n).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Ronin plays its macros itself (29 December 2026).
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     One press, one step. The order is worked out before the fight from the same steps every Ronin macro has. In a fight nothing is worked out, no timer runs, and
     between two presses this file does nothing at all. Written from the public interface code of the game.
 ]]
@@ -88,6 +88,8 @@ local function Fill(i, key, order)
     s.texts, s.count, s.key = n, #order, key
     h:SetAttribute("texts", n); h:SetAttribute("count", #order); h:Execute(LOAD)
     if not s.on then s.on = true; h:WrapScript(s.button, "OnClick", PRESS); s.button:HookScript("OnClick", function(self) local w = Ronin.Bench; if w and w.kata and w:IsVisible() and s.key == "MyKata" .. w.kata.slot then w.Played(self:GetAttribute("at")) end end) end
+    -- our signature, the same as in every Ronin since the first: on the button and on the macro. It is no part of a step, so it costs no letter and no press. A Kata is the player's own and carries none.
+    local q = key and Ronin.Sequences[key]; local sig = q and q.MetaData and Ronin.Sign(key) or nil; h:SetAttribute("ronin", sig); if sig then q.MetaData.RoninSig = sig end
     if Ronin.PlaysKey and key then Ronin.PlaysKey(s.button, key) end      -- How it ran, Rhythm and the report count these presses
 end
 

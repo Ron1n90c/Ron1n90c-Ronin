@@ -1,4 +1,4 @@
--- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- The window in the language of the player (29 Dec 2026). The add-on speaks English inside; only at the last moment, when a text goes to the screen, it is looked up here.
 -- So macros, saved data and the report stay the same in every language, and a text without a translation simply stays English.
 local _, Ronin = ...

@@ -1,6 +1,6 @@
 --[[
     The pages of the window that are the same everywhere: the tabs of your class, Check, How it ran, Report and News (29 December 2026).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     One window, one look: nothing opens on top of another page any more. Every page speaks about the tab you look at and shows only what you have.
 ]]
 local _, Ronin = ...

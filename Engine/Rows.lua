@@ -1,4 +1,4 @@
--- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Made by sim/take.py, never by hand. The order that is best with the spells of your level: { spell you must have, order, more steps }. The number in front is the mark of the steps (Skill.lua).
 local _, Ronin = ...
 Ronin.ROUND = {

@@ -1,6 +1,6 @@
 --[[
-    Kata: your macro, step by step (29 December 2026, test build for Ron1n). A kata is a fixed row of moves that you repeat until it is perfect.
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Kata: your macro, step by step (29 December 2026). A kata is a fixed row of moves that you repeat until it is perfect.
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 ]]
 local _, Ronin = ...
 -- one step as people read it: { "Implosion", "Shadow Bolt" }, what a plain press plays, without the spells that hang on Shift, Ctrl or Alt or bring you into your form

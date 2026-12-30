@@ -1,6 +1,6 @@
 --[[
     What the last fight says, and the kind word in the chat (30 December 2026, Ron1n: Home should live, and a level is worth a "GG").
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     A fight is looked at once, when it is over. Nothing here runs between two presses.
 ]]
 local _, Ronin = ...

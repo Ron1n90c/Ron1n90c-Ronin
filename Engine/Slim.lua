@@ -1,4 +1,4 @@
--- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+-- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 -- Every macro of every class comes with Ronin. Only yours stay in memory: a Paladin does not carry the steps of twelve other classes and of another game.
 local _, Ronin = ...
 function Ronin.Slim(packs)

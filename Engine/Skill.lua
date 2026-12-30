@@ -1,6 +1,6 @@
 --[[
     What you have, and nothing else (29 December 2026, Ron1n: do not show a player what he does not have yet).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     WoW: Forever: a step, the Kata page, the Check and the Class Guide ask here. A spell you learn later is not there until you learn it, and then it comes by itself.
     Ronin.LEARN = { [first rank] = the level it can be learned }, Ronin.FORM = { [first rank] = "bear" or "cat" }, Ronin.TALENT = no trainer has it: made by late.py.
 ]]

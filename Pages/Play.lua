@@ -1,6 +1,6 @@
 --[[
-    The first page: choose your key and play (29 December 2026, test build for Ron1n).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    The first page: choose your key and play (29 December 2026).
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
 ]]
 local _, Ronin = ...
 local K, page

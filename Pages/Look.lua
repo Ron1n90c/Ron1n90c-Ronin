@@ -1,6 +1,6 @@
 --[[
     The look of the new Ronin: the gold name, the frame, the left side, the opening, spells as pictures (29 December 2026).
-    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission.
+    Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. No copying, selling or republishing without written permission. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
     Every picture is our own drawing; spells show the picture the game itself has for them. Nothing here runs while you play: the game turns the light by itself.
 ]]
 local _, Ronin = ...
