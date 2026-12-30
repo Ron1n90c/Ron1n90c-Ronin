@@ -13,6 +13,9 @@ Happy New Year! This is a completely new Ronin, so we count from 1.0 again.
   us the fights that showed it. Repaired, please tell us.
 - WOW: FOREVER, while you level: better orders for many levels. Arms and Fury now use Slam from level 20 to 39, Destruction uses Bane of
   Agony from 10 to 39, and the Bear uses Enrage on the way to an enemy.
+- WOW: FOREVER, WARLOCK from level 40 without the late talent spells: Shadow Bolt now fills his row between the DoTs.
+- A NUMBER KEY AS YOUR KEY? On a flying mount, in a vehicle and in a pet battle, 1 is a button of the game again, and on the ground
+  it plays your macro. Shift + 1 now heals and no longer turns the page of your action bar.
 - THE RONIN CLIENT is new too: it wears the skin you chose in Ronin.
 This is a big step. We tested it as well as we could, but you are many and we are few. If something does not work for you, please tell us
 with the Ronin Client. We read every report.

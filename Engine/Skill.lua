@@ -39,7 +39,13 @@ function S.Waits(id) return S.Ready() and Not(id) and not Ronin.TALENT[id] and R
 
 local function Id(token) return tonumber((token:gsub("^[%s!]+", ""):gsub("%s+$", ""))) end
 local SEAL = { [20154] = true, [1311649] = true, [20375] = true }      -- Righteousness, Fury, Command
-local function Row(body)                             -- "reset=target/30 1822, 1082, 1079" without the spells you do not have: a row stands still at them
+-- A damage over time spell whose filler is a talent you did not take (Corruption, Wrack): alone in its row it would come with every press, over itself. So the row gets the filler
+-- you do have: the next plain spell of the same step (30 Dec 2026: a Warlock from 40 on without Wrack or Incinerate never got a Shadow Bolt; 30 seconds +10 to +24 %).
+local DOT = { [172] = 2, [980] = 1, [348] = 1 }
+local function Filler(id, later)
+    for l in (later or ""):gmatch("[^\n]+") do local c, n = l:match("^/cast%s+(%b[])%s*(%d+)%s*$"); n = tonumber(n); if n and c == "[nomod]" and n ~= id and S.Has(n) == true then return n end end
+end
+local function Row(body, later)                      -- "reset=target/30 1822, 1082, 1079" without the spells you do not have: a row stands still at them
     local head, list = body:match("^(%s*%b[]%s*reset=%S+%s+)(.*)$")
     if not head then head, list = body:match("^(%s*%b[]%s*)(.*)$") end
     if not head then head, list = body:match("^(%s*reset=%S+%s+)(.*)$") end
@@ -51,6 +57,7 @@ local function Row(body)                             -- "reset=target/30 1822, 1
     end
     if spells == 0 then return nil end
     if gone and #keep == 1 and SEAL[Id(keep[1])] then keep[2] = "null" end      -- Paladin 1 to 5: a seal and nothing after it would come with every press and drink your mana. Once in a fight is enough.
+    if gone and #keep == 1 and DOT[Id(keep[1])] then local n = Filler(Id(keep[1]), later); for _ = 1, n and DOT[Id(keep[1])] or 0 do keep[#keep + 1] = tostring(n) end; if n then return head .. table.concat(keep, ", "), true end end
     return gone and head .. table.concat(keep, ", ") or body
 end
 local function Mod(c) return c:find("[%[,]mod:") ~= nil end
@@ -58,10 +65,11 @@ local function Mod(c) return c:find("[%[,]mod:") ~= nil end
 function S.Strip(text, show)
     if Ronin.Kit.IsRetail() or not S.Ready() then return text, true end
     local no, out, plays = show and Not or Never, {}, false
-    for raw in (text .. "\n"):gmatch("(.-)\n") do
+    for raw, at in (text .. "\n"):gmatch("(.-)\n()") do
         local line = raw; local cmd, body = line:match("^/(%a+)%s+(.*)$")
         if cmd == "castsequence" then
-            local b = Row(body); line = b and "/castsequence " .. b or ""; if b and not Mod(b) then plays = true end
+            local b, filled = Row(body, text:sub(at)); if filled then no = Not end      -- the talent he does not have is not named again behind it: German names need the room
+            line = b and "/castsequence " .. b or ""; if b and not Mod(b) then plays = true end
         elseif cmd == "cast" then
             local part, bad, free = {}, {}, true
             for c in (body .. ";"):gmatch("([^;]*);") do part[#part + 1] = c; local id = Id((c:gsub("%b[]", ""))); bad[#part] = id ~= nil and no(id) end

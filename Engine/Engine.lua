@@ -199,17 +199,55 @@ function E.Others(plan)    -- the other ways you play: every macro that has a ke
     end end
     return out
 end
+-- Your key is a key of the action bar ("1")? On a flying mount, in a vehicle or in a pet battle the game puts other buttons there, and it gets the key back until you are down again.
+-- Only the game's own secure code does that, also in a fight. A key that is not on the bar (Mouse 4) never needs it: there everything is as it was.
+local function AWAY() return Ronin.Kit.IsRetail() and "[petbattle][vehicleui][overridebar][possessbar][bonusbar:5] away; here" or "[bonusbar:5] away; here" end      -- a word the client does not know would write an error into the chat
+local BACK = [=[
+    self:ClearBindings()
+    if newstate == "here" then for i = 1, 4 do local k = self:GetAttribute("k" .. i); if k then self:SetBindingClick(true, k, self:GetAttribute("click"), "LeftButton") end end end
+]=]
+local function Base(k) local a = type(GetBindingAction) == "function" and GetBindingAction(k) or ""; return type(a) == "string" and a or "" end
+local PET = { HUNTER = true, WARLOCK = true, DEATHKNIGHT = true, MAGE = true }
+-- Shift + 1 turns the page of the action bar in the game, and then Shift never reaches the macro. The pages (and the bar of a pet you do not have) Ronin takes over for its key;
+-- anything else is yours and stays: Check says it. Returns the keys, and what is taken: { key, what it does }
+function E.KeysOf(k)
+    local out, busy = { k }, {}; if k:find("^ALT%-") or k:find("^CTRL%-") or k:find("^SHIFT%-") then return out, busy end
+    local mine = {}; for _, v in pairs(E.Keys()) do mine[v] = true end
+    local tag = type(UnitClass) == "function" and select(2, UnitClass("player")) or ""
+    for _, m in ipairs({ "SHIFT-", "CTRL-", "ALT-" }) do
+        local a = Base(m .. k)
+        if a ~= "" and not mine[m .. k] and not a:find("RoninKey", 1, true) then
+            if a:find("^ACTIONPAGE%d") or a == "NEXTACTIONPAGE" or a == "PREVIOUSACTIONPAGE" or a:find("^BONUSACTIONBUTTON") and not PET[tag] then out[#out + 1] = m .. k else busy[#busy + 1] = { m .. k, a } end
+        end
+    end
+    return out, busy
+end
+-- what the game itself has on your keys: only when that changed (you changed a key of the game, or its keys came late at the login) everything is bound again
+local function Theirs() local t = {}; for _, k in pairs(E.Keys()) do for _, m in ipairs({ "", "SHIFT-", "CTRL-", "ALT-" }) do t[#t + 1] = m .. k .. "=" .. Base(m .. k) end end table.sort(t); return table.concat(t, " ") end
 function E.Bind()
     if InCombatLockdown() then E.wait = true; return end
-    local keys = E.Keys()
+    E.theirs = Theirs()
+    local keys = E.Keys(); E.busy = {}
     for _, s in pairs(E.slots) do
-        ClearOverrideBindings(s.header)
-        local k = s.id and keys[s.id]; if k then SetOverrideBindingClick(s.header, true, k, s.button:GetName(), "LeftButton") end
+        ClearOverrideBindings(s.header); if s.driver then UnregisterStateDriver(s.driver, "ronin"); ClearOverrideBindings(s.driver); for i = 1, 4 do s.driver:SetAttribute("k" .. i, nil) end end
+        local k = s.id and keys[s.id]
+        if k then
+            local list, busy = E.KeysOf(k); for _, b in ipairs(busy) do E.busy[#E.busy + 1] = b end
+            local owner, here = s.header, true
+            if Base(k):find("^ACTIONBUTTON%d") and type(RegisterStateDriver) == "function" and type(SecureCmdOptionParse) == "function" then
+                if not s.driver then s.driver = CreateFrame("Frame", nil, UIParent, "SecureHandlerStateTemplate"); s.driver:SetAttribute("_onstate-ronin", BACK) end
+                owner = s.driver; owner:SetAttribute("click", s.button:GetName()); for i, x in ipairs(list) do owner:SetAttribute("k" .. i, x) end
+                here = SecureCmdOptionParse(AWAY()) ~= "away"
+            end
+            if here then for _, x in ipairs(list) do SetOverrideBindingClick(owner, true, x, s.button:GetName(), "LeftButton") end end
+            if owner == s.driver then RegisterStateDriver(owner, "ronin", AWAY()) end
+        end
     end
 end
 -- a key of yours that another add-on holds too (somebody comes from 5.7 and his old add-on still has it): the game plays only one of the two
 function E.Stolen()
     if type(GetBindingAction) ~= "function" then return nil end
+    if type(SecureCmdOptionParse) == "function" and SecureCmdOptionParse(AWAY()) == "away" then return nil end      -- in the air the bar has its keys, that is right
     local keys = E.Keys(); for _, s in pairs(E.slots) do local k = s.id and keys[s.id]; if k then local ok, a = pcall(GetBindingAction, k, true); if ok and type(a) == "string" and a ~= "" and a:find("^CLICK ") and not a:find("RoninKey", 1, true) then return k end end end
 end
 function E.Load()
@@ -290,8 +328,9 @@ f:SetScript("OnEvent", function(_, ev)
     if ev == "PLAYER_LOGIN" then
         if type(C_Timer) == "table" and C_Timer.After then C_Timer.After(5, function() if E.Stolen() then E.Bind() end end) end      -- all others are there now: who binds last has the key
         for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_SPECIALIZATION_CHANGED", "TRAIT_CONFIG_UPDATED", "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED", "PLAYER_LEVEL_UP",
-            "LEARNED_SPELL_IN_TAB", "LEARNED_SPELL_IN_SKILL_LINE", "SPELLS_CHANGED", "UPDATE_SHAPESHIFT_FORM", "PLAYER_REGEN_ENABLED", "PLAYER_DIFFICULTY_CHANGED" }) do pcall(f.RegisterEvent, f, e) end
+            "LEARNED_SPELL_IN_TAB", "LEARNED_SPELL_IN_SKILL_LINE", "SPELLS_CHANGED", "UPDATE_SHAPESHIFT_FORM", "PLAYER_REGEN_ENABLED", "PLAYER_DIFFICULTY_CHANGED", "UPDATE_BINDINGS" }) do pcall(f.RegisterEvent, f, e) end
         E.Load(); if Ronin.Kit.DB().langBack then Ronin.Kit.DB().langBack = nil; if Ronin.OpenPage then Ronin.OpenPage("skin") end end      -- after a new language: back where he was
+    elseif ev == "UPDATE_BINDINGS" then if E.theirs and not E.wait and E.theirs ~= Theirs() then E.Bind() end
     elseif ev == "PLAYER_REGEN_ENABLED" then if E.wait or E.look then E.look = nil; E.Load() elseif E.Stolen() then E.Bind() end
     elseif ev == "SPELLS_CHANGED" or ev == "UPDATE_SHAPESHIFT_FORM" then      -- both come often: look first, work only when your spells or your form are different
         if Ronin.Kit.IsRetail() or ev == "UPDATE_SHAPESHIFT_FORM" and Ronin.Skill.Form() == E.form then return end

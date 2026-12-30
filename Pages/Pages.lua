@@ -91,6 +91,7 @@ function Ronin.CheckItems()
     local st = P.Stolen(); if st then P.Bind(); st = P.Stolen() end; if st then add("no", "Another add-on has your key", Nice(st) .. " plays something of another add-on. Turn that one off, or choose another key on Home.") end
     local sck = Ronin.SelfCastKey and Ronin.SelfCastKey()
     if sck then local k = sck:sub(1, 1) .. sck:sub(2):lower(); add("no", k .. " belongs to the game", "While you hold " .. k .. ", the game casts on yourself. In the game: Options, Combat, Self Cast Key: None. Then /reload.")
+    elseif P.busy and P.busy[1] then local b = P.busy[1]; add("wait", Nice(b[1]) .. " does something else", "In the game it is: " .. tostring(type(GetBindingName) == "function" and GetBindingName(b[2]) or b[2]) .. ". So this key never reaches your macro. Free it in the key bindings of the game, or choose another key on Home.")
     else add("ok", "Shift, Ctrl and Alt", "They are free for your macro.") end
     if Ronin.SelfCastOff and Ronin.SelfCastOff() then add("no", "Heals for yourself", "In the game: Options, Combat, turn on Auto Self Cast.") end
     local L, s = Ronin.CombatLog, Session()
