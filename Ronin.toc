@@ -1,15 +1,13 @@
 ## Interface: 120105, 120107, 120100, 16001, 16002, 16003
-## Title: |cff45b1ffRonin - GSE SUITE|r
-## Notes: Ronin - GSE SUITE: Tank, DPS, Heal and PvP macros for GSE, Retail and WoW: Forever. Type /ronin. Website: ron1n.cc
+## Title: |cff45b1ffRonin - Ultimate Class Macros|r
+## Notes: Tank, DPS, Heal and PvP macros for Retail and WoW: Forever. Type /ronin. Website: ron1n.cc
 ## Author: Ronin
-## Version: 5.7.2
+## Version: 1.0.0
 ## IconTexture: Interface\AddOns\Ronin\Media\Icon.tga
 ## X-Website: https://ron1n.cc
 ## X-Donate: https://ko-fi.com/ron1n90c
-## X-License: (c) 2026 Ron1n90c (Ron1n). All rights reserved. Free to play; no copying, selling or republishing without written permission.
+## X-License: (c) 2026-2027 Ron1n90c (Ron1n). All rights reserved. Free to play; no copying, selling or republishing without written permission.
 ## X-Author-Proof: RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
-## Dependencies: GSE
-## OptionalDeps: GSE_Utils
 ## SavedVariables: RoninDB
 ## Category-enUS: Combat
 
@@ -27,6 +25,23 @@ Auto.lua
 RetailIDs.lua
 Data_Rhythm.lua
 Skins.lua
+Language\Lang.lua
+Language\de.lua
+Language\fr.lua
+Language\es.lua
+Language\ro.lua
 Guide.lua
+Engine\Slim.lua
 Ronin.lua
+Engine\Learn.lua
+Engine\Engine.lua
+Engine\Skill.lua
+Engine\Rows.lua
 Home.lua
+Pages\Skins2.lua
+Pages\Look.lua
+Pages\Pages.lua
+Pages\Fight.lua
+Pages\Play.lua
+Pages\Kata.lua
+Pages\Builder.lua

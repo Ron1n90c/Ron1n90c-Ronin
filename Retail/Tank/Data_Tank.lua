@@ -402,23 +402,23 @@ local WAR_THANE = {
 -- refresh, then spend the runes) and Blood Boil -> Death Strike, plus Raise Dead on its own.
 -- Dancing Rune Weapon and Vampiric Blood stay in your hands (big cooldowns).
 -- 4.3.0 talents-first: Consumption is not in the top Mythic+ / Raid builds, so it is gone.
--- "Heart  Strike" has two spaces on purpose (so GSE cannot rewrite it as
+-- "Heart Strike" has two spaces on purpose (so GSE cannot rewrite it as
 -- Vampiric Strike). All castsequences reset after 4 s so they can never get stuck.
 local DK_SANLAYN_AIO = {
-    { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart  Strike, Heart  Strike"), S("Blood Boil") },
+    { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart Strike, Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
     { S("Death and Decay", "p"), S("Heart Strike"), S("Blood Boil") },
     { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- 4.4.0: Dancing Rune Weapon was missing
-    { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
+    { R("/castsequence reset=4 Heart Strike, Heart Strike, Blood Boil"), S("Death Strike") },
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
 }
 -- 4.6.2 (Ron1n combat logs 10 Dec 2026): Mythic+, Delve and Beginner keep Bone Shield up (Marrowrend before DnD); Raid keeps the old list.
 local DK_SANLAYN_AIO_BS = {
-    { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart  Strike, Heart  Strike"), S("Blood Boil") },
+    { S("Death Strike"), R("/castsequence reset=4 Marrowrend, Heart Strike, Heart Strike"), S("Blood Boil") },
     { R("/castsequence reset=4 Blood Boil, Death Strike"), S("Heart Strike") },
     { S("Death and Decay", "p"), S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },   -- 4.6.2-beta2: DnD (a cooldown) first, then Marrowrend before Heart Strike: in game a spell that fails for RESOURCES ends the press (beta1 never cast DnD)
     { S("Dancing Rune Weapon", "c"), S("Raise Dead"), S("Heart Strike"), S("Blood Boil") },   -- 4.4.0: Dancing Rune Weapon was missing
-    { R("/castsequence reset=4 Heart  Strike, Heart  Strike, Blood Boil"), S("Death Strike") },
+    { R("/castsequence reset=4 Heart Strike, Heart Strike, Blood Boil"), S("Death Strike") },
     { S("Marrowrend"), S("Heart Strike"), S("Blood Boil") },
 }
 

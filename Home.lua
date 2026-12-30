@@ -43,6 +43,8 @@ local function KindOf(key, role, n)
 end
 
 -- Which macros are yours. Returns { state = "ok" | "choose" | "none", title, class, choices = {{label, id}}, rows = {{key, kind, label, sub}} }
+function Ronin.HomePick(id, value) return Pick(id, value) end
+function Ronin.HomePlanWith(id) local p = Ronin.HomePlan(); if not p.pickId then return nil end; local old = Pick(p.pickId); Pick(p.pickId, id); local q = Ronin.HomePlan(); Pick(p.pickId, old or false); return q end
 function Ronin.HomePlan()
     local retail, tag = K.IsRetail(), ClassTag()
     local word = CLASS_WORD[tag or ""] or "?"
@@ -118,9 +120,11 @@ function Ronin.HomePlan()
     plan.ask = "Which one do you play?"
     if not use then plan.state = "choose"; return plan end
     local keys = {}
-    for _, k in ipairs(use.g.seqs) do keys[#keys + 1] = k end
+    local cat = use.id == "RoninFDPS_Druid_Cat"
+    for _, k in ipairs(use.g.seqs) do if not (cat and k == "RoninForever_Druid_AoE") then keys[#keys + 1] = k end end
     plan.title = nil
     add(use.g, use.role, keys)
+    if cat then plan.rows[1].sub = "No AoE as a Cat: use tab Bear" end
     local pvp = Ronin.PVP_OF and Ronin.PVP_OF[use.id] and ("RoninFPVP_" .. Ronin.PVP_OF[use.id])
     if use.id == "RoninFDPS_Paladin_Shock" then pvp = "RoninFPVP_Paladin_Shock" end
     if pvp and Ronin.Sequences[pvp] then
@@ -148,7 +152,7 @@ function Ronin.HomeKeys(key)
                 if body then
                     for part in (body .. ";"):gmatch("(.-);") do
                         local sp = part:gsub("%b[]", ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("^!", "")
-                        if sp ~= "" then for m, c in pairs(n) do if part:find("[%[,]mod:" .. m) then c[sp] = (c[sp] or 0) + 1 end end end
+                        if sp ~= "" and Ronin.Skill.Has(sp) ~= false then for m, c in pairs(n) do if part:find("[%[,]mod:" .. m) then c[sp] = (c[sp] or 0) + 1 end end end
                     end
                 end
             end
@@ -416,6 +420,7 @@ local function Presses()
     for _, b in pairs(type(DB) == "table" and type(DB.log) == "table" and DB.log or {}) do n = n + (type(b) == "table" and tonumber(b.presses) or 0) end
     return n
 end
+function O.New() return O.base and Presses() - O.base or 0 end
 local function Text()
     local ok, t = pcall(Ronin.ReportText)
     if not ok or type(t) ~= "string" or t:find("Character: ?", 1, true) or t:find("Character: nil", 1, true) then return nil end
@@ -424,8 +429,8 @@ end
 local function Spec() local f = K and K.PlayerSpec or Ronin.Kit.PlayerSpec; return f and select(1, f()) or 0 end
 -- While logging out the game no longer knows the spec, talents and macros (first real report, 25 Dec 2026: "Death Knight  (0)").
 -- So who you are comes from the copy made while you play; the counters come fresh.
-local WHO = { "Character: ", "Talents: ", "Forever talents: ", "Ronin sequences: ", "Check: ", "Length (" }
-local function Who(line) for _, w in ipairs(WHO) do if line:sub(1, #w) == w then return w end end end
+local WHO = { "Character: ", "Talents: ", "Forever talents: ", "Ronin macros: ", "Check: ", "Length (" }
+local function Who(line) if line:find("^Ronin %d") then return "first" end for _, w in ipairs(WHO) do if line:sub(1, #w) == w then return w end end end
 function O.Copy() local t = Text(); if t then O.text, O.spec = t, Spec() end end
 function O.Merge(new, old)
     if not new or not old then return new or old end
@@ -499,7 +504,7 @@ end
 
 local marks = {}
 function Ronin.SideMark(name)
-    local at = (name == "home" or name == "links" or name == "guide") and name or "all"
+    local at = (name == "home" or name == "links" or name == "guide" or name == "kata" or name == "log" or name == "news") and name or name == "check" and "tal" or name == "report" and "rep" or "all"
     for k, b in pairs(marks) do b.on = (k == at); b.paint() end
 end
 function Ronin.BuildSide(f, go)
@@ -520,7 +525,7 @@ function Ronin.BuildSide(f, go)
         if #keys == 0 then SlashCmdList["RONIN"]("talents") else Ronin.ShowTalents(keys, "Talents for " .. tostring(plan.title)) end
     end
     local list = {
-        { "home", "home", "Home", function() go("home") end }, { "all", "all", "All classes", function() go("welcome") end },
+        { "home", "home", "Home", function() go("home") end }, { "kata", "kata", "Kata", function() go("kata") end },
         { "tal", "tal", K.IsRetail() and "Talents" or "Check", talents }, { "guide", "guide", "Class Guide", function() go("guide") end },
         { "rhythm", "rhythm", "Rhythm", function() hideFrame(); Ronin.Rhythm.Show() end }, { "log", "log", "How it ran", function() Ronin.ShowLog() end },
         { "rep", "rep", "Report", function() Ronin.ShowReportPanel() end }, { "skin", "skin", "Skins", function() go("home"); Ronin.ShowSkins() end },
@@ -541,7 +546,7 @@ function Ronin.BuildSide(f, go)
         end
         n:SetScript("OnEnter", function() n.paint(true) end); n:SetScript("OnLeave", function() n.paint() end); n:SetScript("OnClick", e[4])
         if e[1] == "news" then n.new = n:CreateFontString(nil, "OVERLAY", small); n.new:SetPoint("RIGHT", -16, 0); n.new:SetText("|cfff0bb5cNEW|r"); n.new:Hide() end
-        s.items[e[1]] = n; if e[1] == "home" or e[1] == "all" or e[1] == "links" or e[1] == "guide" then marks[e[1]] = n end
+        s.items[e[1]] = n; if e[1] == "home" or e[1] == "all" or e[1] == "links" or e[1] == "guide" or e[1] == "kata" or e[1] == "tal" or e[1] == "log" or e[1] == "rep" or e[1] == "news" then marks[e[1]] = n end
     end
     -- how it stands: the combat log, and which version this is
     local c = Ronin.CF("Button", nil, s); c:SetSize(Ronin.SIDE - 3, 30); c:SetPoint("BOTTOMLEFT", 0, 34); c:SetFrameLevel(s:GetFrameLevel() + 2)
@@ -557,19 +562,19 @@ end
 function Ronin.BuildLinks(inner)
     K = Ronin.Kit
     local C, F = K.C, K.Font
-    local big, head = F("RoninFontLinkT", K.F_BOLD, 28, 0.93, 0.95, 1), F("RoninFontLinkH", K.F_BOLD, 15, 0.93, 0.95, 1)
+    local big, head = F("RoninFontLinkT", K.F_TITLE, 28, 0.93, 0.95, 1), F("RoninFontLinkH", K.F_BOLD, 15, 0.93, 0.95, 1)
     local small, edit = F("RoninFontLinkS", K.F_MED, 12, 0.62, 0.69, 0.80), F("RoninFontLinkE", K.F_MED, 13, 0.93, 0.95, 1)
     local page = Ronin.CF("Frame", nil, inner); page:SetAllPoints(inner); page.fade = K.FadeIn(page); Ronin.LinksPage = page
-    local box = Ronin.CF("Frame", nil, page); box:SetSize(660, 560); box:SetPoint("TOP", page, "TOP", 0, -8)
-    local t = box:CreateFontString(nil, "OVERLAY", big); t:SetPoint("TOP", 0, -40); t:SetText("Links")
-    local note = box:CreateFontString(nil, "OVERLAY", small); note:SetPoint("TOP", 0, -82); page.note = note
+    local box = Ronin.CF("Frame", nil, page); box:SetSize(720, 596); box:SetPoint("TOP", page, "TOP", 0, -8); Ronin.Halo(box)
+    local t = box:CreateFontString(nil, "OVERLAY", big); t:SetPoint("TOP", 0, -20); t:SetText("Links")
+    local note = box:CreateFontString(nil, "OVERLAY", small); note:SetPoint("TOP", 0, -53); page.note = note
     page.cards = {}
     for n, e in ipairs(Ronin.LINKS) do
-        local c = Ronin.CF("Button", nil, box, "BackdropTemplate"); c:SetSize(620, 66); c:SetPoint("TOP", 0, -110 - (n - 1) * 72)
+        local c = Ronin.CF("Button", nil, box, "BackdropTemplate"); c:SetSize(720, 66); c:SetPoint("TOP", 0, -104 - (n - 1) * 74)
         c:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); c:SetBackdropColor(unpack(C.row)); c:SetBackdropBorderColor(unpack(C.edge))
         local i = c:CreateTexture(nil, "ARTWORK"); i:SetTexture(K.MEDIA .. e.pic .. ".tga"); i:SetSize(44, 44); i:SetPoint("LEFT", 13, 0)
         local a = c:CreateFontString(nil, "OVERLAY", head); a:SetPoint("LEFT", 74, 0); a:SetText(e.name)
-        local q = Ronin.CF("EditBox", nil, c, "BackdropTemplate"); q:SetSize(410, 36); q:SetPoint("RIGHT", -14, 0); q:SetAutoFocus(false); q:SetFontObject(edit); q:SetTextInsets(12, 12, 0, 0)
+        local q = Ronin.CF("EditBox", nil, c, "BackdropTemplate"); q:SetSize(480, 36); q:SetPoint("RIGHT", -14, 0); q:SetAutoFocus(false); q:SetFontObject(edit); q:SetTextInsets(12, 12, 0, 0)
         q:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); q:SetBackdropColor(0.04, 0.07, 0.16, 1); q:SetBackdropBorderColor(unpack(C.gold))
         q:SetText(e.link); if q.SetCursorPosition then q:SetCursorPosition(0) end
         local function mark() q:HighlightText(); note:SetText("|cfff0bb5c" .. e.name .. "|r is marked. Press Ctrl+C.") end
@@ -594,7 +599,7 @@ end
 function Ronin.BuildGuide(inner)
     K = Ronin.Kit
     local C, F = K.C, K.Font
-    local big, head = F("RoninFontGuideT", K.F_BOLD, 28, 0.93, 0.95, 1), F("RoninFontGuideH", K.F_BOLD, 14, 0.94, 0.73, 0.36)
+    local big, head = F("RoninFontGuideT", K.F_TITLE, 28, 0.93, 0.95, 1), F("RoninFontGuideH", K.F_BOLD, 14, 0.94, 0.73, 0.36)
     local txt, small = F("RoninFontGuideX", K.F_MED, 13, 0.80, 0.85, 0.94), F("RoninFontGuideS", K.F_MED, 11, 0.62, 0.69, 0.80)
     local bold = F("RoninFontGuideB", K.F_BOLD, 13, 0.93, 0.95, 1)
     local page = Ronin.CF("Frame", nil, inner); page:SetAllPoints(inner); page.fade = K.FadeIn(page); Ronin.GuidePage = page
@@ -607,9 +612,9 @@ function Ronin.BuildGuide(inner)
         local t = p:CreateFontString(nil, "OVERLAY", font); t:SetPoint("TOPLEFT", x, y); if w then t:SetWidth(w); t:SetJustifyH("LEFT"); t:SetJustifyV("TOP") end
         if t.SetSpacing then t:SetSpacing(3) end; if words then t:SetText(words) end; return t
     end
-    page.title = box:CreateFontString(nil, "OVERLAY", big); page.title:SetPoint("TOP", 0, -24)
-    page.how = box:CreateFontString(nil, "OVERLAY", txt); page.how:SetPoint("TOP", 0, -66); page.how:SetWidth(680); if page.how.SetSpacing then page.how:SetSpacing(3) end
-    local k = Panel(300, 198); k:SetPoint("TOPLEFT", 0, -116); Text(k, head, 16, -12, nil, "Your keys"); page.keys = {}
+    Ronin.Halo(box); page.title = box:CreateFontString(nil, "OVERLAY", big); page.title:SetPoint("TOP", 0, -17)
+    page.how = box:CreateFontString(nil, "OVERLAY", txt); page.how:SetPoint("TOP", 0, -100); page.soon = box:CreateFontString(nil, "OVERLAY", small); page.soon:SetPoint("TOP", 0, -53); page.how:SetWidth(680); if page.how.SetSpacing then page.how:SetSpacing(3) end
+    local k = Panel(300, 198); k:SetPoint("TOPLEFT", 0, -150); Text(k, head, 16, -12, nil, "Your keys"); page.keys = {}
     for i, e in ipairs({ { "Your key", "The whole rotation" }, { "Shift" }, { "Ctrl" }, { "Alt" } }) do
         local c = Ronin.CF("Frame", nil, k, "BackdropTemplate"); c:SetSize(66, 26); c:SetPoint("TOPLEFT", 16, -38 - (i - 1) * 32)
         c:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); c:SetBackdropColor(0.08, 0.13, 0.26, 1); c:SetBackdropBorderColor(unpack(C.edge))
@@ -617,11 +622,11 @@ function Ronin.BuildGuide(inner)
         local t = k:CreateFontString(nil, "OVERLAY", bold); t:SetPoint("LEFT", c, "RIGHT", 11, 0); t:SetText(e[2] or ""); page.keys[i] = t
     end
     Text(k, small, 16, -172, 270, "One key is enough. The rest is your choice.")
-    local t = Panel(410, 198); t:SetPoint("TOPLEFT", 310, -116); Text(t, head, 16, -12, nil, "Tips"); page.tips = {}
+    local t = Panel(410, 198); t:SetPoint("TOPLEFT", 310, -150); Text(t, head, 16, -12, nil, "Tips"); page.tips = {}
     for i = 1, 4 do
         local q = Text(t, txt, 32, 0, 362); local d = t:CreateTexture(nil, "ARTWORK"); d:SetColorTexture(0.94, 0.73, 0.36, 1); d:SetSize(5, 5); d:SetPoint("TOPLEFT", q, "TOPLEFT", -14, -5); q.dot = d; page.tips[i] = q
     end
-    local g = Panel(720, 92, true); g:SetPoint("TOP", 0, -326); Text(g, head, 16, -12, nil, "Good to know"); page.note = Text(g, txt, 16, -34, 688); page.good = g
+    local g = Panel(720, 92, true); g:SetPoint("TOP", 0, -360); Text(g, head, 16, -12, nil, "Good to know"); page.note = Text(g, txt, 16, -34, 688); page.good = g
     local b = K.MakeButton(box, "Back to my macros", 200, 36, true); b:SetPoint("BOTTOMRIGHT", 0, 4); b:SetScript("OnClick", function() K.ShowPage("home") end)
     local f = K.MakeButton(box, "First steps with Ronin", 200, 36, false); f:SetPoint("BOTTOMLEFT", 0, 4); f:SetScript("OnClick", function() Ronin.ShowGuide(1) end)
     function page.Refresh()
@@ -629,7 +634,7 @@ function Ronin.BuildGuide(inner)
         page.title:SetText(Ronin.ClassColour(plan))
         for _, x in ipairs({ k, t }) do x:SetShown(e ~= nil) end; g:SetShown(e ~= nil and e.note ~= nil)
         if not e then page.how:SetText(plan.state == "choose" and "Choose on the first page what you play. Then your guide is here." or "Ronin has no macro for this one yet."); return end
-        page.how:SetText(e.how)
+        page.how:SetText(e.how); page.soon:SetText(Ronin.Skill.More(plan.rows) and "You are level " .. tostring(UnitLevel("player")) .. ". Some of these spells come with your next levels" or "")
         local hk = Ronin.HomeKeys(key)
         for i, m in ipairs({ "shift", "ctrl", "alt" }) do page.keys[i + 1]:SetText(hk[m] or "-") end
         local y = -38
@@ -653,181 +658,5 @@ function Ronin.BuildHome(inner)
     SMALL = F("RoninFontHomeSmall", K.F_MED, 11, 0.62, 0.69, 0.80)
     local page = Ronin.CF("Frame", nil, inner); page:SetAllPoints(inner)
     H = page; Ronin.HomePage = page
-    page.fade = K.FadeIn(page)
-    local box = Ronin.CF("Frame", nil, page); box:SetSize(720, 596); box:SetPoint("TOP", page, "TOP", 0, -8); page.box = box
-    -- Ron1n, 25 Dec 2026: the first GSE add-on with its own simulator, written in Rust. It stands where everybody sees it.
-    local ru = Ronin.CF("Frame", nil, box, "BackdropTemplate"); ru:SetSize(136, 28); ru:SetPoint("TOPRIGHT", 0, -12); page.rust = ru
-    ru:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); ru:SetBackdropColor(0.10, 0.09, 0.11, 1); ru:SetBackdropBorderColor(0.94, 0.73, 0.36, 0.75)
-    local rt = ru:CreateFontString(nil, "OVERLAY", SMALL); rt:SetPoint("CENTER", 0, 0); rt:SetText("Powered by Rust"); rt:SetTextColor(0.94, 0.73, 0.36)
-    ru:EnableMouse(true)
-    ru:SetScript("OnEnter", function(self)
-        if not GameTooltip then return end
-        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT"); GameTooltip:SetText("Ronin Simulation", 0.94, 0.73, 0.36)
-        GameTooltip:AddLine("The first GSE add-on with its own simulator, written in Rust. Our macros are tested there before you get them.", 0.80, 0.85, 0.94, true); GameTooltip:Show()
-    end)
-    ru:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-    page.title = box:CreateFontString(nil, "OVERLAY", TITLE); page.title:SetPoint("TOP", 0, -44)
-    page.sub = box:CreateFontString(nil, "OVERLAY", SMALL); page.sub:SetPoint("TOP", 0, -84)
-    local ch = Ronin.CF("Button", nil, box); ch:SetSize(70, 22); ch:SetPoint("LEFT", page.sub, "RIGHT", 6, 0)
-    ch.label = ch:CreateFontString(nil, "OVERLAY", SMALL); ch.label:SetPoint("LEFT", 0, 0); ch.label:SetText("Change"); ch.label:SetTextColor(0.27, 0.69, 1)
-    ch:SetScript("OnClick", function() page.choosing = true; page.Refresh() end); page.change = ch
-    local go = K.MakeButton(box, "Install my macros", 380, 54, true); go:SetPoint("TOP", 0, -112); go.label:SetFontObject(BIG); page.go = go
-    go:SetScript("OnEnter", nil); go:SetScript("OnLeave", nil)
-    page.say = box:CreateFontString(nil, "OVERLAY", TXT); page.say:SetPoint("TOP", 0, -174); page.say:SetWidth(700)
-    H.Say = function(t) page.say:SetText(t or "") end
-    page.lines, page.pick = {}, {}
-    for i = 1, 5 do
-        local r = Ronin.CF("Frame", nil, box, "BackdropTemplate"); r:SetSize(720, 58); r:SetPoint("TOP", 0, -204 - (i - 1) * 65)
-        r:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); r:SetBackdropColor(unpack(C.row)); r:SetBackdropBorderColor(unpack(C.edge))
-        local ib = Ronin.CF("Frame", nil, r, "BackdropTemplate"); ib:SetSize(42, 42); ib:SetPoint("LEFT", 9, 0)
-        ib:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); ib:SetBackdropColor(0.04, 0.07, 0.16, 1); ib:SetBackdropBorderColor(unpack(C.gold)); r.ib = ib
-        r.icon = Icon(ib, "st", 28); r.icon:SetPoint("CENTER")
-        r.t = r:CreateFontString(nil, "OVERLAY", MID); r.t:SetPoint("TOPLEFT", 64, -11)
-        r.s = r:CreateFontString(nil, "OVERLAY", SMALL); r.s:SetPoint("TOPLEFT", 64, -32)
-        r.b = K.MakeButton(r, "Put on my bar", 150, 34, true); r.b:SetPoint("RIGHT", -12, 0)
-        r.b:SetScript("OnClick", function() page.RowClick(r) end)
-        r:Hide(); page.lines[i] = r
-    end
-    for i = 1, 10 do
-        local b = K.MakeButton(box, "", 340, 42, false); b.label:SetFontObject(MID)
-        b:SetPoint("TOPLEFT", ((i - 1) % 2) * 360 + 10, -130 - math.floor((i - 1) / 2) * 52)
-        b:Hide(); page.pick[i] = b
-    end
-    -- Class Guide: under your macros (Ron1n, 28 Dec 2026). The keys stand there now, this page stays calm.
-    local gr = Ronin.CF("Button", nil, box, "BackdropTemplate"); gr:SetSize(720, 58); page.guide = gr
-    gr:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 })
-    local function lit(on) gr:SetBackdropColor(unpack(on and { 0.08, 0.13, 0.26, 1 } or C.row)); gr:SetBackdropBorderColor(unpack(C.gold)) end; lit()
-    local gi = Icon(gr, "guide", 30); gi:SetPoint("LEFT", 15, 0)
-    local g1 = gr:CreateFontString(nil, "OVERLAY", MID); g1:SetPoint("TOPLEFT", 64, -11); g1:SetText("Class Guide")
-    local g2 = gr:CreateFontString(nil, "OVERLAY", SMALL); g2:SetPoint("TOPLEFT", 64, -32); g2:SetText("How it plays, your keys and tips for your spec")
-    local g3 = gr:CreateFontString(nil, "OVERLAY", MID); g3:SetPoint("RIGHT", -20, 0); g3:SetText("Open"); g3:SetTextColor(0.94, 0.73, 0.36)
-    gr:SetScript("OnEnter", function() lit(true) end); gr:SetScript("OnLeave", function() lit() end); gr:SetScript("OnClick", function() K.ShowPage("guide") end)
-    -- Skins: one click, the whole of Ronin changes at once
-    function Ronin.ShowSkins()
-        local p = page.skins
-        if not p then
-            p = Ronin.CF("Frame", nil, box, "BackdropTemplate"); p:SetSize(380, 344); p:SetPoint("TOP", box, "TOP", 0, -112); p:SetFrameLevel(box:GetFrameLevel() + 32); p:EnableMouse(true); page.skins = p
-            p:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 }); p:SetBackdropColor(0.03, 0.05, 0.12, 1); p:SetBackdropBorderColor(unpack(C.gold))
-            local t = p:CreateFontString(nil, "OVERLAY", MID); t:SetPoint("TOP", 0, -16); t:SetText("Choose your skin"); p.skinRows = {}
-            for i, key in ipairs(Ronin.Skins.order) do
-                local d = Ronin.Skins.list[key]; local b = K.MakeButton(p, d.name, 348, 56, false); b:SetPoint("TOP", 0, -44 - (i - 1) * 62); b.key = key
-                b.label:SetFontObject(MID); b.label:ClearAllPoints(); b.label:SetPoint("TOPLEFT", 14, -11); b:SetScript("OnMouseDown", nil); b:SetScript("OnMouseUp", nil)
-                local s = b:CreateFontString(nil, "OVERLAY", SMALL); s:SetPoint("TOPLEFT", 14, -32); s:SetText(d.sub)
-                for j, hex in ipairs(d.show) do   -- its own colours, the same in every skin
-                    local q = CreateFrame("Frame", nil, b, "BackdropTemplate"); q:SetSize(22, 22); q:SetPoint("RIGHT", -14 - (3 - j) * 26, 0); q:SetBackdrop({ bgFile = K.WHITE, edgeFile = K.WHITE, edgeSize = 1 })
-                    q:SetBackdropColor(tonumber(hex:sub(1, 2), 16) / 255, tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255, 1); q:SetBackdropBorderColor(0.55, 0.60, 0.70, 1)
-                end
-                local function mark() if K.DB().skin == key or (not K.DB().skin and key == "ronin") then b:SetBackdropBorderColor(unpack(C.gold)) else b:SetBackdropBorderColor(unpack(C.edge)) end end
-                b.mark = mark; if b.HookScript then b:HookScript("OnLeave", mark) end
-                b:SetScript("OnClick", function() K.DB().skin = key; Ronin.Skins.Apply(key); for _, r in ipairs(p.skinRows) do r.mark() end
-                    if type(page.fade) == "table" and page.fade.Play then page.fade:Stop(); page.fade:Play() end   -- the new colours come in softly
-                end); p.skinRows[i] = b
-            end
-            local sk = K.MakeButton(p, "", 348, 34, false); sk:SetPoint("TOP", 0, -234); page.skyBtn = sk
-            local function word() sk.label:SetText(K.DB().skyOff and "Moving sky: Off" or "Moving sky: On") end; word()
-            sk:SetScript("OnClick", function() K.DB().skyOff = not K.DB().skyOff or nil; word(); Ronin.SkyRun() end)
-            local x = K.MakeButton(p, "Close", 120, 34, true); x:SetPoint("BOTTOM", 0, 18); x:SetScript("OnClick", function() p:Hide() end); p:Hide()
-        end
-        for _, r in ipairs(p.skinRows) do r.mark() end
-        if p:IsShown() then p:Hide() else p:Show() end
-    end
-    page.news = box:CreateFontString(nil, "OVERLAY", SMALL); page.news:SetPoint("BOTTOMLEFT", 0, 16)
-    -- Ron1n, 27 Dec 2026: one quiet button for the Ronin Client, only here in our own window: no chat line, no pop-up
-    local cl = K.MakeButton(box, "Best experience with Ronin Client", 292, 36, false); cl:SetPoint("BOTTOMRIGHT", 0, 4); cl.label:SetFontObject(TXT); cl.label:ClearAllPoints(); cl.label:SetPoint("LEFT", 44, 0); cl.label:SetTextColor(0.94, 0.73, 0.36)
-    local ci = cl:CreateTexture(nil, "ARTWORK"); ci:SetTexture(K.MEDIA .. "H_rep.tga"); ci:SetSize(20, 20); ci:SetPoint("LEFT", 14, 0); ci:SetVertexColor(0.94, 0.73, 0.36, 1); page.client = cl
-    cl:SetScript("OnClick", function() Ronin.ShowCopy("Ronin Client", "Free, for Windows and Linux. It sends your fights after you play, without names, and tells you when we answer. Ctrl+C copies the link.", "https://ron1n.cc/client.html") end)
-
-    function page.RowClick(r)
-        if r.act == "add" then
-            local ok, err = Ronin.HomeInstall({ r.key }); page.Refresh(); if ok then page.Later() end
-            if not ok then H.Say("|cffff7a6b" .. err .. "|r") end
-        elseif r.act == "bar" then Ronin.PutOnBar(r.key) end
-    end
-    function page.Later()   -- GSE imports a moment later: look again
-        if type(C_Timer) ~= "table" or not C_Timer.After then return end
-        -- GSE saves new macros in its own queue, every 7 seconds as it comes (up to 60 in its options): look until they are there
-        page.run = (page.run or 0) + 1; local run, n = page.run, 0; page.wait = true; page.Refresh()
-        local function look()
-            if run ~= page.run then return end
-            n = n + 1
-            local none = StateOf(Ronin.HomePlan().rows or {})
-            if #none == 0 or n >= 130 then page.wait = nil else C_Timer.After(0.5, look) end
-            if not page.wait and page:IsShown() then page.Refresh() end
-        end
-        C_Timer.After(0.5, look)
-    end
-    go:SetScript("OnClick", function()
-        if go.mode == "done" or not page.todo then return end
-        if go.mode == "reload" then if type(ReloadUI) == "function" then ReloadUI() end return end
-        local ok, err = Ronin.HomeInstall(page.todo)
-        page.Refresh(); if ok then page.Later() end
-        if not ok then H.Say("|cffff7a6b" .. err .. "|r") end
-    end)
-    function page.Refresh()
-        local gse = K.EnsureGSE()
-        local plan = Ronin.HomePlan(); page.plan = plan
-        Label(); if Ronin.NewsBadge then Ronin.NewsBadge() end
-        page.title:SetText(Ronin.ClassColour(plan))
-        local N = Ronin.NEWS
-        page.news:SetText(N and ("|cfff0bb5cNew|r  " .. tostring(N.headline or "")) or "")
-        for _, r in ipairs(page.lines) do r:Hide() end
-        for _, b in ipairs(page.pick) do b:Hide() end
-        if page.skins then page.skins:Hide() end; page.change:Hide(); page.guide:Hide(); go:Show(); page.todo = nil
-        if plan.state == "none" then
-            page.sub:SetText(plan.retail and "Ronin has no macro for this specialization yet" or "Ronin has no macro for your class here yet")
-            BigStyle(go, "other"); go.label:SetText("All classes and specs"); H.Say("")
-            go.mode = "done"; go:Hide(); return
-        end
-        if plan.state == "choose" or (page.choosing and plan.choices) then
-            page.sub:SetText(plan.ask); go:Hide(); H.Say("")
-            for i, c in ipairs(plan.choices) do
-                local b = page.pick[i]
-                if b then
-                    b.label:SetText(c.label); b:Show()
-                    b:SetScript("OnClick", function() Pick(plan.pickId, c.id); page.choosing = nil; page.Refresh() end)
-                end
-            end
-            return
-        end
-        page.sub:SetText(plan.auto and ("Found automatically" .. (plan.hero and (": " .. plan.hero) or "")) or (plan.hero or "Your choice"))
-        page.change:SetShown(plan.canChange and plan.choices ~= nil and #plan.choices > 1)
-        local none, upd = StateOf(plan.rows)
-        if not gse then
-            BigStyle(go, "done"); go.label:SetText("GSE is missing"); H.Say("Ronin needs the free add-on GSE. Install it, then type /ronin again.")
-        elseif Ronin.needReload then
-            BigStyle(go, "reload"); page.todo = {}; go.label:SetText("Reload to finish"); H.Say("One reload and GSE plays the new version. Your keys stay the same.")
-        elseif #none > 0 and page.wait then
-            BigStyle(go, "done"); go.label:SetText("Installing"); H.Say("GSE saves your macro. This takes a few seconds, the window updates itself.")
-        elseif #none > 0 then
-            BigStyle(go, "install"); page.todo = {}
-            for _, k in ipairs(none) do table.insert(page.todo, k) end
-            for _, k in ipairs(upd) do table.insert(page.todo, k) end
-            go.label:SetText("Install my macros"); H.Say(#none .. (#none == 1 and " macro" or " macros") .. " for you. One click.")
-        elseif #upd > 0 then
-            BigStyle(go, "update"); page.todo = upd; go.label:SetText("Update"); H.Say("A new Ronin version is here. Your keys stay the same.")
-        else
-            BigStyle(go, "done"); go.label:SetText("All good"); H.Say("Your macros are installed. Put them on your bar and play.")
-        end
-        page.guide:ClearAllPoints(); page.guide:SetPoint("TOP", 0, -204 - #plan.rows * 65 - 8); page.guide:SetShown(#plan.rows <= 4 and Ronin.GUIDE_OF[plan.rows[1].key] ~= nil)
-        for i, e in ipairs(plan.rows) do
-            local r = page.lines[i]
-            if r then
-                local on = e.st ~= "none"
-                r.key = e.key; r.icon:SetTexture(K.MEDIA .. "H_" .. e.kind .. ".tga"); r.t:SetText(e.label); r.s:SetText(e.sub)
-                r.act = on and "bar" or (#none == 0 or e.extra) and gse and "add" or nil
-                r.b.label:SetText(on and "Put on my bar" or r.act and "Add" or page.wait and "One moment" or "After install")
-                -- colours, never SetAlpha: the game kept the old see-through look until the window was opened again (Ron1n, 25 Dec 2026)
-                r.b:EnableMouse(r.act ~= nil)
-                r.b:SetBackdropColor(unpack(r.act and { 0.94, 0.73, 0.36, 1 } or { 0.08, 0.13, 0.26, 1 })); r.b:SetBackdropBorderColor(unpack(r.act and C.gold or C.edge))
-                r.b.label:SetTextColor(unpack(r.act and { 0.027, 0.043, 0.094 } or { 0.62, 0.69, 0.80 }))
-                if on then r.icon:SetVertexColor(0.94, 0.73, 0.36, 1) else r.icon:SetVertexColor(0.50, 0.55, 0.65, 1) end
-                r:Show()
-            end
-        end
-    end
-    -- GSE imports in its own time, and spec or talents can change while the window is open
-    local ev = Ronin.CF("Frame")
-    for _, e in ipairs({ "PLAYER_SPECIALIZATION_CHANGED", "TRAIT_CONFIG_UPDATED", "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED" }) do pcall(ev.RegisterEvent, ev, e) end
-    ev:SetScript("OnEvent", function() if page:IsShown() and K.frame():IsShown() then page.Refresh() end end)
-    return page
+    page.Say, page.Refresh = function() end, function() end; page:Hide(); return page
 end

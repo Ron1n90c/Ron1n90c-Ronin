@@ -20,9 +20,9 @@ if arg == 'test':
 else:
     ver = arg.lstrip('v')
     text = open('CHANGELOG.txt', encoding='utf-8').read()
-    entries = re.split(r'\n(?=RONIN - GSE SUITE \d)', text.strip())
+    entries = re.split(r'\n(?=RONIN - [A-Z ]+ \d)', text.strip())
     # the entry of THIS version (a repost of an older release finds its own text), else the newest
-    first = next((e for e in entries if e.startswith('RONIN - GSE SUITE %s ' % ver)), entries[0])
+    first = next((e for e in entries if re.match(r'RONIN - [A-Z ]+ %s ' % re.escape(ver), e)), entries[0])
     lines = first.split('\n')
     head, body = lines[0], '\n'.join(lines[1:]).strip()
     if len(body) > 1500:
@@ -30,14 +30,14 @@ else:
     m = re.search(r'\((Retail pack [^)]*)\)', head)
     title, url = 'Ronin %s is out' % ver, CF
     desc = (('*' + m.group(1) + '*\n\n') if m else '') + body
-desc += '\n\n**Download:** [CurseForge](%s) · [ron1n.cc](%s)\nOpen /ronin and press Update.' % (CF, SITE)
+desc += '\n\n**Download:** [CurseForge](%s) · [ron1n.cc](%s)\nType /ronin, choose your key, and play.' % (CF, SITE)
 payload = {
     'username': 'Ronin',
     'avatar_url': SITE + '/assets/logo-256.png',
     'embeds': [{
         'title': title, 'url': url, 'description': desc[:4000], 'color': GOLD,
         'thumbnail': {'url': SITE + '/assets/logo-256.png'},
-        'footer': {'text': 'Ronin - GSE SUITE · free GSE macros for Retail and WoW: Forever'},
+        'footer': {'text': 'Ronin - Ultimate Class Macros · free, for Retail and WoW: Forever'},
     }],
     'allowed_mentions': {'parse': []},
 }

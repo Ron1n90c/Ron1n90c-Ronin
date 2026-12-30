@@ -1,25 +1,25 @@
-RONIN - GSE SUITE
-Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved.
+RONIN - ULTIMATE CLASS MACROS (before version 1.0: Ronin - GSE SUITE)
+Copyright (c) 2026-2027 Ron1n90c (Ron1n). All rights reserved.
 
-This covers everything in Ronin: the add-on, its macros and exported GSE strings, Ronin Simulation, Ronin Analyzer,
+This covers everything in Ronin: the add-on, its macros and Kata codes, Ronin Simulation, Ronin Analyzer,
 the website https://ron1n.cc, the texts, the images and the Ronin logo.
 
 YOU MAY
 - play with Ronin, for free, on as many characters as you like;
 - change your own macros for your own play;
-- share the unmodified add-on, with credit to "Ronin - GSE SUITE by Ron1n" and a link to https://ron1n.cc;
+- share the unmodified add-on, with credit to "Ronin - Ultimate Class Macros by Ron1n" and a link to https://ron1n.cc;
 - show Ronin in videos and streams.
 
 YOU MAY NOT, WITHOUT WRITTEN PERMISSION FROM RON1N
 - sell Ronin or any part of it, or put it behind a paywall;
-- publish the macros, exported GSE strings, code, texts or images, changed or not, under another name or in another
+- publish the macros, Kata codes, code, texts or images, changed or not, under another name or in another
   package;
 - remove or change the author information or the Ronin signature in a macro;
-- use the name "Ronin - GSE SUITE" or the Ronin logo for another product.
+- use the name "Ronin - Ultimate Class Macros" or the Ronin logo for another product.
 
 NOT OURS
-World of Warcraft and all spell names belong to Blizzard Entertainment. GSE is a separate add-on by its own authors.
-The Poppins font is under the SIL Open Font License. This license does not claim them.
+World of Warcraft and all spell names belong to Blizzard Entertainment. A Kata you build yourself is yours. Share it with whom you like.
+The fonts Poppins and Cinzel are under the SIL Open Font License. This license does not claim them.
 
 Ronin is provided "as is", without warranty of any kind.
 

@@ -1,11 +1,12 @@
-# Ronin - GSE SUITE
+# Ronin - Ultimate Class Macros
 
-**One add-on, two worlds: Retail and WoW: Forever.**
-Tank, DPS, Heal and PvP macros for GSE, all made by Ronin and tested in game.
+**One add-on. One key. Your class.**
+Free Tank, DPS and Heal macros for WoW Retail and WoW: Forever, made by Ron1n.
 
-- **Retail (Midnight):** Tank, DPS and Heal, with versions for Mythic+, Raid and Delve
-- **WoW: Forever:** Tank, DPS and Heal from level 1 to 60, and PvP for every damage spec
-- **Easy installer:** `/ronin` finds your class and spec, one button installs your macro. One click on **Update** keeps it current
+- **Retail (Midnight):** Mythic+, Raid and Delve, chosen by itself
+- **WoW: Forever:** level 1 to 60, the macro grows with you, and PvP for every damage spec
+- **How to start:** install Ronin, type `/ronin`, choose your key
+- **Kata:** build your own macro out of blocks
 - **Ronin Simulation, powered by Rust:** every macro is played by our own simulator before a release
 - **Always free**
 
@@ -16,4 +17,4 @@ Website: https://ron1n.cc · CurseForge: https://www.curseforge.com/wow/addons/r
 The add-on files are in the repo root (packaged as the `Ronin` folder). A version bump in `Ronin.toc` pushed to `main`
 starts the release by itself (tag, GitHub release, CurseForge upload).
 
-License: Copyright (c) 2025-2026 Ron1n, all rights reserved. Free to play; no copies, sales or republishing under another name (see LICENSE.txt).
+License: Copyright (c) 2025-2027 Ron1n90c (Ron1n), all rights reserved. Free to play; no copies, sales or republishing under another name (see LICENSE.txt).

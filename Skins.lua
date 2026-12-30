@@ -82,7 +82,7 @@ local function Say(o, m, f, a, b, c, d)
         if not ok then error(err, 0) end
         return
     end
-    if m == "SetFont" then if S.list[S.now].game and type(STANDARD_TEXT_FONT) == "string" then a = STANDARD_TEXT_FONT end return f(o, a, b, c or "") end
+    if m == "SetFont" then if (S.list[S.now].game or S.list[S.now].font) and type(STANDARD_TEXT_FONT) == "string" and not (Ronin.Lang and Ronin.Lang.latin) then a = STANDARD_TEXT_FONT end return f(o, a, b, c or "") end
     local x, y, z = Map(KIND[m], a, b, c)
     if d == nil then return f(o, x, y, z) end
     return f(o, x, y, z, d)

@@ -116,7 +116,8 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     { "Level 10-40", {
         W(BRF, "/cast [nomod] 6572", "/cast [nomod] 7386"),
         W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
-        W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
+        -- 30 Dec 2026 (log L-9TASEADY: Thunder Clap in 5 of 39 fights): it stood behind Revenge and never came. It counts casts now
+        W("/castsequence [nomod] reset=combat 6343, 7386", "/cast [nomod] 7386"),
         { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
         W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
         { STANCE, WM, BSH, "/cast [combat,nomod] 7386" },
@@ -125,7 +126,8 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
     { "Level 40-60", {
         W(BRF, "/cast [nomod] 23922", "/cast [nomod] 7386"),
         W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
-        W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
+        -- 30 Dec 2026 (log L-9TASEADY: Thunder Clap in 5 of 39 fights): it stood behind Revenge and never came. It counts casts now
+        W("/castsequence [nomod] reset=combat 6343, 6572, 6572", "/cast [nomod] 7386"),
         { STANCE, WM, DEMO, "/cast [nomod] 23922", "/cast [nomod] 7386" },   -- 26 Dec 2026: Shield Slam (guide: main threat) before Sunder Armor: 2.9 -> 5.4 a minute
         { STANCE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 23922", "/cast [combat,nomod] 7386" },
         { STANCE, WM, BSH, "/cast [combat,nomod] 7386" },
@@ -152,6 +154,8 @@ local DIRE = "/cast [noform:1] 9634"
 local ROAR   = "/castsequence [nomod] reset=target/25 99, null"
 local FAERIE = "/castsequence [nomod] reset=target/30 770, null"
 local BREF   = "/castsequence [nomod] 99, 770"   -- 4.8: refresh step for long fights (last step, about every 30 presses)
+-- 30 Dec 2026 (guide: "pre-pull Enrage", from level 12): 10 rage at once and 20 more in 10 s, so the first Maul or Swipe comes at once. Only on the way to an enemy: a fight never starts it.
+local ENR  = "/cast [nocombat,harm] 5229"
 local function B(...) return { TGT, BEAR, DM, ... } end
 -- V5.3 (20 Dec 2026, player log: "Maul: Must be in Bear Form"): Maul is trained at 10, Bear Form comes from the class quest.
 -- Until then a press did nothing; now Wrath as a caster (a Bear press never reaches it: [noform] is false in Bear Form).
@@ -171,7 +175,7 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
         B10(FAERIE, "/cast [nomod] 1328617"),
         B10("/cast [nomod] 6807"),
         B(ROAR, "/cast [nomod] 1328617"),   -- V5.3: no Wrath line here (German length)
-        B10(BREF, "/cast [nomod] 6807"),
+        B(ENR, BREF, "/cast [nomod] 6807"),   -- no Wrath line here: with it the step is too long, and the game language would cost the Shift line
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", "/cast [nomod] 1328617", "/cast [nomod] 6807"),
@@ -179,7 +183,7 @@ local DRUID = Flat("RoninForever_Druid", 103, 1, {
         D(FAERIE, "/cast [nomod] 1328617"),
         D("/cast [nomod] 6807"),
         D(ROAR, "/cast [nomod] 1328617"),
-        D(BREF, "/cast [nomod] 6807"),
+        D(ENR, BREF, "/cast [nomod] 6807"),
     } },
 }, NOTE_DRU)
 
@@ -258,7 +262,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         B10(SWIPE, "/cast [nomod] 1328617"),
         B10("/cast [nomod] 1328617", SWIPE),
         { BEAR, DM, FAERIE, SWIPE, CWR },
-        { TGT, BEAR, DM, BREF, MAUL, CWR },
+        { TGT, BEAR, DM, ENR, BREF, MAUL },
     } },
     { "Level 40-60", {
         D("/cast [nomod] 407995", SWIPE),   -- 26 Dec 2026, guide: Swipe before Maul; Maul in every step left no rage for Swipe
@@ -266,7 +270,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         D(SWIPE, "/cast [nomod] 1328617"),
         D(SWIPE),
         { DIRE, DM4, FAERIE, SWIPE },
-        { TGT, DIRE, DM4, BREF, MAUL },
+        { TGT, DIRE, DM4, ENR, BREF, MAUL },
     } },
 }, NOTE_DRU_AOE)
 
