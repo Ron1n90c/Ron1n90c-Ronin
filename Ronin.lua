@@ -29,7 +29,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "5.7.1"
+local ADDON_VERSION = "5.7.2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -95,7 +95,7 @@ local KEYS_RETAIL = "|cff45b1ffYour keys (Retail)|r\n"
     .. "|cfff0bb5cShift|r  heal / self-sustain\n"
     .. "|cfff0bb5cCtrl|r  interrupt (healers: dispel)\n"
     .. "|cfff0bb5cAlt|r  crowd control\n"
-    .. "DPS and Heal: every spec also has a separate AoE macro.\n"
+    .. "DPS: every spec also has a separate AoE macro. Heal: one Heal macro and one Damage macro.\n"
     .. "Versions: Mythic+ = cooldowns at the pull, Raid = keeps your target (Heal: big cooldowns are yours), Delve = solo + one defensive.\n"
     .. "Heal: hover a frame and hold the key, it heals the friend under your mouse, otherwise you. Emergency cooldowns stay in your hands.\n"
     .. "The macros are made for max level.\n\n"
@@ -132,7 +132,7 @@ end
 
 local PACKS = {
     retail = {
-        key = "retail", world = "retail", name = "Retail", version = "7.19.0",
+        key = "retail", world = "retail", name = "Retail", version = "7.19.1",
         sub = "Midnight 12.0",
         seqs = Ronin.RetailSequences or {},
         regkey = "RoninRetail",
@@ -147,7 +147,7 @@ local PACKS = {
         },
     },
     forever = {
-        key = "forever", world = "forever", name = "Forever", version = "5.6.0",
+        key = "forever", world = "forever", name = "Forever", version = "5.6.1",
         sub = "WoW: Forever",
         seqs = Ronin.ForeverSequences or {},
         regkey = "RoninForever",
@@ -198,10 +198,10 @@ SubPack(PACKS.retail, "dps", "DPS", Ronin.RetailDPSSequences, {
             { name = "Arms Warrior", color = "|cffc69b6d", sub = "Slayer  |  Colossus  (+ AoE)", seqs = { "RoninDPS_Arms_Slayer", "RoninDPS_Arms_Slayer_AoE", "RoninDPS_Arms_Colossus", "RoninDPS_Arms_Colossus_AoE" }, specID = 71 },
 })
 SubPack(PACKS.retail, "heal", "Heal", Ronin.RetailHealSequences, {
-            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Keeper of the Grove  |  Wildstalker  (+ AoE, + Damage)", seqs = { "RoninHeal_Resto_Keeper", "RoninHeal_Resto_Keeper_AoE", "RoninHeal_Resto_Wildstalk", "RoninHeal_Resto_Wild_AoE", "RoninHeal_Resto_Damage" }, specID = 105 },
-            { name = "Mistweaver Monk", color = "|cff00ff98", sub = "Conduit  |  Harmony  (+ AoE, + Damage)", seqs = { "RoninHeal_Mist_Conduit", "RoninHeal_Mist_Cond_AoE", "RoninHeal_Mist_Harmony", "RoninHeal_Mist_Harm_AoE", "RoninHeal_Mist_Damage" }, specID = 270 },
-            { name = "Holy Paladin", color = "|cfff48cba", sub = "Herald of the Sun  |  Lightsmith  (+ AoE, + Damage)", seqs = { "RoninHeal_Holy_Herald", "RoninHeal_Holy_Herald_AoE", "RoninHeal_Holy_Lightsmith", "RoninHeal_Holy_Light_AoE", "RoninHeal_Holy_Damage" }, specID = 65 },
-            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Farseer  |  Totemic  (+ AoE, + Damage)", seqs = { "RoninHeal_RShaman_Farseer", "RoninHeal_RSham_Far_AoE", "RoninHeal_RShaman_Totemic", "RoninHeal_RSham_Tot_AoE", "RoninHeal_RShaman_Damage" }, specID = 264 },
+            { name = "Restoration Druid", color = "|cffff7c0a", sub = "Keeper of the Grove  |  Wildstalker  (+ Damage)", seqs = { "RoninHeal_Resto_Keeper", "RoninHeal_Resto_Wildstalk", "RoninHeal_Resto_Damage" }, specID = 105 },
+            { name = "Mistweaver Monk", color = "|cff00ff98", sub = "Conduit  |  Harmony  (+ Damage)", seqs = { "RoninHeal_Mist_Conduit", "RoninHeal_Mist_Harmony", "RoninHeal_Mist_Damage" }, specID = 270 },
+            { name = "Holy Paladin", color = "|cfff48cba", sub = "Herald of the Sun  |  Lightsmith  (+ Damage)", seqs = { "RoninHeal_Holy_Herald", "RoninHeal_Holy_Lightsmith", "RoninHeal_Holy_Damage" }, specID = 65 },
+            { name = "Restoration Shaman", color = "|cff0070dd", sub = "Farseer  |  Totemic  (+ Damage)", seqs = { "RoninHeal_RShaman_Farseer", "RoninHeal_RShaman_Totemic", "RoninHeal_RShaman_Damage" }, specID = 264 },
 })
 SubPack(PACKS.forever, "dps", "DPS", Ronin.ForeverDPSSequences, {
             { name = "Feral Druid (Cat)", color = "|cffff7c0a", sub = "All levels, 1 to 60  (+ AoE in Bear)", seqs = { "RoninFDPS_Druid_Cat", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Druid_CatForm" },
@@ -1891,6 +1891,7 @@ local function CreateFrameUI()
     if Ronin.BuildHome then   -- prototype: the new first page (Home.lua); this old page is "All classes and specs" there
         UI.pages.home = Ronin.BuildHome(inner)
         UI.pages.links = Ronin.BuildLinks(inner)
+        UI.pages.guide = Ronin.BuildGuide(inner)
         local bk = MakeButton(welcome, "Back", 80, 30, true)
         bk:SetPoint("TOPLEFT", 16, -14)
         bk:SetScript("OnClick", function() ShowPage("home") end)
@@ -2014,6 +2015,7 @@ end
 -- is this spell (name or spell ID) known by your character right now?
 local function Known(spell)
     local id = tonumber(spell)
+    if id == 1229376 then return true end      -- the Single-Button Assistant hides in the spellbook of every Retail character: never "not learned"
     if not id then
         if type(C_Spell) == "table" and type(C_Spell.GetSpellInfo) == "function" then
             local ok, info = pcall(C_Spell.GetSpellInfo, spell)
@@ -2041,6 +2043,13 @@ local function Known(spell)
     if type(C_SpellBook) == "table" and type(C_SpellBook.IsSpellKnown) == "function" then
         local ok, v = pcall(C_SpellBook.IsSpellKnown, id); if ok and v then return true end
     end
+    -- 5.7.2 (a level 46 Warrior with a German client read "Not learned yet: Demoralisierender Ruf" while casting it): the higher ranks have another name
+    -- there, "Demoralisierungsruf", so the name finds nothing. We ask for every rank by its number.
+    if not IsRetailClient() and type(IsPlayerSpell) == "function" then
+        for _, r in ipairs((Ronin.RANKIDS or {})[id] or {}) do
+            local ok, v = pcall(IsPlayerSpell, r); if ok and v then return true end
+        end
+    end
     -- 4.8: WoW: Forever spells have ranks: after rank 2 the rank-1 ID our macro uses is no longer "known" (Ron1n's
     -- /ronin check said Seal of Righteousness "not learned" at 22). The spellbook lookup by NAME finds any rank.
     if not IsRetailClient() and type(GetSpellInfo) == "function" then
@@ -2052,7 +2061,8 @@ local function Known(spell)
     end
     -- 5.7: the same for clients that only have C_Spell (a level 57 Druid read "Not learned yet: Claw, Rake, Rip" while casting them):
     -- a name finds a spell only when it stands in your spellbook, with any rank
-    if not IsRetailClient() and type(C_Spell) == "table" and type(C_Spell.GetSpellInfo) == "function" then
+    -- 5.7.2: on Retail too. A Fire Mage read "Spells missing: Flamestrike" while the log shows him casting it, number 2120, as in our macro
+    if type(C_Spell) == "table" and type(C_Spell.GetSpellInfo) == "function" then
         local ok, info = pcall(C_Spell.GetSpellInfo, id)
         if ok and type(info) == "table" and type(info.name) == "string" and info.name ~= "" then
             local ok2, mine = pcall(C_Spell.GetSpellInfo, info.name)
@@ -2133,6 +2143,8 @@ Ronin.PVP_OF = { RoninFDPS_Paladin_Ret = "Paladin_Ret", RoninFDPS_Warrior = "War
 -- WoW: Forever: spells our macros use as runes / Forever spells (the macro skips them when you do not have them).
 -- Talents are found in the game itself (your talent window), so this list stays short.
 local FOREVER_RUNE = {
+    -- 28 Dec 2026 (a level 60 Rogue read "Learn at your class trainer: Adrenaline Rush"): these are talents, no trainer has them
+    [13750] = true, [12042] = true, [19574] = true, [13877] = true, [11129] = true, [12809] = true, [20216] = true, [1238122] = true, [16511] = true, [24858] = true, [14251] = true, [19028] = true, [17364] = true, [1317257] = true, [12292] = true, [15286] = true,
     [402927] = true, [407995] = true, [1316697] = true, [412758] = true, [400574] = true, [1326079] = true,
     [401502] = true, [402174] = true, [401859] = true, [408120] = true, [1322605] = true, [1293241] = true, [408521] = true,
     [425336] = true, [16166] = true, [408341] = true, [1328617] = true, [1311606] = true,
@@ -2284,7 +2296,7 @@ local function MySequences()
         local pack = PACK_OF[name]
         local isRetail = pack and (pack.world or pack.key) == "retail"
         if retail and isRetail then
-            if spec and seq.MetaData and tonumber(seq.MetaData.SpecID) == spec then list[#list + 1] = name end
+            if spec and seq.MetaData and tonumber(seq.MetaData.SpecID) == spec and not ((Ronin.HEAL_ONE or {})[name] and StatusOf(name) == "none") then list[#list + 1] = name end
         elseif not retail and not isRetail then
             local cls = FOREVER_CLASS[classTag or ""]
             -- 4.4.1: the AoE / Damage macros of a row use the same spells, so check reads the main macro only
@@ -2430,8 +2442,8 @@ function Ronin.Check()
                 if not shown then
                     -- a Bear / Cat spell while you are in the other form: not checked here
                 elseif info then
-                elseif not retail and lvl and lvl < 60 then
-                    later[#later + 1] = shown                               -- trainer or a later level
+                elseif lvl and lvl < (retail and 90 or 60) then
+                    later[#later + 1] = shown                               -- trainer, talent or a later level (5.7.2: on Retail too, a level 80 Paladin read "Spells missing")
                 else
                     miss[#miss + 1] = shown                                 -- learn it at the class trainer
                 end
@@ -2567,7 +2579,13 @@ local function CheckText(plain)
         end
         return table.concat(lines, "\n"), res
     end
-    if #bad == 0 then
+    local soon, was = {}, {}
+    for _, r in ipairs(res) do
+        for _, s in ipairs(r.later or {}) do if not was[s] then was[s] = true; soon[#soon + 1] = s end end
+    end
+    if #bad == 0 and #soon > 0 then
+        lines[#lines + 1] = waitI .. "Not learned yet (a talent or a later level, the macro skips them): " .. table.concat(soon, ", ")
+    elseif #bad == 0 then
         lines[#lines + 1] = okI .. "Spells: all known" .. (#res > 1 and (" (" .. #res .. " macros)") or "")
     else
         for _, r in ipairs(bad) do
@@ -2591,10 +2609,6 @@ local function CheckText(plain)
             lines[#lines + 1] = noI .. "Talents: " .. best.tal.diff .. " different from the Ronin " .. best.tal.label ..
                 " build (Talents button in /ronin)"
         end
-    end
-    if low and #bad > 0 then
-        lines[#lines + 1] = ""
-        lines[#lines + 1] = (plain and "" or DIM) .. "Level " .. lvl .. ": spells you do not have yet come with later levels." .. (plain and "" or "|r")
     end
     return table.concat(lines, "\n"), res
 end
@@ -2748,16 +2762,16 @@ end
 
 function Ronin.ShowCheck()
     local text, res = CheckText()
-    local missing, notyet = 0, 0
+    local missing, notyet, once = 0, 0, {}
     for _, r in ipairs(res) do
         if #r.missing > 0 then missing = missing + 1 end
-        notyet = notyet + #(r.later or {})
+        for _, s in ipairs(r.later or {}) do if not once[s] then once[s] = true; notyet = notyet + 1 end end   -- 5.7.2: a spell in two macros is one spell
     end
     if #res > 0 then
         local best
         for _, r in ipairs(res) do if r.tal and (not best or r.tal.diff < best.diff) then best = r.tal end end
         local sp = (missing > 0 and (GOLD .. "spells missing in " .. missing .. " macro(s)|r")) or
-            (notyet > 0 and (GOLD .. notyet .. " spells not learned yet|r")) or (GREEN .. "spells OK|r")
+            (notyet > 0 and (GOLD .. notyet .. (notyet == 1 and " spell" or " spells") .. " not learned yet|r")) or (GREEN .. "spells OK|r")
         local tl = ""
         if best then
             local lv = UnitLevel and UnitLevel("player")
@@ -2801,6 +2815,9 @@ function Ronin.ReportText()
     lines[#lines + 1] = "Check: " .. text:gsub("\n+", " | ")
     lines[#lines + 1] = "This is not a list of bugs. A macro tries spells all the time, sometimes the game says: not now. The next press goes on. The numbers help us to make Ronin better."
     lines[#lines + 1] = "How your macros ran: " .. (Ronin.LogText and Ronin.LogText(3) or "-"):gsub("\n", " | ")
+    local why = Ronin.WhyText and Ronin.WhyText()
+    if why then lines[#lines + 1] = why end
+    lines[#lines + 1] = "Client language: " .. tostring(type(GetLocale) == "function" and GetLocale() or "?")
     lines[#lines + 1] = "Log: " .. (DB.logOff and "OFF" or "on") .. " | fight summary: " .. (DB.logSummary and "on" or "off") ..
         " | talent warning: " .. (DB.talWarnOff and "off" or "on")
     if Ronin.LocaleText then lines[#lines + 1] = (Ronin.LocaleText(mine)) end   -- your own macros only: fast
@@ -3092,6 +3109,61 @@ local function LogCosts(msg, spellID)   -- false only when the game says this sp
     end)
     return not ok or r
 end
+-- 5.8 (Judgment, "spell not learned"): the game refuses a spell the character has. The report now says what the game knew in that moment:
+-- the ID it refused, the spell it became, whether it stands in the book, what its name finds, and how long after which big cooldown.
+Ronin.WHY_MSG = { "SPELL_FAILED_NOT_KNOWN", "SPELL_FAILED_SPELL_UNAVAILABLE", "SPELL_FAILED_SPELL_LEARNED" }
+function Ronin.WhyAsk(tab, fn, ...)
+    local t = type(_G[tab]) == "table" and _G[tab][fn] or nil
+    if type(t) ~= "function" then return nil end
+    local ok, v = pcall(t, ...)
+    if not ok or v == nil or (Ronin.Secret and Ronin.Secret(v)) then return nil end
+    return v
+end
+function Ronin.Why(b, msg, id)
+    local hit = false
+    for _, g in ipairs(Ronin.WHY_MSG) do if type(_G[g]) == "string" and _G[g] == msg then hit = true end end
+    id = tonumber(id)
+    if not hit or not id then return end
+    if type(b.why) ~= "table" then b.why = {} end
+    local w = b.why[id]
+    if not w then
+        local n = 0
+        for _ in pairs(b.why) do n = n + 1 end
+        if n >= 6 then return end
+        w = { n = 0, after = {} }; b.why[id] = w
+    end
+    w.n = w.n + 1
+    local over = tonumber(Ronin.WhyAsk("C_Spell", "GetOverrideSpell", id))
+    if over and over ~= id then w.over = over; w.overN = (w.overN or 0) + 1 end
+    if w.known == nil then
+        w.known = Ronin.WhyAsk("C_SpellBook", "IsSpellInSpellBook", id)
+        local name = LogSpellName(id)
+        local info = name and Ronin.WhyAsk("C_Spell", "GetSpellInfo", name)
+        w.finds = type(info) == "table" and tonumber(info.spellID) or nil
+    end
+    local big, t = Ronin.lastBig, Ronin.lastBigT
+    if big and Now() - t <= 40 then
+        local a = w.after[big] or { 0, 0 }
+        a[1] = a[1] + 1; a[2] = math.max(a[2], math.floor(Now() - t + 0.5)); w.after[big] = a
+    end
+end
+function Ronin.WhyText()
+    local out = {}
+    for key, b in pairs(type(DB.log) == "table" and DB.log or {}) do
+        for id, w in pairs(type(b) == "table" and type(b.why) == "table" and b.why or {}) do
+            local near = {}
+            for big, a in pairs(w.after or {}) do near[#near + 1] = a[1] .. " up to " .. a[2] .. " s after " .. tostring(LogSpellName(big)) .. " " .. big end
+            table.sort(near)
+            out[#out + 1] = key .. ": " .. tostring(LogSpellName(id)) .. " " .. id .. " x" .. w.n ..
+                (w.over and (", became " .. tostring(LogSpellName(w.over)) .. " " .. w.over .. " x" .. w.overN) or ", did not become another spell") ..
+                ", in the spellbook " .. (w.known == nil and "?" or w.known and "yes" or "no") .. ", its name finds " .. tostring(w.finds or "nothing") ..
+                (#near > 0 and (", " .. table.concat(near, ", ")) or "")
+        end
+    end
+    if #out == 0 then return nil end
+    table.sort(out)
+    return "Not learned, details: " .. table.concat(out, " | ")
+end
 local function LogIssue(msg, spellID)
     if spellID and not LogCosts(msg, spellID) then spellID = nil end
     local key = logLast.key
@@ -3104,6 +3176,7 @@ local function LogIssue(msg, spellID)
         if n >= 40 then return end
     end
     b.issues[issue] = (b.issues[issue] or 0) + 1
+    if spellID then pcall(Ronin.Why, b, msg, spellID) end
     logFight[key] = logFight[key] or {}
     logFight[key][issue] = (logFight[key][issue] or 0) + 1
 end
@@ -3406,13 +3479,13 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "5.7.1", headline = "A small release, one big wish", feedback = "Please install the Ronin Client: ron1n.cc/client.html. Your next fight can repair a macro for everyone. Thank you!", items = {
-    { "Please use the Ronin Client", "Free, for Windows and Linux. It makes your macros better" },
-    { "You play, it does the rest", "Your fights go to Ronin after you close WoW, without names" },
-    { "We answer you", "A small message tells you when your report has an answer" },
-    { "See how you played", "Every fight with your spells, right after your session" },
-    { "So light", "You will not notice it, and it reads nothing while you play" },
-    { "New button on Home", "One click and you have the link. Your macros stay as they are" }
+Ronin.NEWS = { version = "5.7.2", headline = "Paladin repaired, and more", feedback = "Please press Update in /ronin. One fight sent with the Ronin Client (ron1n.cc/client.html) shows us if a repair is really good. Thank you!", items = {
+    { "Paladin: Judgment repaired", "Hammer of Wrath comes in Avenging Wrath. Please tell us if it works for you" },
+    { "Class Guide in /ronin", "How your macro plays, your keys and tips, for your spec" },
+    { "Demonology Warlock", "The game's Single-Button Assistant plays between our steps" },
+    { "Healers: one Heal macro", "One friend and the whole group in one, built again from zero" },
+    { "WoW: Forever, leveling", "Steps wait for their spell and come by themselves" },
+    { "Every spell of the guides", "All 34 Retail specs checked again, missing spells added" }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS
@@ -3484,6 +3557,7 @@ function Ronin.ReportPanelText()
 end
 function Ronin.ClearLog()
     if DB then DB.log = {} end
+    if Ronin.Outbox then Ronin.Outbox.base = 0 end      -- 29 Dec 2026: else the next fights did not reach the Ronin Client
     Print(GREEN .. "Ronin log cleared. Play a few fights, then /ronin report.|r")
 end
 function Ronin.ShowReportPanel()
@@ -3865,6 +3939,7 @@ local rnpCast = {}            -- id -> time of the last cast
 local rnpCastName = {}        -- name -> time of the last cast (another ID of the same spell)
 local CastSince
 local function Secret(v) return type(issecretvalue) == "function" and issecretvalue(v) end
+Ronin.Secret = Secret
 local function SpellIdOf(tok)
     local id = tonumber(tok)
     if id then return id end
@@ -3891,7 +3966,7 @@ local function RnpList(key)
                                 for rawtok in c:gmatch("[^,]+") do
                                     local tok = rawtok:gsub("^%s+", ""):gsub("%s+$", ""):gsub("^!", "")
                                     local id = tok ~= "" and tok:lower() ~= "null" and SpellIdOf(tok)
-                                    if id and not seen[id] then seen[id] = true; out[#out + 1] = id end
+                                    if id and id ~= 1229376 and not seen[id] then seen[id] = true; out[#out + 1] = id end
                                 end
                             end
                         end
@@ -3922,6 +3997,9 @@ end
 local function Known(id)
     if type(IsPlayerSpell) == "function" then local ok, k = pcall(IsPlayerSpell, id); if ok and k then return true end end
     if type(IsSpellKnown) == "function" then local ok, k = pcall(IsSpellKnown, id); if ok and k then return true end end
+    if type(IsPlayerSpell) == "function" then
+        for _, r in ipairs((Ronin.RANKIDS or {})[id] or {}) do local ok, k = pcall(IsPlayerSpell, r); if ok and k then return true end end
+    end
     return false
 end
 -- 0 = ready (the global cooldown does not count), > 0 = on cooldown, nil = the client hides it.
@@ -4032,6 +4110,10 @@ function Ronin.RnpCast(id)
     local n = tonumber(id)
     if not n then return end
     rnpCast[n] = Now()
+    if type(GetSpellBaseCooldown) == "function" then      -- 5.8: the last big cooldown (30 s and more), for "Not learned, details"
+        local ok, ms = pcall(GetSpellBaseCooldown, n)
+        if ok and type(ms) == "number" and not Secret(ms) and ms >= 30000 then Ronin.lastBig, Ronin.lastBigT = n, Now() end
+    end
     local name = LocalName and LocalName(n)
     if name then rnpCastName[name] = Now() end
 end
@@ -4050,7 +4132,13 @@ function Ronin.RnpText(key, n)
     local list = {}
     for id, sec in pairs(b.rnp) do
         local per = sec * 60 / b.rnpTime
-        if per >= 1 then list[#list + 1] = { LogSpellName(id) or ("#" .. id), per } end
+        -- 5.7.2 (R-XS4ZW49N, a level 43 Paladin): Exorcism works only on undead and demons. A spell the game refused because of the KIND of target did
+        -- not wait for the macro, so it is no "could come more often".
+        local name, wrong = LogSpellName(id) or ("#" .. id), 0
+        for _, g in ipairs({ "SPELL_FAILED_BAD_TARGETS", "SPELL_FAILED_BAD_IMPLICIT_TARGETS", "ERR_GENERIC_NO_VALID_TARGETS" }) do
+            if type(_G[g]) == "string" and type(b.issues) == "table" then wrong = wrong + (b.issues[name .. ": " .. _G[g]] or 0) end
+        end
+        if per >= 1 and wrong < 3 then list[#list + 1] = { name, per } end
     end
     table.sort(list, function(x, y) return x[2] > y[2] end)
     if #list == 0 then return "nothing waited" .. (b.rnpNoUse and " (cooldowns only)" or ""), 0 end

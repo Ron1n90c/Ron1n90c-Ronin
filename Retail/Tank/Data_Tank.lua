@@ -1,5 +1,5 @@
 -- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
--- Ronin Retail V7.19.0 - Tank Priority Edition (tiered chains)
+-- Ronin Retail V7.19.1 - Tank Priority Edition (tiered chains)
 --
 -- Each version is ONE Loop block with StepFunction = "Priority" and THREE
 -- actions (tiers A, B, C). GSE clicks them A, AB, ABC (A x3, B x2, C x1 per
@@ -283,21 +283,21 @@ local DEATHKNIGHT = { stop = false, util = {
 -- ---------------------------------------------------------------------------
 
 -- PALADIN (6 steps): Divine Toll / Avenger's Shield / Shield of the Righteous
--- first, Judgment + Hammer of Wrath for Holy Power, cooldowns last.
+-- first, Judgment (the game makes it Hammer of Wrath in Avenging Wrath) for Holy Power, cooldowns last.
 local PAL_LIGHTSMITH = {
-    { S("Shield of the Righteous"), S("Avenger's Shield"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },   -- 255 letters: shorter here   -- 4.6.2: SotR also in steps 1 and 3 (realsim: up 89 -> 99%)
-    { S("Shield of the Righteous"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
-    { S("Shield of the Righteous"), S("Consecration", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },
+    { S("Shield of the Righteous"), S("Avenger's Shield"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },   -- 255 letters: shorter here   -- 4.6.2: SotR also in steps 1 and 3 (realsim: up 89 -> 99%)
+    { S("Shield of the Righteous"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
+    { S("Shield of the Righteous"), S("Consecration", "c"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },
     { S("Sacred Weapon", "p"), S("Avenger's Shield"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
     { S("Holy Bulwark", "p"), S("Shield of the Righteous"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
     { S("Avenging Wrath", "c"), S("Divine Toll", "c"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
 }
 local PAL_TEMPLAR = {
-    { S("Hammer of Light"), S("Hammer of Wrath"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
+    { S("Hammer of Light"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
     { S("Shield of the Righteous"), S("Avenger's Shield"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
-    { S("Hammer of Light"), S("Hammer of Wrath"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
+    { S("Hammer of Light"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
     { S("Consecration", "c"), S("Avenger's Shield"), S("Blessed Hammer"), S("Hammer of the Righteous") },
-    { S("Shield of the Righteous"), S("Hammer of Wrath"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },   -- 5.6.1: during Avenging Wrath the game refuses "Judgment", it is Hammer of Wrath then
+    { S("Shield of the Righteous"), S("Judgment"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },   -- 5.6.1: during Avenging Wrath the game refuses "Judgment", it is Hammer of Wrath then
     { S("Avenging Wrath", "c"), S("Divine Toll", "c"), S("Blessed Hammer"), S("Hammer of the Righteous"), S("Consecration", "c") },
 }
 
@@ -488,7 +488,7 @@ local function Beginner(list, def)
     table.insert(o, 3, def)
     return o
 end
-local DEF_PAL  = { S("Ardent Defender", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") }
+local DEF_PAL  = { S("Ardent Defender", "c"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") }
 local DEF_DRU  = { S("Barkskin", "c"), S("Mangle"), S("Thrash"), S("Swipe") }
 local DEF_WAR  = { S("Rallying Cry", "c"), S("Shield Slam"), S("Thunder Clap"), S("Revenge") }
 local DEF_DH   = { S("Fiery Brand", "c"), S("Fracture"), S("Demon's Bite"), S("Soul Cleave"), S("Throw Glaive") }      -- Leveling only
@@ -520,8 +520,8 @@ Ronin.RetailSequences = {
 -- ---------------------------------------------------------------------------
 local LV_PAL = {
     { S("Avenger's Shield"), S("Judgment"), S("Shield of the Righteous"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Consecration", "c") },
-    { S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Crusader Strike"), S("Consecration", "c") },
-    { S("Consecration", "c"), S("Hammer of Wrath"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },
+    { S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer"), S("Crusader Strike"), S("Consecration", "c") },
+    { S("Consecration", "c"), S("Judgment"), S("Hammer of the Righteous"), S("Blessed Hammer") },
 }
 local LV_DRU = {
     { S("Mangle"), S("Thrash"), S("Moonfire") },

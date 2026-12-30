@@ -160,12 +160,11 @@ local BATTLE = "/cast [nostance:1] 2457"
 -- V5.2 (two players: "Fury spams only Battle Shout"): no Battle Shout at the start of every fight any more (the first
 -- rage of every mob went into it, the shout lasts 2 minutes): only the refresh step BSR, once per round in long fights.
 -- V5.3.2 (Ron1n, 21 Dec 2026): Bloodrage (level 10, off the GCD, 60 s) as a line behind the lead in one step per range,
--- only where Ronin Simulation (real rage, 40 seeds) showed every spell cast as often or more (not Arms / Fury single
--- target 40-60: Execute would come a little less).
+-- only where Ronin Simulation (real rage, 40 seeds) showed every spell cast as often or more. Since 28 Dec 2026 also Arms and Fury 40-60.
 local BSH = "/cast [nomod] 78"
 local BSR = "/cast [nomod] 6673"   -- 4.8: refresh step (last step, about every 90 presses, layouts.json "loops"): Battle Shout comes back in long fights
 local FWAR = Flat("RoninFDPS_Warrior", 71,
-    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Bloodrage (from 10, off the global cooldown) gives rage at 10-40. Keys: Shift = Victory Rush, Ctrl = Hamstring (slows a target that runs away), Alt = Intimidating Shout.",
+    "Arms Warrior DPS for WoW: Forever, Battle Stance. All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Mortal Strike needs its talent (40+); until then Heroic Strike fills. Bloodrage (from 10, off the global cooldown) gives rage. Spearing Strike joins in when you have the talent. Keys: Shift = Victory Rush, Ctrl = Hamstring (slows a target that runs away), Alt = Intimidating Shout.",
     {
     { "Level 1-10", {
         { TGT, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
@@ -179,13 +178,15 @@ local FWAR = Flat("RoninFDPS_Warrior", 71,
         { TGT, BATTLE, WM, "/cast [nomod] 78", "/cast [combat,nomod] 2687" },
     } },
     { "Level 40-60", {
-        -- V5.2: Mortal Strike leads (Overpower first ended every press without a dodge); Overpower / Execute are
-        -- GSE Repeat steps tried every few clicks (layouts.json).
-        { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 1240193" },
+        -- 28 Dec 2026 (log L-STVHEL4T): Heroic Strike took the rage of Mortal Strike and there was no Bloodrage. Overpower, Execute and Battle Shout are GSE Repeat
+        -- steps, the order stands in layouts.json (rust/arms_search.py, damage per cast from that log).
+        { TGT, BATTLE, WM, "/cast [combat,nomod] 2687", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
+        { TGT, BATTLE, WM, "/cast [nomod] 1310222", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
+        { TGT, BATTLE, WM, "/cast [nomod] 1240193", "/cast [nomod] 12294" },
         { "/targetenemy [noharm][dead]", BATTLE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 12294", "/cast [nomod] 1240193" },
-        { TGT, BATTLE, WM, "/cast [nomod] 1240193", "/cast [nomod] 12294" },   -- V5.2: Slam leads a step (it was never cast)
-        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384", "/cast [nomod] 1240193" },
-        { BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 78" },
+        { BATTLE, WM, "/cast [nomod] 78", "/cast [nomod] 12294" },
+        { TGT, BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 12294" },
+        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384" },
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
 })
@@ -209,11 +210,14 @@ local FFUR = Flat("RoninFDPS_Warrior_Fury", 72,
         { BATTLE, WM, BSR, "/cast [nomod] 78", "/cast [combat,nomod] 2687" },
     } },
     { "Level 40-60", {
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 5308" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 5308" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", WANDW.dw, "/cast [nomod] 78" },
-        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 5308", "/cast [nomod] 78" },
+        -- 28 Dec 2026: real fights of a level 60 Fury Warrior (log L-66N3C9KN, 97 fights): rage was always short, Heroic Strike took it from Bloodthirst, and
+        -- the one target macro had no Bloodrage. Now Bloodrage at once, Execute and Battle Shout are GSE Repeat steps, the order stands in layouts.json.
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [combat,nomod] 2687", "/cast [nomod] 1680", "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 1680" },
+        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", WANDW.dw, "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 78", "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 5308", "/cast [nomod] 23881" },
+        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 78" },
     } },
 })
 
@@ -708,12 +712,15 @@ local FWAR_AOE = Flat("RoninFDPS_Warrior_AoE", 71,
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
+        -- 28 Dec 2026 (log L-STVHEL4T): Cleave took the rage, Overpower and Execute stood behind another spell and never came. Overpower, Execute and Battle Shout are
+        -- GSE Repeat steps, the order stands in layouts.json (rust/arms_search.py --aoe).
+        { TGT, BATTLE, WM, "/cast [combat,nomod] 2687", "/cast [nomod] 12294", TCL },
+        { TGT, BATTLE, WM, "/cast [nomod] 1310222", "/cast [nomod] 12294", TCL },
         { TGT, BATTLE, WM, "/cast [nomod] 12292", TCL },
-        { TGT, BATTLE, WM, "/cast [nomod] 12294", "/cast [nomod] 7384" },
-        { TGT, BATTLE, WM, TCL, "/cast [nomod] 5308" },
-        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", CLV, "/cast [nomod] 2687" },   -- [combat] left out: 250 letters
-        { BATTLE, WM, CLV },
-        { BATTLE, WM, BSR, "/cast [nomod] 78" },
+        { TGT, BATTLE, WM, "/castsequence [nomod] reset=target 772, null", TCL },
+        { BATTLE, WM, "/cast [nomod] 7384", "/cast [nomod] 12294" },
+        { TGT, BATTLE, WM, "/cast [nomod] 5308", "/cast [nomod] 7384" },
+        { BATTLE, WM, BSR, CLV },
     } },
 })
 
@@ -732,10 +739,13 @@ local FFUR_AOE = Flat("RoninFDPS_Warrior_Fury_AoE", 72,
         { BATTLE, WM, BSR, "/cast [nomod] 78" },
     } },
     { "Level 40-60", {
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 23881" },
-        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 1680", "/cast [nomod] 5308" },
+        -- 28 Dec 2026: real fights of a level 60 Fury Warrior (log L-66N3C9KN, 97 fights): rage was always short, Heroic Strike took it from Bloodthirst, and
+        -- the one target macro had no Bloodrage. Now Bloodrage at once, Execute and Battle Shout are GSE Repeat steps, the order stands in layouts.json.
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [combat,nomod] 2687", "/cast [nomod] 1680", "/cast [nomod] 23881" },
         { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 23881", "/cast [nomod] 1680" },
-        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", WANDW.dw, CLV, "/cast [combat,nomod] 2687" },
+        { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", WANDW.dw, "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", CLV, "/cast [nomod] 23881" },
+        { TGT, BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", "/cast [nomod] 5308", "/cast [nomod] 23881" },
         { BERS, "/startattack\n/cast [mod:shift]402927;[mod:ctrl]6552;[mod:alt]5246", BSR, "/cast [nomod] 78" },
     } },
 })

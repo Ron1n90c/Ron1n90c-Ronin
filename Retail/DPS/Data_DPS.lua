@@ -423,6 +423,7 @@ Retail.RoninDPS_DK_Frost_Deathbr = DPS("RoninDPS_DK_Frost_Deathbr", 251, C_DK, {
     { S("Frost Strike"), S("Obliterate"), S("Howling Blast") },
     { R("/castsequence reset=5 Obliterate, Obliterate, Frost Strike"), S("Howling Blast"), S("Frost Strike") },
     { S("Reaper's Mark"), S("Empower Rune Weapon", "c"), S("Obliterate") },
+    { S("Raise Dead", "c"), S("Obliterate"), S("Frost Strike") },
     { S("Pillar of Frost", "c"), S("Breath of Sindragosa", "c"), S("Frostwyrm's Fury", "c"), S("Remorseless Winter", "c"), S("Frost Strike") },
 }, { S("Anti-Magic Shell", "c"), S("Frost Strike") }, "Frost DK, Deathbringer. Raid and Mythic+: Deathbringer (Reaper's Mark before Pillar of Frost, Frostwyrm's Fury, Breath of Sindragosa). AoE uses Frostscythe and Glacial Advance. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Obliterate"), S("Frost Strike"), S("Howling Blast") },
@@ -436,6 +437,7 @@ Retail.RoninDPS_DK_Frost_Dbr_AoE = DPS("RoninDPS_DK_Frost_Dbr_AoE", 251, C_DK, {
     { S("Glacial Advance"), S("Frostscythe"), S("Frost Strike") },
     { S("Reaper's Mark"), S("Remorseless Winter", "c"), S("Frostscythe") },
     { S("Empower Rune Weapon", "c"), S("Frostscythe"), S("Howling Blast") },
+    { S("Raise Dead", "c"), S("Frostscythe"), S("Glacial Advance") },
     { S("Pillar of Frost", "c"), S("Frostwyrm's Fury", "c"), S("Breath of Sindragosa", "c"), S("Howling Blast") },
 }, { S("Anti-Magic Shell", "c"), S("Howling Blast") }, "Frost DK, Deathbringer. Raid and Mythic+: Deathbringer (Reaper's Mark before Pillar of Frost, Frostwyrm's Fury, Breath of Sindragosa). AoE uses Frostscythe and Glacial Advance. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_DK_Frost_Deathbr (Talents button in /ronin). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Frostscythe"), S("Howling Blast"), S("Obliterate") },
@@ -449,6 +451,8 @@ Retail.RoninDPS_DK_Frost_Rider = DPS("RoninDPS_DK_Frost_Rider", 251, C_DK, {
     { S("Frost Strike"), S("Obliterate"), S("Howling Blast") },
     { R("/castsequence reset=5 Obliterate, Obliterate, Frost Strike"), S("Howling Blast"), S("Frost Strike") },
     { S("Empower Rune Weapon", "c"), S("Obliterate") },
+    { S("Breath of Sindragosa", "c"), S("Obliterate"), S("Frost Strike") },
+    { S("Raise Dead", "c"), S("Obliterate"), S("Frost Strike") },
     { S("Pillar of Frost", "c"), S("Frostwyrm's Fury", "c"), S("Remorseless Winter", "c"), S("Frost Strike") },
 }, { S("Anti-Magic Shell", "c"), S("Frost Strike") }, "Frost DK, Rider of the Apocalypse. Delve: Rider of the Apocalypse (Breath of Sindragosa, Frostbane, Remorseless Winter). AoE uses Frostscythe and Glacial Advance. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Obliterate"), S("Frost Strike"), S("Howling Blast") },
@@ -462,6 +466,8 @@ Retail.RoninDPS_DK_Frost_Rider_AoE = DPS("RoninDPS_DK_Frost_Rider_AoE", 251, C_D
     { S("Glacial Advance"), S("Frostscythe"), S("Frost Strike") },
     { S("Remorseless Winter", "c"), S("Frostscythe"), S("Howling Blast") },
     { S("Empower Rune Weapon", "c"), S("Frostscythe"), S("Howling Blast") },
+    { S("Breath of Sindragosa", "c"), S("Frostscythe"), S("Glacial Advance") },
+    { S("Raise Dead", "c"), S("Frostscythe"), S("Glacial Advance") },
     { S("Pillar of Frost", "c"), S("Frostwyrm's Fury", "c"), S("Howling Blast") },
 }, { S("Anti-Magic Shell", "c"), S("Howling Blast") }, "Frost DK, Rider of the Apocalypse. Delve: Rider of the Apocalypse (Breath of Sindragosa, Frostbane, Remorseless Winter). AoE uses Frostscythe and Glacial Advance. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_DK_Frost_Rider (Talents button in /ronin). Keys: Shift = Death Strike, Ctrl = Mind Freeze, Alt = Asphyxiate. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Frostscythe"), S("Howling Blast"), S("Obliterate") },
@@ -611,6 +617,7 @@ Retail.RoninDPS_Ele_Stormbringer = DPS("RoninDPS_Ele_Stormbringer", 262, C_SHA, 
     { S("Elemental Blast"), S("Earth Shock"), S("Lightning Bolt") },
     { R("/castsequence [nomod,noknown:470057] reset=target/combat Flame Shock, Lightning Bolt, Lightning Bolt, Lightning Bolt"), S("Lava Burst"), S("Lightning Bolt") },
     { S("Earth Shock"), S("Lava Burst"), S("Lightning Bolt") },
+    { S("Nature's Swiftness", "c"), S("Elemental Blast"), S("Lava Burst"), S("Lightning Bolt") },
     { S("Stormkeeper", "c"), S("Ascendance", "c"), S("Fire Elemental", "c"), S("Lightning Bolt") },
 }, { S("Astral Shift", "c"), S("Lightning Bolt") }, "Elemental Shaman, Stormbringer. Stormbringer hero tree (Tempest replaces Lightning Bolt when it is ready). Mythic+ build: Voltaic Blaze for Flame Shock. AoE: Earthquake at your cursor and Chain Lightning. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Healing Surge, Ctrl = Wind Shear, Alt = Capacitor Totem. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { R("/castsequence [nomod,noknown:470057] reset=target/combat Flame Shock, Lava Burst, Lava Burst"), S("Lava Burst"), S("Lightning Bolt") },
@@ -626,6 +633,7 @@ Retail.RoninDPS_Ele_Storm_AoE = DPS("RoninDPS_Ele_Storm_AoE", 262, C_SHA, {
     { R("/castsequence [nomod,noknown:470057] reset=target/combat Flame Shock, Chain Lightning, Chain Lightning, Chain Lightning"), S("Lava Burst"), S("Chain Lightning") },
     { R("/cast [nochanneling,@cursor]Earthquake"), S("Lava Burst"), S("Chain Lightning") },
     { S("Elemental Blast"), S("Chain Lightning") },
+    { S("Nature's Swiftness", "c"), S("Elemental Blast"), S("Chain Lightning") },
     { S("Stormkeeper", "c"), S("Ascendance", "c"), S("Fire Elemental", "c"), S("Chain Lightning") },
 }, { S("Astral Shift", "c"), S("Chain Lightning") }, "Elemental Shaman, Stormbringer. Stormbringer hero tree (Tempest replaces Lightning Bolt when it is ready). Mythic+ build: Voltaic Blaze for Flame Shock. AoE: Earthquake at your cursor and Chain Lightning. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Ele_Stormbringer (Talents button in /ronin). Keys: Shift = Healing Surge, Ctrl = Wind Shear, Alt = Capacitor Totem. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { R("/castsequence [nomod,noknown:470057] reset=target/combat Flame Shock, Chain Lightning, Chain Lightning, Chain Lightning, Chain Lightning"), S("Chain Lightning") },
@@ -784,6 +792,7 @@ Retail.RoninDPS_MM_Sentinel_AoE = DPS("RoninDPS_MM_Sentinel_AoE", 254, C_HUNM, {
     { R("/cast [nochanneling,@cursor]Volley"), S("Moonlight Chakram"), S("Multi-Shot") },
     { S("Aimed Shot"), S("Multi-Shot"), S("Steady Shot") },
     { S("Multi-Shot"), S("Aimed Shot"), S("Steady Shot") },
+    { S("Kill Shot"), S("Multi-Shot"), S("Steady Shot") },
     { S("Trueshot", "c"), S("Explosive Shot"), S("Moonlight Chakram"), S("Steady Shot") },
 }, { S("Survival of the Fittest", "c"), S("Steady Shot") }, "Marksmanship Hunter, Sentinel. Sentinel hero tree (Sentinel's Mark, Lunar Storm, Moonlight Chakram). Aimed Shot and Rapid Fire on cooldown, Arcane Shot (AoE: Multi-Shot for Trick Shots) spends Precise Shots, Steady Shot fills. Volley at your cursor. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_MM_Sentinel (Talents button in /ronin). Keys: Shift = Exhilaration, Ctrl = Counter Shot, Alt = Binding Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Aimed Shot"), S("Rapid Fire"), S("Multi-Shot") },
@@ -845,52 +854,55 @@ Retail.RoninDPS_SV_Sentinel_AoE = DPS("RoninDPS_SV_Sentinel_AoE", 255, C_HUNP, {
 
 Retail.RoninDPS_Paladin_Ret_Herald = DPS("RoninDPS_Paladin_Ret_Herald", 70, C_PAL, {
     { S("Execution Sentence"), S("Wake of Ashes"), S("Divine Toll", "c"), S("Blade of Justice") },
-    { S("Hammer of Wrath"), S("Blade of Justice"), S("Final Verdict") },
-    { S("Final Verdict"), S("Judgment"), S("Blade of Justice") },
-    { S("Hammer of Wrath"), S("Judgment"), S("Blade of Justice"), S("Final Verdict") },
-    { S("Final Verdict"), S("Templar Strike"), S("Crusader Strike") },
+    { S("Judgment"), S("Blade of Justice"), R("/castsequence [nomod] reset=combat Final Verdict, Final Verdict, Final Verdict, Divine Storm") },
+    { R("/castsequence [nomod] reset=combat Final Verdict, Final Verdict, Final Verdict, Divine Storm"), S("Judgment"), S("Blade of Justice") },
+    { S("Judgment"), S("Blade of Justice"), R("/castsequence [nomod] reset=combat Final Verdict, Final Verdict, Final Verdict, Divine Storm") },
+    { R("/castsequence [nomod] reset=combat Final Verdict, Final Verdict, Final Verdict, Divine Storm"), S("Templar Strike"), S("Crusader Strike") },
     { S("Avenging Wrath", "c"), S("Wake of Ashes"), S("Execution Sentence"), S("Blade of Justice") },
 }, { S("Divine Protection", "c"), S("Blade of Justice") }, "Retribution Paladin, Herald of the Sun. Raid and Mythic+: Herald of the Sun (Dawnlight, Execution Sentence, Divine Storm for AoE). Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
-    { S("Crusader Strike"), S("Judgment"), S("Hammer of Wrath") },
+    { S("Crusader Strike"), S("Judgment") },
     { S("Blade of Justice"), S("Templar Strike"), S("Judgment") },
     { S("Final Verdict"), S("Wake of Ashes"), S("Avenging Wrath", "c"), S("Blade of Justice") },
 })
 
 Retail.RoninDPS_Pal_Ret_Herald_AoE = DPS("RoninDPS_Pal_Ret_Herald_AoE", 70, C_PAL, {
     { S("Execution Sentence"), S("Wake of Ashes"), S("Divine Toll", "c"), S("Blade of Justice") },
-    { S("Hammer of Wrath"), S("Divine Storm"), S("Blade of Justice") },
+    { S("Judgment"), S("Divine Storm"), S("Blade of Justice") },
     { S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
-    { S("Hammer of Wrath"), S("Judgment"), S("Blade of Justice"), S("Divine Storm") },
+    { S("Judgment"), S("Blade of Justice"), S("Divine Storm") },
     { S("Divine Storm"), S("Templar Strike"), S("Crusader Strike") },
+    { R("/castsequence [nomod] reset=combat Final Verdict, Final Verdict, Final Verdict, Divine Storm"), S("Divine Storm"), S("Blade of Justice") },
     { S("Avenging Wrath", "c"), S("Wake of Ashes"), S("Execution Sentence"), S("Blade of Justice") },
 }, { S("Divine Protection", "c"), S("Blade of Justice") }, "Retribution Paladin, Herald of the Sun. Raid and Mythic+: Herald of the Sun (Dawnlight, Execution Sentence, Divine Storm for AoE). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Paladin_Ret_Herald (Talents button in /ronin). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
-    { S("Divine Storm"), S("Judgment"), S("Hammer of Wrath"), S("Blade of Justice") },
+    { S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
     { S("Blade of Justice"), S("Crusader Strike"), S("Judgment") },
     { S("Wake of Ashes"), S("Avenging Wrath", "c"), S("Divine Storm"), S("Blade of Justice") },
 })
 
 Retail.RoninDPS_Paladin_Ret_Templar = DPS("RoninDPS_Paladin_Ret_Templar", 70, C_PAL, {
     { S("Hammer of Light"), S("Wake of Ashes"), S("Divine Toll", "c"), S("Blade of Justice") },
-    { S("Execution Sentence"), S("Hammer of Wrath"), S("Final Verdict"), S("Blade of Justice") },
-    { S("Final Verdict"), S("Judgment"), S("Blade of Justice") },
-    { S("Hammer of Wrath"), S("Judgment"), S("Blade of Justice"), S("Final Verdict") },
-    { S("Final Verdict"), S("Templar Slash"), S("Templar Strike"), S("Blade of Justice") },
+    { S("Execution Sentence"), S("Judgment"), S("Hammer of Light"), S("Final Verdict"), S("Blade of Justice") },
+    { S("Hammer of Light"), S("Final Verdict"), S("Judgment"), S("Blade of Justice") },
+    { S("Judgment"), S("Blade of Justice"), S("Hammer of Light"), S("Final Verdict") },
+    { S("Hammer of Light"), S("Final Verdict"), S("Templar Slash"), S("Templar Strike"), S("Blade of Justice") },
+    { S("Hammer of Light"), S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
     { S("Avenging Wrath", "c"), S("Hammer of Light"), S("Wake of Ashes"), S("Blade of Justice") },
 }, { S("Divine Protection", "c"), S("Blade of Justice") }, "Retribution Paladin, Templar. Delve: Templar (Hammer of Light, Templar Strikes, Final Verdict / Divine Storm). Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
-    { S("Crusader Strike"), S("Judgment"), S("Hammer of Wrath") },
+    { S("Crusader Strike"), S("Judgment") },
     { S("Blade of Justice"), S("Templar Strike"), S("Judgment") },
     { S("Final Verdict"), S("Wake of Ashes"), S("Avenging Wrath", "c"), S("Blade of Justice") },
 })
 
 Retail.RoninDPS_Pal_Ret_Templar_AoE = DPS("RoninDPS_Pal_Ret_Templar_AoE", 70, C_PAL, {
     { S("Hammer of Light"), S("Wake of Ashes"), S("Divine Toll", "c"), S("Blade of Justice") },
-    { S("Execution Sentence"), S("Hammer of Wrath"), S("Divine Storm"), S("Blade of Justice") },
-    { S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
-    { S("Hammer of Wrath"), S("Judgment"), S("Blade of Justice"), S("Divine Storm") },
-    { S("Divine Storm"), S("Templar Slash"), S("Templar Strike"), S("Blade of Justice") },
+    { S("Execution Sentence"), S("Judgment"), S("Hammer of Light"), S("Divine Storm"), S("Blade of Justice") },
+    { S("Hammer of Light"), S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
+    { S("Judgment"), S("Blade of Justice"), S("Hammer of Light"), S("Divine Storm") },
+    { S("Hammer of Light"), S("Divine Storm"), S("Templar Slash"), S("Templar Strike"), S("Blade of Justice") },
+    { S("Hammer of Light"), S("Final Verdict"), S("Judgment"), S("Blade of Justice") },
     { S("Avenging Wrath", "c"), S("Hammer of Light"), S("Wake of Ashes"), S("Blade of Justice") },
 }, { S("Divine Protection", "c"), S("Blade of Justice") }, "Retribution Paladin, Templar. Delve: Templar (Hammer of Light, Templar Strikes, Final Verdict / Divine Storm). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Paladin_Ret_Templar (Talents button in /ronin). Keys: Shift = Word of Glory, Ctrl = Rebuke, Alt = Hammer of Justice. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
-    { S("Divine Storm"), S("Judgment"), S("Hammer of Wrath"), S("Blade of Justice") },
+    { S("Divine Storm"), S("Judgment"), S("Blade of Justice") },
     { S("Blade of Justice"), S("Crusader Strike"), S("Judgment") },
     { S("Wake of Ashes"), S("Avenging Wrath", "c"), S("Divine Storm"), S("Blade of Justice") },
 })
@@ -927,6 +939,7 @@ Retail.RoninDPS_Fury_Thane = DPS("RoninDPS_Fury_Thane", 72, C_WART, {
     { S("Thunder Blast"), S("Bloodthirst"), S("Raging Blow") },
     { S("Bloodthirst"), S("Raging Blow"), S("Thunder Clap") },
     { S("Raging Blow"), S("Thunder Clap"), S("Bloodthirst") },
+    { S("Odyn's Fury", "c"), S("Raging Blow"), S("Bloodthirst") },
     { S("Recklessness", "c"), S("Avatar", "c"), S("Bladestorm", "c"), S("Thunder Blast"), S("Raging Blow") },
 }, { S("Rallying Cry", "c"), S("Raging Blow") }, "Fury Warrior, Mountain Thane. Mythic+ and Delve: Mountain Thane (Thunder Blast, Thunder Clap, Recklessness with Avatar). Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Bloodthirst"), S("Raging Blow"), S("Rampage") },
@@ -940,6 +953,7 @@ Retail.RoninDPS_Fury_Thane_AoE = DPS("RoninDPS_Fury_Thane_AoE", 72, C_WART, {
     { S("Raging Blow"), S("Thunder Clap"), S("Whirlwind") },
     { S("Whirlwind"), S("Bloodthirst"), S("Thunder Clap") },
     { S("Rampage"), S("Raging Blow"), S("Thunder Clap") },
+    { S("Odyn's Fury", "c"), S("Thunder Clap"), S("Bloodthirst"), S("Whirlwind") },
     { S("Recklessness", "c"), S("Avatar", "c"), S("Bladestorm", "c"), S("Thunder Blast"), S("Whirlwind") },
 }, { S("Rallying Cry", "c"), S("Whirlwind") }, "Fury Warrior, Mountain Thane. Mythic+ and Delve: Mountain Thane (Thunder Blast, Thunder Clap, Recklessness with Avatar). AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Fury_Thane (Talents button in /ronin). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Shockwave. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Bloodthirst"), S("Raging Blow"), S("Whirlwind") },
@@ -953,6 +967,7 @@ Retail.RoninDPS_Arms_Slayer = DPS("RoninDPS_Arms_Slayer", 71, C_WAR, {
     { S("Execute"), S("Heroic Strike"), S("Overpower") },
     { S("Mortal Strike"), S("Overpower"), S("Slam") },
     { S("Overpower"), S("Slam") },
+    { S("Cleave"), S("Overpower"), S("Slam") },
     { S("Avatar", "c"), S("Bladestorm", "c"), S("Warbreaker", "c"), S("Slam") },
 }, { S("Die by the Sword", "c"), S("Slam") }, "Arms Warrior, Slayer. Raid single target and Mythic+/Delve: Slayer (Overpower, Reap the Storm, Sweeping Strikes, Bladestorm). Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Impending Victory, Ctrl = Pummel, Alt = Storm Bolt. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Mortal Strike"), S("Overpower"), S("Slam") },
@@ -1070,6 +1085,7 @@ Retail.RoninDPS_Feral_Wild_AoE = DPS("RoninDPS_Feral_Wild_AoE", 103, C_FERAL, {
     { R("/castsequence reset=6 Swipe, Swipe, Primal Wrath"), S("Ferocious Bite"), S("Swipe") },
     { S("Ferocious Bite"), S("Swipe") },
     { S("Chomp"), S("Swipe") },
+    { S("Feral Frenzy", "c"), S("Rip"), S("Swipe") },
     { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Frantic Frenzy", "c"), S("Swipe") },
 }, { S("Barkskin", "c"), S("Swipe") }, "Feral Druid, Wildstalker. Raid: Wildstalker (Unseen Predator, Patient Custodian). Mythic+: Wildstalker AoE (Rampant Ferocity, Hunger for Battle). The macro shifts into Cat Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Feral_Wildstalker (Talents button in /ronin). Keys: Shift = Regrowth, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { R("/castsequence [nomod] reset=target/combat Rake, Swipe, Swipe, Swipe, Swipe, Swipe"), S("Swipe") },
@@ -1096,6 +1112,7 @@ Retail.RoninDPS_Feral_Claw_AoE = DPS("RoninDPS_Feral_Claw_AoE", 103, C_FERAL, {
     { R("/castsequence reset=6 Swipe, Swipe, Primal Wrath"), S("Ferocious Bite"), S("Swipe") },
     { S("Ferocious Bite"), S("Swipe") },
     { S("Primal Wrath"), S("Rip"), S("Swipe") },
+    { S("Feral Frenzy", "c"), S("Rip"), S("Swipe") },
     { S("Incarnation: Avatar of Ashamane", "c"), S("Berserk", "c"), R("/cast [combat,known:391528]Convoke the Spirits"), S("Frantic Frenzy", "c"), S("Swipe") },
 }, { S("Barkskin", "c"), S("Swipe") }, "Feral Druid, Druid of the Claw. Mythic+ and Raid: Druid of the Claw (Ravage replaces Ferocious Bite when it procs, Frantic Frenzy, Primal Wrath on packs). The macro shifts into Cat Form by itself. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Feral_Claw (Talents button in /ronin). Keys: Shift = Regrowth, Ctrl = Skull Bash, Alt = Ursol's Vortex. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { R("/castsequence [nomod] reset=target/combat Rake, Swipe, Swipe, Swipe, Swipe, Swipe"), S("Swipe") },
@@ -1261,6 +1278,7 @@ Retail.RoninDPS_Rogue_Sub_DS_AoE = DPS("RoninDPS_Rogue_Sub_DS_AoE", 261, C_ROG, 
     { S("Secret Technique"), S("Black Powder"), S("Shadowstrike"), S("Shuriken Storm") },
     { S("Shuriken Storm") },
     { S("Goremaw's Bite"), S("Black Powder"), S("Shuriken Storm") },
+    { S("Eviscerate"), S("Black Powder"), S("Shuriken Storm") },
     { S("Shadow Blades", "c"), S("Shadow Dance", "c"), S("Shadowstrike"), S("Shuriken Storm") },
 }, { S("Evasion", "c"), S("Shuriken Storm") }, "Subtlety Rogue, Deathstalker. Deathstalker's Mark from your Stealth opener, Shadow Dance and Shadow Blades, Shadowstrike in Shadow Dance, Secret Technique, Eviscerate as the finisher. AoE: Shuriken Storm and Black Powder. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Rogue_Sub_Deathst (Talents button in /ronin). Keys: Shift = Crimson Vial, Ctrl = Kick, Alt = Kidney Shot. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Shadowstrike"), S("Black Powder"), S("Shuriken Storm") },
@@ -1275,6 +1293,7 @@ Retail.RoninDPS_Aff_Hellcaller = DPS("RoninDPS_Aff_Hellcaller", 265, C_LOCKA, {
     { S("Unstable Affliction"), S("Malevolence", "c"), S("Malefic Grasp") },
     { S("Unstable Affliction"), S("Drain Soul"), S("Shadow Bolt") },
     { S("Drain Soul"), S("Shadow Bolt") },
+    { S("Dark Harvest", "c"), S("Unstable Affliction"), S("Shadow Bolt") },
     { R("/cast [nopet,nocombat]Summon Felhunter"), S("Summon Darkglare", "c"), S("Malevolence", "c"), S("Haunt"), S("Shadow Bolt") },
 }, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Affliction Warlock, Hellcaller. Wither replaces Corruption, Malevolence with Summon Darkglare. Hellcaller hero tree; Raid single target Haunt, Unstable Affliction, Malefic Grasp; Mythic+ Seed of Corruption. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Mortal Coil. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { R("/castsequence [nomod,nochanneling] reset=target/combat Agony, Shadow Bolt, Shadow Bolt, Shadow Bolt"), S("Shadow Bolt") },
@@ -1290,6 +1309,7 @@ Retail.RoninDPS_Aff_Hellcaller_AoE = DPS("RoninDPS_Aff_Hellcaller_AoE", 265, C_L
     { R("/castsequence [nomod,nochanneling] reset=target/combat Agony, Wither, Shadow Bolt, Shadow Bolt"), S("Shadow Bolt") },
     { S("Seed of Corruption"), S("Unstable Affliction"), S("Shadow Bolt") },
     { S("Shadow Bolt"), S("Drain Soul") },
+    { S("Dark Harvest", "c"), S("Malefic Grasp"), S("Seed of Corruption") },
     { R("/cast [nopet,nocombat]Summon Felhunter"), S("Summon Darkglare", "c"), S("Malevolence", "c"), S("Haunt"), S("Shadow Bolt") },
 }, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Affliction Warlock, Hellcaller. Wither replaces Corruption, Malevolence with Summon Darkglare. Hellcaller hero tree; Raid single target Haunt, Unstable Affliction, Malefic Grasp; Mythic+ Seed of Corruption. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Aff_Hellcaller (Talents button in /ronin). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Mortal Coil. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { R("/castsequence [nomod,nochanneling] reset=target/combat Agony, Seed of Corruption, Seed of Corruption"), S("Shadow Bolt") },
@@ -1328,52 +1348,57 @@ Retail.RoninDPS_Aff_SoulHarv_AoE = DPS("RoninDPS_Aff_SoulHarv_AoE", 265, C_LOCKA
 })
 
 Retail.RoninDPS_Demo_Diabolist = DPS("RoninDPS_Demo_Diabolist", 266, C_DEMO, {
+    { S("Single-Button Assistant"), S("Shadow Bolt") },
     { S("Call Dreadstalkers"), S("Power Siphon"), S("Shadow Bolt") },
     { S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Demonbolt"), S("Hand of Gul'dan"), S("Shadow Bolt") },
-    { S("Grimoire: Fel Ravager", "c"), S("Demonbolt"), S("Shadow Bolt") },
-    { S("Grimoire: Imp Lord", "c"), S("Demonbolt"), S("Shadow Bolt") },
+    { S("Grimoire: Imp Lord", "c"), S("Grimoire: Fel Ravager", "c"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
-}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Diabolist. Shadow Bolt builds shards, Hand of Gul'dan at 3+, Demonbolt on Demonic Core. Diabolist hero tree, Summon Demonic Tyrant. The macro summons your Felguard. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
+    { S("Implosion"), S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
+}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Diabolist. Shadow Bolt builds shards, Hand of Gul'dan at 3+, Demonbolt on Demonic Core. Diabolist hero tree, Summon Demonic Tyrant. The macro summons your Felguard. The Single-Button Assistant of the game plays between our steps: it sees your procs, a macro cannot. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Call Dreadstalkers"), S("Power Siphon"), S("Shadow Bolt") },
     { S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
 })
 
 Retail.RoninDPS_Demo_Diab_AoE = DPS("RoninDPS_Demo_Diab_AoE", 266, C_DEMO, {
+    { S("Single-Button Assistant"), S("Shadow Bolt") },
     { S("Call Dreadstalkers"), S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
     { S("Implosion"), S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Demonbolt"), S("Hand of Gul'dan"), S("Shadow Bolt") },
     { S("Grimoire: Fel Ravager", "c"), S("Grimoire: Imp Lord", "c"), S("Shadow Bolt") },
     { S("Shadow Bolt"), S("Demonbolt") },
     { S("Implosion"), S("Shadow Bolt") },
-}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Diabolist. Shadow Bolt builds shards, Hand of Gul'dan at 3+, Demonbolt on Demonic Core. Diabolist hero tree, Summon Demonic Tyrant. The macro summons your Felguard. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Demo_Diabolist (Talents button in /ronin). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
+}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Diabolist. Shadow Bolt builds shards, Hand of Gul'dan at 3+, Demonbolt on Demonic Core. Diabolist hero tree, Summon Demonic Tyrant. The macro summons your Felguard. The Single-Button Assistant of the game plays between our steps: it sees your procs, a macro cannot. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Demo_Diabolist (Talents button in /ronin). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Call Dreadstalkers"), S("Implosion"), S("Shadow Bolt") },
     { S("Hand of Gul'dan"), S("Implosion"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
 })
 
 Retail.RoninDPS_Demo_SoulHarvester = DPS("RoninDPS_Demo_SoulHarvester", 266, C_DEMO, {
+    { S("Single-Button Assistant"), S("Shadow Bolt") },
     { S("Call Dreadstalkers"), S("Power Siphon"), S("Shadow Bolt") },
     { S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Demonbolt"), S("Hand of Gul'dan"), S("Shadow Bolt") },
-    { S("Grimoire: Fel Ravager", "c"), S("Demonbolt"), S("Shadow Bolt") },
-    { S("Grimoire: Imp Lord", "c"), S("Demonbolt"), S("Shadow Bolt") },
+    { S("Grimoire: Imp Lord", "c"), S("Grimoire: Fel Ravager", "c"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
-}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Soul Harvester. Dreadstalkers, Hand of Gul'dan and Demonbolt, Tyrant on cooldown. Soul Harvester hero tree. The macro summons your Felguard. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
+    { S("Implosion"), S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
+}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Soul Harvester. Dreadstalkers, Hand of Gul'dan and Demonbolt, Tyrant on cooldown. Soul Harvester hero tree. The macro summons your Felguard. The Single-Button Assistant of the game plays between our steps: it sees your procs, a macro cannot. Single target macro, use the AoE macro for packs (3+ targets). Talents: press Talents in /ronin (Mythic+, Delve, Raid). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Call Dreadstalkers"), S("Power Siphon"), S("Shadow Bolt") },
     { S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
 })
 
 Retail.RoninDPS_Demo_SoulH_AoE = DPS("RoninDPS_Demo_SoulH_AoE", 266, C_DEMO, {
+    { S("Single-Button Assistant"), S("Shadow Bolt") },
     { S("Call Dreadstalkers"), S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },
     { S("Implosion"), S("Hand of Gul'dan"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Demonbolt"), S("Hand of Gul'dan"), S("Shadow Bolt") },
     { S("Grimoire: Fel Ravager", "c"), S("Grimoire: Imp Lord", "c"), S("Shadow Bolt") },
     { S("Shadow Bolt"), S("Demonbolt") },
+    { S("Power Siphon"), S("Hand of Gul'dan"), S("Shadow Bolt") },
     { S("Implosion"), S("Shadow Bolt") },
-}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Soul Harvester. Dreadstalkers, Hand of Gul'dan and Demonbolt, Tyrant on cooldown. Soul Harvester hero tree. The macro summons your Felguard. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Demo_SoulHarvester (Talents button in /ronin). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
+}, { S("Dark Pact", "c"), S("Shadow Bolt") }, "Demonology Warlock, Soul Harvester. Dreadstalkers, Hand of Gul'dan and Demonbolt, Tyrant on cooldown. Soul Harvester hero tree. The macro summons your Felguard. The Single-Button Assistant of the game plays between our steps: it sees your procs, a macro cannot. AoE macro: use it on packs of 3+ targets (Mythic+ trash, Delve packs). Talents: the same build as RoninDPS_Demo_SoulHarvester (Talents button in /ronin). Keys: Shift = Drain Life, Ctrl = Command Demon, Alt = Shadowfury. Versions: Mythic+ (cooldowns right at the pull, auto next target), Raid (cooldowns early, keeps your target), Delve (solo: cooldowns early + one defensive).", {
     { S("Call Dreadstalkers"), S("Implosion"), S("Shadow Bolt") },
     { S("Hand of Gul'dan"), S("Implosion"), S("Demonbolt"), S("Shadow Bolt") },
     { S("Summon Demonic Tyrant", "c"), S("Shadow Bolt") },

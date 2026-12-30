@@ -1,3 +1,98 @@
+RONIN - GSE SUITE 5.7.2 - 2026-12-30   (Retail pack 7.19.1, WoW: Forever pack 5.6.1)
+A repair release, first of all for Paladins. Please press Update in /ronin.
+- NEW, CLASS GUIDE in /ronin: under your macros, for your spec. How it plays, your keys (they stood on the first page before),
+  tips, and an honest word where a spec is hard for one button. The words follow our measurements, and it has the colours of your skin.
+- RETAIL PALADIN, "Judgment: spell not learned": repaired, please tell us. During Avenging Wrath the game turns Judgment into Hammer of
+  Wrath by itself. Our macros also had a line of their own for Hammer of Wrath, and that line was the wrong way. Now every Paladin macro
+  asks only for Judgment, and the game does the rest. Sorry that it took so long, and thank you to everyone who reported it again.
+- Tested in the game before this release: in four Avenging Wraths Hammer of Wrath came 13 times, and "not learned" did not come once.
+  That was an English client. If you play in another language, one fight with Avenging Wrath, sent with the Ronin Client or as a
+  /ronin report, helps us most.
+- RETAIL HEALERS, built again from zero: Restoration Druid, Restoration Shaman, Mistweaver Monk and Holy Paladin. There are only two
+  macros now: Heal, for one friend and the whole group in one, and Damage. The report of a Mistweaver started it: Blackout Kick never had
+  a place of its own. Now every spell of the macro does. Point at the friend who needs you, the macro does the rest. The old AoE macro on
+  your bar becomes the same Heal macro when you press Update, so nothing breaks. In our own calculation your mana now
+  heals more when the whole group is hurt, for almost every healer. For one friend it is more for Druid, Monk and Lightsmith, about the same for
+  Totemic and Herald, and 5 to 20 % less for Farseer. Healing is hard to calculate, so please tell us how it feels.
+- HOLY PALADIN, Damage: Crusader Strike was in the macro but never came. New order, about 20 to 30 % more damage in our calculation.
+- RESTORATION SHAMAN, Totemic: Surging Totem takes the place of Healing Rain, so the Healing Rain steps are gone.
+- RETRIBUTION: a new order for all four macros, because the old one was made around that line. Herald of the Sun on one target now also
+  uses Divine Storm from time to time: after a Divine Purpose proc the other finisher hits much harder (Divine Arbiter).
+- RETRIBUTION, TEMPLAR: Blade of Justice stood ready and was not pressed, up to 15 seconds in a real fight log. The macro looked at it too rarely. New
+  order for one target and area: in our simulator it comes 10 to 20 % more often, and Hammer of Light comes as soon as it is there. About the same damage at
+  level 90, up to 10 % more on one target while you level.
+- PROTECTION: a better order for Lightsmith and Templar. A little more damage, the same defence.
+- FROST MAGE: Flurry was never cast in German, Chinese and Korean, because the macro asked for another word there. It works now, and a
+  new check looks at every Retail spell in every language.
+- FROST MAGE, Spellslinger: a new order for Mythic+ and Delves, 3 to 5 % more on one target in our simulator.
+- FIRE MAGE: a new order for Frostfire area damage (about 4 % more damage in our simulator, about 12 % on two targets) and for Sunfury on one
+  target (5 to 6 % more, 2 % in Delves). We found a mistake of our own: in the game Fire Blast can be pressed during a cast, and our
+  simulator did not know it. Tip: put Flamestrike or Pyroblast on a key of its own and press it when Hot Streak lights up.
+- NEW, DEMONOLOGY WARLOCK with the Single-Button Assistant: this spec lives from procs, and Blizzard lets no macro see them. The game's own
+  Single-Button Assistant can. So in all Demonology macros it now plays between our own steps, for both hero trees. You do not have to put it on
+  your bar. Implosion, missing on one target before, has its place too. In our simulator all twelve versions are better than in 5.7.1, about 15 % in
+  the middle. To be honest: that is all Blizzard allows, it is the best version we can make right now, and a good player by hand is still stronger.
+  We know from a test in the game that the button works inside a macro. Your fights will show how good it is for Demonology, so please tell us.
+- NEW, WOW: FOREVER, STEPS THAT WAIT FOR THEIR SPELL: while you level, some steps are made for a spell you do not have yet. In seven macros such a step
+  now plays something better until you learn it, and then changes by itself. You do nothing. We tried it in all tank and damage macros and kept it
+  only where our simulator found it better:
+  Arms Warrior, area: Heroic Strike until you learn Cleave. It comes about 13 times a minute, before it was 1 or 2.
+  Protection Warrior, area, level 10 to 13: more Thunder Clap until Demoralizing Shout.
+  Affliction Warlock: Bane of Agony until Siphon Life. The same in the PvP macro until Curse of Exhaustion.
+  Marksmanship Hunter: Serpent Sting on one target until Aimed Shot, more Arcane Shot in area fights until Rapid Fire.
+- MARKSMANSHIP HUNTER, Sentinel: Steady Shot stood so far behind that it almost never came, and focus ran out. Two players wrote to us
+  about it. New order for Mythic+: 4 to 15 % more in area fights and 3 to 5 % more on one target in our simulator.
+- WE READ THE GUIDES AGAIN, all 34 Retail specs, and asked for the first time: which spell of the guide is missing in our macro? The report of a Fury Warrior
+  started it. It was our mistake: our checks only looked at the spells that were already there. A new check asks this before every release now.
+  These got the spell they were missing (numbers from our simulator, against 5.7.1):
+  Fury, Mountain Thane: Odyn's Fury. Area 8 to 12 % more, about the same on one target.
+  Arms, Slayer: Cleave on one target too. Mythic+ about 25 % more, Raid 1 to 3 %.
+  Subtlety, Deathstalker, area: Eviscerate. 7 to 19 % more.
+  Affliction, Hellcaller: Dark Harvest and Malefic Grasp. Area 6 to 12 % more, one target 2 to 4 %.
+  Feral Druid, area: Feral Frenzy in Raid. 5 to 10 % more.
+  Frost Death Knight: Breath of Sindragosa for Rider, Raise Dead for both hero trees.
+  Retribution, Templar and Herald: the other finisher from time to time, for Divine Arbiter.
+  Elemental, Stormbringer: Nature's Swiftness. Area in Raid 12 to 13 % more, the others 1 to 6 %.
+  Marksmanship, Sentinel, area in Raid: Kill Shot.
+  Windwalker, Conduit, area: Whirling Dragon Punch really comes now. It costs 3 % in the simulator, but it belongs to the spec.
+- AND THEN WE LOOKED AT EVERY DAMAGE MACRO that stayed far below its own best play: Subtlety, Trickster, area 8 to 15 % more.
+  Feral Druid no longer loses damage at some press speeds: every core spell comes, slow or fast fingers.
+- What counts for us: first a macro that casts everything it should and never blocks, then the highest number.
+- /RONIN CHECK said "Spells missing: Flamestrike" to a Fire Mage who had it. Repaired.
+- /RONIN CHECK counted a missing spell twice in chat when it stands in two macros. Repaired.
+- "CLEAR MY LOG": after it, the numbers of the next fights did not reach the Ronin Client. Repaired.
+- /RONIN CHECK on Retail below level 90 said "Spells missing" about talents that come later. Now it says so: not learned yet, the macro skips them.
+- /RONIN LOG and the report: Exorcism works only on undead and demons. On other enemies the list said that it "could come more often". That was wrong and is gone.
+- /RONIN CHECK on WoW: Forever told a German Warrior that Demoralizing Shout is not learned, while she used it in every fight: in German its higher
+  ranks have another name. Now the check asks for every rank by its number, so the language does not matter. Repaired.
+- /RONIN CHECK on WoW: Forever told a Rogue to learn Adrenaline Rush at the trainer. It is a talent. Repaired for 16 talents like this one.
+- COMBAT LOG: it is on by itself, as before. Who turned it off now reads once a day how to turn it on again.
+- WOW: FOREVER, PROTECTION WARRIOR: Bloodrage came about 6 seconds after the pull. A fight log of a player showed it. Now it comes with the
+  first presses of the fight, so you have rage at once. Against one enemy Shield Slam comes more often from level 40 on.
+  Fights of two players also taught our simulator how much rage a tank really gets: more than we believed.
+- WOW: FOREVER, BEAR DRUID, THE MACRO FOR PACKS: Swipe almost never came before level 40, and after that not when you press fast. Maul took the rage
+  first, because it does not wait for the global cooldown. Now Maul opens the fight and Swipe gets the rage. In our simulator Swipe comes about
+  27 times in two minutes at level 20 to 39, before it was once. Until you learn Swipe at level 16 the macro plays Maul. Ron1n's own fight showed it.
+- WOW: FOREVER, ASSASSINATION ROGUE, SHADOW PRIEST AND ARCANE MAGE, the macros for damage and for PvP: a level 60 Rogue told us that Mutilate never
+  comes, and he was right. From level 40 these macros have better steps, and they wait for the talent they are built on. They asked
+  only for its first rank, and the game forgets the first rank when you learn the next one. So a Rogue from level 50, and a Priest or an Arcane
+  Mage from level 40, went on with the steps for level 10 to 40. Repaired, please tell us. A Rogue needs a dagger in both hands and
+  Rupture from the trainer.
+- WOW: FOREVER, WARRIOR AND ROGUE before level 40: a fight log of a player showed Shield Slam at level 39, but our macro began to use it at 40.
+  With extra talent points the big talent can come earlier. Now the best steps begin as soon as you have it: Shield Slam (Protection),
+  Bloodthirst (Fury), Mutilate (Assassination), and Mortal Strike in the Arms PvP macro.
+- WOW: FOREVER, ARMS WARRIOR 40 to 60: a fight log of a player showed that Heroic Strike took the rage that Mortal Strike needs, and Bloodrage was missing.
+  New order with the damage of real fights: Bloodrage at once, Mortal Strike about 7 times a minute instead of 2, Spearing Strike when you have the talent.
+  In the area macro Overpower and Execute really come now, and Cleave no longer takes the rage. In our simulator the spells do 20 to 60 % more damage with
+  normal rage, less with very much rage.
+- WOW: FOREVER, FURY WARRIOR 40 to 60: the macro for one target had no Bloodrage, and Heroic Strike took the rage that Bloodthirst needs. A
+  fight log of a player showed it. New order for both macros: Bloodrage at once, more Bloodthirst, Execute now in the area macro too.
+  In our simulator with his real rage about 10 to 25 % more damage in normal fights. Do you have Reckless Swings? Put it on a key of its
+  own: it costs a lot of health, so you decide when.
+- SMARTER REPORT: when the game says "not learned", /ronin report now also says which spell it was, what it had turned into and how
+  long after your big cooldown. No names, as always.
+- Please play with the Ronin Client: ron1n.cc/client.html. Free, for Windows and Linux. Your fights show us if a repair really works.
+
 RONIN - GSE SUITE 5.7.1 - 2026-12-27   (Retail pack 7.19.0, WoW: Forever pack 5.6.0)
 A small release with one big wish: please play with the Ronin Client. Your macros are the same as in 5.7.0, you do not need to install them again.
 - NEW on the start page of /ronin: the button "Best experience with Ronin Client". One click and you can copy the link.

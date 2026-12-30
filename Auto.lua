@@ -32,6 +32,30 @@ local GATE = {
     RoninFPVP_Druid_Cat          = { [2] = 768 },               -- Cat Form
 }
 
+-- 5.7.2 (28 Dec 2026, a level 60 Rogue: "Mutilate never comes"): on WoW: Forever only the HIGHEST rank of a spell counts as known. The ID of
+-- rank 1 is gone as soon as rank 2 is learned, so the gate has to ask for every rank (tools/forever_levels.py keeps this list).
+local RANKS = {
+    [399956] = { 1241582, 1241584 },                            -- Mutilate 40, 50, 60
+    [15407]  = { 17311, 17312, 17313, 17314, 18807 },           -- Mind Flay 20, 28, 36, 44, 52, 60
+    [23922]  = { 23923, 23924, 23925 },                         -- Shield Slam 40, 48, 54, 60
+    [12294]  = { 21551, 21552, 21553 },                         -- Mortal Strike
+    [23881]  = { 23892, 23893, 23894 },                         -- Bloodthirst
+    [400574] = { 1239696, 1239697, 1239699, 1239700 },          -- Arcane Blast 20, 30, 40, 50, 60
+}
+local function Knows(id)
+    local c = "IsPlayerSpell(" .. id .. ")"
+    if not RANKS[id] then return c end
+    for _, r in ipairs(RANKS[id]) do c = c .. " or IsPlayerSpell(" .. r .. ")" end
+    return "(" .. c .. ")"
+end
+
+-- 5.7.2 (29 Dec 2026, R-UCTK97Z4: a Warrior of level 39 already had Shield Slam): WoW: Forever gives extra talent points, so the big talent of a tree can
+-- come before level 40. These macros are built on it and all their other steps are known by then: with the talent their best steps begin at once.
+local EARLY = {
+    RoninForever_Warrior = 23922, RoninForever_Warrior_AoE = 23922, RoninFDPS_Warrior_Fury = 23881, RoninFDPS_Warrior_Fury_AoE = 23881,
+    RoninFPVP_Warrior_Arms = 12294, RoninFPVP_Warrior_Fury = 23881, RoninFDPS_Rogue_Assassin = 399956, RoninFPVP_Rogue_Assassin = 399956,
+}
+
 -- Proven in the pilot (keep exactly): the druid forms decide, not the level.
 Ronin.AUTO = {
     RoninForever_Druid     = { { "IsPlayerSpell(9634)", 3 }, { "IsPlayerSpell(5487)", 2 }, { nil, 1 } },  -- Dire Bear, Bear
@@ -72,20 +96,92 @@ function Ronin.AutoList(key, seq)
             list[#list + 1] = { nil, r.i }
         else
             local cond = "UnitLevel('player') >= " .. r.lo
-            if gate[r.i] then cond = cond .. " and IsPlayerSpell(" .. gate[r.i] .. ")" end
+            if r.lo == 40 and EARLY[key] then cond = "(" .. cond .. " or " .. Knows(EARLY[key]) .. ")" end
+            if gate[r.i] then cond = cond .. " and " .. Knows(gate[r.i]) end
             list[#list + 1] = { cond, r.i }
         end
     end
     return list
 end
 
+-- 5.7.2 (Ron1n, 29 Dec 2026): a step that waits for its spell. While you do not know the spell that leads a step, another good step of the same macro
+-- plays in its place, and the step comes by itself when you learn the spell. Only where the simulator found it better at
+-- every level before that, with no spell coming less often (rust/wait_search.py): the other steps already play the best thing until then.
+-- Every rank stands here (knowledge/forever_ranks.json); tools/wait_check.py keeps the list and plays every level through GSE's compiler.
+local W = {
+    DEMO  = { 1160, 6190, 11554, 11555, 11556 },             -- Demoralizing Shout 14
+    CLEAV = { 845, 7369, 11608, 11609, 20569 },              -- Cleave 20
+    SIPH  = { 18265, 18879, 18880, 18881 },                  -- Siphon Life, talent
+    EXHA  = { 18223 },                                       -- Curse of Exhaustion, talent
+    AIMED = { 19434, 20900, 20901, 20902, 20903, 20904 },    -- Aimed Shot, talent
+    RAPID = { 3045 },                                        -- Rapid Fire 26
+    SWIPE = { 779, 780, 769, 9754, 9908 },                    -- Swipe 16
+}
+-- the steps of level 10 to 40: { the spell, the spells of the step that plays until then, or "=ID": the same step with this spell,
+-- or "~ID": this spell in every step that has it, also behind another one }
+Ronin.WAIT = {
+    RoninForever_Druid_AoE      = { { W.SWIPE, "~6807" } },
+    RoninForever_Warrior_AoE    = { { W.DEMO, "2687>6343>7386" } },
+    RoninFDPS_Warrior_AoE       = { { W.CLEAV, "=78" } },
+    RoninFDPS_Warlock_Aff       = { { W.SIPH, "980>686" } },
+    RoninFDPS_Hunter_MM         = { { W.AIMED, "1978>19434>3044" } },
+    RoninFDPS_Hunter_MM_AoE     = { { W.RAPID, "3044" } },
+    RoninFPVP_Warlock_Aff       = { { W.EXHA, "980>686" } },
+}
+-- the spells a plain press of a step can play, in their order: "2687>6572>7386"
+function Ronin.StepSpells(macro)
+    local t = {}
+    for line in (tostring(macro or "") .. "\n"):gmatch("(.-)\n") do
+        if line:find("^/cast") and not (line:find("mod:", 1, true) or line:find("nostance", 1, true) or line:find("noform", 1, true) or line:find("nopet", 1, true)) then
+            t[#t + 1] = line:gsub("%b[]", ""):gsub("reset=%S+", ""):match("(%d+)")
+        end
+    end
+    return table.concat(t, ">")
+end
+local function Find(spells, actions)
+    for _, a in ipairs(actions) do
+        if type(a) == "table" then
+            if a.macro then
+                if Ronin.StepSpells(a.macro) == spells then return a.macro end
+            else
+                local m = Find(spells, a)
+                if m then return m end
+            end
+        end
+    end
+end
+local function Swap(list, all, actions)
+    for i, a in ipairs(actions) do
+        if type(a) == "table" and not a.macro then
+            Swap(list, all, a)
+        elseif type(a) == "table" then
+            local lead = tonumber(Ronin.StepSpells(a.macro):match("^%d+"))
+            for _, w in ipairs(list) do
+                local own = w[2]:match("^[=~](%d+)$")
+                local other = own and a.macro:gsub("%f[%d]" .. w[1][1] .. "%f[%D]", own) or Find(w[2], all)
+                if other and (lead == w[1][1] or w[2]:sub(1, 1) == "~" and other ~= a.macro) then
+                    local c = {}
+                    for n, id in ipairs(w[1]) do c[n] = "IsPlayerSpell(" .. id .. ")" end
+                    local b = Copy(a)
+                    b.macro = other
+                    actions[i] = { Type = "If", Variable = table.concat(c, " or "), [1] = { a }, [2] = { b } }
+                end
+            end
+        end
+    end
+end
+local function Wait(key, label, actions)
+    if Ronin.WAIT[key] and tostring(label or ""):find("^Level 10%-40") then Swap(Ronin.WAIT[key], Copy(actions), actions) end
+    return actions
+end
+
 -- the If chain: If(c1) then v[a] else If(c2) then v[b] else v[c]
-local function Chain(seq, list, n)
+local function Chain(key, seq, list, n)
     local entry = list[n]
     local src = seq.Versions[entry[2]]
-    local body = Copy(src and src.Actions or {})
+    local body = Wait(key, src and src.Label, Copy(src and src.Actions or {}))
     if not entry[1] or n == #list then return body end
-    return { { Type = "If", Variable = entry[1], [1] = body, [2] = Chain(seq, list, n + 1) } }
+    return { { Type = "If", Variable = entry[1], [1] = body, [2] = Chain(key, seq, list, n + 1) } }
 end
 
 -- adds the auto version (once) to every WoW: Forever level sequence in seqs; returns how many were added
@@ -101,7 +197,7 @@ function Ronin.AddAutoVersions(seqs)
                 local first = seq.Versions[1] or {}
                 seq.Versions[#seq.Versions + 1] = {
                     Label = Ronin.AUTO_LABEL, Auto = true,
-                    Actions = Chain(seq, list, 1),
+                    Actions = Chain(key, seq, list, 1),
                     InbuiltVariables = Copy(first.InbuiltVariables),
                 }
                 -- 4.5: the shipped Default is the auto version, so it is right for every class GSE keeps on the account

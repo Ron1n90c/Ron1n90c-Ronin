@@ -1,5 +1,5 @@
 -- Copyright (c) 2026 Ron1n90c (Ron1n). All rights reserved. RONIN-AP1-2299356FE73A918DF5186BE8090E45069983149A
--- Ronin Forever V5.6.0 - Tank macros for WoW: Forever (GSE)
+-- Ronin Forever V5.6.1 - Tank macros for WoW: Forever (GSE)
 --
 -- Same style for all three classes: PRIORITY mode like Ronin Retail (the list order below is the
 -- priority order), spell IDs (rank 1 ID; the client casts the highest rank you know). The source below uses names, the build replaces them with IDs, short
@@ -99,6 +99,9 @@ local BSH  = "/castsequence [nomod] reset=combat/110 6673, null"
 -- Demoralizing Shout back (2 of 3 refreshes) and Battle Shout (1 of 3) in long fights. A macro cannot read buffs or
 -- debuffs: Ronin times them.
 local WREF = "/castsequence [nomod] 1160, 1160, 6673"
+-- 27 Dec 2026 (combat log L-WTNEMC2W, reports R-A5UDE2U4, R-C4EVHJE8): Bloodrage came 6 s after the pull. Now it stands in the step of the first
+-- presses, only in combat: rage at once. The spell behind the one that ends the press made room (255 letters in German).
+local BRF = "/cast [combat,nomod] 2687"
 local function W(...) return { TGT, STANCE, WM, ... } end
 
 local NOTE_WAR = "Protection Warrior tank for WoW: Forever, single target. Defensive Stance from 10: Shield Slam, Revenge, Shield Block, Thunder Clap, Sunder Armor, Rend, Demoralizing Shout and Battle Shout. Keys: Shift = Victory Rush, Ctrl = Shield Bash (1-10: Hamstring), Alt = Concussion Blow. Packs: RoninForever_Warrior_AoE (same row). One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
@@ -111,21 +114,21 @@ local WARRIOR = Flat("RoninForever_Warrior", 73, 1, {
         { TGT, WMS, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
-        W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
+        W(BRF, "/cast [nomod] 6572", "/cast [nomod] 7386"),
         W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
         W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
         { STANCE, WM, DEMO, "/cast [combat,nomod] 7386" },
         W("/castsequence [nomod] reset=target 772, null", "/cast [combat,nomod] 7386"),
-        { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
+        { STANCE, WM, BSH, "/cast [combat,nomod] 7386" },
         { STANCE, WM, WREF, "/cast [combat,nomod] 7386" },
     } },
     { "Level 40-60", {
-        W("/cast [nomod] 23922", "/cast [nomod] 6572", "/cast [nomod] 7386"),
+        W(BRF, "/cast [nomod] 23922", "/cast [nomod] 7386"),
         W("/cast [combat,nomod] 2565", "/cast [nomod] 6572", "/cast [nomod] 7386"),
         W("/cast [nomod] 6572", "/cast [nomod] 6343", "/cast [nomod] 7386"),
         { STANCE, WM, DEMO, "/cast [nomod] 23922", "/cast [nomod] 7386" },   -- 26 Dec 2026: Shield Slam (guide: main threat) before Sunder Armor: 2.9 -> 5.4 a minute
         { STANCE, WM, "/castsequence [nomod] reset=target 772, null", "/cast [nomod] 23922", "/cast [combat,nomod] 7386" },
-        { STANCE, WM, "/cast [nomod] 2687", BSH, "/cast [combat,nomod] 7386" },
+        { STANCE, WM, BSH, "/cast [combat,nomod] 7386" },
         { STANCE, WM, WREF, "/cast [combat,nomod] 7386" },
     } },
 }, NOTE_WAR)
@@ -218,41 +221,43 @@ local WARRIOR_AOE = Flat("RoninForever_Warrior_AoE", 73, 1, {
         { TGT, WMS, "/cast [nomod] 78" },
     } },
     { "Level 10-40", {
-        W(TC, SSL, SUN),
+        W(BRF, TC, SUN),
         W("/cast [combat,nomod] 2565", REV, SUN),
         W(REV, TC, SUN),
         { STANCE, WM, DEMO, SUN },
         W("/cast [nomod] 845", SUN),
-        { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
+        { STANCE, WM, BSH, SUN },
         { STANCE, WM, WREF, SUN },
     } },
     { "Level 40-60", {
-        W(TC, SSL, SUN),
+        W(BRF, TC, SUN),
         W("/cast [combat,nomod] 2565", REV, SUN),
         W(REV, TC, SUN),
         W(SSL, REV, SUN),
         { STANCE, WM, DEMO, SSL, SUN },
         W("/cast [nomod] 845", SUN),
-        { STANCE, WM, "/cast [nomod] 2687", BSH, SUN },
+        { STANCE, WM, BSH, SUN },
         { STANCE, WM, WREF, SUN },
     } },
 }, NOTE_WAR_AOE)
 
 local SWIPE = "/cast [nomod] 779"
--- Maul (next swing, off the global cooldown) behind Swipe: Swipe comes at 16, and spare rage goes into Maul.
+-- Maul (next swing, off the global cooldown) never beside Swipe: it takes the rage first.
 local MAUL = "/cast [nomod] 6807"
-local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). The Bear steps start once you have Bear Form (druid class quest at level 10). Swipe (from 16; until then use the single-target macro) with Maul for spare rage, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
+local NOTE_DRU_AOE = "Bear AoE for WoW: Forever, for packs (tanks, and Feral Cat druids who fight packs in Bear Form). The Bear steps start once you have Bear Form (druid class quest at level 10). Swipe from level 16 (Maul until then), Maul at the start, Primal Bite, Lacerate on your target, Demoralizing Roar, Faerie Fire. Keys: Shift = Healing Touch (Frenzied Regeneration from 40), Ctrl = Bash, Alt = Swipe. One version for every level, All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself."
 local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
     { "Level 1-10", {
         { TGT, DM1, "/castsequence [nomod] reset=target 8921, 5176, 5176, 5176", "/cast [nomod] 5176" },
         { TGT, DM1, "/cast [nomod] 5176" },
     } },
     { "Level 10-40", {
-        B10("/cast [nomod] 407995", SWIPE, MAUL),
-        { BEAR, DM, ROAR, SWIPE, MAUL },   -- V5.3: no Wrath line here (German length)
+        -- 29 Dec 2026, his own Bear at level 23: Maul (15 rage, off the global cooldown) beside Swipe (20) ate the rage, Swipe came once in two minutes.
+        -- Now Maul only opens the fight. Before level 16 every Swipe here is Maul (Ronin.WAIT in ui/Auto.lua).
+        B10("/cast [nomod] 407995", SWIPE),
+        { BEAR, DM, ROAR, SWIPE },   -- V5.3: no Wrath line here (German length)
         B10(SWIPE, "/cast [nomod] 1328617"),
         B10("/cast [nomod] 1328617", SWIPE),
-        { BEAR, DM, FAERIE, SWIPE, MAUL, CWR },
+        { BEAR, DM, FAERIE, SWIPE, CWR },
         { TGT, BEAR, DM, BREF, MAUL, CWR },
     } },
     { "Level 40-60", {
@@ -260,7 +265,7 @@ local DRUID_AOE = Flat("RoninForever_Druid_AoE", 103, 1, {
         { DIRE, DM4, ROAR, SWIPE },
         D(SWIPE, "/cast [nomod] 1328617"),
         D(SWIPE),
-        { DIRE, DM4, FAERIE, SWIPE, MAUL },
+        { DIRE, DM4, FAERIE, SWIPE },
         { TGT, DIRE, DM4, BREF, MAUL },
     } },
 }, NOTE_DRU_AOE)
