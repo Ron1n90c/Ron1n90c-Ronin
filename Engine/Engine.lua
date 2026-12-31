@@ -166,7 +166,7 @@ function E.Short(id, plan) -- "Feral Druid (Cat)" is Cat, "Arms Warrior" is Arms
 end
 -- WoW: Forever: a macro keeps its own key and its own button, whatever you look at: Bear on one key, Cat on another, both ready
 local function SlotOf(key)
-    local p = E.DB(); if type(p.xslot) ~= "table" then p.xslot, p.xn = {}, 0 end
+    key = Ronin.KeyOf(key); local p = E.DB(); if type(p.xslot) ~= "table" then p.xslot, p.xn = {}, 0 end
     if not p.xslot[key] then p.xn = (p.xn or 0) + 1; p.xslot[key] = 20 + p.xn end
     return p.xslot[key]
 end
@@ -175,15 +175,15 @@ local function Move(plan)         -- keys of the first tests belonged to a place
     if plan.rows[1].key == "RoninFDPS_Druid_Cat" and k[2] then k.RoninForever_Druid_AoE = k.RoninForever_Druid_AoE or k[2]; k[2] = nil end
     for i, r in ipairs(plan.rows) do
         if k[i] then
-            k[r.key] = k[r.key] or k[i]; k[i] = nil; if type(p.xslot) ~= "table" then p.xslot, p.xn = {}, 0 end
-            local free = not p.xslot[r.key]; for _, n in pairs(p.xslot) do if n == i then free = false end end; if free then p.xslot[r.key] = i end
+            local own = Ronin.KeyOf(r.key); k[own] = k[own] or k[i]; k[i] = nil; if type(p.xslot) ~= "table" then p.xslot, p.xn = {}, 0 end
+            local free = not p.xslot[own]; for _, n in pairs(p.xslot) do if n == i then free = false end end; if free then p.xslot[own] = i end
         end
     end
 end
 function E.Rows(plan)      -- what this page shows: { id (your key belongs to it), slot (its button, always the same one), key, label, sub, kind }
     plan = plan or Ronin.HomePlan(); local out = {}
     if plan.state == "ok" then for i, r in ipairs(plan.rows) do if i <= 5 then
-        out[#out + 1] = { id = plan.retail and i or r.key, slot = plan.retail and i or SlotOf(r.key), key = r.key, label = r.label, sub = r.sub, kind = r.kind, of = not plan.retail and E.Short(plan.rows[1].key, plan) or nil }
+        out[#out + 1] = { id = plan.retail and i or Ronin.KeyOf(r.key), slot = plan.retail and i or SlotOf(r.key), key = r.key, label = r.label, sub = r.sub, kind = r.kind, of = not plan.retail and E.Short(plan.rows[1].key, plan) or nil }
     end end end
     if Ronin.Katas and plan.state ~= "choose" then for _, k in ipairs(Ronin.Katas.List()) do if #out < E.MAX then out[#out + 1] = { id = "k" .. k.id, slot = 10 + k.slot, key = "MyKata" .. k.slot, kata = k, label = k.name, sub = "Your own Kata", kind = "kata" } end end end
     return out
@@ -195,8 +195,8 @@ function E.Others(plan)    -- the other ways you play: every macro that has a ke
     for _, c in ipairs(plan.choices or {}) do if c.id ~= plan.rows[1].key then
         local q, t = Ronin.HomePlanWith(c.id), {}; E.tabkeys[c.id] = t
         for _, r in ipairs(q and q.state == "ok" and q.rows or {}) do
-            if keys[r.key] then t[#t + 1] = keys[r.key] end
-            if (keys[r.key] or bar[r.key]) and not seen[r.key] then seen[r.key] = true; out[#out + 1] = { id = r.key, slot = SlotOf(r.key), key = r.key, label = r.label, kind = r.kind, of = E.Short(c.id, plan), choice = c.id } end
+            local own = Ronin.KeyOf(r.key); if keys[own] then t[#t + 1] = keys[own] end
+            if (keys[own] or bar[own]) and not seen[r.key] then seen[r.key] = true; out[#out + 1] = { id = own, slot = SlotOf(r.key), key = r.key, label = r.label, kind = r.kind, of = E.Short(c.id, plan), choice = c.id } end
         end
     end end
     return out

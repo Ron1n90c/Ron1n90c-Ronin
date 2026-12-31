@@ -42,6 +42,11 @@ local function KindOf(key, role, n)
     return "st", "Single target", "Bosses and one enemy"
 end
 
+-- Protection and Shock Prot are one way to play with two sets of talents (Ron1n, 31 Dec 2026): Holy Shield and Holy Shock together, and the same key plays Shock Prot; other talents, and it plays Protection.
+local TWIN = { RoninForever_Paladin_Shock = "RoninForever_Paladin", RoninForever_Paladin_Shock_AoE = "RoninForever_Paladin_AoE" }
+function Ronin.KeyOf(key) return TWIN[key] or key end      -- to which macro your key belongs
+local function Shock() return Ronin.Skill ~= nil and Ronin.Skill.Has(20925) == true and Ronin.Skill.Has(1311606) == true end
+
 -- Which macros are yours. Returns { state = "ok" | "choose" | "none", title, class, choices = {{label, id}}, rows = {{key, kind, label, sub}} }
 function Ronin.HomePick(id, value) return Pick(id, value) end
 function Ronin.HomePlanWith(id) local p = Ronin.HomePlan(); if not p.pickId then return nil end; local old = Pick(p.pickId); Pick(p.pickId, id); local q = Ronin.HomePlan(); Pick(p.pickId, old or false); return q end
@@ -98,20 +103,23 @@ function Ronin.HomePlan()
     -- WoW: Forever: the talent tree points to the macro; without talents (or with two answers) you choose once
     plan.title = word
     local all, cand = {}, {}
-    local _, _, _, tree = K.ForeverTree()
+    local _, _, _, tree = K.ForeverTree(); local shock = tag == "PALADIN" and Shock()
     for _, pk in ipairs({ "forever", "forever_dps", "forever_heal" }) do
         for _, g in ipairs((K.PACKS[pk] or {}).groups or {}) do
             if g.seqs[1] and g.seqs[1]:find(K.ForeverClass(tag) or "?", 1, true) then
                 local e = { g = g, role = ROLE[pk], id = g.seqs[1] }
-                all[#all + 1] = e
-                for k = 2, tree and #tree or 0 do if tree[k] == e.id then cand[#cand + 1] = e end end
+                local twin = Ronin.KeyOf(e.id); if twin ~= "RoninForever_Paladin" or shock == (e.id ~= twin) then
+                    all[#all + 1] = e
+                    for k = 2, tree and #tree or 0 do if tree[k] == twin and not shock then cand[#cand + 1] = e end end
+                    if shock and e.id ~= twin then cand = { e } end      -- also when more points stand in Holy
+                end
             end
         end
     end
     if #all == 0 then return plan end
     local sig = tree and tree[1] or "none"
     local want, use = Pick("forever-" .. sig), nil
-    for _, e in ipairs(all) do if e.id == want then use = e end end
+    for _, e in ipairs(all) do if want and Ronin.KeyOf(e.id) == Ronin.KeyOf(want) then use = e end end
     if not use and #cand == 1 then use = cand[1]; plan.auto = true end
     plan.canChange = true
     plan.pickId = "forever-" .. sig

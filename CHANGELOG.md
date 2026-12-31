@@ -1,6 +1,7 @@
 RONIN - ULTIMATE CLASS MACROS 1.0.0 - 2027-01-01
 Happy New Year! This is a completely new Ronin, so we count from 1.0 again.
-- ONE SINGLE ADD-ON. Ronin plays its macros by itself now. You need no other add-on for it, and there is nothing to import.
+- ONE SINGLE ADD-ON. Ronin plays its macros by itself now. You do not need GSE any more, and there is
+  nothing to import. Everything is new.
 - YOU ALREADY PLAYED WITH RONIN? The window opens once by itself after the update. Choose your key, and you are ready. If it does not
   open, type /ronin. Your old macros are not deleted. If your old key still plays the old macro, turn the old add-on off or choose
   another key.
@@ -13,6 +14,9 @@ Happy New Year! This is a completely new Ronin, so we count from 1.0 again.
   us the fights that showed it. Repaired, please tell us.
 - WOW: FOREVER, while you level: better orders for many levels. Arms and Fury now use Slam from level 20 to 39, Destruction uses Bane of
   Agony from 10 to 39, and the Bear uses Enrage on the way to an enemy.
+- NEW, WOW: FOREVER: SHOCK PROT. Protection Paladin with Holy Shock, for one target and for packs. You choose nothing: when you have the
+  talents Holy Shield and Holy Shock, Ronin sees it and your key plays them. Other talents, and it plays normal Protection again. One of
+  you asked for it. It is brand new and it drinks much mana. Please send us your fights with the Ronin Client, then we make it better.
 - WOW: FOREVER, WARLOCK from level 40 without the late talent spells: Shadow Bolt now fills his row between the DoTs.
 - A NUMBER KEY AS YOUR KEY? On a flying mount, in a vehicle and in a pet battle, 1 is a button of the game again, and on the ground
   it plays your macro. Shift + 1 now heals and no longer turns the page of your action bar.

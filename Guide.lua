@@ -22,6 +22,8 @@ G("Marrowrend keeps Bone Shield up, Death Strike turns runic power into healing.
 G("Sunder Armor, Revenge and Shield Slam hold the target, Shield Block takes the hits.", { "The macro grows with you: new spells join in as you learn them.", "It keeps you in Defensive Stance. Taunt stays your own press." }, nil, { "RoninForever_Warrior", "RoninForever_Warrior_AoE" })
 -- Protection Paladin, WoW: Forever
 G("Keeps your seal up, uses Judgement and Holy Strike, and Holy Shield when you have it.", { "The macro grows with you: new spells join in as you learn them.", "It starts your melee swing by itself.", "Consecration costs much mana: in the normal macro it is on Alt." }, nil, { "RoninForever_Paladin", "RoninForever_Paladin_AoE" })
+-- Shock Prot Paladin, WoW: Forever
+G("Protection with Holy Shock: Holy Shield, Holy Strike and Holy Shock come as soon as they are ready.", { "You need the talents Holy Shock (Holy) and Holy Shield (Protection).", "More threat on one target, but it drinks much mana: keep Blessing of Wisdom up.", "Divine Favor stays your own press: right before a Holy Shock, or before a big heal." }, nil, { "RoninForever_Paladin_Shock", "RoninForever_Paladin_Shock_AoE" })
 -- Feral Druid (Bear), WoW: Forever
 G("Maul and Primal Bite hold the target, Lacerate bleeds it. It shifts you into Bear Form and never cancels it.", { "The macro grows with you: new spells join in as you learn them.", "Before you learn Bear Form (level 10) it casts Wrath.", "Playing Cat too? Put both macros on two buttons." }, nil, { "RoninForever_Druid", "RoninForever_Druid_AoE" })
 -- Unholy Death Knight, Retail

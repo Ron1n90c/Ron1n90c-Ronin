@@ -156,6 +156,7 @@ local PACKS = {
         groups = {
             { name = "Protection Warrior", color = "|cffc69b6d", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Warrior", "RoninForever_Warrior_AoE" }, icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
             { name = "Protection Paladin", color = "|cfff48cba", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Paladin", "RoninForever_Paladin_AoE" }, icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
+            { name = "Shock Prot Paladin", color = "|cfff48cba", sub = "With Holy Shock  |  All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Paladin_Shock", "RoninForever_Paladin_Shock_AoE" }, icon = "Interface\\Icons\\Spell_Holy_SearingLight" },
             { name = "Feral Druid (Bear)", color = "|cffff7c0a", sub = "All levels, 1 to 60  (+ AoE)", seqs = { "RoninForever_Druid", "RoninForever_Druid_AoE" }, icon = "Interface\\Icons\\Ability_Racial_BearForm" },
         },
     },
@@ -3409,12 +3410,12 @@ end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
 Ronin.NEWS = { version = "1.0.0", headline = "one single add-on", feedback = "Tell us how it plays. The Ronin Client brings your fights to us, and our answer to you.", items = {
+    { "You do not need GSE any more", "Everything in Ronin is new. It plays its macros by itself: choose your key, and you are ready." },
+    { "New: Shock Prot, WoW: Forever", "Your Paladin has Holy Shield and Holy Shock? Ronin sees it, and your key plays them. For one target and for packs." },
     { "Home tells you how it went", "After every fight: what came, how long it was, and one small tip. And at a new level a kind word in the chat." },
-    { "In your language", "German, French, Spanish and Romanian. It follows your game, or you choose it on the page Skins." },
     { "One tab for every way you play", "Bear and Cat, Arms and Fury: each with its own keys, all ready at the same time." },
-    { "Only what you have", "Kata, Check and Class Guide show the spells of your level. New ones join in when you learn them." },
-    { "Build your own Kata", "Out of blocks: Cast, Castsequence with its reset, or your own macro text." },
-    { "Ronin reads along", "It says at once what does not work and why, and repairs it with one click." }
+    { "Build your own Kata", "Out of blocks. Ronin reads along, says what does not work and why, and repairs it with one click." },
+    { "In your language", "German, French, Spanish and Romanian. It follows your game, or you choose it on the page Skins." }
 } }
 function Ronin.NewsUnseen()
     local N = Ronin.NEWS

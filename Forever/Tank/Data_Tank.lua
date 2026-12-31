@@ -213,6 +213,21 @@ local PALADIN_AOE = Flat("RoninForever_Paladin_AoE", 66, 1, {
     } },
 }, NOTE_PAL_AOE)
 
+-- SHOCK PROT (a player asked, 31 Dec 2026): Protection with Holy Shock from the Holy tree (22 / 21 / 8), without Shieldsworn. Every guide plays the same row and adds Holy Shock on cooldown.
+-- One step for each of the three (sim: all of them on cooldown at every press speed in the first minute); Layouts.lua plays them one after the other.
+local SHK = "/cast [nomod]1311606"
+local NOTE_SHP = "Shock Prot, Protection Paladin with Holy Shock for WoW: Forever. More threat on one target, a little less armor, and it drinks more mana. Keys: Shift = Holy Light (Flash of Light from 40), Ctrl = Hammer of Justice, Alt = Consecration. Righteous Fury and Divine Favor are yours to press."
+local SHOCKPROT = Flat("RoninForever_Paladin_Shock", 66, 1, {
+    { "Level 1-10", { { TGT, "/startattack", PM0, J, PSEQ1 } } },
+    { "Level 10-40", { P(PM1, J, PSEQ), P(PM1, J, SRF), P(PM1, J, SHK) } },
+    { "Level 40-60", { P(PM, J, SR1), P(PM, J, SRF), P(PM, J, SHK) } },
+}, NOTE_SHP)
+local SHOCKPROT_AOE = Flat("RoninForever_Paladin_Shock_AoE", 66, 1, {
+    { "Level 1-10", { { TGT, "/startattack", PM0, J, PSEQ1 } } },
+    { "Level 10-40", { P(PM1, J, CONS), P(PM1, J, PSEQ), P(PM1, J, SRF), P(PM1, J, SHK) } },
+    { "Level 40-60", { P(PM, J, CONS), P(PM, J, SR1), P(PM, J, SRF), P(PM, J, SHK) } },
+}, NOTE_SHP)
+
 local TC = "/cast [nomod] 6343"
 local SUN = "/cast [nomod] 7386"
 local SSL = "/cast [nomod] 23922"
@@ -279,6 +294,8 @@ Ronin.ForeverSequences = {
     RoninForever_Warrior = WARRIOR,
     RoninForever_Druid   = DRUID,
     RoninForever_Paladin_AoE = PALADIN_AOE,
+    RoninForever_Paladin_Shock = SHOCKPROT,
+    RoninForever_Paladin_Shock_AoE = SHOCKPROT_AOE,
     RoninForever_Warrior_AoE = WARRIOR_AOE,
     RoninForever_Druid_AoE   = DRUID_AOE,
 }
