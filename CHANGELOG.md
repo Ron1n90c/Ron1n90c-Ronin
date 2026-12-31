@@ -17,6 +17,13 @@ Happy New Year! This is a completely new Ronin, so we count from 1.0 again.
 - NEW, WOW: FOREVER: SHOCK PROT. Protection Paladin with Holy Shock, for one target and for packs. You choose nothing: when you have the
   talents Holy Shield and Holy Shock, Ronin sees it and your key plays them. Other talents, and it plays normal Protection again. One of
   you asked for it. It is brand new and it drinks much mana. Please send us your fights with the Ronin Client, then we make it better.
+- BALANCE DRUID (Retail): one of you wrote that the Astral Power is full and the macro still casts Starfire. That was right. The macro
+  with one target spends it earlier now, and more Starsurges come. With Elune's Chosen this costs about half a percent of damage in our
+  simulator, with Keeper of the Grove it gives about 2 percent. Repaired, please tell us.
+- VENGEANCE (Retail): if your talents have Spirit Bomb, it has its own place in the macro now. Before, it never came. Repaired, please
+  tell us.
+- HONEST HINTS: Ronin no longer says that a protective spell "could come more often", or a shot at an enemy who stands too close.
+- LIGHTER: while you press, Ronin asks the game only a third of what it asked before.
 - WOW: FOREVER, WARLOCK from level 40 without the late talent spells: Shadow Bolt now fills his row between the DoTs.
 - A NUMBER KEY AS YOUR KEY? On a flying mount, in a vehicle and in a pet battle, 1 is a button of the game again, and on the ground
   it plays your macro. Shift + 1 now heals and no longer turns the page of your action bar.

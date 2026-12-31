@@ -119,7 +119,9 @@ local function VersionOf(seq)
 end
 local function NameOf(num)
     local id = tonumber(num); local n = type(C_Spell) == "table" and C_Spell.GetSpellName and C_Spell.GetSpellName(id) or type(GetSpellInfo) == "function" and GetSpellInfo(id) or nil
-    return type(n) == "string" and n ~= "" and n or num
+    if type(n) == "string" and n ~= "" then return n end
+    if id and type(C_Spell) == "table" and type(C_Spell.RequestLoadSpellData) == "function" then pcall(C_Spell.RequestLoadSpellData, id) end      -- 31 Dec 2026: ask for it, the macro is written again in two seconds
+    return num
 end
 -- Power Word: Shield is spell 17: a cast that is nothing but a number is a spell, also a small one. "Call Pet 1" is not. Returns the text and whether a number is left.
 local function Small(text)
@@ -256,7 +258,7 @@ function E.Load()
     if not Ronin.Kit then return end
     if InCombatLockdown() then E.wait = true; return end
     E.wait = nil
-    Ronin.Skill.Forget(); E.FollowForm()
+    Ronin.Skill.Forget(); if Ronin.RnpForget then Ronin.RnpForget() end; E.FollowForm()
     local plan = Ronin.HomePlan(); Move(plan); E.rows = E.Rows(plan); E.others = E.Others(plan); E.late = false
     local used, all = {}, {}; for _, r in ipairs(E.rows) do all[#all + 1] = r end; for _, r in ipairs(E.others) do all[#all + 1] = r end; E.live = all
     for _, r in ipairs(all) do

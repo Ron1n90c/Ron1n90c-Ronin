@@ -3093,11 +3093,17 @@ function Ronin.WhyText()
     return "Not learned, details: " .. table.concat(out, " | ")
 end
 local function LogIssue(msg, spellID)
-    if spellID and not LogCosts(msg, spellID) then spellID = nil end
     local key = logLast.key
     if not key or Now() - logLast.t > 0.5 then return end
     local b = LogBucket(key)
-    local issue = (spellID and (LogSpellName(spellID) .. ": ") or "") .. tostring(msg)
+    -- 31 Dec 2026: the same refusal comes hundreds of times in a fight. Its line is worked out once a fight, not on every press.
+    local memo, issue = logLast.memo, nil
+    if spellID then
+        if not memo then memo = {}; logLast.memo = memo end
+        memo[msg] = memo[msg] or {}; issue = memo[msg][spellID]
+        if not issue then issue = (LogCosts(msg, spellID) and (LogSpellName(spellID) .. ": ") or "") .. tostring(msg); memo[msg][spellID] = issue end
+        if issue == msg then spellID = nil end
+    else issue = tostring(msg) end
     if b.issues[issue] == nil then
         local n = 0
         for _ in pairs(b.issues) do n = n + 1 end
@@ -3564,7 +3570,7 @@ local function LogEvent(_, event, a1, a2, a3)
         return
     end
     if event == "PLAYER_REGEN_DISABLED" then
-        LogHookButtons(); logFight = {}; Ronin.casts = {}; Ronin.RnpReset()
+        LogHookButtons(); logFight = {}; Ronin.casts = {}; Ronin.RnpReset(); logLast.memo = nil
         logLast.sum.start, logLast.sum.presses = Now(), 0
         return
     end
@@ -3910,7 +3916,16 @@ local function RnpList(key)
     rnpSpells[key] = rot
     return rot
 end
+-- protection, and the call of a pet that is already there: ready all the time is right for them, so they never "could come more often" (31 Dec 2026, "Barkskin 13.9 s/min")
+-- 31 Dec 2026: a shot at a target that stands too close does not wait, it cannot fly ("Aimed Shot 52.6 s/min" in five reports). Only a clear "no" of the game counts.
+function Ronin.InReach(id)
+    if type(C_Spell) ~= "table" or type(C_Spell.IsSpellInRange) ~= "function" then return true end
+    local ok, r = pcall(C_Spell.IsSpellInRange, id, "target")
+    return not (ok and r ~= nil and not Secret(r) and (r == false or r == 0))
+end
+Ronin.NOTWAITING = { [22812] = true, [5229] = true, [108416] = true, [48707] = true, [46584] = true, [46585] = true, [109304] = true, [108271] = true, [185311] = true, [198589] = true, [11426] = true, [235450] = true, [235313] = true, [122470] = true, [1966] = true, [184662] = true }
 function Ronin.RnpRotation(id)
+    if Ronin.NOTWAITING[id] then return false end
     local ms
     if type(GetSpellBaseCooldown) == "function" then
         local ok, a = pcall(GetSpellBaseCooldown, id); if ok and type(a) == "number" and not Secret(a) then ms = a end
@@ -3985,8 +4000,9 @@ function Ronin.RnpSample(key)
     if not LogOn() or not key then return end
     local now = Now()
     local st = rnpState[key]
-    if not st then st = { last = now, ready = {} }; rnpState[key] = st end
-    local dt = math.min(0.6, math.max(0, now - (st.last or now)))
+    if not st then st = { last = now, ready = {}, has = {} }; rnpState[key] = st
+    elseif now - st.last < 0.45 and now >= st.last then return end      -- 31 Dec 2026: twice a second is enough for "what waited"; it was asked on every press, for every spell
+    local dt = math.min(0.9, math.max(0, now - (st.last or now)))
     local b = LogBucket(key)
     -- numbers from an older Ronin (other rules) start again
     if b.rnpVer ~= ADDON_VERSION then b.rnp, b.rnpTime, b.rnpBlind, b.rnpNoUse, b.rnpVer = {}, 0, nil, nil, ADDON_VERSION end
@@ -4004,7 +4020,8 @@ function Ronin.RnpSample(key)
     for _, id in ipairs(RnpList(key)) do
         local was, ok = couldPress and st.ready[id], nil
         if was or gcdFree then
-            local left; if Known(id) then left = CooldownLeft(id) else left = false end
+            local has = st.has[id]; if has == nil then has = Known(id); st.has[id] = has end      -- asked once a fight
+            local left; if has then left = CooldownLeft(id) else left = false end
             -- pressed since the last sample: the cast event (ID or name), or the spell went from ready to cooldown
             if was and not (CastSince(id, st.last or 0) or (st.cd[id] == 0 and left and left > 0)) then b.rnp[id] = (b.rnp[id] or 0) + dt end
             st.cd[id] = left or nil
@@ -4012,7 +4029,7 @@ function Ronin.RnpSample(key)
                 if left == nil then b.rnpBlind = true
                 elseif left <= 0.05 then
                     local use = Usable(id); if use == nil then b.rnpNoUse = true; use = true end      -- usable hidden by the client: the cooldown alone decides
-                    ok = use; if ok then local full = ChargesFull(id); if full ~= nil then ok = full end end      -- a spell with charges only waits when ALL of them are full
+                    ok = use and Ronin.InReach(id); if ok then local full = ChargesFull(id); if full ~= nil then ok = full end end      -- a spell with charges only waits when ALL of them are full
                 end
             end
         end
@@ -4041,7 +4058,7 @@ CastSince = function(id, t)
     return name ~= nil and (rnpCastName[name] or -1) >= t
 end
 function Ronin.RnpReset() rnpState = {} end
-function Ronin.RnpForget() rnpSpells = {} end
+function Ronin.RnpForget() rnpSpells = {}; rnpState = {} end
 -- "Breath of Fire 8.2 s/min, Keg Smash 3.1 s/min"
 function Ronin.RnpText(key, n)
     local b = type(DB.log) == "table" and DB.log[key]
