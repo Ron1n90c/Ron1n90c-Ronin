@@ -1007,9 +1007,12 @@ local RTMA = "/cast [mod:shift]8676;[mod:ctrl]1766;[mod:alt]5277"
 -- V5.3.1 (Ron1n, 21 Dec 2026): Combat Shift = Cheap Shot from Stealth (level 26, works from the front, not only from
 -- behind like Garrote). 10-40: Cheap Shot in step 1, Garrote in the Blade Flurry step (before 26 Shift = Garrote; 250 letters).
 local RCH1 = "/castsequence [nomod] reset=target 1752, 1752, 1752, 2098"
-local RCH2 = "/castsequence [nomod] reset=target 1752, 1752, 5171, 1752, 1752, 1752, 2098"
-local RCHM = "/castsequence [nomod] reset=target 399956, 5171, 399956, 399956, 1943, 399956, 399956, 2098"
-local RCHH = "/castsequence [nomod] reset=target 16511, 5171, 16511, 16511, 16511, 1943, 16511, 16511, 16511, 1316709"
+-- 1 Jan 2027 (a player: "the PvP one kills mobs faster"): every new enemy starts the chain again, and the first combo points went into Slice and Dice, on a mob that dies in ten seconds.
+-- Now Eviscerate comes first, Slice and Dice after it. Until rank 2 (level 42, 20 -> 30 %) Eviscerate alone is better in every fight, the guides say the same.
+local RCH2 = "/castsequence [nomod] reset=target 1752, 1752, 1752, 2098"
+local RCH3 = "/castsequence [nomod] reset=target 1752, 1752, 1752, 2098, 1752, 5171"
+local RCHM = "/castsequence [nomod] reset=target 399956, 399956, 2098, 399956, 5171, 399956, 399956, 1943"
+local RCHH = "/castsequence [nomod] reset=target 16511, 16511, 2098, 16511, 5171, 16511, 16511, 1943, 16511, 1316709"
 local RSS  = "/cast [nomod] 1752"
 local RMU  = "/cast [nomod] 399956"
 local RHE  = "/cast [nomod] 16511"
@@ -1029,9 +1032,9 @@ local function RLV2(extra)
         { TGT, extra, RCH2, RSS },
     } }
 end
-local RNOTE = " No AoE: rogues hit one target (Combat: Blade Flurry hits a second one). Keys: Shift = opener from Stealth, Ctrl = Kick (Gouge at 1-10), Alt = Evasion; hold the key, it fires within a few presses. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot and the poisons stay in your hands. Below 10: Sinister Strike x3, Eviscerate; from 10: Slice and Dice at 2 combo points, Eviscerate at 3. The combo chain starts again on every new target."
+local RNOTE = " No AoE: rogues hit one target (Combat: Blade Flurry hits a second one). Keys: Shift = opener from Stealth, Ctrl = Kick (Gouge at 1-10), Alt = Evasion; hold the key, it fires within a few presses. Stealth, Vanish, Sprint, Sap, Blind, Kidney Shot and the poisons stay in your hands. Below 10: Sinister Strike x3, Eviscerate; from 10 the same, with your new strikes; from 40 Slice and Dice joins in after the first finisher. The combo chain starts again on every new target, so the first combo points hit at once."
 local FROG_C = Flat("RoninFDPS_Rogue_Combat", 260,
-    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Sinister Strike builds, Slice and Dice at 2 combo points, Eviscerate at 3 (a fixed chain keeps Slice and Dice up more often than waiting for 5), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Cheap Shot from Stealth (from 26, works from the front; Garrote from behind before 26)." .. RNOTE,
+    "Combat Rogue for WoW: Forever (swords, maces or fist weapons). All levels (auto): GSE switches to the 1-10, 10-40 and 40-60 steps by itself. Sinister Strike builds, Eviscerate comes first on every new enemy, Slice and Dice right after it (from 40), Shank on cooldown, Riposte after a parry, Blade Flurry and Adrenaline Rush when ready (from their talents). Shift = Cheap Shot from Stealth (from 26, works from the front; Garrote from behind before 26)." .. RNOTE,
     {
     RLV1,
     { "Level 10-40", {
@@ -1041,15 +1044,15 @@ local FROG_C = Flat("RoninFDPS_Rogue_Combat", 260,
         { "/cast [mod:shift]703", RBF, RCH2, RSS },
     } },
     { "Level 40-60", {
-        { "/cast [mod:shift]1833;[mod:ctrl]1766;[mod:alt]5277", RCH2, RSS },
-        { TGT, RSH, RCH2, RSS },
-        { TGT, RRIP, RCH2, RSS },
-        { RBF, RCH2, RSS },
-        { RAR, RCH2, RSS },
+        { "/cast [mod:shift]1833;[mod:ctrl]1766;[mod:alt]5277", RCH3, RSS },
+        { TGT, RSH, RCH3, RSS },
+        { TGT, RRIP, RCH3, RSS },
+        { RBF, RCH3, RSS },
+        { RAR, RCH3, RSS },
     } },
 })
 local FROG_A = Flat("RoninFDPS_Rogue_Assassin", 259,
-    "Assassination Rogue for WoW: Forever. Levels 1-10, 10-40 (Sinister Strike), 40-60 (Mutilate: needs the talent and a dagger in both hands; without them use the Combat macro). 40-60: Mutilate, Slice and Dice, Mutilate x2, Rupture, Mutilate x2, Eviscerate, Shank on cooldown. Cold Blood and Expose Armor by hand. Shift = Garrote from Stealth (behind the target)." .. RNOTE,
+    "Assassination Rogue for WoW: Forever. Levels 1-10, 10-40 (Sinister Strike), 40-60 (Mutilate: needs the talent and a dagger in both hands; without them use the Combat macro). 40-60: Mutilate x2, Eviscerate, Mutilate, Slice and Dice, Mutilate x2, Rupture, Shank on cooldown. Cold Blood and Expose Armor by hand. Shift = Garrote from Stealth (behind the target)." .. RNOTE,
     {
     RLV1,
     RLV2(RSH),
@@ -1060,7 +1063,7 @@ local FROG_A = Flat("RoninFDPS_Rogue_Assassin", 259,
     } },
 })
 local FROG_S = Flat("RoninFDPS_Rogue_Subtlety", 261,
-    "Subtlety Rogue for WoW: Forever (daggers are best). Levels 1-10, 10-40 (Sinister Strike, Ghostly Strike), 40-60 (Hemorrhage, Slice and Dice, Hemorrhage x3, Rupture, Hemorrhage x3, Death Mark; needs the talents; Shank with Boot Knife and Ghostly Strike add combo points). Shank and Ghostly Strike on cooldown; in the 7 seconds after Ghostly Strike the macro puts Garrote on (Dirty Deeds lets it hit from the front). Premeditation, Preparation and Vanish by hand. Shift = Garrote from Stealth (40-60: Ambush, needs a dagger, behind the target)." .. RNOTE,
+    "Subtlety Rogue for WoW: Forever (daggers are best). Levels 1-10, 10-40 (Sinister Strike, Ghostly Strike), 40-60 (Hemorrhage x2, Eviscerate, Hemorrhage, Slice and Dice, Hemorrhage x2, Rupture, Hemorrhage, Death Mark; needs the talents; Shank with Boot Knife and Ghostly Strike add combo points). Shank and Ghostly Strike on cooldown; in the 7 seconds after Ghostly Strike the macro puts Garrote on (Dirty Deeds lets it hit from the front). Premeditation, Preparation and Vanish by hand. Shift = Garrote from Stealth (40-60: Ambush, needs a dagger, behind the target)." .. RNOTE,
     {
     RLV1,
     RLV2(RGS),

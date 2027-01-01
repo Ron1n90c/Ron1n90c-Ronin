@@ -90,7 +90,8 @@ function Ronin.CheckItems()
     if n == 0 then add("wait", "Your key", "No key yet. On Home, press Choose your key.") else add("ok", "Your key", n == 1 and "One macro has its key." or n .. " macros have their keys.") end
     local st = P.Stolen(); if st then P.Bind(); st = P.Stolen() end; if st then add("no", "Another add-on has your key", Nice(st) .. " plays something of another add-on. Turn that one off, or choose another key on Home.") end
     local sck = Ronin.SelfCastKey and Ronin.SelfCastKey()
-    if sck then local k = sck:sub(1, 1) .. sck:sub(2):lower(); add("no", k .. " belongs to the game", "While you hold " .. k .. ", the game casts on yourself. In the game: Options, Combat, Self Cast Key: None. Then /reload.")
+    if P.Pad.On() then add("ok", "Your controller", "Your triggers stay free for the bar, so Shift, Ctrl and Alt play no extra spell. Put your interrupt and your heal on the bar too.")
+    elseif sck then local k = sck:sub(1, 1) .. sck:sub(2):lower(); add("no", k .. " belongs to the game", "While you hold " .. k .. ", the game casts on yourself. In the game: Options, Combat, Self Cast Key: None. Then /reload.")
     elseif P.busy and P.busy[1] then local b = P.busy[1]; add("wait", Nice(b[1]) .. " does something else", "In the game it is: " .. tostring(type(GetBindingName) == "function" and GetBindingName(b[2]) or b[2]) .. ". So this key never reaches your macro. Free it in the key bindings of the game, or choose another key on Home.")
     else add("ok", "Shift, Ctrl and Alt", "They are free for your macro.") end
     if Ronin.SelfCastOff and Ronin.SelfCastOff() then add("no", "Heals for yourself", "In the game: Options, Combat, turn on Auto Self Cast.") end

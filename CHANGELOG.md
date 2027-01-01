@@ -1,3 +1,19 @@
+RONIN - ULTIMATE CLASS MACROS 1.0.2 - 2027-01-01
+For everybody who plays with a controller, and for every Rogue in WoW: Forever. Thank you for telling us.
+- EVERY CONTROLLER: 1.0.1 could take a button that has a job in the game, like talking to people. Now all your buttons keep their job. On
+  Home, put the macro on your bar with "Drag to bar", hold your trigger and press its button, as always. If 1.0.1 took a button in the
+  controller window of WoW: Forever, it goes back to the game by itself. Paddles and buttons without a job can still be your key.
+- YOUR TRIGGERS AND THE MACRO: for the game a trigger can be Shift or Ctrl, and that could stop the macro. With a controller it plays its
+  steps now, whatever you hold. The extra spells on Shift, Ctrl and Alt are left out there, so put your interrupt and your heal on the bar.
+  Keyboard and mouse play as before. We could not try every controller ourselves, so please tell us how yours does.
+- A SMALL x NEXT TO YOUR KEY takes it away, and the game has it back.
+- ROGUE, WOW: FOREVER, all three specs: the first combo points went into Slice and Dice, on an enemy that dies in ten seconds. Now
+  Eviscerate comes first on every new enemy. Until level 40 the macro leaves Slice and Dice out, from 40 it comes after the first finisher.
+  One of you told us. Repaired, please tell us.
+- HONEST HINTS: Ronin no longer says that Fire Nova (WoW: Forever) "could come more often" while you have no fire totem.
+Are you coming from an older Ronin? Since 1.0 Ronin plays its macros by itself. You do not need GSE any more. Type /ronin once and
+choose your key.
+
 RONIN - ULTIMATE CLASS MACROS 1.0.1 - 2027-01-01
 You told us, and we repaired it. Thank you for playing on the first day.
 - CONTROLLER: "Press a key now" heard the keyboard and the mouse, but not a controller. One of you told us within hours. It hears the

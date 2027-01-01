@@ -33,6 +33,8 @@ function Ronin.BuildPlay(inner)
             if InCombatLockdown() then page.Say("Not in combat. Try again after the fight.") return end
             if b == "RightButton" then wait = nil; Ronin.Play.Set(i, nil); page.Say(""); page.Refresh() else page.Listen(i) end
         end)
+        r.off = K.MakeButton(r.key, "x", 24, 24, false); r.off:SetPoint("RIGHT", -8, 0); r.off.label:SetFontObject(mid); r.off:SetScript("OnEnter", nil); r.off:SetScript("OnLeave", nil)      -- takes the key away, and the game has it back
+        r.off:SetScript("OnClick", function() if InCombatLockdown() then page.Say("Not in combat. Try again after the fight.") return end; wait = nil; Ronin.Play.Set(i, nil); page.Say("The key is free again."); page.Refresh() end)
         r.bar = K.MakeButton(r, "Drag to bar", 108, 40, false); r.bar:SetPoint("RIGHT", -12, 0); r.bar.label:SetFontObject(txt)
         r.bar:RegisterForDrag("LeftButton")
         local function take() local no = Ronin.Play.ToBar(i); page.Say(no or "Now drop it on your bar. Every press is one step.") end
@@ -93,12 +95,20 @@ function Ronin.BuildPlay(inner)
         local was = Ronin.Play.Set(i, key); page.Refresh()
         page.Say(was and (Nice(key) .. " was " .. was .. ". Now it plays this. Right-click it to undo.") or "")
     end
-    catch:SetScript("OnKeyDown", function(_, key) if key == "ESCAPE" then Stop() elseif not MODS[key] then Took(key) end end)
-    -- a controller (1 Jan 2027, a player on CurseForge: "does not recognize controller inputs"): its buttons come through a door of their own. A button that the game uses as Shift, Ctrl or Alt is no key alone.
-    if catch.EnableGamePadButton then
-        local function Held(b) local get = type(C_CVar) == "table" and C_CVar.GetCVar or GetCVar; for _, m in ipairs({ "Shift", "Ctrl", "Alt" }) do local ok, v = pcall(get, "GamePadEmulate" .. m); if ok and v == b then return true end end return false end
-        pcall(function() catch:EnableGamePadButton(true); catch:SetScript("OnGamePadButtonDown", function(_, b) if type(b) == "string" and not Held(b) then Took(b) end end) end)
+    catch:SetScript("OnKeyDown", function(_, key) if key == "ESCAPE" then Stop() elseif Ronin.Play.Pad.Is(key) then PadTook(key) elseif not MODS[key] then if Ronin.Play.DB().pad then Ronin.Play.DB().pad = nil; Ronin.Play.Load() end; Took(key) end end)
+    -- a controller: its buttons come through a door of their own. A button with a job in the game stays what it is, the macro goes on the bar (Engine.lua, E.Pad)
+    local BAR = "Controller: put the macro on your bar with Drag to bar. Then hold your trigger and press its button, as always. All your buttons keep their job."
+    local function Bar(t) wait = nil; catch:Hide(); if hello.on then hello.Done() end; page.Refresh(); page.Say(t or BAR) end
+    local function PadTook(b)
+        local pad = Ronin.Play.Pad; if not wait or type(b) ~= "string" or InCombatLockdown() then return end
+        if not Ronin.Play.DB().pad then Ronin.Play.DB().pad = true; Ronin.Play.Load() end
+        if pad.Native() and not pad.Free(b) then return Bar() end
+        if pad.Mod(b) then return end                       -- this one is Shift, Ctrl or Alt: no key alone
+        local full = (IsAltKeyDown() and "ALT-" or "") .. (IsControlKeyDown() and "CTRL-" or "") .. (IsShiftKeyDown() and "SHIFT-" or "") .. b
+        local busy = Ronin.Busy(full); if busy then return Bar(Nice(full) .. " is already " .. busy .. ". Take a free button, or put the macro on your bar with Drag to bar.") end
+        Took(b)
     end
+    if catch.EnableGamePadButton then pcall(function() catch:EnableGamePadButton(true); catch:SetScript("OnGamePadButtonDown", function(_, b) PadTook(b) end) end) end
     catch:SetScript("OnMouseWheel", function(_, d) Took(d > 0 and "MOUSEWHEELUP" or "MOUSEWHEELDOWN") end)
     catch:SetScript("OnClick", function(_, b)
         if b == "LeftButton" or b == "RightButton" then Stop() return end      -- these two stay yours
@@ -133,11 +143,11 @@ function Ronin.BuildPlay(inner)
         for i = 1, n do
             local e, r = list[i], page.rows[i]; local k, w8 = keys[e.id], wait == i; any = any or k ~= nil
             r:ClearAllPoints(); r:SetPoint("TOP", 0, -top - (i - 1) * step); r:SetHeight(high); r.label = e.label; r.t:ClearAllPoints(); r.s:ClearAllPoints()
-            r.icon:SetTexture(K.MEDIA .. "N_" .. e.kind .. ".tga"); r.t:SetText(e.label); r.s:SetText(w8 and "Keyboard or mouse. Esc leaves it as it was." or e.sub)
+            r.icon:SetTexture(K.MEDIA .. "N_" .. e.kind .. ".tga"); r.t:SetText(e.label); r.s:SetText(w8 and "Keyboard, mouse or controller. Esc leaves it as it was." or e.sub)
             local pics = not w8 and Ronin.KataSpells(e.kata or e.key, k and 8 or 8) or {}; for q, c in ipairs(r.pics) do c.Show_(pics[q]); c:ClearAllPoints(); c:SetPoint("BOTTOMLEFT", 70 + (q - 1) * 28, n > 4 and 5 or 9) end
             if #pics > 0 then r.t:SetPoint("TOPLEFT", 70, n > 4 and -7 or -12); r.s:SetPoint("LEFT", r.t, "RIGHT", 10, -1); else r.t:SetPoint("LEFT", 70, 10); r.s:SetPoint("LEFT", 70, -11) end
             r.key.label:SetText(w8 and "Press a key now" or k and Nice(k) or "Choose your key"); Gold(r.key, w8 or not k)
-            r.key:ClearAllPoints(); r.key:SetPoint("RIGHT", (k and not w8) and -132 or -12, 0); r.key:SetWidth((k and not w8) and 190 or 230); r.bar:SetShown(k ~= nil and not w8)
+            local both = (k or P.Pad.On()) and not w8 and true or false; r.key:ClearAllPoints(); r.key:SetPoint("RIGHT", both and -132 or -12, 0); r.key:SetWidth(both and 190 or 230); r.bar:SetShown(both); r.off:SetShown(k ~= nil and not w8)
             r:SetBackdropBorderColor(unpack(w8 and C.gold or C.edge)); r:Show()
         end
         local y = -top - n * step - 12
@@ -157,6 +167,7 @@ function Ronin.BuildPlay(inner)
             t[2].b:SetText(pr == 0 and "No fight yet" or pr .. " presses, " .. fi .. (fi == 1 and " fight" or " fights"))
             local s = Ronin.Outbox and Ronin.Outbox.New and Ronin.Outbox.New() or 0; t[3].b:SetText(s > 0 and "Your fights are ready to send" or "Sends your fights by itself")
         end
+        if P.Pad.back then P.Pad.back = nil; page.Say(BAR) end
         page.news:SetText(any and "Ready. Press your key and play." or "One key is enough to start.")
     end
     page:Hide(); return page

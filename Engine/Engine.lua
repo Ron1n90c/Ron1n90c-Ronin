@@ -77,7 +77,39 @@ local function Slot(i)
     s = { button = b, header = h, texts = 0, count = 0 }; E.slots[i] = s
     return s
 end
+-- A CONTROLLER, any one (1 Jan 2027, a player of 1.0.1: "takes over interact buttons"). Its buttons have a job already: talk, jump, and with a trigger held the spells of the bar.
+-- So Ronin never takes a button that has a job. The macro goes on the bar, and there the game itself brings the trigger, the button and the bar together.
+E.Pad = {}
+local function Var(k) local get = type(C_CVar) == "table" and C_CVar.GetCVar or GetCVar; local ok, v = pcall(get, k); return ok and v or nil end
+function E.Pad.Is(key) return type(key) == "string" and (key:gsub("^ALT%-", ""):gsub("^CTRL%-", ""):gsub("^SHIFT%-", "")):find("^PAD%u*%d*") ~= nil end
+function E.Pad.Free(key) return key:find("PADPADDLE%d$") ~= nil end                     -- the paddles on the back have no job in the game
+function E.Pad.Native() return tostring(Var("InputDeviceInterfaceStyle")) == "1" end      -- the controller window of the game itself (WoW: Forever)
+function E.Pad.Mod(key) for _, m in ipairs({ "Shift", "Ctrl", "Alt" }) do if Var("GamePadEmulate" .. m) == key then return true end end return false end
+function E.Pad.On() return E.Pad.Native() or E.DB().pad == true end
+-- With a controller the triggers are Shift and Ctrl for the game, and you hold one of them for the bar: "only without Shift" would never play. So the macro plays its steps whatever you hold, and the three extra keys are left out.
+function E.Pad.Plain(text)
+    local out = {}
+    for l in text:gmatch("[^\n]+") do
+        local cmd, body = l:match("^(/%a+)%s*(.*)$")
+        if cmd and body:find("%[[^%]]*mod") then
+            local keep = {}
+            for part in (body .. ";"):gmatch("([^;]*);") do
+                local had, left, rest = 0, "", part:gsub("^%s+", "")
+                while rest:sub(1, 1) == "[" do
+                    local g, after = rest:match("^%[([^%]]*)%]%s*(.*)$"); if not g then break end
+                    had = had + 1; rest = after; local c, no = {}, false
+                    for x in g:gmatch("[^,]+") do local w = x:gsub("%s", ""); if w == "mod" or w:find("^mod:") then no = true elseif w ~= "nomod" and not w:find("^nomod:") then c[#c + 1] = w end end
+                    if not no then left = left .. "[" .. table.concat(c, ",") .. "]" end
+                end
+                if had == 0 or left ~= "" then keep[#keep + 1] = (left:gsub("^%[%]$", "") .. (left ~= "" and left ~= "[]" and " " or "") .. rest) end
+            end
+            if #keep > 0 then out[#out + 1] = (cmd .. " " .. table.concat(keep, "; ")):gsub("%s+$", "") end
+        else out[#out + 1] = l end
+    end
+    return #out > 0 and table.concat(out, "\n") or text
+end
 local function Fill(i, key, order)
+    if #order > 0 and E.Pad.On() then local o, w = {}, {}; for k, t in ipairs(order) do w[t] = w[t] or E.Pad.Plain(t); o[k] = w[t] end; order = o end
     local s = Slot(i); local h, seen, n = s.header, {}, 0
     for k, t in ipairs(order) do
         if not seen[t] then n = n + 1; seen[t] = n; h:SetAttribute("t" .. n, t) end
@@ -215,7 +247,7 @@ local PET = { HUNTER = true, WARLOCK = true, DEATHKNIGHT = true, MAGE = true }
 -- Shift + 1 turns the page of the action bar in the game, and then Shift never reaches the macro. The pages (and the bar of a pet you do not have) Ronin takes over for its key;
 -- anything else is yours and stays: Check says it. Returns the keys, and what is taken: { key, what it does }
 function E.KeysOf(k)
-    local out, busy = { k }, {}; if k:find("^ALT%-") or k:find("^CTRL%-") or k:find("^SHIFT%-") then return out, busy end
+    local out, busy = { k }, {}; if E.Pad.Is(k) or k:find("^ALT%-") or k:find("^CTRL%-") or k:find("^SHIFT%-") then return out, busy end
     local mine = {}; for _, v in pairs(E.Keys()) do mine[v] = true end
     local tag = type(UnitClass) == "function" and select(2, UnitClass("player")) or ""
     for _, m in ipairs({ "SHIFT-", "CTRL-", "ALT-" }) do
@@ -259,6 +291,7 @@ function E.Load()
     if InCombatLockdown() then E.wait = true; return end
     E.wait = nil
     Ronin.Skill.Forget(); if Ronin.RnpForget then Ronin.RnpForget() end; E.FollowForm()
+    if E.Pad.Native() then local k = E.Keys(); for id, v in pairs(k) do if E.Pad.Is(v) and not E.Pad.Free(v) then k[id] = nil; E.Pad.back = true end end end      -- 1.0.1 took a button that had a job: the controller gets it back
     local plan = Ronin.HomePlan(); Move(plan); E.rows = E.Rows(plan); E.others = E.Others(plan); E.late = false
     local used, all = {}, {}; for _, r in ipairs(E.rows) do all[#all + 1] = r end; for _, r in ipairs(E.others) do all[#all + 1] = r end; E.live = all
     for _, r in ipairs(all) do

@@ -1,4 +1,4 @@
-RONIN - Ultimate Class Macros   1.0.1
+RONIN - Ultimate Class Macros   1.0.2
 (c) 2026-2027 Ron1n90c (Ron1n). All rights reserved. Free to play, no copying, selling or republishing without written permission.
 
 1. Close the game.

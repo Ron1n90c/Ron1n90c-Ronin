@@ -107,9 +107,9 @@ G("Holy damage in melee: Holy Shock with Divine Favor, Judgement and Holy Strike
 -- Priest (Damage), WoW: Forever
 G("Shadow Word: Pain first, then Mind Blast and Mind Flay. Before that, Smite.", { "The macro grows with you: new spells join in as you learn them.", "Mind Flay reaches 20 yards: fight inside 20 yards.", "Alt is Power Word: Shield. Put it on before the pull." }, nil, { "RoninFDPS_Priest" })
 -- Assassination Rogue, WoW: Forever
-G("Builds combo points, keeps Slice and Dice up and finishes with Eviscerate.", { "The macro grows with you: new spells join in as you learn them.", "Shift is your opener from Stealth. Poisons and Stealth stay yours.", "\"Not enough energy\" is normal: the macro waits and goes on." }, nil, { "RoninFDPS_Rogue_Assassin" })
+G("Builds combo points, finishes with Eviscerate, and from 40 Slice and Dice joins in.", { "The macro grows with you: new spells join in as you learn them.", "Shift is your opener from Stealth. Poisons and Stealth stay yours.", "\"Not enough energy\" is normal: the macro waits and goes on." }, nil, { "RoninFDPS_Rogue_Assassin" })
 -- Combat Rogue, WoW: Forever
-G("Sinister Strike builds, Slice and Dice stays up, Eviscerate finishes.", { "The macro grows with you: new spells join in as you learn them.", "Shift is your opener from Stealth. Poisons and Stealth stay yours.", "\"Not enough energy\" is normal: the macro waits and goes on." }, nil, { "RoninFDPS_Rogue_Combat" })
+G("Sinister Strike builds, Eviscerate finishes, and from 40 Slice and Dice joins in.", { "The macro grows with you: new spells join in as you learn them.", "Shift is your opener from Stealth. Poisons and Stealth stay yours.", "\"Not enough energy\" is normal: the macro waits and goes on." }, nil, { "RoninFDPS_Rogue_Combat" })
 -- Subtlety Rogue, WoW: Forever
 G("Hemorrhage builds, Rupture and Eviscerate finish, Ghostly Strike helps you dodge.", { "The macro grows with you: new spells join in as you learn them.", "Shift is your opener from Stealth. Poisons and Stealth stay yours.", "\"Not enough energy\" is normal: the macro waits and goes on." }, nil, { "RoninFDPS_Rogue_Subtlety" })
 -- Enhancement Shaman, WoW: Forever

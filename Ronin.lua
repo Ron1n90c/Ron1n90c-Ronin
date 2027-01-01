@@ -30,7 +30,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "1.0.1"
+local ADDON_VERSION = "1.0.2"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -3415,11 +3415,10 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "1.0.1", headline = "you told us, we repaired it", feedback = "Tell us how it plays. The Ronin Client brings your fights to us, and our answer to you.", items = {
-    { "You play with a controller?", "Press a key now hears its buttons too. Please tell us if yours works." },
-    { "Drag to bar finds a free place", "First with your character, then under General. Ronin no longer says that there is no room when there is." },
-    { "Restoration Shaman, Damage", "Flame Shock stays on your enemy much longer now, and Lightning Bolt fills the gaps." },
-    { "Subtlety Rogue, PvP, WoW: Forever", "Riposte joins in when your talents have it. One of you asked for it." },
+Ronin.NEWS = { version = "1.0.2", headline = "for every controller, and a faster Rogue", feedback = "Tell us how it plays. The Ronin Client brings your fights to us, and our answer to you.", items = {
+    { "You play with a controller?", "All your buttons keep their job. Put the macro on your bar with Drag to bar, hold your trigger and press its button, as always." },
+    { "A small x next to your key", "It takes the key away, and the game has it back." },
+    { "Rogue, WoW: Forever", "Eviscerate comes first on every new enemy, Slice and Dice after it. Your enemies should fall sooner." },
     { "You do not need GSE any more", "Everything in Ronin is new. It plays its macros by itself: choose your key, and you are ready." }
 } }
 function Ronin.NewsUnseen()
@@ -3926,6 +3925,7 @@ Ronin.NOTWAITING = { [22812] = true, [5229] = true, [108416] = true, [48707] = t
 function Ronin.RnpRotation(id)
     if Ronin.NOTWAITING[id] then return false end
     if id == 188389 and type(IsPlayerSpell) == "function" and IsPlayerSpell(470057) then return false end      -- Voltaic Blaze puts Flame Shock on, the macro does not press it then
+    if id == 408341 and type(GetTotemInfo) == "function" then local ok, up, _, t0 = pcall(GetTotemInfo, 1); if ok and not Secret(up) and not Secret(t0) and (not up or t0 == 0) then return false end end      -- Fire Nova (Forever) needs your fire totem: without one it does not wait
     local ms
     if type(GetSpellBaseCooldown) == "function" then
         local ok, a = pcall(GetSpellBaseCooldown, id); if ok and type(a) == "number" and not Secret(a) then ms = a end
