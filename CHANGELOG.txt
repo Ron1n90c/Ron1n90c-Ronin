@@ -1,3 +1,18 @@
+RONIN - ULTIMATE CLASS MACROS 1.0.1 - 2027-01-01
+You told us, and we repaired it. Thank you for playing on the first day.
+- CONTROLLER: "Press a key now" heard the keyboard and the mouse, but not a controller. One of you told us within hours. It hears the
+  buttons of a controller now. We could not try it with a real one yet, so please tell us if yours works.
+- DRAG TO BAR: Ronin could say that your macros are full while you still had free places. Now the game itself decides. The small macro
+  goes to your character first, and if there is no place, to General. One of you told us. Repaired, please tell us.
+- RESTORATION SHAMAN (Retail), the DAMAGE macro: Flame Shock came at the wrong moments, often far too early and then too late. It stays
+  on your enemy much longer now, and Lightning Bolt fills the gaps. Lava Burst comes as often as before, Healing Rain a little less
+  often. The healing macro did not change. Repaired, please tell us.
+- WOW: FOREVER, SUBTLETY ROGUE, PvP: Riposte joins in when your talents have it and you parried. One of you asked for it.
+- HONEST HINTS, ENHANCEMENT AND ELEMENTAL SHAMAN: with the talent Voltaic Blaze Ronin no longer says that Flame Shock "could come more
+  often". Voltaic Blaze puts it on for you.
+Are you coming from an older Ronin? Since 1.0 Ronin plays its macros by itself. You do not need GSE any more. Type /ronin once and
+choose your key.
+
 RONIN - ULTIMATE CLASS MACROS 1.0.0 - 2027-01-01
 Happy New Year! This is a completely new Ronin, so we count from 1.0 again.
 - ONE SINGLE ADD-ON. Ronin plays its macros by itself now. You do not need GSE any more, and there is

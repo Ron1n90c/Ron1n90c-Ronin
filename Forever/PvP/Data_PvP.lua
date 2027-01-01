@@ -215,11 +215,11 @@ local RAS = Flat("RoninFPVP_Rogue_Assassin", 259, "Assassination Rogue." .. HEAD
     RLO,
     { HI, { { RK, CS, CM, MU }, { RK, CS, SHN, MU }, { RK, TR, CM, MU } } },
 })
-local RSU = Flat("RoninFPVP_Rogue_Subtlety", 261, "Subtlety Rogue." .. HEAD .. "Cheap Shot opens from Stealth (press Premeditation first), then Hemorrhage, Kidney Shot, Rupture and Death Mark: Hemorrhage makes your bleeds much stronger. Ghostly Strike opens 7 seconds in which Garrote works without Stealth, and the macro puts Garrote on right then (Dirty Deeds lets it hit from the front). Shank on cooldown. " .. RN .. TAIL, {
+local RSU = Flat("RoninFPVP_Rogue_Subtlety", 261, "Subtlety Rogue." .. HEAD .. "Cheap Shot opens from Stealth (press Premeditation first), then Hemorrhage, Kidney Shot, Rupture and Death Mark: Hemorrhage makes your bleeds much stronger. Ghostly Strike opens 7 seconds in which Garrote works without Stealth, and the macro puts Garrote on right then (Dirty Deeds lets it hit from the front). Shank on cooldown, Riposte after a parry if your talents have it. " .. RN .. TAIL, {
     { LO, { { RK, CS, C1, SI }, { RK, CS, SHN, SI }, { RK, CS, "/cast [nomod]14278", SI } } },
     -- 26 Dec 2026 (a player: Garrote belongs into the 7 s after Ghostly Strike; our Class Book said it too, the macro did not have it): a ring of 18 steps, played in
     -- this order (rust/rogue_ring.py: H chain, S Shank, G Ghostly Strike, g Garrote). Outside the window a Garrote press does nothing and saves energy.
-    { HI, RogueRing("HgSgHgGgSSgHSgggGH", { H = { RK, CS, CHE, HE }, S = { RK, CS, SHN, HE }, G = { RK, CS, TR, "/cast [nomod]14278", HE }, g = { RK, CS, "/cast [nomod]703", HE } }) },
+    { HI, RogueRing("HgSgHgGgSSgHSgggGHR", { R = { RK, CS, "/cast [nomod]14251", HE }, H = { RK, CS, CHE, HE }, S = { RK, CS, SHN, HE }, G = { RK, CS, TR, "/cast [nomod]14278", HE }, g = { RK, CS, "/cast [nomod]703", HE } }) },
 })
 
 Ronin.ForeverPvPSequences = {

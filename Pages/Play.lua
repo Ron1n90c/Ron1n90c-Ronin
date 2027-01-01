@@ -94,6 +94,11 @@ function Ronin.BuildPlay(inner)
         page.Say(was and (Nice(key) .. " was " .. was .. ". Now it plays this. Right-click it to undo.") or "")
     end
     catch:SetScript("OnKeyDown", function(_, key) if key == "ESCAPE" then Stop() elseif not MODS[key] then Took(key) end end)
+    -- a controller (1 Jan 2027, a player on CurseForge: "does not recognize controller inputs"): its buttons come through a door of their own. A button that the game uses as Shift, Ctrl or Alt is no key alone.
+    if catch.EnableGamePadButton then
+        local function Held(b) local get = type(C_CVar) == "table" and C_CVar.GetCVar or GetCVar; for _, m in ipairs({ "Shift", "Ctrl", "Alt" }) do local ok, v = pcall(get, "GamePadEmulate" .. m); if ok and v == b then return true end end return false end
+        pcall(function() catch:EnableGamePadButton(true); catch:SetScript("OnGamePadButtonDown", function(_, b) if type(b) == "string" and not Held(b) then Took(b) end end) end)
+    end
     catch:SetScript("OnMouseWheel", function(_, d) Took(d > 0 and "MOUSEWHEELUP" or "MOUSEWHEELDOWN") end)
     catch:SetScript("OnClick", function(_, b)
         if b == "LeftButton" or b == "RightButton" then Stop() return end      -- these two stay yours

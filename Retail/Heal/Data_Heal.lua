@@ -548,14 +548,14 @@ Retail.RoninHeal_Resto_Damage = Dmg("RoninHeal_Resto_Damage", 105, C_RDD, {
 })
 
 Retail.RoninHeal_RShaman_Damage = Dmg("RoninHeal_RShaman_Damage", 264, C_RSD, {
-    { R("/castsequence [nomod] reset=target/combat Flame Shock, Lava Burst, Lava Burst"), S("Lightning Bolt") },
+    { R("/castsequence [nomod] reset=target/combat Flame Shock, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt"), S("Lightning Bolt") },
     { R("/cast [@cursor]Healing Rain"), S("Lava Burst"), S("Chain Lightning") },
     { S("Lava Burst"), S("Lightning Bolt") },
     { S("Chain Lightning") },
     { S("Lava Burst"), S("Lightning Bolt") },
     { S("Ancestral Swiftness", "c"), S("Lava Burst"), S("Lightning Bolt") },
 }, { S("Astral Shift", "c"), S("Lightning Bolt") }, "Restoration Shaman, DAMAGE macro (Delves, solo, leveling, or when nobody needs healing). Flame Shock comes back by itself, Lava Burst on cooldown, Lightning Bolt to fill, Healing Rain at your cursor (with Acid Rain it hits the enemies) and Chain Lightning for packs. Talents: your healing build (Talents button in /ronin). Keys: Shift = Healing Wave, Ctrl = Wind Shear, Alt = Capacitor Totem. Shift and the dispel go to the friend under the mouse, otherwise you. Versions: Mythic+ (cooldowns at the pull), Raid (keeps your target), Delve (cooldowns early + one defensive).", {
-    { R("/castsequence [nomod] reset=target/combat Flame Shock, Lava Burst, Lava Burst"), S("Lightning Bolt") },
+    { R("/castsequence [nomod] reset=target/combat Flame Shock, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt"), S("Lightning Bolt") },
     { R("/cast [@cursor]Healing Rain"), S("Chain Lightning") },
     { S("Lava Burst"), S("Lightning Bolt") },
 })

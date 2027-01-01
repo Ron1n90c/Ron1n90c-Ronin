@@ -306,10 +306,13 @@ function E.ToBar(i)   -- a small macro of your character that presses the same b
     local r = (E.rows or {})[i]; if not r or not E.slots[r.slot] then return "One moment, the macro is not ready yet." end
     local kind = { st = "ST", aoe = "AoE", pvp = "PvP", wand = "Wand", heal = "Heal" }
     local name, body = r.kata and "Ronin Kata " .. r.kata.slot or r.of and "Ronin " .. r.of:sub(1, 5) .. " " .. (kind[r.kind] or "") or r.slot == 1 and "Ronin" or ("Ronin " .. r.label):sub(1, 16), "/click RoninKey" .. r.slot .. " LeftButton 1"
-    local id = GetMacroIndexByName(name)
+    local id, gen = GetMacroIndexByName(name), "Ronin Key " .. r.slot     -- a General macro is shared by all your characters, so its name is the button it presses
+    if not id or id == 0 then id = GetMacroIndexByName(gen); if id and id ~= 0 then name = gen end end
     if not id or id == 0 then
-        if select(2, GetNumMacros()) >= (MAX_CHARACTER_MACROS or 18) then return "Your character macros are full. Delete one and try again." end
-        id = CreateMacro(name, 134400, body, true)
+        -- 1 Jan 2027, a player of 1.0: "it says I have no room, but I have many slots open". We counted against 18 on our own. Now the game decides: first your character, then General.
+        local ok, new = pcall(CreateMacro, name, 134400, body, true); if not (ok and new) then ok, new = pcall(CreateMacro, gen, 134400, body, false) end
+        if not (ok and new) then return "All your macro places are full. Delete one macro and try again." end
+        id = new
     else EditMacro(id, name, nil, body) end
     if id then PickupMacro(id); E.OnBar()[r.id] = true end
     return nil
