@@ -2,7 +2,12 @@
 -- The window in the language of the player (29 Dec 2026). The add-on speaks English inside; only at the last moment, when a text goes to the screen, it is looked up here.
 -- So macros, saved data and the report stay the same in every language, and a text without a translation simply stays English.
 local _, Ronin = ...
-local L = { data = {}, on = nil, order = { "en", "de", "fr", "es", "ro" }, names = { en = "English", de = "Deutsch", fr = "Français", es = "Español", ro = "Română" }, client = { deDE = "de", frFR = "fr", esES = "es", esMX = "es" } }
+local L = { data = {}, on = nil, order = { "en", "de", "fr", "es", "it", "pt", "ro" },
+    names = { en = "English", de = "Deutsch", fr = "Français", es = "Español", it = "Italiano", pt = "Português", ro = "Română", ru = "Русский", ko = "한국어", zh = "简体中文", ["zh-tw"] = "繁體中文" },
+    short = { ru = "РУ", ko = "한", zh = "中", ["zh-tw"] = "中" },
+    client = { deDE = "de", frFR = "fr", esES = "es", esMX = "es", itIT = "it", ptBR = "pt", ptPT = "pt", ruRU = "ru", koKR = "ko", zhCN = "zh", zhTW = "zh-tw" } }
+L.own = type(GetLocale) == "function" and L.client[GetLocale()] or "en"
+if L.short[L.own] then table.insert(L.order, 2, L.own) end      -- Russian, Korean and Chinese have letters only the game in that language knows: nobody else is offered them, nobody else loads them
 Ronin.Lang = L
 local D, forms, memo, held = nil, {}, {}, 0
 local function Trim(t) local a, b, c = t:match("^(%s*)(.-)(%s*)$"); return a, b, c end
@@ -28,7 +33,7 @@ function L.Try(t)
         return any and a .. out:sub(3, -11) .. c or nil
     end
     local one, rest = b:match("^(.-[%.%?!]) (.+)$")      -- sentence after sentence, all or nothing
-    while one do local x1, x2 = Known(one), L.Try(rest); if x1 and x2 then return a .. x1 .. " " .. x2 .. c end; local more, r2 = rest:match("^(.-[%.%?!]) (.+)$"); if not more then break end; one, rest = one .. " " .. more, r2 end
+    while one do local x1, x2 = Known(one), L.Try(rest); if x1 and x2 then return a .. x1 .. (x1:byte(-1) < 128 and " " or "") .. x2 .. c end; local more, r2 = rest:match("^(.-[%.%?!]) (.+)$"); if not more then break end; one, rest = one .. " " .. more, r2 end
 end
 function L.T(t)
     if not D or type(t) ~= "string" then return t end; local x = memo[t]; if x then return x end
@@ -54,7 +59,7 @@ function Ronin.CF(...)
 end
 -- when the saved settings are there: the language of the player, or of his game. The others leave the memory
 function L.Start(want)
-    local own = type(GetLocale) == "function" and L.client[GetLocale()] or "en"; L.auto = own; L.now = (want == "en" or L.data[want or ""]) and want or own; D = L.data[L.now]; L.data = {}; L.on = D and true or false; L.latin = L.now == "ro"
+    local own = L.own; L.auto = own; L.now = (want == "en" or L.data[want or ""]) and want or own; D = L.data[L.now] and L.data[L.now](); L.data = {}; L.on = D and true or false; L.latin = L.now == "ro"
     forms, memo, held = {}, {}, 0; if not D then return end; local gone = {}
     for k, v in pairs(D) do if k:find("{%d}") then gone[#gone + 1] = k; local n = 0; forms[#forms + 1] = { "^" .. k:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"):gsub("{%d}", function() n = n + 1; return "(.+)" end) .. "$", v, #k } end end
     for _, k in ipairs(gone) do D[k] = nil end; table.sort(forms, function(a, b) if a[3] ~= b[3] then return a[3] > b[3] end; return a[1] < b[1] end)

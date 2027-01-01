@@ -64,7 +64,12 @@ function Ronin.BuildSkins(inner)
     sk:SetScript("OnClick", function() K.DB().skyOff = not K.DB().skyOff or nil; page.Refresh(); Ronin.SkyRun() end)
     -- the language of the window: his game says it, or he chooses it here
     local L = Ronin.Lang; page.lang = {}; local h = box:CreateFontString(nil, "OVERLAY", small); h:SetPoint("TOPLEFT", 366, -539); h:SetWidth(354); h:SetJustifyH("LEFT"); h:SetWordWrap(false); h:SetText("The window loads once, your macros stay the same.")
-    for i, k in ipairs(L.order) do local b = K.MakeButton(box, L.names[k], 68, 24, L.now == k); b:SetPoint("TOPLEFT", 366 + (i - 1) * 71.5, -556); b:SetScript("OnClick", function() L.Choose(k) end); page.lang[k] = b end
+    local w = (354 - (#L.order - 1) * 4) / #L.order      -- two letters each, the whole name when the mouse is on it
+    for i, k in ipairs(L.order) do
+        local b = K.MakeButton(box, L.short[k] or k:upper(), w, 24, L.now == k); b:SetPoint("TOPLEFT", 366 + (i - 1) * (w + 4), -556); b:SetScript("OnClick", function() L.Choose(k) end); page.lang[k] = b
+        b:HookScript("OnEnter", function() if type(GameTooltip) == "table" and GameTooltip.SetOwner then GameTooltip:SetOwner(b, "ANCHOR_TOP"); GameTooltip:SetText(L.names[k], 1, 1, 1, 1, true); GameTooltip:Show() end end)
+        b:HookScript("OnLeave", function() if type(GameTooltip) == "table" and GameTooltip.Hide then GameTooltip:Hide() end end)
+    end
     function page.Refresh() for _, b in ipairs(page.cards) do b.mark() end; sk.label:SetText(K.DB().skyOff and "Moving sky: Off" or "Moving sky: On") end
     page:Hide(); return page
 end

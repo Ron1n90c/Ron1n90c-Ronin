@@ -1,3 +1,19 @@
+RONIN - ULTIMATE CLASS MACROS 1.0.3 - 2027-01-01
+Open to everyone. Azeroth speaks many languages, and now the window of Ronin does too.
+- SIX NEW LANGUAGES: Italian, Portuguese, Russian, Korean, and Chinese in both ways of writing (Simplified and Traditional). Together with
+  English, German, French, Spanish and Romanian that makes eleven, the same as on ron1n.cc and in the Ronin Client. Every page, the Class
+  Guide and the Kata builder are in it, with the names of the spells as your game shows them.
+- IT FOLLOWS YOUR GAME BY ITSELF. Under Settings, Skins and language, you can choose another one. Russian, Korean and Chinese need the
+  letters of the game in that language, so only there you see them.
+- As light as before: a press costs the same, and after the start only your language stays in the memory.
+- We wrote these texts with care, but nobody here grew up with all eleven languages. Does a word sound odd? Please tell us how you would
+  say it.
+- HONEST HINTS, FROST DEATH KNIGHT: with the talent Frozen Dominion, Remorseless Winter comes by itself with Pillar of Frost. Ronin no
+  longer says that it "could come more often". A player from China showed us that with his fights.
+Earlier today, in 1.0.1 and 1.0.2: every controller keeps its buttons, the Rogue in WoW: Forever hits first, Drag to bar finds a free place.
+Are you coming from an older Ronin? Since 1.0 Ronin plays its macros by itself. You do not need GSE any more. Type /ronin once and
+choose your key.
+
 RONIN - ULTIMATE CLASS MACROS 1.0.2 - 2027-01-01
 For everybody who plays with a controller, and for every Rogue in WoW: Forever. Thank you for telling us.
 - EVERY CONTROLLER: 1.0.1 could take a button that has a job in the game, like talking to people. Now all your buttons keep their job. On

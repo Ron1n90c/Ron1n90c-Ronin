@@ -30,7 +30,7 @@ do
     end)
 end
 
-local ADDON_VERSION = "1.0.2"
+local ADDON_VERSION = "1.0.3"
 local MEDIA = "Interface\\AddOns\\Ronin\\Media\\"
 local WHITE = "Interface\\Buttons\\WHITE8x8"
 
@@ -3415,9 +3415,10 @@ function Ronin.ShowLog()
 end
 -- 4.6.2 (Ron1n, 10 Dec 2026): News button on the welcome screen. The same "what is new" items as the release image
 -- (social4/release/<version>.json, filled in by the build), one under the other, in the Ronin style.
-Ronin.NEWS = { version = "1.0.2", headline = "for every controller, and a faster Rogue", feedback = "Tell us how it plays. The Ronin Client brings your fights to us, and our answer to you.", items = {
+Ronin.NEWS = { version = "1.0.3", headline = "open to everyone", feedback = "Tell us how it plays. The Ronin Client brings your fights to us, and our answer to you.", items = {
+    { "In your language", "New: Italian, Portuguese, Russian, Korean and Chinese. The window follows your game by itself." },
+    { "Does a word sound odd?", "Please tell us how you would say it. You know your language best." },
     { "You play with a controller?", "All your buttons keep their job. Put the macro on your bar with Drag to bar, hold your trigger and press its button, as always." },
-    { "A small x next to your key", "It takes the key away, and the game has it back." },
     { "Rogue, WoW: Forever", "Eviscerate comes first on every new enemy, Slice and Dice after it. Your enemies should fall sooner." },
     { "You do not need GSE any more", "Everything in Ronin is new. It plays its macros by itself: choose your key, and you are ready." }
 } }
@@ -3925,6 +3926,7 @@ Ronin.NOTWAITING = { [22812] = true, [5229] = true, [108416] = true, [48707] = t
 function Ronin.RnpRotation(id)
     if Ronin.NOTWAITING[id] then return false end
     if id == 188389 and type(IsPlayerSpell) == "function" and IsPlayerSpell(470057) then return false end      -- Voltaic Blaze puts Flame Shock on, the macro does not press it then
+    if id == 196770 and type(IsPlayerSpell) == "function" and IsPlayerSpell(377226) then return false end      -- Frozen Dominion: Remorseless Winter comes by itself with Pillar of Frost
     if id == 408341 and type(GetTotemInfo) == "function" then local ok, up, _, t0 = pcall(GetTotemInfo, 1); if ok and not Secret(up) and not Secret(t0) and (not up or t0 == 0) then return false end end      -- Fire Nova (Forever) needs your fire totem: without one it does not wait
     local ms
     if type(GetSpellBaseCooldown) == "function" then

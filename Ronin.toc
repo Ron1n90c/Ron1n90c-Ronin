@@ -2,7 +2,7 @@
 ## Title: |cff45b1ffRonin - Ultimate Class Macros|r
 ## Notes: Tank, DPS, Heal and PvP macros for Retail and WoW: Forever. Type /ronin. Website: ron1n.cc
 ## Author: Ronin
-## Version: 1.0.2
+## Version: 1.0.3
 ## IconTexture: Interface\AddOns\Ronin\Media\Icon.tga
 ## X-Website: https://ron1n.cc
 ## X-Donate: https://ko-fi.com/ron1n90c
@@ -30,6 +30,12 @@ Language\de.lua
 Language\fr.lua
 Language\es.lua
 Language\ro.lua
+Language\it.lua
+Language\pt.lua
+Language\ru.lua
+Language\ko.lua
+Language\zh.lua
+Language\zh-tw.lua
 Guide.lua
 Engine\Slim.lua
 Ronin.lua
